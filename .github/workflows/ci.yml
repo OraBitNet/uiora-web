@@ -19,15 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      UIORA_REGISTRY_PATH: ${{ github.workspace }}/uiora-source
+      # 放在工作目录之外：源仓库自带 biome.json / tsconfig，落进工作区会与本站配置冲突
+      UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
     steps:
       - uses: actions/checkout@v7
 
       - name: Checkout uiora
-        uses: actions/checkout@v7
-        with:
-          repository: OraBitNet/uiora
-          path: uiora-source
+        run: git clone --depth 1 https://github.com/OraBitNet/uiora.git "$UIORA_REGISTRY_PATH"
 
       - uses: actions/setup-node@v7
         with:
