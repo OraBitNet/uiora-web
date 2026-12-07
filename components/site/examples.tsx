@@ -204,7 +204,7 @@ const contextMenuCode = `<ContextMenu
 </ContextMenu>`;
 
 const userMenuCode = `<UserMenu
-  user={{ name: "林清", email: "linqing@example.com", plan: "Pro" }}
+  user={{ name: "林清", email: "linqing@orabit.net", plan: "Pro" }}
   showName
   theme={theme}
   onThemeChange={setTheme}
@@ -487,7 +487,7 @@ function UserMenuDemo() {
 
   return (
     <UserMenu
-      user={{ name: "林清", email: "linqing@example.com", plan: "Pro" }}
+      user={{ name: "林清", email: "linqing@orabit.net", plan: "Pro" }}
       showName
       theme={theme}
       onThemeChange={setTheme}
