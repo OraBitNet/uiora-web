@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      UIORA_REGISTRY_PATH: ${{ github.workspace }}/uiora-source
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Checkout uiora
+        uses: actions/checkout@v7
+        with:
+          repository: OraBitNet/uiora
+          path: uiora-source
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Sync registry
+        run: npm run sync:registry
+
+      - name: Check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
