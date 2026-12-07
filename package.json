@@ -4,7 +4,7 @@
   "private": true,
   "description": "uiora 文档站：组件展示、Props、示例与安装指南，并提供 /r/[name] 的 shadcn registry 分发接口。",
   "license": "MIT",
-  "homepage": "https://uiora.dev",
+  "homepage": "https://ui.orabit.net",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OraBitNet/uiora-web.git"

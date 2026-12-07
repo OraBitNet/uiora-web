@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const registrySnippet = `{
   "registries": {
-    "@uiora": "https://uiora.dev/r/{name}.json"
+    "@uiora": "https://ui.orabit.net/r/{name}.json"
   }
 }`;
 
@@ -61,7 +61,7 @@ export default function DocsPage() {
         <h2 className="s-h3">1. 登记 registry</h2>
         <p className="s-body">
           在项目根目录的 components.json 里加一条 registry 配置。公开站点使用
-          uiora.dev；本地开发时换成 http://localhost:3000/r/&#123;name&#125;.json。
+          ui.orabit.net；本地开发时换成 http://localhost:3000/r/&#123;name&#125;.json。
         </p>
         <CodeBlock code={registrySnippet} />
         <p className="s-small">
