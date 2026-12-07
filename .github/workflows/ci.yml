@@ -18,14 +18,13 @@ jobs:
     name: Check and build
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      # 放在工作目录之外：源仓库自带 biome.json / tsconfig，落进工作区会与本站配置冲突
-      UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
     steps:
       - uses: actions/checkout@v7
 
+      # 源仓库放在工作目录之外：它自带 biome.json / tsconfig，落进工作区会被 Biome
+      # 视为嵌套的根配置（nested root configuration），lint 直接失败。
       - name: Checkout uiora
-        run: git clone --depth 1 https://github.com/OraBitNet/uiora.git "$UIORA_REGISTRY_PATH"
+        run: git clone --depth 1 https://github.com/OraBitNet/uiora.git "$RUNNER_TEMP/uiora-source"
 
       - uses: actions/setup-node@v7
         with:
@@ -36,10 +35,16 @@ jobs:
         run: npm ci
 
       - name: Sync registry
+        env:
+          UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
         run: npm run sync:registry
 
       - name: Check
+        env:
+          UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
         run: npm run check
 
       - name: Build
+        env:
+          UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
         run: npm run build
