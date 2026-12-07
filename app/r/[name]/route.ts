@@ -30,7 +30,7 @@ export async function GET(
   if (name === "registry") {
     return Response.json({
       name: "uiora",
-      homepage: "https://uiora.dev",
+      homepage: "https://ui.orabit.net",
       items: registry.map((item) => ({
         name: item.name,
         type: item.type,

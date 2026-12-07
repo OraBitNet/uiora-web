@@ -114,7 +114,7 @@ const expandingButtonGroupCode = `<ExpandingButtonGroup
 />`;
 
 const copyButtonCode = `<CopyButton value="npm i uiora" />
-<CopyButton value="https://uiora.dev" label="复制链接" iconOnly />`;
+<CopyButton value="https://ui.orabit.net" label="复制链接" iconOnly />`;
 
 const confirmMorphCode = `<ConfirmMorph
   label="删除项目"
@@ -204,7 +204,7 @@ const contextMenuCode = `<ContextMenu
 </ContextMenu>`;
 
 const userMenuCode = `<UserMenu
-  user={{ name: "林清", email: "linqing@uiora.dev", plan: "Pro" }}
+  user={{ name: "林清", email: "linqing@example.com", plan: "Pro" }}
   showName
   theme={theme}
   onThemeChange={setTheme}
@@ -487,7 +487,7 @@ function UserMenuDemo() {
 
   return (
     <UserMenu
-      user={{ name: "林清", email: "linqing@uiora.dev", plan: "Pro" }}
+      user={{ name: "林清", email: "linqing@example.com", plan: "Pro" }}
       showName
       theme={theme}
       onThemeChange={setTheme}
@@ -866,7 +866,7 @@ const EXAMPLES: Record<string, Example[]> = {
       node: (
         <div className="s-row">
           <CopyButton value="npm i uiora" />
-          <CopyButton value="https://uiora.dev" label="复制链接" iconOnly />
+          <CopyButton value="https://ui.orabit.net" label="复制链接" iconOnly />
         </div>
       ),
     },
