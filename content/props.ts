@@ -3042,4 +3042,390 @@ export const props: Record<string, PropRow[]> = {
       description: "根节点的内联样式。",
     },
   ],
+  calendar: [
+    {
+      name: "value",
+      type: "Date",
+      description: "当前选中的日期。",
+    },
+    {
+      name: "onChange",
+      type: "(date: Date) => void",
+      description: "选择某一天时调用。",
+    },
+    {
+      name: "month",
+      type: "Date",
+      description: "受控的可见月份。",
+    },
+    {
+      name: "onMonthChange",
+      type: "(month: Date) => void",
+      description: "切换月份时返回新月份的第一天。",
+    },
+    {
+      name: "minDate",
+      type: "Date",
+      description: "可选的最早日期。",
+    },
+    {
+      name: "maxDate",
+      type: "Date",
+      description: "可选的最晚日期。",
+    },
+    {
+      name: "disabledDates",
+      type: "(date: Date) => boolean",
+      description: "返回 true 即禁用该日期，例如周末。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "月份、星期与日期的本地化名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "showToday",
+      type: "boolean",
+      defaultValue: "false",
+      description: "显示「今天」按钮，回到当月并在允许时选中今天。",
+    },
+  ],
+  "date-picker": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时关联触发器。",
+    },
+    {
+      name: "value",
+      type: "Date",
+      description: "当前选中的日期。",
+    },
+    {
+      name: "onChange",
+      type: "(date: Date | undefined) => void",
+      description: "选择日期时调用；清空按钮返回 undefined。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的帮助文案。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select a date"',
+      description: "没有值时显示的占位文本。",
+    },
+    {
+      name: "minDate",
+      type: "Date",
+      description: "可选的最早日期。",
+    },
+    {
+      name: "maxDate",
+      type: "Date",
+      description: "可选的最晚日期。",
+    },
+    {
+      name: "disabledDates",
+      type: "(date: Date) => boolean",
+      description: "返回 true 即禁用该日期。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "日期格式与月历的本地化设置。",
+    },
+    {
+      name: "format",
+      type: "Intl.DateTimeFormatOptions",
+      defaultValue: '{ month: "short", day: "numeric", year: "numeric" }',
+      description: "触发器上日期的显示格式。",
+    },
+    {
+      name: "showToday",
+      type: "boolean",
+      description: "在月历头部加入「今天」按钮。",
+    },
+    {
+      name: "...props",
+      type: 'Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "onChange">',
+      description: "其余属性透传给触发器，包括 id、disabled 与 className。",
+    },
+  ],
+  "date-range-picker": [
+    {
+      name: "value",
+      type: "DateRange | null",
+      description: "受控区间，{ start, end } 为包含首尾的整天；null 表示未选。",
+    },
+    {
+      name: "defaultValue",
+      type: "DateRange | null",
+      defaultValue: "null",
+      description: "非受控时的初始区间。",
+    },
+    {
+      name: "onChange",
+      type: "(range: DateRange) => void",
+      description: "点击应用时返回新区间。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Date range"',
+      description: "触发器与面板的可访问名称。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select dates"',
+      description: "没有选择时的触发器文案。",
+    },
+    {
+      name: "presets",
+      type: "DateRangePreset[]",
+      defaultValue: "defaultDateRangePresets",
+      description: "快捷项：{ label, range: (today) => DateRange }。",
+    },
+    {
+      name: "minDate",
+      type: "Date",
+      description: "可选的最早日期。",
+    },
+    {
+      name: "maxDate",
+      type: "Date",
+      description: "可选的最晚日期。",
+    },
+    {
+      name: "weekStartsOn",
+      type: "0 | 1",
+      defaultValue: "0",
+      description: "0 为周日，1 为周一。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "月份标题与日期标签的本地化设置。",
+    },
+    {
+      name: "months",
+      type: '"auto" | 1 | 2',
+      defaultValue: '"auto"',
+      description: "强制单月或双月；auto 在容器宽度足够时显示两个月。",
+    },
+    {
+      name: "boundary",
+      type: "() => HTMLElement | null",
+      description: "面板需要停留其内的元素，默认使用视口。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "time-picker": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控时间，24 小时制的 \"HH:mm\"。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: '"09:00"',
+      description: "非受控时的初始时间。",
+    },
+    {
+      name: "onChange",
+      type: "(value: string) => void",
+      description: "返回新的 \"HH:mm\" 值。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的帮助文案。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select a time"',
+      description: "没有值时显示的占位文本。",
+    },
+    {
+      name: "minuteStep",
+      type: "1 | 5 | 10 | 15 | 30",
+      defaultValue: "15",
+      description: "相邻选项之间的分钟间隔。",
+    },
+    {
+      name: "format",
+      type: '"12h" | "24h"',
+      defaultValue: '"12h"',
+      description: "显示格式；存储值始终是 24 小时制。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "color-picker": [
+    {
+      name: "value",
+      type: "string",
+      description: "受控颜色，支持 hex、rgb()、hsl() 与 oklch()。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: '"#2F6BFF"',
+      description: "非受控时的初始颜色。",
+    },
+    {
+      name: "onValueChange",
+      type: "(hex: string) => void",
+      description: "以大写 hex 返回颜色，非不透明时附带两位 alpha。",
+    },
+    {
+      name: "background",
+      type: "string",
+      defaultValue: '"#FFFFFF"',
+      description: "对比度读数所依据的背景色。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Color"',
+      description: "色块上的名称，例如「强调色」。",
+    },
+    {
+      name: "swatches",
+      type: "ColorSwatch[]",
+      description: "受控的收藏色：{ id, color }。",
+    },
+    {
+      name: "defaultSwatches",
+      type: "ColorSwatch[]",
+      description: "非受控时的初始收藏色，默认没有。",
+    },
+    {
+      name: "onSwatchesChange",
+      type: "(swatches: ColorSwatch[]) => void",
+      description: "收藏色新增、重排或删除时调用。",
+    },
+    {
+      name: "maxSwatches",
+      type: "number",
+      defaultValue: "7",
+      description: "最多保存的颜色数量，超出时移除最早的一个。",
+    },
+    {
+      name: "defaultFormat",
+      type: '"hex" | "rgb" | "hsl" | "oklch"',
+      defaultValue: '"hex"',
+      description: "文本字段首先展示的格式。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "emoji-picker": [
+    {
+      name: "onSelect",
+      type: "(selection: EmojiSelection, event: MouseEvent | KeyboardEvent) => void",
+      description:
+        "点击、Enter 或 Space 选择时调用；selection 含 emoji、base、name 与 skinTone，可用 event.shiftKey 保持弹层打开。",
+    },
+    {
+      name: "skinTone",
+      type: "0 | 1 | 2 | 3 | 4 | 5",
+      description: "受控肤色：0 为默认黄色，1 到 5 由浅到深。",
+    },
+    {
+      name: "defaultSkinTone",
+      type: "0 | 1 | 2 | 3 | 4 | 5",
+      description: "尚未存储任何选择时的肤色。",
+    },
+    {
+      name: "onSkinToneChange",
+      type: "(tone: SkinTone) => void",
+      description: "在肤色菜单中选择时调用。",
+    },
+    {
+      name: "storageKey",
+      type: "string | null",
+      defaultValue: '"arc-emoji-picker"',
+      description: "最近使用与肤色的 localStorage 键；传 null 仅保留在内存中。",
+    },
+    {
+      name: "recentLimit",
+      type: "number",
+      defaultValue: "27",
+      description: "保留的最近使用表情数量。",
+    },
+    {
+      name: "defaultRecent",
+      type: "string[]",
+      defaultValue: "18 个常用表情",
+      description: "尚未选择过时显示在 Popular 下的默认项。",
+    },
+    {
+      name: "columns",
+      type: "number",
+      description: "每行表情数量，默认按宽度铺满 36px 单元格且不少于 6 列。",
+    },
+    {
+      name: "autoFocus",
+      type: "boolean",
+      defaultValue: "false",
+      description: "挂载时聚焦搜索框。",
+    },
+    {
+      name: "searchPlaceholder",
+      type: "string",
+      defaultValue: '"Search emoji"',
+      description: "搜索框占位文本。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Emoji picker"',
+      description: "选择器分组的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名，可通过 --emoji-picker-width / --emoji-picker-height 改变尺寸。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
 };
