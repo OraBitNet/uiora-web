@@ -270,4 +270,41 @@ export const a11y: Record<string, string[]> = {
     "两个滑钮不会交叉，预设吸附也不会把滑钮拉过另一个滑钮。",
     "方向键按步长精确移动，不会被预设磁吸拉回；吸附到预设时标签轻微脉冲，触屏设备给出一次短振动。",
   ],
+  calendar: [
+    "月历是 role=\"grid\"，周行为表头、日期为 gridcell，选中日期用 aria-selected，不可选日期用 aria-disabled 表达。",
+    "方向键在日期之间移动，Home / End 到一周首尾，PageUp / PageDown 切换月份，Enter 或 Space 选择。",
+    "切换月份后焦点落回同一天的单元格；没有对应日期时落到当月最后一天，不会把焦点丢回页面。",
+    "showToday 按钮回到当月并在允许时选中今天；今天是独立标记，不依赖颜色区分。",
+  ],
+  "date-picker": [
+    "触发器是原生 button，带 aria-haspopup=\"dialog\" 与 aria-expanded，名称来自可见 label。",
+    "展开后焦点进入月历，Escape 关闭面板并把焦点还给触发器；点击面板外同样关闭。",
+    "清空按钮的可访问名称为「Clear date」，帮助文案通过 aria-describedby 关联到触发器。",
+    "日期读数按部分滚动只是视觉变化，可访问名称始终是完整日期。",
+  ],
+  "date-range-picker": [
+    "触发器名称来自 label，展开后是 role=\"dialog\"，关闭时焦点回到触发器。",
+    "面板内是双月网格：区间起点、终点与中间日期分别有选中表达，读屏器能听到完整区间。",
+    "预设项是普通按钮，键盘可以直接选中；应用与取消分别是独立按钮，未应用的改动不会写入。",
+    "Escape 关闭面板并放弃未应用的区间，不会把焦点留在被卸载的元素上。",
+  ],
+  "time-picker": [
+    "触发器带 aria-haspopup=\"listbox\" 与 aria-expanded；展开后列表是 role=\"listbox\"，选项带 aria-selected。",
+    "上下方向键、Home / End 在时间之间移动，Enter 或 Space 选择，Escape 关闭并归还焦点。",
+    "显示可以是 12 小时制，可访问名称同时给出上午 / 下午，存储值保持 24 小时制。",
+    "输入框与列表的滚动只是视觉层，当前值始终可从 aria-selected 得到。",
+  ],
+  "color-picker": [
+    "触发器是名称为 label 的按钮，并同时展示当前色值，不依赖颜色本身传达状态。",
+    "饱和区是可聚焦的二维滑块，方向键微调；色相与透明度是带 aria-valuetext 的滑块，Shift 加大步长。",
+    "格式切换按钮的名称包含当前格式；对比度读数用文字给出等级，不只靠颜色变化。",
+    "收藏色可以新增、应用、重排与删除，每一步都有可读名称与键盘入口。",
+  ],
+  "emoji-picker": [
+    "网格是 role=\"grid\"，行与 gridcell 以表情名命名，分类标题是 columnheader，并带 aria-rowcount 与 aria-rowindex。",
+    "搜索时 aria-activedescendant 挂在输入框，网格聚焦时挂在网格；活跃行始终渲染，指向的元素一定存在。",
+    "结果数量与「没有匹配」经 role=\"status\" 礼貌播报；分类栏是单 Tab 停点的 toolbar，当前分类用 aria-current 标记。",
+    "肤色按钮用 aria-expanded 打开 radiogroup，六档肤色都有名称；Escape 只有在真正关闭肤色菜单或清空搜索时才拦截，避免误关外层弹层。",
+    "预览行对读屏器隐藏，表情名称已经由网格单元格提供，不会重复播报。",
+  ],
 };
