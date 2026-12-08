@@ -19,6 +19,9 @@ next-env.d.ts
 /cache
 /.screenshots
 
+# next dev / next build 每次都会重写这个提示块文件
+/AGENTS.md
+
 # env files
 .env*
 !.env.example
