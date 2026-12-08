@@ -3428,4 +3428,279 @@ export const props: Record<string, PropRow[]> = {
       description: "根节点的内联样式。",
     },
   ],
+  "rich-text-editor": [
+    {
+      name: "value",
+      type: "string",
+      description:
+        "受控 HTML。只在与编辑器上一次输出的值不同时才重写内容，因此把 onChange 的 html 回填是安全的。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "非受控时的初始 HTML，载入时会先净化。",
+    },
+    {
+      name: "defaultMarkdown",
+      type: "string",
+      description: "没有 HTML 初始值时使用的 Markdown 初始内容。",
+    },
+    {
+      name: "onChange",
+      type: "(value: RichTextValue) => void",
+      description:
+        "每次编辑后调用，返回干净的 html、markdown、纯文本与是否为空。",
+    },
+    {
+      name: "onHistoryChange",
+      type: "(state: { canUndo: boolean; canRedo: boolean }) => void",
+      description: "上报自有撤销栈是否还能后退或前进，便于自建工具栏。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"开始输入"',
+      description: "内容为空时显示的占位文本。",
+    },
+    {
+      name: "blockHint",
+      type: "string",
+      defaultValue: '"输入 / 唤起插入菜单"',
+      description: "光标所在空行上显示的提示。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "关闭编辑、浮层与快捷键，同时把编辑面标记为只读。",
+    },
+    {
+      name: "autoFocus",
+      type: "boolean",
+      defaultValue: "false",
+      description: "挂载后聚焦编辑器，并把光标放到末尾。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"编辑器"',
+      description: "编辑面的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  "signature-pad": [
+    {
+      name: "signer",
+      type: "string",
+      description: "印在基线下方、基线之外的签名人姓名。",
+    },
+    {
+      name: "hint",
+      type: "string",
+      defaultValue: '"在此签名"',
+      description: "落笔前显示在基线上的提示。",
+    },
+    {
+      name: "defaultColor",
+      type: '"black" | "blue" | "violet"',
+      defaultValue: '"black"',
+      description: "初始墨水颜色，颜色本身取自主题 token。",
+    },
+    {
+      name: "defaultWidth",
+      type: '"fine" | "medium" | "bold"',
+      defaultValue: '"medium"',
+      description: "初始笔触粗细。",
+    },
+    {
+      name: "onChange",
+      type: "(strokes: InkStroke[]) => void",
+      description: "每次变化后回传笔画，包括撤销、重做与清除。",
+    },
+    {
+      name: "fileName",
+      type: "string",
+      defaultValue: '"signature"',
+      description: "导出文件名的前缀，不含扩展名。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"签名板"',
+      description: "绘制区域的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+  ],
+  "file-dropzone": [
+    {
+      name: "accept",
+      type: "string",
+      description:
+        '与原生 accept 写法一致的类型限制，例如 ".pdf,image/*"，不符合的文件会被拒绝并给出原因。',
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否允许一次添加多个文件。",
+    },
+    {
+      name: "maxFiles",
+      type: "number",
+      defaultValue: "5",
+      description: "列表最多容纳的文件数。",
+    },
+    {
+      name: "onFilesChange",
+      type: "(files: File[]) => void",
+      description: "列表变化时回传当前的 File 对象。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"添加文件"',
+      description: "投放区的主提示。",
+    },
+    {
+      name: "description",
+      type: "string",
+      defaultValue: '"拖入文件，或从设备中选择"',
+      description: "投放区的次提示。",
+    },
+    {
+      name: "defaultItems",
+      type: "FileDropzoneItem[]",
+      description: "挂载时已存在的行，例如之前的上传记录，不播放入场动画。",
+    },
+    {
+      name: "onUpload",
+      type: "(item, options: { onProgress: (percent: number) => void; signal: AbortSignal }) => Promise<void>",
+      description:
+        "逐个上传新文件。用 onProgress 汇报进度，成功时 resolve，失败时 reject 一个 Error，其 message 会成为该行的失败原因；移除行会 abort signal。",
+    },
+    {
+      name: "maxSize",
+      type: "number",
+      description: "字节数上限。超过的文件直接失败并给出大小原因，不会上传。",
+    },
+    {
+      name: "listPlacement",
+      type: '"below" | "inside"',
+      defaultValue: '"below"',
+      description: "文件列表渲染在投放区下方还是嵌入其边缘。",
+    },
+    {
+      name: "note",
+      type: "string",
+      description: "替换描述下方的小字，默认根据类型与大小上限生成。",
+    },
+    {
+      name: "dropLabel",
+      type: "string",
+      description: "文件悬停在投放区时替换主提示的文案。",
+    },
+    {
+      name: "compactAt",
+      type: "number",
+      description: "列表达到该数量后，投放区折叠成一条细栏。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+  ],
+  "avatar-upload": [
+    {
+      name: "name",
+      type: "string",
+      description: "姓名，用于没有照片时的首字母回退。",
+    },
+    {
+      name: "src",
+      type: "string",
+      description: "当前照片地址，变化时替换展示的照片。",
+    },
+    {
+      name: "onUpload",
+      type: "(image: Blob, context: { report; signal; original }) => Promise<string | void>",
+      description:
+        "接收裁剪后的方形图片。用 report 汇报 0 到 1 的进度填充进度环，在首次 report 之前进度环保持旋转；resolve 存储后的地址，或什么都不返回以继续使用本地裁剪结果；reject 会显示错误与重试。",
+    },
+    {
+      name: "onRemove",
+      type: "() => void",
+      description: "点击移除后调用；不传时隐藏移除按钮。",
+    },
+    {
+      name: "onError",
+      type: '(error: { code: "type" | "size" | "decode" | "upload"; message: string }) => void',
+      description: "每次展示错误文案时调用，便于记录或埋点。",
+    },
+    {
+      name: "accept",
+      type: "string[]",
+      defaultValue: '["image/png", "image/jpeg", "image/webp"]',
+      description: "允许的 MIME 类型，默认提示会据此生成。",
+    },
+    {
+      name: "maxSize",
+      type: "number",
+      defaultValue: "5242880",
+      description: "文件大小上限，默认 5 MB，在解码图片之前检查。",
+    },
+    {
+      name: "size",
+      type: "number",
+      defaultValue: "88",
+      description: "非裁剪状态下头像的直径，裁剪圆固定为 184。",
+    },
+    {
+      name: "outputSize",
+      type: "number",
+      defaultValue: "512",
+      description:
+        "传给 onUpload 的方形图片边长。PNG 保持 PNG 以保留透明，其余转为 JPEG 92%。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"头像"',
+      description: "头像旁的标题，同时是整组的可访问名称。",
+    },
+    {
+      name: "hint",
+      type: "ReactNode",
+      description: "辅助说明，默认由允许的类型与大小上限生成。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止选择、拖入与移除。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
 };

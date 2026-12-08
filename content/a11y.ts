@@ -307,4 +307,28 @@ export const a11y: Record<string, string[]> = {
     "肤色按钮用 aria-expanded 打开 radiogroup，六档肤色都有名称；Escape 只有在真正关闭肤色菜单或清空搜索时才拦截，避免误关外层弹层。",
     "预览行对读屏器隐藏，表情名称已经由网格单元格提供，不会重复播报。",
   ],
+  "rich-text-editor": [
+    "编辑面是 role=\"textbox\" 且 aria-multiline，带 aria-label 与只读时的 aria-readonly，键盘焦点由 foundation 的统一焦点环提供。",
+    "斜杠菜单是 role=\"listbox\"，通过 aria-controls 与 aria-activedescendant 挂在编辑面上；↑↓ 选择、Enter/Tab 插入、Esc 关闭。",
+    "选区浮层是 role=\"toolbar\"，每个格式按钮用 aria-pressed 表达状态，title 里带快捷键；Alt+F10 进入浮层，左右键移动，Esc 回到正文。",
+    "格式、链接、撤销等结果经 role=\"status\" 礼貌播报，读屏器不只依赖按钮的视觉状态。",
+  ],
+  "signature-pad": [
+    "绘制区域是可聚焦的 role=\"img\"，aria-roledescription 为签名板，名称包含当前笔画数，快捷键通过 aria-describedby 关联视觉隐藏说明。",
+    "墨水颜色与笔画粗细是两套 radiogroup，方向键在组内切换，选中项保留唯一 Tab 停点。",
+    "撤销、重做、回放、清除与导出都是带 aria-label 的按钮，禁用状态用原生 disabled 表达；清除与回放都可通过撤销恢复。",
+    "添加、撤销、重做、清除、导出与回放结果经 aria-live=\"polite\" 播报。",
+  ],
+  "file-dropzone": [
+    "投放区是原生 button，Enter 与空格打开系统选择框，隐藏的 file input 移出 Tab 序列。",
+    "上传中的行用 role=\"progressbar\" 与 aria-valuenow 表达进度，移除与重试按钮的名称带上文件名。",
+    "新增、完成与失败经 role=\"status\" 礼貌播报，类型与大小等拒绝原因用 role=\"alert\"。",
+    "列表内 ↑↓ 在相邻行的同一动作间移动焦点，Delete 与 Backspace 移除当前行，移除后焦点落到相邻行而不是页面顶部。",
+  ],
+  "avatar-upload": [
+    "整组以 label 命名，头像按钮的名称是「上传头像」或「更换头像」；没有照片时首字母对读屏器隐藏，名称已经说明身份。",
+    "打开裁剪后焦点进入裁剪台这个可聚焦 group，名称包含当前缩放比例，方向键移动、加号减号缩放、0 复位、Enter 保存、Esc 取消；保存、取消与移除后焦点回到上传按钮。",
+    "缩放滑块是原生 range，用 aria-valuetext 给出百分数，两侧是「缩小」「放大」按钮。",
+    "错误、上传中、照片已更新与已移除经礼貌 live region 播报，进度按整百分比更新；错误同时有图标与一句可执行的说明。",
+  ],
 };
