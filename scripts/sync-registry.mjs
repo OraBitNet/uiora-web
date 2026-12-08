@@ -116,8 +116,14 @@ if (checkOnly) {
   process.exit(0);
 }
 
-await rm(DEST, { recursive: true, force: true });
-await cp(SOURCE_REGISTRY, DEST, { recursive: true });
+// Copy over the existing tree first: deleting registry/ up front leaves the running
+// dev server without its modules for a moment and breaks its module graph.
+await cp(SOURCE_REGISTRY, DEST, { recursive: true, force: true });
+for (const file of await walk(DEST)) {
+  if (!sourceFiles.includes(file)) {
+    await rm(path.join(DEST, file), { force: true });
+  }
+}
 await writeFile(
   STAMP,
   `${JSON.stringify(
