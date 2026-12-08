@@ -51,6 +51,17 @@ import { PasswordStrength } from "@/registry/uiora/password-strength/password-st
 import { SearchField } from "@/registry/uiora/search-field/search-field";
 import { ExpandingSearch } from "@/registry/uiora/expanding-search/expanding-search";
 import { InlineEdit } from "@/registry/uiora/inline-edit/inline-edit";
+import { NumberField } from "@/registry/uiora/number-field/number-field";
+import { MoneyInput } from "@/registry/uiora/money-input/money-input";
+import { PhoneInput } from "@/registry/uiora/phone-input/phone-input";
+import { ScrubInput } from "@/registry/uiora/scrub-input/scrub-input";
+import { TagInput } from "@/registry/uiora/tag-input/tag-input";
+import { MentionInput } from "@/registry/uiora/mention-input/mention-input";
+import type { MentionValue } from "@/registry/uiora/mention-input/mention-input";
+import {
+  ShortcutList,
+  ShortcutRecorder,
+} from "@/registry/uiora/shortcut-recorder/shortcut-recorder";
 
 import { CodeBlock } from "./code-block";
 import { Preview } from "./preview";
@@ -743,6 +754,269 @@ function InlineEditMultilineDemo() {
   );
 }
 
+const numberFieldCode = `<NumberField
+  label="团队席位"
+  value={seats}
+  onValueChange={setSeats}
+  min={1}
+  max={500}
+  suffix=" 人"
+  scrub
+  description="拖动标签可以连续调整"
+/>`;
+
+function NumberFieldDemo() {
+  const [seats, setSeats] = React.useState(12);
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <NumberField
+        label="团队席位"
+        value={seats}
+        onValueChange={setSeats}
+        min={1}
+        max={500}
+        suffix=" 人"
+        scrub
+        description="拖动标签可以连续调整"
+      />
+    </div>
+  );
+}
+
+const moneyInputCode = `<MoneyInput
+  label="金额"
+  value={cents}
+  onValueChange={setCents}
+  currencies={["CNY", "USD"]}
+  defaultCurrency="CNY"
+  quickAdd={[10, 50, 100]}
+  description="按最小货币单位保存"
+/>`;
+
+function MoneyInputDemo() {
+  const [cents, setCents] = React.useState<number | null>(1500);
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <MoneyInput
+        label="金额"
+        value={cents}
+        onValueChange={setCents}
+        currencies={["CNY", "USD"]}
+        defaultCurrency="CNY"
+        quickAdd={[10, 50, 100]}
+        description="按最小货币单位保存"
+      />
+    </div>
+  );
+}
+
+const phoneInputCode = `<PhoneInput
+  label="手机号"
+  value={phone}
+  onValueChange={(value, details) => {
+    setPhone(value);
+    setValid(details.valid);
+  }}
+  defaultCountry="CN"
+  preferredCountries={["CN", "US", "GB"]}
+  description={valid ? "号码格式正确" : "用于接收验证码"}
+/>`;
+
+function PhoneInputDemo() {
+  const [phone, setPhone] = React.useState("");
+  const [valid, setValid] = React.useState(false);
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <PhoneInput
+        label="手机号"
+        value={phone}
+        onValueChange={(value, details) => {
+          setPhone(value);
+          setValid(details.valid);
+        }}
+        defaultCountry="CN"
+        preferredCountries={["CN", "US", "GB"]}
+        description={valid ? "号码格式正确" : "用于接收验证码"}
+      />
+    </div>
+  );
+}
+
+const scrubInputCode = `<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+  <ScrubInput
+    label="W"
+    value={width}
+    onValueChange={setWidth}
+    min={0}
+    max={1200}
+    units={["px", "%"]}
+    resetValue={240}
+  />
+  <ScrubInput
+    label="不透明度"
+    value={opacity}
+    onValueChange={setOpacity}
+    min={0}
+    max={100}
+    unit="%"
+  />
+</div>`;
+
+function ScrubInputDemo() {
+  const [width, setWidth] = React.useState(240);
+  const [opacity, setOpacity] = React.useState(100);
+
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "1fr 1fr",
+        gap: 8,
+        width: "100%",
+        maxWidth: 360,
+      }}
+    >
+      <ScrubInput
+        label="W"
+        value={width}
+        onValueChange={setWidth}
+        min={0}
+        max={1200}
+        units={["px", "%"]}
+        resetValue={240}
+      />
+      <ScrubInput
+        label="不透明度"
+        value={opacity}
+        onValueChange={setOpacity}
+        min={0}
+        max={100}
+        unit="%"
+      />
+    </div>
+  );
+}
+
+const tagInputCode = `<TagInput
+  label="标签"
+  value={tags}
+  onValueChange={setTags}
+  description="按 Enter 或逗号添加"
+/>`;
+
+function TagInputDemo() {
+  const [tags, setTags] = React.useState(["设计", "动效"]);
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <TagInput
+        label="标签"
+        value={tags}
+        onValueChange={setTags}
+        description="按 Enter 或逗号添加"
+      />
+    </div>
+  );
+}
+
+const mentionPeople = [
+  { id: "lin", name: "林清", role: "产品设计" },
+  { id: "zhou", name: "周予安", role: "前端" },
+  { id: "alex", name: "Alex Rivera", role: "内容" },
+];
+
+const mentionChannels = [
+  { id: "design", name: "design", members: 24 },
+  { id: "release", name: "release", members: 8 },
+];
+
+const mentionInputCode = `<MentionInput
+  value={value}
+  onChange={setValue}
+  people={people}
+  channels={channels}
+  placeholder="输入 @ 提及成员，# 提及频道"
+  minRows={3}
+  maxRows={6}
+  aria-label="评论"
+/>`;
+
+function MentionInputDemo() {
+  const [value, setValue] = React.useState<MentionValue>({
+    text: "",
+    mentions: [],
+  });
+
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <MentionInput
+        value={value}
+        onChange={setValue}
+        people={mentionPeople}
+        channels={mentionChannels}
+        placeholder="输入 @ 提及成员，# 提及频道"
+        minRows={3}
+        maxRows={6}
+        aria-label="评论"
+      />
+    </div>
+  );
+}
+
+const shortcutRecorderCode = `<ShortcutRecorder
+  label="打开命令面板"
+  value={shortcut}
+  onValueChange={setShortcut}
+  bindings={[{ shortcut: "mod+k", label: "搜索" }]}
+  description="点击后按下新的组合键"
+/>`;
+
+function ShortcutRecorderDemo() {
+  const [shortcut, setShortcut] = React.useState<string | null>("mod+shift+k");
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <ShortcutRecorder
+        label="打开命令面板"
+        value={shortcut}
+        onValueChange={setShortcut}
+        bindings={[{ shortcut: "mod+k", label: "搜索" }]}
+        description="点击后按下新的组合键"
+      />
+    </div>
+  );
+}
+
+const shortcutGroups = [
+  {
+    label: "编辑",
+    items: [
+      { label: "撤销", shortcut: "mod+z" },
+      { label: "重做", shortcut: "mod+shift+z" },
+    ],
+  },
+  {
+    label: "导航",
+    items: [
+      { label: "搜索", shortcut: "mod+k" },
+      { label: "命令面板", shortcut: "mod+shift+p" },
+    ],
+  },
+];
+
+const shortcutListCode = `<ShortcutList groups={groups} />`;
+
+function ShortcutListDemo() {
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <ShortcutList groups={shortcutGroups} />
+    </div>
+  );
+}
+
 const EXAMPLES: Record<string, Example[]> = {
   button: [
     {
@@ -1040,6 +1314,67 @@ const EXAMPLES: Record<string, Example[]> = {
       title: "多行描述",
       code: inlineEditMultilineCode,
       node: <InlineEditMultilineDemo />,
+    },
+  ],
+
+  "number-field": [
+    {
+      title: "步进与拖动",
+      code: numberFieldCode,
+      node: <NumberFieldDemo />,
+    },
+  ],
+
+  "money-input": [
+    {
+      title: "金额与快捷加数",
+      code: moneyInputCode,
+      node: <MoneyInputDemo />,
+    },
+  ],
+
+  "phone-input": [
+    {
+      title: "带国家选择的号码",
+      code: phoneInputCode,
+      node: <PhoneInputDemo />,
+    },
+  ],
+
+  "scrub-input": [
+    {
+      title: "属性面板数值",
+      code: scrubInputCode,
+      node: <ScrubInputDemo />,
+    },
+  ],
+
+  "tag-input": [
+    {
+      title: "标签列表",
+      code: tagInputCode,
+      node: <TagInputDemo />,
+    },
+  ],
+
+  "mention-input": [
+    {
+      title: "评论中的提及",
+      code: mentionInputCode,
+      node: <MentionInputDemo />,
+    },
+  ],
+
+  "shortcut-recorder": [
+    {
+      title: "录制组合键",
+      code: shortcutRecorderCode,
+      node: <ShortcutRecorderDemo />,
+    },
+    {
+      title: "快捷键速查",
+      code: shortcutListCode,
+      node: <ShortcutListDemo />,
     },
   ],
 };

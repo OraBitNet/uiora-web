@@ -124,4 +124,46 @@ export const a11y: Record<string, string[]> = {
     "保存进度与结果通过 role=\"status\" 播报，保存与取消按钮都有可读名称。",
     "Enter 或 Space 开始编辑，Enter 保存，Escape 取消，Tab 离开时保存。",
   ],
+  "number-field": [
+    "输入框是 role=\"spinbutton\"，同时提供 aria-valuenow、aria-valuemin、aria-valuemax 与包含前后缀的 aria-valuetext。",
+    "步进按钮名称是「增加 / 减少 + label」，到达边界时标为 aria-disabled，而不是移除焦点。",
+    "数值变化经礼貌播报区域播出；触到边界时说明是哪一个上限或下限，滚动数字本身对读屏器隐藏。",
+    "输入超出边界时临时设置 aria-invalid，并把提示挂进 aria-describedby，提示只用文案表达而不靠颜色。",
+  ],
+  "money-input": [
+    "金额以最小货币单位存储，真实输入框承载数值，滚动的数字层对读屏器隐藏，自动填充读到的是纯文本。",
+    "输入框是 role=\"spinbutton\"，aria-valuenow 取主要单位，aria-valuetext 是完整货币字符串，设置了上下界时一并暴露。",
+    "范围提示、说明与错误通过 aria-describedby 关联；边界、快捷加数与币种变化经礼貌播报区域播出。",
+    "币种菜单是 listbox，用 aria-activedescendant 移动高亮，支持键入代码或名称跳转。",
+  ],
+  "phone-input": [
+    "国家搜索框是 combobox，选项分组为「建议」与「全部国家」，用 aria-activedescendant 移动。",
+    "国家按钮读作「国家，<名称> +<区号>」；选择国家、粘贴带来的切换与结果数量都会礼貌播报。",
+    "号码输入框是 type=\"tel\" 且 autocomplete=\"tel\"，错误经 aria-describedby 关联，失焦后以 role=\"alert\" 呈现。",
+    "号码长度符合时播报「有效号码」，同时用对勾图标给出视觉反馈。",
+  ],
+  "scrub-input": [
+    "标签是输入框的真实 label，点击后聚焦并全选数值；图标标签必须提供 aria-label。",
+    "输入框是 role=\"spinbutton\"，暴露 aria-valuenow、有限的上下界，以及把百分比与角度读成文字的 aria-valuetext。",
+    "无法解析的输入设置 aria-invalid 并保留上一个值；单位切换按钮名称为「单位：<unit>，切换单位」。",
+    "方向键步进、Enter 提交、Escape 撤销当前输入；按 Shift 与 Alt 分别切换粗调与细调。",
+  ],
+  "tag-input": [
+    "每个标签的删除按钮名称为「移除 <标签>」；添加、删除、挑选与重复都经礼貌播报区域播出。",
+    "退格在输入开头先选中最后一个标签，再按一次删除；左右方向键在标签与输入框之间移动挑选。",
+    "输入框失焦时会把尚未提交的草稿变成标签，避免文字丢失。",
+    "标签之间可键盘挑选，选中态用环与 aria 状态同时表达，不依赖颜色。",
+  ],
+  "mention-input": [
+    "建议面板是 listbox，条目为 option，用 aria-activedescendant 跟随光标，方向键移动、Enter 选中、Escape 关闭。",
+    "提及在文本中是整体 token，退格一次整段删除；@ 与 # 的触发与失效对读屏器保持一致。",
+    "开启了 submitOnEnter 时，输入法组词期间的回车不会误提交。",
+    "需要外部标签时传 id 与 aria-label；serializeMentions 让表单提交后仍能还原被提及对象的 id。",
+  ],
+  "shortcut-recorder": [
+    "录制按钮是原生 button，录制中用 aria-pressed 表达状态，名称包含「标签 + 口述组合键」。",
+    "键帽在录制按钮内对读屏器隐藏；ShortcutKeys 使用 role=\"img\" 并附带口述形式的 aria-label。",
+    "录制、结果、冲突与清除都经礼貌播报区域播出，消息行通过 aria-describedby 关联。",
+    "冲突时提供「仍然使用」与「取消」两个真实按钮，选择后焦点回到录制按钮；Backspace 与 Delete 都能清除。",
+  ],
 };

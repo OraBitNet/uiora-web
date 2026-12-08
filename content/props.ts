@@ -1036,4 +1036,764 @@ export const props: Record<string, PropRow[]> = {
       description: "追加在根节点上的类名。",
     },
   ],
+  "number-field": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，同时作为两个步进按钮的可访问名称。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number) => void",
+      description: "每次提交步进、拖动或合法输入时调用。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "下界。设为负数后输入框接受负号。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "Number.MAX_SAFE_INTEGER",
+      description: "上界。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "步进值，其精度同时决定默认小数位。",
+    },
+    {
+      name: "largeStep",
+      type: "number",
+      defaultValue: "step * 10",
+      description: "PageUp、PageDown 与 Shift 加方向键的步长。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁用输入与步进按钮。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "输入框 id，省略时自动生成。",
+    },
+    {
+      name: "prefix",
+      type: "string | ((value: number) => string)",
+      description: "数字前的文案，例如货币符号。",
+    },
+    {
+      name: "suffix",
+      type: "string | ((value: number) => string)",
+      description: "数字后的文案，函数形式可按值变化，例如单复数单位。",
+    },
+    {
+      name: "scrub",
+      type: "boolean",
+      defaultValue: "false",
+      description: "横向拖动标签连续调整数值。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "格式化区域，默认固定，保证服务端与客户端渲染一致。",
+    },
+    {
+      name: "formatOptions",
+      type: "{ minimumFractionDigits?: number; maximumFractionDigits?: number; useGrouping?: boolean }",
+      description: "小数位与千分位设置，默认跟随 step 的精度。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "控件高度、字号与默认宽度。",
+    },
+    {
+      name: "limitHint",
+      type: 'boolean | ((edge: "min" | "max", limit: number) => string)',
+      defaultValue: "true",
+      description:
+        "触及上下限时在标签旁给出提示；false 关闭，函数形式可自定义文案。",
+    },
+  ],
+  "money-input": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，字段标签。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只保留给读屏器。",
+    },
+    {
+      name: "value",
+      type: "number | null",
+      description: "受控金额，以最小货币单位计（USD 为分、JPY 为元）；null 表示空。",
+    },
+    {
+      name: "defaultValue",
+      type: "number | null",
+      defaultValue: "null",
+      description: "非受控时的初始金额。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number | null, details: MoneyInputDetails) => void",
+      description: "返回最小单位金额，并附带当前币种、主要单位与格式化文本。",
+    },
+    {
+      name: "currency",
+      type: "string",
+      description: "受控的 ISO 4217 币种代码，例如 USD。",
+    },
+    {
+      name: "defaultCurrency",
+      type: "string",
+      defaultValue: '"USD"',
+      description: "非受控时的初始币种。",
+    },
+    {
+      name: "onCurrencyChange",
+      type: "(currency: string) => void",
+      description: "切换币种时调用，金额按主要单位换算后保留。",
+    },
+    {
+      name: "currencies",
+      type: "string[]",
+      defaultValue:
+        '["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "INR"]',
+      description: "币种菜单里的代码。只传一个代码时不显示菜单。",
+    },
+    {
+      name: "min",
+      type: "number",
+      description: "最小金额，以最小货币单位计，失焦时校验。",
+    },
+    {
+      name: "max",
+      type: "number",
+      description: "最大金额，超出时输入被拒绝并给出轻微提示。",
+    },
+    {
+      name: "quickAdd",
+      type: "number[]",
+      defaultValue: "[10, 50, 100]",
+      description: "以主要单位为单位的快捷加数按钮。传空数组隐藏。",
+    },
+    {
+      name: "step",
+      type: "number",
+      description:
+        "方向键每次移动的最小单位数，默认一个主要单位，Shift 时十倍。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "格式化区域，默认固定，保证服务端与客户端渲染一致。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "error",
+      type: "string",
+      description: "替换内置的范围提示。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用输入、币种菜单与快捷加数。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "为原生表单追加一个携带最小单位金额的隐藏输入。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "输入框 id，省略时自动生成。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "onBlur",
+      type: "(event: FocusEvent<HTMLInputElement>) => void",
+      description: "输入框失焦时调用，此时小数位已归位。",
+    },
+  ],
+  "phone-input": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，字段标签。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只保留给读屏器。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控号码，E.164 形式；空字符串清空字段。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "非受控时的初始号码。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, details: PhoneInputDetails) => void",
+      description:
+        "每次编辑返回 E.164 号码（没有数字时为空）与国家、格式化文本、状态与是否有效。",
+    },
+    {
+      name: "country",
+      type: "string",
+      description: "受控的国家 ISO 代码。",
+    },
+    {
+      name: "defaultCountry",
+      type: "string",
+      defaultValue: '"US"',
+      description: "在选择国家或输入国际号码之前使用的 ISO 代码。",
+    },
+    {
+      name: "onCountryChange",
+      type: "(iso: string) => void",
+      description: "国家变化时调用，粘贴国际号码导致的切换也会触发。",
+    },
+    {
+      name: "countries",
+      type: "string[]",
+      description: "把选择器限制在这些 ISO 代码内。",
+    },
+    {
+      name: "preferredCountries",
+      type: "string[]",
+      defaultValue: '["US", "CA", "GB"]',
+      description: "在选择器顶部「建议」分组中优先出现的国家。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "error",
+      type: "string",
+      description: "替换内置的校验提示。",
+    },
+    {
+      name: "validate",
+      type: "boolean",
+      defaultValue: "true",
+      description: "失焦后号码长度不符时给出提示。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用号码输入与国家选择。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      description: "把号码输入标记为必填。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "为原生表单追加一个携带 E.164 号码的隐藏输入。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "号码输入框 id，省略时自动生成。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "onBlur",
+      type: "(event: FocusEvent<HTMLInputElement>) => void",
+      description: "号码输入框失焦时调用。",
+    },
+  ],
+  "scrub-input": [
+    {
+      name: "label",
+      type: "ReactNode",
+      description:
+        "必填，文本或 16px 图标，同时是拖动手柄；图标标签需要 aria-label。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number, details: ScrubInputChangeDetails) => void",
+      description: "每次变化都调用，包含拖动过程中的每一步。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: number, details: ScrubInputChangeDetails) => void",
+      description: "变化落定时调用一次：拖动结束、回车或失焦提交、按键步进。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "-Infinity",
+      description: "下界。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "Infinity",
+      description: "上界。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "方向键与拖动的单步距离。",
+    },
+    {
+      name: "fineStep",
+      type: "number",
+      defaultValue: "step / 10",
+      description: "按住 Alt 时的步长。",
+    },
+    {
+      name: "coarseStep",
+      type: "number",
+      defaultValue: "step * 10",
+      description: "按住 Shift 时的步长，并对齐到粗调网格。",
+    },
+    {
+      name: "precision",
+      type: "number",
+      description: "保留的小数位，默认取 step 或 fineStep 的精度。",
+    },
+    {
+      name: "pixelsPerStep",
+      type: "number",
+      defaultValue: "2",
+      description: "拖动多少像素算一步。",
+    },
+    {
+      name: "wrap",
+      type: "boolean",
+      defaultValue: "false",
+      description: "到上界后回到下界，适合旋转角度；需要同时设置上下界。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      description: "数字后的单位；配合多个 units 时变成可点击切换的按钮。",
+    },
+    {
+      name: "defaultUnit",
+      type: "string",
+      description: "非受控时的初始单位，默认取 unit 或 units 的第一项。",
+    },
+    {
+      name: "units",
+      type: "readonly string[]",
+      description: "输入值允许携带的单位，例如 px、%；默认只有当前单位。",
+    },
+    {
+      name: "onUnitChange",
+      type: "(unit: string) => void",
+      description: "输入单位或点击单位按钮切换时调用。",
+    },
+    {
+      name: "resetValue",
+      type: "number",
+      description: "双击标签回到这个值。",
+    },
+    {
+      name: "track",
+      type: "boolean",
+      defaultValue: "设置上下界时开启",
+      description: "用一条安静的填充显示当前值在区间中的位置。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "字段高度。",
+    },
+    {
+      name: "pointerLock",
+      type: "boolean",
+      defaultValue: "true",
+      description: "浏览器允许时在拖动期间锁定指针。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "...props",
+      type: "InputHTMLAttributes",
+      description:
+        "其余属性透传给输入框，value、type、size、min、max、step 等除外。",
+    },
+  ],
+  "tag-input": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，与内部的文本输入关联。",
+    },
+    {
+      name: "value",
+      type: "string[]",
+      description: "受控标签列表。",
+    },
+    {
+      name: "defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始标签。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[]) => void",
+      description: "每次增删后返回完整列表。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Add a tag"',
+      description: "没有标签时的占位文案。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "输入框 id，省略时自动生成。",
+    },
+  ],
+  "mention-input": [
+    {
+      name: "value",
+      type: "MentionValue",
+      description: "受控值，包含纯文本与带偏移量的提及数组。",
+    },
+    {
+      name: "defaultValue",
+      type: "MentionValue",
+      description: "非受控时的初始值，默认空文本且没有提及。",
+    },
+    {
+      name: "onChange",
+      type: "(value: MentionValue) => void",
+      description: "每次编辑都返回新文本，以及随之移动或失效的提及。",
+    },
+    {
+      name: "people",
+      type: "MentionPerson[]",
+      description: "在 @ 之后提供的人选，包含 id、name 与可选 role、avatar。",
+    },
+    {
+      name: "channels",
+      type: "MentionChannel[]",
+      description: "在 # 之后提供的频道，包含 id、name 与可选描述、成员数。",
+    },
+    {
+      name: "onMentionAdd",
+      type: "(mention: Mention) => void",
+      description: "选择某条建议并成为提及后调用。",
+    },
+    {
+      name: "onSubmit",
+      type: "(value: MentionValue) => void",
+      description: "开启 submitOnEnter 且文本非空时，回车调用。",
+    },
+    {
+      name: "submitOnEnter",
+      type: "boolean",
+      defaultValue: "false",
+      description: "回车提交、Shift+回车换行；输入法组词期间的回车不会提交。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      description: "空字段的占位文案。",
+    },
+    {
+      name: "minRows",
+      type: "number",
+      defaultValue: "1",
+      description: "起始行数。",
+    },
+    {
+      name: "maxRows",
+      type: "number",
+      defaultValue: "8",
+      description: "增高到这个行数后开始滚动。",
+    },
+    {
+      name: "placement",
+      type: '"auto" | "top" | "bottom"',
+      defaultValue: '"auto"',
+      description: "建议面板的展开方向，auto 会在下方空间不足时翻到光标上方。",
+    },
+    {
+      name: "maxSuggestions",
+      type: "number",
+      defaultValue: "6",
+      description: "一次展示的建议数量，匹配度高的排在前面。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁用输入并淡化字段。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "透传给 textarea；表单值只有纯文本，保留 id 用 serializeMentions。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给 textarea，供外部标签关联。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      description: "没有可见标签时使用的可访问名称。",
+    },
+    {
+      name: "aria-describedby",
+      type: "string",
+      description: "帮助或错误文案的 id。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "shortcut-recorder": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，字段标签。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只保留给读屏器。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description:
+        "受控快捷键，例如 mod+shift+k；mod 在 Apple 平台读作 Command，其余平台读作 Ctrl。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始快捷键。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | null, details: { replaced?: ShortcutBinding }) => void",
+      description: "返回新快捷键；选择「仍然使用」后，replaced 是它原先占用的绑定。",
+    },
+    {
+      name: "resetValue",
+      type: "string | null",
+      description: "重置按钮恢复的快捷键，默认为 defaultValue。",
+    },
+    {
+      name: "bindings",
+      type: "ShortcutBinding[]",
+      defaultValue: "[]",
+      description: "已被占用的快捷键，录制到它时会先征求确认。",
+    },
+    {
+      name: "warnReserved",
+      type: "boolean",
+      defaultValue: "true",
+      description: "同时提示浏览器或系统保留的组合键。",
+    },
+    {
+      name: "requireModifier",
+      type: "boolean",
+      defaultValue: "true",
+      description: "要求组合中包含 ⌘、Ctrl 或 ⌥；功能键始终允许。",
+    },
+    {
+      name: "platform",
+      type: '"mac" | "other"',
+      description: "覆盖自动识别的平台。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Record shortcut"',
+      description: "还没有快捷键时显示的文案。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止录制。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "录制按钮的 id。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "ShortcutList.groups",
+      type: "ShortcutListGroup[]",
+      description:
+        "必填，速查表内容：{ label, items: { label, shortcut, keywords? }[] }。",
+    },
+    {
+      name: "ShortcutList.label",
+      type: "string",
+      defaultValue: '"Keyboard shortcuts"',
+      description: "列表的可访问名称。",
+    },
+    {
+      name: "ShortcutList.searchable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示搜索框。",
+    },
+    {
+      name: "ShortcutList.searchPlaceholder",
+      type: "string",
+      defaultValue: '"Search shortcuts"',
+      description: "搜索框的占位文案，同时作为其可访问名称。",
+    },
+    {
+      name: "ShortcutList.highlightPressed",
+      type: "boolean",
+      defaultValue: "true",
+      description: "按住修饰键时点亮对应的键帽，并淡出用不到它的行。",
+    },
+    {
+      name: "ShortcutList.className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "ShortcutKeys.shortcut",
+      type: "string",
+      description: "必填，例如 mod+k。",
+    },
+    {
+      name: "ShortcutKeys.pressed",
+      type: "ReadonlySet<string>",
+      description: "来自 usePressedKeys 的按住键集合，匹配的键帽会点亮。",
+    },
+    {
+      name: "ShortcutKeys.size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "键帽尺寸。",
+    },
+    {
+      name: "ShortcutKeys.platform",
+      type: '"mac" | "other"',
+      description: "覆盖自动识别的平台。",
+    },
+    {
+      name: "ShortcutKeys.className",
+      type: "string",
+      description: "追加在外层节点上的类名。",
+    },
+    {
+      name: "ShortcutKbd.children",
+      type: "ReactNode",
+      description: "必填，键帽上的文字。",
+    },
+    {
+      name: "ShortcutKbd.pressed",
+      type: "boolean",
+      defaultValue: "false",
+      description: "把键帽画成按下并点亮的状态。",
+    },
+    {
+      name: "ShortcutKbd.size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "键帽尺寸。",
+    },
+    {
+      name: "ShortcutKbd...props",
+      type: "HTMLAttributes",
+      description: "其余属性透传给 kbd 元素。",
+    },
+  ],
 };
