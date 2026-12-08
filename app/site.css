@@ -816,3 +816,25 @@ a.s-tile:hover {
     padding-block: var(--space-10) var(--space-8);
   }
 }
+
+/* 组件示例外壳：与参考演示一致的卡片、指标头、分段切换与注释行 */
+.s-demo { display: grid; width: min(100%, 800px); margin-inline: auto; }
+.s-demo-narrow { width: min(100%, 480px); }
+.s-demo-card { display: grid; gap: var(--space-5); padding: var(--space-6) var(--space-5) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--surface); }
+.s-demo-head { display: flex; min-width: 0; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.s-demo-metric { display: grid; min-width: 0; gap: 2px; }
+.s-demo-label { color: var(--text-secondary); font-size: var(--text-sm); }
+.s-demo-total { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 500; line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.s-demo-change { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--text-muted); font-size: var(--text-sm); }
+.s-demo-change b { color: var(--success); font-weight: 500; font-variant-numeric: tabular-nums; }
+.s-demo-seg { display: inline-flex; flex: none; padding: 3px; border-radius: var(--radius-pill); background: var(--surface-muted); }
+.s-demo-seg button { position: relative; display: inline-grid; height: 30px; min-width: 44px; place-items: center; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--text-sm); font-variant-numeric: tabular-nums; cursor: pointer; transition: color var(--duration-fast) var(--ease-standard); }
+.s-demo-seg button[aria-pressed="true"] { color: var(--foreground); }
+.s-demo-seg button > span { position: relative; }
+.s-demo-seg button[aria-pressed="true"]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--surface-raised); box-shadow: var(--shadow-resting), 0 0 0 1px var(--border); }
+.s-demo-role { display: grid; min-width: 0; }
+.s-demo-title { margin: 0; font-size: var(--text-lg); font-weight: 500; line-height: var(--leading-body); }
+.s-demo-meta { color: var(--text-muted); font-size: var(--text-sm); }
+.s-demo-note { margin: 0; padding: var(--space-3) var(--space-1) 0; border-top: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: var(--text-sm); }
+.s-demo-figure { color: var(--foreground); font-weight: 500; font-variant-numeric: tabular-nums; }
+.s-demo-change[data-trend="down"] b { color: var(--danger); }

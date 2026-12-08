@@ -236,4 +236,38 @@ export const a11y: Record<string, string[]> = {
     "方向键、Home 与 End 切换周期，空格与 Enter 同样有效。",
     "滚动数字对读屏器隐藏，价格以纯文本播报，切换后读到的始终是新金额。",
   ],
+  slider: [
+    "每个滑钮是 role=\"slider\"，带 aria-valuemin / aria-valuemax / aria-valuenow 与格式化的 aria-valuetext。",
+    "方向键按步长移动，Shift 加方向键与 PageUp / PageDown 走大步长，Home 与 End 跳到两端。",
+    "拖动时浮出的数值气泡与刻度只是视觉层，读屏器从滑钮本身获取数值。",
+    "区间模式下两个滑钮各自有可访问名称，且不会互相穿过。",
+  ],
+  "elastic-slider": [
+    "单个 role=\"slider\" 承载语义与键盘操作，标签通过 aria-labelledby 关联。",
+    "方向键、Shift 加方向键、PageUp / PageDown、Home 与 End 与原生 range 一致。",
+    "越界拉伸与回弹只影响视觉，数值始终被限制在 min 与 max 之间。",
+  ],
+  "range-histogram-slider": [
+    "两个滑钮都是 role=\"slider\"，aria-valuemin / aria-valuemax 会停在另一个滑钮上。",
+    "直方图柱子与命中区域对读屏器隐藏，读数由滑钮的 aria-valuetext 提供。",
+    "方向键按步长移动，Home 与 End 移到各自允许的边界。",
+  ],
+  "ruler-slider": [
+    "整条刻度尺是一个 role=\"slider\"，带 aria-valuenow 与包含单位的 aria-valuetext。",
+    "方向键走一个小刻度，Shift 加方向键、PageUp / PageDown 走一个大刻度，Home 与 End 到两端。",
+    "甩动惯性只改变视觉落点，最终播报的是吸附后的刻度值。",
+  ],
+  "window-range": [
+    "容器是带 label 的 role=\"group\"，内部有三个可聚焦的 role=\"slider\"：起点、窗口与终点。",
+    "起点与终点的 aria-valuemin / aria-valuemax 会随 minSpan 与 maxSpan 收窄；窗口播报「开始到结束」的区间。",
+    "图表、边框与滚动读数都隐藏，数值由三个滑钮播报；键盘在边界处会给出可见的顶住反馈。",
+    "Tab 在起点、窗口、终点之间移动，方向键移动单个边界或整体平移，Home 与 End 回到定义域两端。",
+  ],
+  "lens-range": [
+    "两个滑钮都是 role=\"slider\"，各有名称、aria-valuemin / aria-valuemax 与格式化的 aria-valuetext。",
+    "预设标签是真正的 button，名称包含参考值与格式化数值，键盘可以直接选中。",
+    "刻度与气泡是视觉层；聚焦滑钮时镜头同样放大，键盘与指针得到一致的读数。",
+    "两个滑钮不会交叉，预设吸附也不会把滑钮拉过另一个滑钮。",
+    "方向键按步长精确移动，不会被预设磁吸拉回；吸附到预设时标签轻微脉冲，触屏设备给出一次短振动。",
+  ],
 };
