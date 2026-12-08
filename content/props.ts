@@ -3703,4 +3703,242 @@ export const props: Record<string, PropRow[]> = {
       description: "根节点的内联样式。",
     },
   ],
+  tabs: [
+    {
+      name: "value",
+      type: "string",
+      description: "受控的当前标签值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "非受控时的初始标签值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "标签变化时回调；同时更新内部方向，决定面板滑入的方向。",
+    },
+    {
+      name: "...props",
+      type: "TabsProps",
+      description: "其余属性透传给底层 Root，例如 activationMode 与 className。",
+    },
+    {
+      name: "TabsList · ...props",
+      type: "TabsListProps",
+      description: "标签条属性，包含 aria-label 与 loop；溢出时自动出现左右滚动按钮。",
+    },
+    {
+      name: "TabsTrigger · value",
+      type: "string",
+      description: "必填，与对应 TabsContent 的 value 一致。",
+    },
+    {
+      name: "TabsContent · value",
+      type: "string",
+      description: "必填，与对应 TabsTrigger 的 value 一致。",
+    },
+    {
+      name: "TabsContent · forceMount",
+      type: "boolean",
+      description: "保持面板挂载并跳过进出场动画。",
+    },
+  ],
+  breadcrumb: [
+    {
+      name: "items",
+      type: "{ label: string; href?: string; onClick?: (event: MouseEvent) => void }[]",
+      description: "从根到当前页的路径；有 href 渲染链接，只有 onClick 渲染按钮。",
+    },
+    {
+      name: "ariaLabel",
+      type: "string",
+      defaultValue: '"Breadcrumb"',
+      description: "导航地标的可访问名称。",
+    },
+  ],
+  pagination: [
+    {
+      name: "page",
+      type: "number",
+      description: "当前页，从 1 开始；越界时按范围钳制。",
+    },
+    {
+      name: "pageCount",
+      type: "number",
+      description: "总页数；为 0 时渲染空的 nav。",
+    },
+    {
+      name: "onPageChange",
+      type: "(page: number) => void",
+      description: "请求跳转到的页码。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Pagination"',
+      description: "导航地标的可访问名称。",
+    },
+  ],
+  "mega-menu-morph": [
+    {
+      name: "items",
+      type: "MegaMenuItem[]",
+      description: "页头分区，按顺序排列；带 groups 或 feature 的分区打开菜单，否则是普通链接。",
+    },
+    {
+      name: "brand",
+      type: "{ name: string; mark?: ReactNode; href?: string }",
+      description: "页头起始的标记与名称。",
+    },
+    {
+      name: "actions",
+      type: "MegaMenuAction[]",
+      description: "末端动作，variant 为 primary 或 quiet；折叠时 primary 留在栏内。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description: "受控的展开项，null 表示全部收起。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始展开项。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | null) => void",
+      description: "悬停、点击、键盘、Escape、焦点离开或外部按下导致展开与关闭时回调。",
+    },
+    {
+      name: "current",
+      type: "string",
+      description: "当前页所在分区；触发项显示短强调线，普通链接带 aria-current=\"page\"。",
+    },
+    {
+      name: "openDelay",
+      type: "number",
+      defaultValue: "90",
+      description: "指针在触发项上停留多久后首次展开，单位毫秒。",
+    },
+    {
+      name: "closeDelay",
+      type: "number",
+      defaultValue: "240",
+      description: "指针离开页头与菜单后的宽限时间，单位毫秒。",
+    },
+    {
+      name: "collapseBelow",
+      type: 'number | "auto"',
+      defaultValue: '"auto"',
+      description: "折叠阈值；auto 按整行自然宽度测量，放不下时折叠为手风琴面板。",
+    },
+    {
+      name: "showSafeArea",
+      type: "boolean",
+      defaultValue: "false",
+      description: "绘制从指针到菜单顶部两角的安全三角，便于调试悬停行为。",
+    },
+    {
+      name: "onNavigate",
+      type: "(destination: MegaMenuDestination) => void",
+      description: "每个目的地统一回调；设置后阻止默认跳转，菜单与面板仍会关闭。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Main"',
+      description: "导航地标的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式；可用 --mm-bar-h 改栏高、--mm-sheet-max 限制折叠面板高度。",
+    },
+  ],
+  "toc-progress": [
+    {
+      name: "items",
+      type: "TocProgressItem[]",
+      description: "按文档顺序的标题，level 决定折线车道与标签缩进。",
+    },
+    {
+      name: "scrollContainer",
+      type: "RefObject<HTMLElement | null> | HTMLElement | null",
+      description: "滚动文章的元素；缺省取首个标题最近的滚动祖先，再退回页面。",
+    },
+    {
+      name: "offset",
+      type: "number",
+      defaultValue: "96",
+      description: "标题算作已到达的顶部判定线，通常是吸顶高度加余量。",
+    },
+    {
+      name: "activeId",
+      type: "string",
+      description: "受控的当前标题；缺省跟随阅读位置。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(id: string) => void",
+      description: "标记到达新标题时回调。",
+    },
+    {
+      name: "onNavigate",
+      type: "(id: string) => void",
+      description: "选择标题时、文章滚动前回调，可用于更新 URL 哈希。",
+    },
+    {
+      name: "readingTime",
+      type: "number",
+      description: "全文阅读分钟数；缺省按容器词数估算。",
+    },
+    {
+      name: "title",
+      type: "string",
+      defaultValue: '"On this page"',
+      description: "列表上方的标题，同时是导航名称；传空字符串隐藏。",
+    },
+    {
+      name: "showTimeLeft",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在标题旁显示剩余分钟，读完显示完成文案与勾选图标。",
+    },
+    {
+      name: "formatTimeLeft",
+      type: "(minutes: number) => string",
+      description: "剩余时间的文案格式，默认英文，可按界面语言覆盖。",
+    },
+    {
+      name: "doneLabel",
+      type: "string",
+      defaultValue: '"Finished"',
+      description: "全文读完后的文案。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"On this page"',
+      description: "title 为空时导航的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名；可用 --toc-accent 改描边与标记颜色。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
 };
