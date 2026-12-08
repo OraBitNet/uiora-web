@@ -2075,4 +2075,378 @@ export const props: Record<string, PropRow[]> = {
       description: "追加在分组上的类名。",
     },
   ],
+  switch: [
+    {
+      name: "label",
+      type: "string",
+      description: "显示在轨道右侧的文字，同时作为可访问名称。",
+    },
+    {
+      name: "checked",
+      type: "boolean",
+      description: "受控的开关状态。",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控时的初始状态。",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean) => void",
+      description: "状态变化时调用。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用开关，仍保留可读的当前状态。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在按钮上的类名。",
+    },
+  ],
+  checkbox: [
+    {
+      name: "label",
+      type: "string",
+      description: "方框右侧的标签，点击标签等同于点击方框。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标签下方的说明，通过 aria-describedby 关联。",
+    },
+    {
+      name: "checked",
+      type: 'boolean | "indeterminate"',
+      description: "受控状态，支持半选。",
+    },
+    {
+      name: "defaultChecked",
+      type: 'boolean | "indeterminate"',
+      defaultValue: "false",
+      description: "非受控时的初始状态。",
+    },
+    {
+      name: "onCheckedChange",
+      type: '(checked: boolean | "indeterminate") => void',
+      description: "状态变化时调用。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用勾选，标签与说明仍然可读。",
+    },
+  ],
+  "radio-group": [
+    {
+      name: "label",
+      type: "string",
+      description: "分组名称，渲染为 fieldset 的 legend。",
+    },
+    {
+      name: "options",
+      type: "{ value: string; label: string; description?: string }[]",
+      description: "按顺序排列的可见选项，说明显示在标签下方。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控的选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选择变化时调用。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "表单字段名，默认使用组件实例的 id。",
+    },
+  ],
+  "radio-cards": [
+    {
+      name: "options",
+      type: "RadioCardOption[]",
+      description:
+        "选项卡片 { value, label, description?, meta?, icon?, disabled?, disabledReason? }。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description: "受控的选中值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选择变化时调用。",
+    },
+    {
+      name: "layout",
+      type: '"grid" | "list"',
+      defaultValue: '"grid"',
+      description: "网格排列或整行列表。",
+    },
+    {
+      name: "minColumnWidth",
+      type: "number",
+      defaultValue: "180",
+      description: "网格列的最小宽度，低于它就减少一列。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "表单字段名，写入隐藏 input。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标记隐藏 input 为必填。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整组卡片。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "segmented-control": [
+    {
+      name: "options",
+      type: "Segment[]",
+      description: "分段 { value, label, accessory? }，accessory 显示在标签之后。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控的选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选择变化时调用。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "分组的可访问名称。",
+    },
+    {
+      name: "onOptionIntent",
+      type: "(value: string) => void",
+      description: "指针或焦点到达某个分段时调用，可在选中前预加载内容。",
+    },
+    {
+      name: "fullWidth",
+      type: "boolean",
+      defaultValue: "false",
+      description: "填满容器宽度并等分给每个分段。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  rating: [
+    {
+      name: "label",
+      type: "string",
+      description: "评分项的名称，同时用于星级的可访问描述。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控的评分值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onChange",
+      type: "(value: number) => void",
+      description: "提交评分时调用，0 表示已清除。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "5",
+      description: "星星数量。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "只读展示，不接收指针与键盘输入。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用评分。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "星星下方的说明文字。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "星星尺寸。",
+    },
+    {
+      name: "allowHalf",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许半星，指针与方向键都按半星移动。",
+    },
+    {
+      name: "allowClear",
+      type: "boolean",
+      defaultValue: "true",
+      description: "再次点击当前值或按 Backspace、Delete 清除评分。",
+    },
+    {
+      name: "showValue",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在星星旁显示当前值的文字说明。",
+    },
+    {
+      name: "valueLabels",
+      type: "readonly string[]",
+      description: "每个整星对应的词，默认从 Poor 到 Excellent。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"Not rated"',
+      description: "没有评分时显示在星星旁的文字。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "表单字段名，写入隐藏 input。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "toggle-group": [
+    {
+      name: "type",
+      type: '"single" | "multiple"',
+      defaultValue: '"single"',
+      description: "单选时按压态独占，多选时各项独立开关。",
+    },
+    {
+      name: "value",
+      type: "string | null | readonly string[]",
+      description: "受控的按下列表，单选时是字符串。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null | readonly string[]",
+      description: "非受控时的初始按下列表。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | string[]) => void",
+      description: "按下状态变化时调用，类型跟随 type。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "分组的可访问名称。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "选项高度。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整组开关。",
+    },
+    {
+      name: "ToggleGroupItem",
+      type: "ToggleGroupItemProps",
+      description:
+        "单个开关：value、label、children 与 disabled。只显示图标时必须提供 label。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "billing-toggle": [
+    {
+      name: "value",
+      type: "string",
+      description: "受控的计费周期。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "周期变化时调用。",
+    },
+    {
+      name: "options",
+      type: "BillingToggleOption[]",
+      description:
+        "周期选项 { value, label, badge?, activeBadge? }，默认按月与按年。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Billing period"',
+      description: "分组的可访问名称。",
+    },
+    {
+      name: "size",
+      type: '"md" | "lg"',
+      defaultValue: '"md"',
+      description: "轨道高度。",
+    },
+    {
+      name: "BillingPrice",
+      type: "BillingPriceProps",
+      description:
+        "价格展示：amount、currency、period、was 与 decimals，切换周期时数字滚动到新金额。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
 };

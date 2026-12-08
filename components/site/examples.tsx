@@ -2,13 +2,18 @@
 
 import * as React from "react";
 import {
+  AlignCenter,
+  AlignLeft,
+  AlignRight,
   Archive,
+  Bold,
   Check,
   Copy,
   CreditCard,
   FileText,
   Forward,
   Heart,
+  Italic,
   Link2,
   MailOpen,
   PartyPopper,
@@ -21,6 +26,7 @@ import {
   Share2,
   ThumbsUp,
   Trash2,
+  Underline,
   Undo2,
   UserRound,
 } from "lucide-react";
@@ -67,6 +73,20 @@ import { Combobox } from "@/registry/uiora/combobox/combobox";
 import { MultiSelect } from "@/registry/uiora/multi-select/multi-select";
 import { MorphSelect } from "@/registry/uiora/morph-select/morph-select";
 import { ChipGroup } from "@/registry/uiora/chip-group/chip-group";
+import { Switch } from "@/registry/uiora/switch/switch";
+import { Checkbox } from "@/registry/uiora/checkbox/checkbox";
+import { RadioGroup } from "@/registry/uiora/radio-group/radio-group";
+import { RadioCards } from "@/registry/uiora/radio-cards/radio-cards";
+import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
+import { Rating } from "@/registry/uiora/rating/rating";
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/uiora/toggle-group/toggle-group";
+import {
+  BillingPrice,
+  BillingToggle,
+} from "@/registry/uiora/billing-toggle/billing-toggle";
 
 import { CodeBlock } from "./code-block";
 import { Preview } from "./preview";
@@ -1226,6 +1246,288 @@ function ChipGroupSingleDemo() {
   );
 }
 
+const switchCode = `<Switch label="产品更新" checked={updates} onCheckedChange={setUpdates} />
+<Switch label="安全提醒" checked={security} onCheckedChange={setSecurity} />
+<Switch label="每周摘要" checked={digest} onCheckedChange={setDigest} />
+<Switch label="短信通知（暂不可用）" disabled />`;
+
+function SwitchDemo() {
+  const [updates, setUpdates] = React.useState(true);
+  const [security, setSecurity] = React.useState(true);
+  const [digest, setDigest] = React.useState(false);
+
+  return (
+    <div className="s-stack-tight" style={{ width: "100%", maxWidth: 360 }}>
+      <Switch label="产品更新" checked={updates} onCheckedChange={setUpdates} />
+      <Switch label="安全提醒" checked={security} onCheckedChange={setSecurity} />
+      <Switch label="每周摘要" checked={digest} onCheckedChange={setDigest} />
+      <Switch label="短信通知（暂不可用）" disabled />
+    </div>
+  );
+}
+
+const checkboxCode = `<Checkbox label="包含归档项目" defaultChecked />
+<Checkbox label="全选" checked="indeterminate" description="3 项中已选 2 项" />
+<Checkbox label="发送邮件通知" description="仅在有人提到你时通知" />
+<Checkbox label="同步到团队空间" disabled />`;
+
+function CheckboxDemo() {
+  return (
+    <div className="s-stack-tight" style={{ width: "100%", maxWidth: 360 }}>
+      <Checkbox label="包含归档项目" defaultChecked />
+      <Checkbox
+        label="全选"
+        checked="indeterminate"
+        description="3 项中已选 2 项"
+      />
+      <Checkbox label="发送邮件通知" description="仅在有人提到你时通知" />
+      <Checkbox label="同步到团队空间" disabled />
+    </div>
+  );
+}
+
+const radioGroupOptions = [
+  { value: "starter", label: "入门", description: "5 名成员，10 GB 存储" },
+  { value: "team", label: "团队", description: "20 名成员，100 GB 存储" },
+  { value: "scale", label: "规模", description: "不限成员，按用量计费" },
+];
+
+const radioGroupCode = `<RadioGroup
+  label="套餐"
+  value={plan}
+  onValueChange={setPlan}
+  options={options}
+/>`;
+
+function RadioGroupDemo() {
+  const [plan, setPlan] = React.useState("team");
+
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <RadioGroup
+        label="套餐"
+        value={plan}
+        onValueChange={setPlan}
+        options={radioGroupOptions}
+      />
+    </div>
+  );
+}
+
+const radioCardsOptions = [
+  {
+    value: "standard",
+    label: "标准配送",
+    description: "3 到 5 个工作日",
+    meta: "免费",
+  },
+  {
+    value: "express",
+    label: "加急配送",
+    description: "1 到 2 个工作日",
+    meta: "¥ 12",
+  },
+  {
+    value: "sameday",
+    label: "当日达",
+    description: "仅限市区",
+    meta: "暂不可用",
+    disabled: true,
+    disabledReason: "当前地址不在服务范围",
+  },
+];
+
+const radioCardsCode = `<RadioCards
+  aria-label="配送方式"
+  value={shipping}
+  onValueChange={setShipping}
+  options={options}
+  layout="list"
+/>`;
+
+function RadioCardsDemo() {
+  const [shipping, setShipping] = React.useState("express");
+
+  return (
+    <div style={{ width: "100%", maxWidth: 460 }}>
+      <RadioCards
+        aria-label="配送方式"
+        value={shipping}
+        onValueChange={setShipping}
+        options={radioCardsOptions}
+        layout="list"
+      />
+    </div>
+  );
+}
+
+const segmentOptions = [
+  { value: "list", label: "列表", accessory: "12" },
+  { value: "grid", label: "网格" },
+  { value: "timeline", label: "时间线" },
+];
+
+const segmentedControlCode = `<SegmentedControl
+  label="视图"
+  value={view}
+  onValueChange={setView}
+  options={options}
+/>`;
+
+function SegmentedControlDemo() {
+  const [view, setView] = React.useState("list");
+
+  return (
+    <SegmentedControl
+      label="视图"
+      value={view}
+      onValueChange={setView}
+      options={segmentOptions}
+    />
+  );
+}
+
+const segmentedControlFullCode = `<SegmentedControl
+  label="周期"
+  value={range}
+  onValueChange={setRange}
+  options={ranges}
+  fullWidth
+/>`;
+
+const rangeOptions = [
+  { value: "day", label: "今天" },
+  { value: "week", label: "本周" },
+  { value: "month", label: "本月" },
+];
+
+function SegmentedControlFullDemo() {
+  const [range, setRange] = React.useState("week");
+
+  return (
+    <div style={{ width: "100%", maxWidth: 320 }}>
+      <SegmentedControl
+        label="周期"
+        value={range}
+        onValueChange={setRange}
+        options={rangeOptions}
+        fullWidth
+      />
+    </div>
+  );
+}
+
+const ratingCode = `<Rating
+  label="满意度"
+  value={score}
+  onChange={setScore}
+  allowHalf
+  showValue
+  valueLabels={["很差", "一般", "不错", "很好", "极好"]}
+/>`;
+
+function RatingDemo() {
+  const [score, setScore] = React.useState(4);
+
+  return (
+    <Rating
+      label="满意度"
+      value={score}
+      onChange={setScore}
+      allowHalf
+      showValue
+      valueLabels={["很差", "一般", "不错", "很好", "极好"]}
+    />
+  );
+}
+
+const toggleGroupCode = `<ToggleGroup type="single" label="文本样式" defaultValue="bold">
+  <ToggleGroupItem value="bold" label="加粗">
+    <Bold size={16} strokeWidth={1.75} />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="italic" label="斜体">
+    <Italic size={16} strokeWidth={1.75} />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="underline" label="下划线">
+    <Underline size={16} strokeWidth={1.75} />
+  </ToggleGroupItem>
+</ToggleGroup>`;
+
+function ToggleGroupDemo() {
+  return (
+    <ToggleGroup type="single" label="文本样式" defaultValue="bold">
+      <ToggleGroupItem value="bold" label="加粗">
+        <Bold size={16} strokeWidth={1.75} />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="italic" label="斜体">
+        <Italic size={16} strokeWidth={1.75} />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="underline" label="下划线">
+        <Underline size={16} strokeWidth={1.75} />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+
+const toggleGroupMultipleCode = `<ToggleGroup type="multiple" label="对齐" defaultValue={["left"]}>
+  <ToggleGroupItem value="left" label="左对齐">
+    <AlignLeft size={16} strokeWidth={1.75} />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="center" label="居中">
+    <AlignCenter size={16} strokeWidth={1.75} />
+  </ToggleGroupItem>
+  <ToggleGroupItem value="right" label="右对齐">
+    <AlignRight size={16} strokeWidth={1.75} />
+  </ToggleGroupItem>
+</ToggleGroup>`;
+
+function ToggleGroupMultipleDemo() {
+  return (
+    <ToggleGroup type="multiple" label="对齐" defaultValue={["left"]}>
+      <ToggleGroupItem value="left" label="左对齐">
+        <AlignLeft size={16} strokeWidth={1.75} />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="center" label="居中">
+        <AlignCenter size={16} strokeWidth={1.75} />
+      </ToggleGroupItem>
+      <ToggleGroupItem value="right" label="右对齐">
+        <AlignRight size={16} strokeWidth={1.75} />
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+
+const billingToggleCode = `<BillingToggle value={period} onValueChange={setPeriod} options={periods} />
+<BillingPrice
+  amount={period === "yearly" ? 39 : 49}
+  was={period === "yearly" ? 49 : undefined}
+  period={period === "yearly" ? "每月，按年付费" : "每月"}
+/>`;
+
+const billingPeriods = [
+  { value: "monthly", label: "按月" },
+  { value: "yearly", label: "按年", badge: "省 20%", activeBadge: "每年省 ¥120" },
+];
+
+function BillingToggleDemo() {
+  const [period, setPeriod] = React.useState("yearly");
+
+  return (
+    <div className="s-stack-tight">
+      <BillingToggle
+        value={period}
+        onValueChange={setPeriod}
+        options={billingPeriods}
+      />
+      <BillingPrice
+        amount={period === "yearly" ? 39 : 49}
+        was={period === "yearly" ? 49 : undefined}
+        period={period === "yearly" ? "每月，按年付费" : "每月"}
+      />
+    </div>
+  );
+}
+
 const EXAMPLES: Record<string, Example[]> = {
   button: [
     {
@@ -1629,6 +1931,80 @@ const EXAMPLES: Record<string, Example[]> = {
       title: "单一状态",
       code: chipGroupSingleCode,
       node: <ChipGroupSingleDemo />,
+    },
+  ],
+
+  switch: [
+    {
+      title: "通知设置",
+      code: switchCode,
+      node: <SwitchDemo />,
+    },
+  ],
+
+  checkbox: [
+    {
+      title: "复选与半选",
+      code: checkboxCode,
+      node: <CheckboxDemo />,
+    },
+  ],
+
+  "radio-group": [
+    {
+      title: "可见的单选",
+      code: radioGroupCode,
+      node: <RadioGroupDemo />,
+    },
+  ],
+
+  "radio-cards": [
+    {
+      title: "带说明的选项卡片",
+      code: radioCardsCode,
+      node: <RadioCardsDemo />,
+    },
+  ],
+
+  "segmented-control": [
+    {
+      title: "视图切换",
+      code: segmentedControlCode,
+      node: <SegmentedControlDemo />,
+    },
+    {
+      title: "等分宽度",
+      code: segmentedControlFullCode,
+      node: <SegmentedControlFullDemo />,
+    },
+  ],
+
+  rating: [
+    {
+      title: "五星评分",
+      code: ratingCode,
+      node: <RatingDemo />,
+    },
+  ],
+
+  "toggle-group": [
+    {
+      title: "文本样式工具条",
+      code: toggleGroupCode,
+      node: <ToggleGroupDemo />,
+    },
+    {
+      title: "多选对齐",
+      code: toggleGroupMultipleCode,
+      node: <ToggleGroupMultipleDemo />,
+    },
+  ],
+
+  "billing-toggle": [
+    {
+      title: "按月与按年",
+      code: billingToggleCode,
+      node: <BillingToggleDemo />,
     },
   ],
 };

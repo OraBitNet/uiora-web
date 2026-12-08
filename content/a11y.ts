@@ -196,4 +196,44 @@ export const a11y: Record<string, string[]> = {
     "折叠用的「+N more」chip 用 aria-expanded 表达展开状态，展开后继续沿用同一套方向键。",
     "勾选图标与装饰层对读屏器隐藏，选中态同时由 aria-pressed 与形状表达，不只依赖颜色。",
   ],
+  switch: [
+    "开关由原生 button 承载 role=\"switch\"，状态通过 aria-checked 表达，读作「开」或「关」。",
+    "label 同时是可见文字与可访问名称；没有 label 时必须提供 aria-label。",
+    "空格键切换，禁用时不进入 Tab 顺序；滑块与轨道的拉伸只是视觉反馈，不承担状态信息。",
+  ],
+  checkbox: [
+    "state 支持 aria-checked=\"mixed\" 半选，勾选与横线的形变只是视觉表达，状态始终由 ARIA 提供。",
+    "label 通过 htmlFor 关联控件，description 通过 aria-describedby 关联，读屏器会一起播报。",
+    "空格键勾选；方框之外的整个标签区域都可点击，命中区域与视觉尺寸无关。",
+  ],
+  "radio-group": [
+    "分组是带 legend 的 fieldset，读屏器会把分组名称与每个选项一起播报。",
+    "原生 input[type=radio] 承载语义与键盘行为，方向键在选项之间移动并自动选中。",
+    "高亮条只是视觉层，选中状态由 input 的 checked 决定；说明文字属于选项标签的一部分。",
+  ],
+  "radio-cards": [
+    "容器是 role=\"radiogroup\"，卡片是 role=\"radio\" 并带 aria-checked 与 aria-disabled，只有一个 Tab 停点。",
+    "方向键移动并选中，空格或 Enter 选中当前卡片；禁用卡片会被跳过，disabledReason 说明原因。",
+    "选中的描边环与圆点对读屏器隐藏，名称与价格等文本通过 aria-labelledby / aria-describedby 关联。",
+  ],
+  "segmented-control": [
+    "容器是带 label 的 role=\"group\"，每个分段是原生 button 并用 aria-pressed 表达选中。",
+    "方向键、Home 与 End 移动并选中，只有选中的分段是 Tab 停点。",
+    "选项宽于容器时轨道内部横向滚动，选中项会自动滚入视野，两侧渐隐只表示还有内容。",
+  ],
+  rating: [
+    "可编辑时星星组是带 label 的 role=\"radiogroup\"，只读时转为 role=\"img\" 并读出当前分值。",
+    "方向键按步长移动，Backspace 与 Delete 清除，变化通过礼貌区域播报；隐藏 input 让值随表单提交。",
+    "星星填充是视觉层，当前值与每颗星的名称由 aria-label 提供，不只靠图形表达。",
+  ],
+  "toggle-group": [
+    "分组是带 label 的 role=\"radiogroup\"（单选）或 role=\"group\"（多选），组内只有一个 Tab 停点。",
+    "单选时选项是 role=\"radio\" 并用 aria-checked，多选时是 button 并用 aria-pressed。",
+    "方向键、Home 与 End 在选项之间移动，空格或 Enter 切换；只显示图标的选项必须提供 label。",
+  ],
+  "billing-toggle": [
+    "容器是带 label 的 role=\"radiogroup\"，每个周期是 role=\"radio\" 并带 aria-checked，只有一个 Tab 停点。",
+    "方向键、Home 与 End 切换周期，空格与 Enter 同样有效。",
+    "滚动数字对读屏器隐藏，价格以纯文本播报，切换后读到的始终是新金额。",
+  ],
 };
