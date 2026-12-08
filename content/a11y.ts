@@ -166,4 +166,34 @@ export const a11y: Record<string, string[]> = {
     "录制、结果、冲突与清除都经礼貌播报区域播出，消息行通过 aria-describedby 关联。",
     "冲突时提供「仍然使用」与「取消」两个真实按钮，选择后焦点回到录制按钮；Backspace 与 Delete 都能清除。",
   ],
+  select: [
+    "触发器、列表与选项的角色和焦点管理由底层下拉原语提供，键盘可以直接进入菜单。",
+    "真实值渲染在视觉隐藏的节点里，随值滚动的可视副本对读屏器隐藏，避免同一句话被读两遍。",
+    "标签通过 htmlFor 关联触发器，说明文案通过 aria-describedby 关联，选中项读作「名称，已选中」。",
+    "方向键在可用项之间移动，Enter 或空格确认，Escape 关闭且不改值，键入字母跳到以该字母开头的选项。",
+  ],
+  combobox: [
+    "输入框是 role=\"combobox\"，带 aria-expanded、aria-controls、aria-autocomplete=\"list\" 与 aria-activedescendant。",
+    "选项是 role=\"option\"，带 aria-selected 与 aria-disabled，列表名称为「<标签> options」。",
+    "无结果时用 role=\"status\" 的状态行播报，清空按钮名称为「Clear selection」。",
+    "上下方向键在可用项之间循环移动，Enter 选中，Escape 关闭并丢弃当前关键字。",
+  ],
+  "multi-select": [
+    "触发器带 aria-haspopup=\"listbox\" 与 aria-expanded，名称由标签与隐藏的已选标签摘要拼接而成。",
+    "菜单是 aria-multiselectable 的 listbox，选项带 aria-selected 与 aria-disabled；Enter 切换当前项，菜单保持打开。",
+    "清空按钮名称为「Clear selections」；可见 chip 对读屏器隐藏，改由摘要播报，不会逐条重复。",
+    "上下方向键在可用项之间循环移动，Escape 关闭菜单，焦点留在触发器上。",
+  ],
+  "morph-select": [
+    "收起时触发器是 role=\"combobox\"，带 aria-haspopup=\"listbox\"、aria-expanded 与指向当前项的 aria-activedescendant。",
+    "开启搜索后由搜索框接管 combobox 角色与 aria-autocomplete=\"list\"，触发器转为惰性，避免出现两个同名控件。",
+    "选项是 role=\"option\" 并带 aria-selected 与 aria-disabled，分组为 role=\"group\" 并由分组标题命名。",
+    "搜索结果数量与「无匹配」经礼貌区域播报；PageUp / PageDown 每次跨八项，Home / End 到首尾，Escape 关闭并把焦点交回触发器。",
+  ],
+  "chip-group": [
+    "分组是 role=\"group\" 并带 aria-label，每个 chip 是原生 button，用 aria-pressed 表达选中。",
+    "roving tabindex 让 Tab 只落在组内一个 chip 上，方向键与 Home / End 在 chip 之间移动。",
+    "折叠用的「+N more」chip 用 aria-expanded 表达展开状态，展开后继续沿用同一套方向键。",
+    "勾选图标与装饰层对读屏器隐藏，选中态同时由 aria-pressed 与形状表达，不只依赖颜色。",
+  ],
 };

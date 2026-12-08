@@ -1796,4 +1796,283 @@ export const props: Record<string, PropRow[]> = {
       description: "其余属性透传给 kbd 元素。",
     },
   ],
+
+  select: [
+    {
+      name: "label",
+      type: "string",
+      description: "触发器的可见标签，同时作为控件的可访问名称。",
+    },
+    {
+      name: "options",
+      type: "{ value: string; label: string; disabled?: boolean }[]",
+      description: "按列表顺序排列的选项。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select an option"',
+      description: "没有选中值时显示的文字。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "触发器下方的说明，通过 aria-describedby 关联。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "触发器 id，省略时自动生成。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在触发器上的类名。",
+    },
+    {
+      name: "...props",
+      type: "Omit<SelectPrimitive.SelectProps, \"children\">",
+      description:
+        "透传给下拉根节点，包括 value、defaultValue、onValueChange、open、onOpenChange、name、required 与 disabled；ref 指向触发器按钮。",
+    },
+  ],
+  combobox: [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时用作列表的名称。",
+    },
+    {
+      name: "options",
+      type: "ComboboxOption[]",
+      description:
+        "选项列表，每项为 { value, label, disabled?, keywords? }；keywords 也参与匹配。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控的选中值，空字符串表示未选中。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: '""',
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选中或清空时调用，清空传空字符串。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "输入框下方的说明，通过 aria-describedby 关联。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Search or select…"',
+      description: "没有选中值时的占位文字；输入筛选期间占位仍是它。",
+    },
+    {
+      name: "emptyMessage",
+      type: "string",
+      defaultValue: '"No matches found"',
+      description: "筛选无结果时状态行的文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在控件外层容器上的类名。",
+    },
+    {
+      name: "...props",
+      type: 'Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "placeholder">',
+      description:
+        "透传给输入框，包括 ref、id、name、disabled 与 onFocus。",
+    },
+  ],
+  "multi-select": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时用作列表的名称。",
+    },
+    {
+      name: "options",
+      type: "MultiSelectOption[]",
+      description: "按列表顺序排列的选项，每项为 { value, label, disabled? }。",
+    },
+    {
+      name: "value",
+      type: "string[]",
+      description: "受控的已选值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[]) => void",
+      description: "选择变化时调用，传入完整的选中数组。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select options"',
+      description: "没有选中项时的文字。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "触发器下方的说明文案。",
+    },
+    {
+      name: "maxVisible",
+      type: "number",
+      defaultValue: "2",
+      description: "触发器里最多显示几个 chip，其余收进 +N 计数。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器并隐藏清空按钮。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "morph-select": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时是触发器与列表的可访问名称。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只留给读屏器，不显示在界面上。",
+    },
+    {
+      name: "items",
+      type: "MorphSelectItem[]",
+      description:
+        "按显示顺序排列的选项 { value, label, icon?, meta?, keywords?, disabled? }，或分组 { label, options }。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description: "受控的选中值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, option: MorphSelectOption) => void",
+      description: "选中时同时给出值与完整选项。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select"',
+      description: "没有选中值时触发器显示的文字。",
+    },
+    {
+      name: "searchable",
+      type: 'boolean | "auto"',
+      defaultValue: '"auto"',
+      description:
+        "展开时用搜索框替代触发器；auto 在选项超过八个时自动开启。",
+    },
+    {
+      name: "searchPlaceholder",
+      type: "string",
+      description: "搜索框占位文字，默认先取当前选中标签，再退回「Search」。",
+    },
+    {
+      name: "panelWidth",
+      type: "number",
+      defaultValue: "272",
+      description: "展开面板的宽度，像素；不会窄于触发器。",
+    },
+    {
+      name: "maxListHeight",
+      type: "number",
+      defaultValue: "296",
+      description: "选项列表滚动前的高度上限，像素。",
+    },
+    {
+      name: "align",
+      type: '"start" | "end"',
+      defaultValue: '"start"',
+      description: "展开时保持不动的一侧。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "提供隐藏 input，用于原生表单提交。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "chip-group": [
+    {
+      name: "options",
+      type: "{ value: string; label: string }[]",
+      description: "按顺序排列的 chip 选项。",
+    },
+    {
+      name: "value",
+      type: "string[]",
+      description: "受控的已选值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[]) => void",
+      description: "选择变化时调用，结果按选项顺序排列。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "分组的可访问名称，例如「主题」。",
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "true",
+      description: "允许同时选中多个；单选模式下仍可取消当前选中。",
+    },
+    {
+      name: "maxVisible",
+      type: "number",
+      defaultValue: "Infinity",
+      description: "折叠前显示的 chip 数量；已选中的 chip 始终保留在可见区。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在分组上的类名。",
+    },
+  ],
 };

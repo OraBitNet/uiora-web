@@ -62,6 +62,11 @@ import {
   ShortcutList,
   ShortcutRecorder,
 } from "@/registry/uiora/shortcut-recorder/shortcut-recorder";
+import { Select } from "@/registry/uiora/select/select";
+import { Combobox } from "@/registry/uiora/combobox/combobox";
+import { MultiSelect } from "@/registry/uiora/multi-select/multi-select";
+import { MorphSelect } from "@/registry/uiora/morph-select/morph-select";
+import { ChipGroup } from "@/registry/uiora/chip-group/chip-group";
 
 import { CodeBlock } from "./code-block";
 import { Preview } from "./preview";
@@ -1017,6 +1022,210 @@ function ShortcutListDemo() {
   );
 }
 
+const selectOptions = [
+  { value: "cn", label: "中国" },
+  { value: "us", label: "美国" },
+  { value: "eu", label: "欧洲" },
+  { value: "ap", label: "亚太（暂不可用）", disabled: true },
+];
+
+const selectCode = `<Select
+  label="地区"
+  value={region}
+  onValueChange={setRegion}
+  options={options}
+  description="影响结算货币与合规提示"
+/>`;
+
+function SelectDemo() {
+  const [region, setRegion] = React.useState("cn");
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <Select
+        label="地区"
+        value={region}
+        onValueChange={setRegion}
+        options={selectOptions}
+        description="影响结算货币与合规提示"
+      />
+    </div>
+  );
+}
+
+const comboboxOptions = [
+  { value: "shanghai", label: "上海", keywords: ["china", "asia"] },
+  { value: "tokyo", label: "东京", keywords: ["japan", "asia"] },
+  { value: "singapore", label: "新加坡", keywords: ["asia"] },
+  { value: "berlin", label: "柏林", keywords: ["germany", "europe"] },
+  { value: "london", label: "伦敦", keywords: ["uk", "europe"] },
+  { value: "new-york", label: "纽约", keywords: ["us", "america"] },
+];
+
+const comboboxCode = `<Combobox
+  label="时区"
+  value={zone}
+  onValueChange={setZone}
+  options={options}
+  description="输入城市或缩写筛选"
+/>`;
+
+function ComboboxDemo() {
+  const [zone, setZone] = React.useState("shanghai");
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <Combobox
+        label="时区"
+        value={zone}
+        onValueChange={setZone}
+        options={comboboxOptions}
+        description="输入城市或缩写筛选"
+      />
+    </div>
+  );
+}
+
+const multiSelectOptions = [
+  { value: "bug", label: "缺陷" },
+  { value: "feature", label: "功能" },
+  { value: "docs", label: "文档" },
+  { value: "design", label: "设计" },
+  { value: "infra", label: "基础设施" },
+];
+
+const multiSelectCode = `<MultiSelect
+  label="标签"
+  value={labels}
+  onValueChange={setLabels}
+  options={options}
+  maxVisible={2}
+  description="超出部分收进 +N"
+/>`;
+
+function MultiSelectDemo() {
+  const [labels, setLabels] = React.useState(["bug", "docs"]);
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <MultiSelect
+        label="标签"
+        value={labels}
+        onValueChange={setLabels}
+        options={multiSelectOptions}
+        maxVisible={2}
+        description="超出部分收进 +N"
+      />
+    </div>
+  );
+}
+
+const morphSelectItems = [
+  {
+    label: "亚洲",
+    options: [
+      { value: "asia/shanghai", label: "上海", meta: "UTC+8", keywords: "中国" },
+      { value: "asia/tokyo", label: "东京", meta: "UTC+9" },
+      { value: "asia/singapore", label: "新加坡", meta: "UTC+8" },
+    ],
+  },
+  {
+    label: "欧洲",
+    options: [
+      { value: "europe/london", label: "伦敦", meta: "UTC+0" },
+      { value: "europe/berlin", label: "柏林", meta: "UTC+1" },
+      { value: "europe/zurich", label: "苏黎世", meta: "UTC+1", keywords: "switzerland" },
+    ],
+  },
+];
+
+const morphSelectCode = `<MorphSelect
+  label="时区"
+  name="timezone"
+  value={zone}
+  onValueChange={setZone}
+  items={items}
+/>`;
+
+function MorphSelectDemo() {
+  const [zone, setZone] = React.useState<string | null>("asia/shanghai");
+
+  return (
+    <div style={{ width: "100%", maxWidth: 360 }}>
+      <MorphSelect
+        label="时区"
+        name="timezone"
+        value={zone}
+        onValueChange={setZone}
+        items={morphSelectItems}
+      />
+    </div>
+  );
+}
+
+const chipGroupOptions = [
+  { value: "design", label: "设计" },
+  { value: "motion", label: "动效" },
+  { value: "code", label: "代码" },
+  { value: "research", label: "调研" },
+  { value: "writing", label: "写作" },
+  { value: "ops", label: "运营" },
+];
+
+const chipGroupCode = `<ChipGroup
+  label="主题"
+  value={topics}
+  onValueChange={setTopics}
+  options={options}
+  maxVisible={4}
+/>`;
+
+function ChipGroupDemo() {
+  const [topics, setTopics] = React.useState(["design", "motion"]);
+
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <ChipGroup
+        label="主题"
+        value={topics}
+        onValueChange={setTopics}
+        options={chipGroupOptions}
+        maxVisible={4}
+      />
+    </div>
+  );
+}
+
+const chipStatusOptions = [
+  { value: "draft", label: "草稿" },
+  { value: "published", label: "已发布" },
+  { value: "archived", label: "已归档" },
+];
+
+const chipGroupSingleCode = `<ChipGroup
+  label="状态"
+  value={status}
+  onValueChange={setStatus}
+  options={options}
+  multiple={false}
+/>`;
+
+function ChipGroupSingleDemo() {
+  const [status, setStatus] = React.useState(["published"]);
+
+  return (
+    <div style={{ width: "100%", maxWidth: 420 }}>
+      <ChipGroup
+        label="状态"
+        value={status}
+        onValueChange={setStatus}
+        options={chipStatusOptions}
+        multiple={false}
+      />
+    </div>
+  );
+}
+
 const EXAMPLES: Record<string, Example[]> = {
   button: [
     {
@@ -1375,6 +1584,51 @@ const EXAMPLES: Record<string, Example[]> = {
       title: "快捷键速查",
       code: shortcutListCode,
       node: <ShortcutListDemo />,
+    },
+  ],
+
+  select: [
+    {
+      title: "带说明的地区选择",
+      code: selectCode,
+      node: <SelectDemo />,
+    },
+  ],
+
+  combobox: [
+    {
+      title: "可搜索的时区",
+      code: comboboxCode,
+      node: <ComboboxDemo />,
+    },
+  ],
+
+  "multi-select": [
+    {
+      title: "多标签字段",
+      code: multiSelectCode,
+      node: <MultiSelectDemo />,
+    },
+  ],
+
+  "morph-select": [
+    {
+      title: "分组的时区",
+      code: morphSelectCode,
+      node: <MorphSelectDemo />,
+    },
+  ],
+
+  "chip-group": [
+    {
+      title: "多选筛选",
+      code: chipGroupCode,
+      node: <ChipGroupDemo />,
+    },
+    {
+      title: "单一状态",
+      code: chipGroupSingleCode,
+      node: <ChipGroupSingleDemo />,
     },
   ],
 };
