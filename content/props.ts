@@ -4499,4 +4499,280 @@ export const props: Record<string, PropRow[]> = {
       description: "邀请、复制链接与完成回调；返回 Promise 时显示进行中。",
     },
   ],
+  alert: [
+    {
+      name: "tone",
+      type: '"info" | "success" | "warning" | "danger"',
+      defaultValue: '"info"',
+      description:
+        "语气决定图标与强调色；danger 会把根节点切换为 alert，其余语气保持 status。",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "标题行，同时用于推断关闭按钮的可访问名称。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description:
+        "说明内容；文本变化时旧文案淡出、新文案淡入并弹性调整高度，不会跳变。",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "true",
+      description: "受控显隐；隐藏时折叠高度并淡出，内容在动画结束后才移出。",
+    },
+    {
+      name: "onDismiss",
+      type: "() => void",
+      description:
+        "显示关闭按钮。非受控时先播放折叠动画，再调用回调；传入 open 后由调用方决定何时隐藏。",
+    },
+    {
+      name: "…rest",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传到根节点，可挂 role、id 或测试属性。",
+    },
+  ],
+  toast: [
+    {
+      name: "title",
+      type: "string",
+      description: "主文案；变化时旧标题淡出、新标题淡入并弹性调整卡片高度。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "可选的补充说明，位于标题下方，同样参与高度过渡。",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "true",
+      description: "受控显隐；关闭时向下淡出，也可向左或向右拖甩关闭。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description:
+        "关闭回调。只有在传入此回调时才启动 duration 自动关闭计时；用户拖甩或点关闭时立即调用。",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "4500",
+      description: "自动关闭前的毫秒数；小于等于 0 时关闭自动计时，只能手动关闭。",
+    },
+  ],
+  "toast-stack": [
+    {
+      name: "toast / update / dismiss",
+      type: "(options: ToastOptions) => string / (id, patch) => void / (id?: string) => void",
+      description:
+        "来自 useToastStack。toast 显示一条并返回 id；update 原位移形为新的类型与文案并重启计时；dismiss 关闭一条或全部。",
+    },
+    {
+      name: "ToastOptions",
+      type: '{ id?, type?, title, description?, action?, duration? }',
+      description:
+        "type 为 success、info、warning、error 或 loading；传 action 时在卡片内显示操作按钮。loading 默认等待 update；duration 传 Infinity 可常驻。",
+    },
+    {
+      name: "duration / limit",
+      type: "number / number",
+      description:
+        "ToastStackProvider 的基础存活时长与队列上限；警告与错误停留时间更长，超出上限的最旧一条被丢弃。",
+    },
+    {
+      name: "label / position",
+      type: "string / \"bottom-left\" | \"bottom-right\" | \"bottom-center\"",
+      defaultValue: '"Notifications" / "bottom-right"',
+      description: "区域的访问名称与停靠角；触屏上居中显示。",
+    },
+    {
+      name: "contained / visibleToasts",
+      type: "boolean / number",
+      defaultValue: "false / 3",
+      description:
+        "contained 时贴最近的定位祖先而不是视口，适合预览；visibleToasts 控制折叠时最多露出几条。",
+    },
+    {
+      name: "hotkey",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Alt+T 把焦点送到最前面的一条并展开堆叠，名称里会标注该快捷键。",
+    },
+  ],
+  "announcement-bar": [
+    {
+      name: "messages",
+      type: "Announcement[]",
+      description:
+        "公告数组：{ id, message, action?, countdown? }。action 渲染为链接或按钮；countdown 为 { to, label? }，到点触发 onCountdownEnd。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description:
+        "记住关闭状态所用的键，写入 localStorage；换 id 即可向所有人重新展示。可用 clearAnnouncementDismissal 清除。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "true",
+      description: "受控或非受控显隐；关闭时高度平滑折叠，下方页面随之上移。",
+    },
+    {
+      name: "index / defaultIndex / onIndexChange",
+      type: "number / number / (index: number) => void",
+      defaultValue: "0",
+      description: "当前消息下标；上一条从上方进入，下一条从下方进入，方向与切换方向一致。",
+    },
+    {
+      name: "interval / autoPlay",
+      type: "number / boolean",
+      defaultValue: "6000 / true",
+      description:
+        "每条停留的毫秒数与是否自动轮播；悬停、聚焦、标签页隐藏时暂停，减弱动效时默认停止轮播。",
+    },
+    {
+      name: "controls / dismissible",
+      type: "boolean / boolean",
+      defaultValue: "false / true",
+      description: "多条消息时显示上一条、下一条与暂停环；dismissible 控制关闭按钮。",
+    },
+    {
+      name: "tone",
+      type: '"neutral" | "inverted"',
+      defaultValue: '"neutral"',
+      description: "中性表面或反色表面；反色适合压在图片或深色页头上。",
+    },
+    {
+      name: "onAction / onCountdownEnd",
+      type: "(announcement: Announcement) => void / (announcement: Announcement) => void",
+      description: "点击行动号召与倒计时归零时回调。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Announcements"',
+      description: "区域的可访问名称。",
+    },
+  ],
+  "cookie-consent": [
+    {
+      name: "categories",
+      type: "CookieCategory[]",
+      description:
+        "分类：{ id, label, description?, required?, defaultEnabled? }。required 恒为开且不能切换；非必需分类默认关闭。",
+    },
+    {
+      name: "value / defaultValue / onChange",
+      type: "Record<string, boolean> | null / same / (value, { action, updatedAt }) => void",
+      defaultValue: "null",
+      description:
+        "受控或非受控选择；null 表示尚未决定。action 为 accept-all、reject-all、save 或 reset。",
+    },
+    {
+      name: "storageKey / version",
+      type: "string / string",
+      defaultValue: '"1"',
+      description:
+        "把选择写入 localStorage 的键；version 变化时重新征询。可用 readCookieConsent 在服务端安全读取。",
+    },
+    {
+      name: "preferencesOpen / defaultPreferencesOpen / onPreferencesOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "偏好面板的开合；同一表面在条、面板与悬浮按钮之间弹性变形。",
+    },
+    {
+      name: "policy / labels",
+      type: "{ label, href?, onClick? } / Partial<CookieConsentLabels>",
+      description:
+        "政策链接与九处文案覆盖：message、customize、acceptAll、rejectAll、save、preferencesTitle、preferencesDescription、reopen、alwaysOn、close。",
+    },
+    {
+      name: "position / strategy / reopenSide",
+      type: '"bottom" | "bottom-left" | "bottom-right" / "fixed" | "absolute" / "left" | "right"',
+      defaultValue: '"bottom" / "fixed"',
+      description:
+        "停靠位置与定位方式；absolute 贴最近的定位祖先，适合预览。reopenSide 决定折叠后小按钮所在的角。",
+    },
+    {
+      name: "showReopenButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "保存选择后保留一个小按钮，方便随时改主意。",
+    },
+    {
+      name: "ref",
+      type: "Ref<CookieConsentHandle>",
+      description:
+        "暴露 openPreferences、closePreferences 与 reset，可从页脚的「Cookie 设置」打开或重新征询。",
+    },
+  ],
+  "undo-toast": [
+    {
+      name: "items / defaultItems / onItemsChange",
+      type: "T[] / T[] / (items: T[]) => void",
+      description: "受控或非受控的行数据；移除后保留原下标，撤销时回到原位。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "列表的可访问名称，也是公告中提到的区域。",
+    },
+    {
+      name: "getKey / renderItem",
+      type: "(item: T) => string / (item: T, context: UndoRowContext) => ReactNode",
+      description:
+        "行键与行渲染。context 提供 removed、restoring、restoredAt、index 与 remove(kind)。",
+    },
+    {
+      name: "actions / noun",
+      type: "UndoAction[] / [string, string]",
+      defaultValue: "归档与删除 / 按动作推断",
+      description:
+        "行操作 { id, label, done, icon? } 与单复数名词，如 [\"message\", \"messages\"]，用于汇总提示。",
+    },
+    {
+      name: "duration / pauseOnHover",
+      type: "number / boolean",
+      defaultValue: "6000 / true",
+      description: "撤销窗口的毫秒数与悬停、聚焦、标签页隐藏时暂停倒计时。",
+    },
+    {
+      name: "onRemove / onUndo / onCommit",
+      type: "(item, kind) => void / (entries) => void | Promise<void>",
+      description:
+        "移除即时回调，以及撤销或超时保留后的回调；返回 Promise 时显示提交中，失败则回滚。",
+    },
+    {
+      name: "undoShortcut",
+      type: "boolean",
+      defaultValue: "true",
+      description: "支持 Cmd/Ctrl+Z 全局撤销；在输入框内不接管，Escape 直接把当前批次保留。",
+    },
+    {
+      name: "toastPlacement / empty / ref",
+      type: '"container" | "viewport" / ReactNode / Ref<UndoToastHandle>',
+      defaultValue: '"container"',
+      description:
+        "提示贴容器底部还是视口；empty 为空列表占位。ref 暴露 remove、undo 与 commit。",
+    },
+    {
+      name: "UndoToastRow",
+      type: "{ title, leading?, description?, snippet?, meta?, actions?, shortcuts?, onShortcut?, label?, unread? }",
+      description:
+        "列表行：可聚焦的 group，title 与 description 同行，snippet 作第三行；悬停或聚焦时用操作替换 meta 行；shortcuts 映射动作 id 到单键。",
+    },
+    {
+      name: "UndoToastRowAction",
+      type: "{ label, icon, onClick?, shortcut? }",
+      description: "行内图标按钮，带可访问名称，shortcut 会显示在 tooltip 中。",
+    },
+  ],
 };
