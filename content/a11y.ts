@@ -388,4 +388,44 @@ export const a11y: Record<string, string[]> = {
     "滚动条轨道对辅助技术隐藏（aria-hidden），滚动仍走原生，内容按普通文本阅读。",
     "边缘渐隐只是视觉提示，不承载唯一信息。",
   ],
+  dialog: [
+    "根节点是 Radix Dialog：打开时焦点移入并困在对话框内，背景内容对辅助技术隐藏，关闭后焦点回到触发器。",
+    "标题由 DialogTitle 渲染并作为可访问名称，说明由 DialogDescription 关联；按 Escape 或点击遮罩关闭。",
+    "关闭动画等退出结束才卸载，动效尊重 prefers-reduced-motion，减弱时只保留淡出。",
+  ],
+  drawer: [
+    "抽屉是 Radix Dialog 的侧向变体：焦点移入并困在面板内，背景 inert，关闭后焦点回到触发器。",
+    "标题与说明由 Radix 关联；Escape、关闭按钮拖拽甩出都走同一条退出动画，面板在动画结束后才卸载。",
+    "支持 side 四向与 container 容器模式；reduced motion 下位移与阴影过渡关闭，只做淡出。",
+  ],
+  "bottom-sheet": [
+    "面板由 Radix Dialog 承载，提供标题与说明作为可访问名称，焦点在打开时移入并在面板内循环。",
+    "拖动手柄是可聚焦的滑块：方向键在档位之间切换，Home/End 跳到最低与最高档，aria-valuetext 播报当前高度。",
+    "Escape 与关闭按钮行为一致；reduced motion 下停靠与回弹改为即时到位。",
+  ],
+  popover: [
+    "根、触发器与内容来自 Radix Popover：打开时焦点移入内容，Escape 关闭，关闭后焦点回到触发器。",
+    "触发器不做按压缩放，因为 Radix 在打开时测量其位置；面板按 data-state 播放进入与退出过渡。",
+    "面板带边框与阴影而非仅靠颜色区分层级，reduced motion 下取消位移与缩放。",
+  ],
+  "hover-card": [
+    "触发元素必须可聚焦；悬停或键盘焦点打开预览，Escape 关闭，指针可移入卡片而不被关闭。",
+    "触屏上轻点切换；同一时刻只有一张卡片打开，卡片内容保持只读，可操作内容应留在触发元素上。",
+    "预览由 aria-describedby 关联到触发器，reduced motion 下只淡入淡出、不做缩放与位移。",
+  ],
+  tooltip: [
+    "气泡由 Radix Tooltip 承载并与触发器关联，悬停或聚焦打开，Escape 关闭；触发元素必须可聚焦。",
+    "文本变化时交叉淡入并按新尺寸弹性调整，过渡结束后才卸载旧文本。",
+    "reduced motion 下取消位移与尺寸弹性，只保留必要的淡入淡出。",
+  ],
+  "confirm-popover": [
+    "触发器带 aria-haspopup=\"dialog\"，打开后卡片以 dialog 语义呈现，焦点移入确认输入框；失败时改为 alertdialog 并把焦点送到重试按钮。",
+    "确认需要按提示词前缀输入，进度通过 aria-live 公告，aria-busy 标记执行中；Escape 与外部按下取消。",
+    "执行中禁止重复提交，失败信息同时用文字与抖动表达；reduced motion 下抖动改为即时切换。",
+  ],
+  "share-access": [
+    "面板标题为 Share “title”，并作为可访问名称；邀请输入是 combobox，建议列表用 listbox/option 语义，方向键移动，Enter 或逗号选中，Backspace 先标记后删除。",
+    "成员角色菜单是 radio group，每个成员行有明确的角色文本；移除后 5 秒内可 Undo，恢复原位置；People with access 后随人数。",
+    "通用访问在「受限」与「持链接者」之间切换，图标与文字同时变化；复制链接的三态（复制、进行中、已复制）由 aria-live 播报。",
+  ],
 };
