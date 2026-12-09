@@ -362,4 +362,30 @@ export const a11y: Record<string, string[]> = {
     "选择标题后目标标题补 tabindex=\"-1\" 并以 preventScroll 聚焦，键盘与读屏器落在文章滚动到的位置。",
     "折线、填充与标记是同一个隐藏 SVG；剩余阅读时间只是标题旁的文字，不会每次变化都播报。",
   ],
+  accordion: [
+    "每个标题由手风琴原语渲染成带 aria-expanded 与 aria-controls 的按钮，同一时间只展开一个面板。",
+    "闭合面板在收起动画结束后移出可访问树；方向键在标题间移动，Home/End 跳到首尾，Enter/Space 展开或收起。",
+    "reduced motion 下高度与透明度一步到位，只保留必要的状态切换。",
+  ],
+  "expandable-card": [
+    "标题区是 button，带 aria-expanded 与 aria-controls；Enter/Space 切换展开。",
+    "收起时面板标记 inert，内部不可聚焦也不会被读屏器读到，展开后恢复。",
+    "摘要变化以可见文本呈现，不靠动画传达状态；reduced motion 下直接到位。",
+  ],
+  "expandable-text": [
+    "整段文字始终对读屏器可见，截断只是视觉裁剪，不会把内容移出可访问树。",
+    "切换按钮带 aria-expanded 与 aria-controls，文案在「展开」「收起」之间切换。",
+    "键盘焦点进入被裁剪区域里的链接或按钮时自动展开，避免焦点落在不可见内容上。",
+    "reduced motion 下高度直接到位，不做平滑过渡。",
+  ],
+  "resizable-panels": [
+    "组是带 label 的 group；每个分隔条是可聚焦的 separator，带 aria-orientation、aria-valuenow/min/max 与 aria-controls 指向相邻面板。",
+    "方向键调整宽度，Home/End 跳到极限，Enter 收起或恢复可折叠面板，双击重置布局。",
+    "尺寸百分比通过 aria-valuetext 播报，折叠时提示可按 Enter 恢复。",
+  ],
+  "scroll-area": [
+    "视口可聚焦（tabIndex=0）；提供 label 时成为带名称的 region，方向键与翻页键可滚动。",
+    "滚动条轨道对辅助技术隐藏（aria-hidden），滚动仍走原生，内容按普通文本阅读。",
+    "边缘渐隐只是视觉提示，不承载唯一信息。",
+  ],
 };
