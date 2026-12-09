@@ -1,0 +1,206 @@
+/* Home -------------------------------------------------------------------- */
+
+.s-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-12) var(--space-10);
+  max-width: 780px;
+}
+
+.s-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* 首页预览：站点自有的表面，只用来框住按钮与菜单示例。 */
+.s-hero-panel {
+  display: flex;
+  width: 100%;
+  max-width: 520px;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-resting);
+}
+
+.s-hero-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.s-hero-panel-title {
+  font-size: var(--site-text-body);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.s-hero-panel-meta {
+  font-size: var(--site-text-small);
+  color: var(--text-muted);
+}
+
+.s-hero-panel-body {
+  font-size: var(--site-text-small);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.s-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-4);
+}
+
+.s-grid-tight {
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.s-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+a.s-tile:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-raised);
+}
+
+.s-tile-name {
+  font-size: var(--site-text-body);
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.s-tile-desc {
+  font-size: var(--site-text-small);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.s-tile-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 84px;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-muted);
+}
+
+.s-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.s-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.s-stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 滑动操作示例：行内两行文本，标题与摘要各占一行并省略溢出。 */
+.s-swipe-row {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.s-swipe-title,
+.s-swipe-preview {
+  overflow: hidden;
+  font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.s-swipe-title {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.s-swipe-preview {
+  color: var(--text-muted);
+}
+
+/* 右键菜单示例：文件行本身就是可聚焦目标，悬停只是提示可以打开菜单。 */
+.s-menu-target {
+  display: flex;
+  width: 100%;
+  max-width: 340px;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+  cursor: context-menu;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.s-menu-target:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-raised);
+}
+
+.s-menu-target-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.s-list {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  font-size: var(--site-text-small);
+  line-height: var(--leading-body);
+}
+
+.s-footer {
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--site-text-small);
+}
+
+.s-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+

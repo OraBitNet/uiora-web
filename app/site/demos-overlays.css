@@ -1,0 +1,126 @@
+/* 浮层示例：键值行、提及词与浮层内的紧凑排布 */
+.s-detail {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.s-detail > span:last-child {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.s-mention {
+  display: inline-flex;
+  align-self: center;
+  justify-self: center;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 14px 3px 3px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.s-mention:hover {
+  border-color: var(--border-strong);
+  background: color-mix(in oklab, var(--foreground) 8%, var(--surface));
+}
+
+.s-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.s-inline-actions > button {
+  min-height: 34px;
+  height: 34px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+}
+
+.s-note {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  line-height: var(--leading-body);
+}
+
+/* 浮层示例：完整场景式的演示。 */
+.s-overlay-demo {
+  display: grid;
+  width: 100%;
+  justify-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.s-anchor-row {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.s-anchor-row > button {
+  min-height: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+}
+
+.s-anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--foreground);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.s-anchor:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-muted);
+}
+
+.s-popover-body {
+  display: grid;
+  width: 220px;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.s-popover-body > button {
+  width: 100%;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+}
+
+.s-demo-caption {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  text-align: center;
+}
+
