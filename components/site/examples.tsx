@@ -11,6 +11,7 @@ import { editorsExamples } from "./examples/editors";
 import { navigationExamples } from "./examples/navigation";
 import { expandExamples } from "./examples/expand";
 import { overlaysExamples } from "./examples/overlays";
+import { messagesExamples } from "./examples/messages";
 import type { Example } from "./examples/types";
 
 const EXAMPLES: Record<string, Example[]> = {
@@ -23,6 +24,7 @@ const EXAMPLES: Record<string, Example[]> = {
   ...navigationExamples,
   ...expandExamples,
   ...overlaysExamples,
+  ...messagesExamples,
 };
 
 export function Examples({ slug }: { slug: string }) {
