@@ -4775,4 +4775,268 @@ export const props: Record<string, PropRow[]> = {
       description: "行内图标按钮，带可访问名称，shortcut 会显示在 tooltip 中。",
     },
   ],
+  progress: [
+    {
+      name: "value",
+      type: "number",
+      defaultValue: "0",
+      description: "已完成量，按 max 折算为百分比；越界自动钳制在 0 到 max 之间。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "总量；非正数按 100 处理，确保进度比例始终可计算。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "进度条上方的标签，同时作为可访问名称；不传时读屏器读到「Progress」。",
+    },
+    {
+      name: "showValue",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在右侧显示百分比计数，完成时并列出现勾选图标，计数宽度预留以免跳动。",
+    },
+    {
+      name: "…div props",
+      type: "React.HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传到根元素，可用于挂 aria-label、id 或样式类。",
+    },
+  ],
+  skeleton: [
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Loading content"',
+      description: "占位区的可访问名称，以 role=\"status\" 与 aria-busy 播报加载中。",
+    },
+    {
+      name: "lines",
+      type: "number",
+      defaultValue: "3",
+      description: "文本行数，范围 1–6；首行更宽更粗，末行略短以贴近真实排版。",
+    },
+    {
+      name: "avatar",
+      type: "boolean",
+      defaultValue: "false",
+      description: "是否在左侧显示圆形头像占位。",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      defaultValue: "true",
+      description: "与 children 搭配：true 显示占位，false 交叉淡出到真实内容。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "加载完成后展示的真实内容；不传时只渲染静态占位。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "外部类名，与内部样式合并，常用于控制宽度。",
+    },
+  ],
+  stepper: [
+    {
+      name: "steps",
+      type: "StepperStep[]",
+      description: "步骤数组 { id, label, description?, error? }；error 会把该步的标记变成警示并替换说明。",
+    },
+    {
+      name: "current",
+      type: "number",
+      description: "进行中的步骤下标；设置为 steps.length 表示整个流程已完成。",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "横向排在内容上方，纵向排在内容侧边。",
+    },
+    {
+      name: "onStepSelect",
+      type: "(index: number) => void",
+      description: "点击或键盘选择已完成步骤时回调；不传则退化为只读指示器。",
+    },
+    {
+      name: "details",
+      type: '"all" | "current"',
+      defaultValue: '"all"',
+      description: "只显示当前步骤的说明以适配紧凑空间；错误始终显示。",
+    },
+    {
+      name: "compact",
+      type: "boolean",
+      defaultValue: "false",
+      description: "只显示标记，标签保留给读屏器；横向在窄于 30rem 时自动切换并显示当前步骤标签。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Progress"',
+      description: "步骤指示器的可访问名称。",
+    },
+    {
+      name: "completeLabel",
+      type: "string",
+      defaultValue: '"All steps complete"',
+      description: "全部完成后播报，并在紧凑说明中显示的文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "外部类名，与内部样式合并。",
+    },
+  ],
+  countdown: [
+    {
+      name: "target",
+      type: "Date | number | string",
+      description:
+        "目标时刻。数字为 epoch 毫秒；带 Z 或偏移的 ISO 字符串精确；无偏移的字符串按 timeZone 解释，结果不依赖访客本地时区。",
+    },
+    {
+      name: "timeZone",
+      type: "string",
+      description: "无偏移目标字符串的 IANA 时区，如「America/Los_Angeles」，跨夏令时按目标日期换算。",
+    },
+    {
+      name: "units",
+      type: "CountdownUnit[]",
+      defaultValue: '["days", "hours", "minutes", "seconds"]',
+      description: "显示的单元，从大到小；最大单元吸收余量，因此省略 days 时小时可超过 24。",
+    },
+    {
+      name: "variant",
+      type: '"large" | "compact"',
+      defaultValue: '"large"',
+      description: "大号数字带单位标签，或用于横幅与表格的单行紧凑形态。",
+    },
+    {
+      name: "completeLabel",
+      type: "ReactNode",
+      defaultValue: '"Live now"',
+      description: "倒计时归零后数字变形为的内容。",
+    },
+    {
+      name: "onComplete",
+      type: "() => void",
+      description: "挂载期间到达零点时触发一次，标签页隐藏时也准时。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Time remaining"',
+      description: "可访问名称，例如「Keynote starts in」。",
+    },
+    {
+      name: "clock",
+      type: "() => number",
+      defaultValue: "Date.now",
+      description: "时钟源（epoch 毫秒），可传入服务端同步时间以校正设备时间。",
+    },
+    {
+      name: "className / ref",
+      type: "string / Ref<HTMLDivElement>",
+      description: "外部类名与根元素 ref。",
+    },
+  ],
+  "usage-meter": [
+    {
+      name: "label",
+      type: "string",
+      description: "被度量的对象，如「Workspace storage」，同时作为区域的可见标题。",
+    },
+    {
+      name: "segments",
+      type: "UsageMeterSegment[]",
+      description: "按顺序显示的用量段 { id, label, value }；id 变化才替换，值变化则平滑重排。最多四段最清晰。",
+    },
+    {
+      name: "limit",
+      type: "number",
+      description: "套餐上限，与 segments 使用同一单位。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "显示单位，如 GB。",
+    },
+    {
+      name: "decimals",
+      type: "number",
+      defaultValue: "1",
+      description: "小数位数。",
+    },
+    {
+      name: "freeLabel",
+      type: "string",
+      defaultValue: '"Free"',
+      description: "剩余额度的名称。",
+    },
+    {
+      name: "overLabel",
+      type: "string",
+      defaultValue: '"Over limit"',
+      description: "超出上限时的状态文案。",
+    },
+    {
+      name: "warnAt",
+      type: "number",
+      defaultValue: "0.9",
+      description: "达到上限的多少比例时切换为临近满额警示。",
+    },
+  ],
+  "onboarding-checklist": [
+    {
+      name: "title",
+      type: "string",
+      description: "清单标题。",
+    },
+    {
+      name: "doneTitle",
+      type: "string",
+      defaultValue: '"You’re all set"',
+      description: "全部完成后的标题。",
+    },
+    {
+      name: "steps",
+      type: "OnboardingStep[]",
+      description:
+        "步骤数组 { id, title, description?, actionLabel?, onAction? }；有 actionLabel 时按钮执行，否则手动勾选。",
+    },
+    {
+      name: "defaultCompleted",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "初始已完成的步骤 id。",
+    },
+    {
+      name: "onCompletedChange",
+      type: "(completed: string[]) => void",
+      description: "已完成集合变化时回调。",
+    },
+    {
+      name: "defaultHidden",
+      type: "boolean",
+      defaultValue: "false",
+      description: "初始是否折叠为一条进度行。",
+    },
+    {
+      name: "onHiddenChange",
+      type: "(hidden: boolean) => void",
+      description: "折叠状态变化时回调。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "外部类名，与内部样式合并。",
+    },
+  ],
 };

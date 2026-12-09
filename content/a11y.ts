@@ -464,4 +464,40 @@ export const a11y: Record<string, string[]> = {
     "提示内的撤销按钮与 Cmd/Ctrl+Z 等价，Escape 直接把批次保留；输入框内不接管快捷键。",
     "倒计时环对读屏器隐藏，剩余秒数只作视觉参考；悬停、聚焦或标签页隐藏时暂停，reduced motion 下停在静态剩余时间。",
   ],
+  progress: [
+    "进度条以 role=\"progressbar\" 暴露 aria-valuemin、aria-valuemax 与 aria-valuenow，并用 aria-valuetext 给出百分比；label 同时是可访问名称。",
+    "右侧的计数与完成勾选是纯视觉补充，读屏器不会重复播报；进出场副本一律 aria-hidden。",
+    "完成态只在值越过 max 时切换一次，避免反复打断；reduced motion 下填充与勾选不做过渡。",
+    "填充与完成色取自语义 token，在深色与高对比模式下保持可辨，不依赖透明度传达状态。",
+  ],
+  skeleton: [
+    "占位区以 role=\"status\"、aria-label 与 aria-busy=\"true\" 播报加载中；头像与行块都是装饰并 aria-hidden。",
+    "与 children 搭配时，内容就绪后 aria-busy 落回 false，由真实内容承担语义，占位不残留可聚焦控件。",
+    "高度形变只在移动时裁剪，静止时放开 overflow，保证焦点环不被裁切。",
+    "reduced motion 下取消脉冲，只保留静止占位与一次性的交叉淡出。",
+  ],
+  stepper: [
+    "可交互时每个可达步骤是带 aria-current=\"step\" 的按钮，未到达的步 aria-disabled 并移出 Tab 序列；只读时整组为带 name 的 role=\"group\"。",
+    "连接线与标记为装饰并 aria-hidden；当前步骤通过 aria-live=\"polite\" 以「Step N of M」播报，完成后改为 completeLabel。",
+    "错误步骤用 role=\"alert\" 呈现错误文案，标记形变为警示图标，不只靠颜色区分。",
+    "reduced motion 下标记与连接线瞬移，只保留淡入淡出。",
+  ],
+  countdown: [
+    "倒计时以 role=\"timer\" 带 label 暴露，数字本身 aria-hidden，避免读屏器逐秒刷屏。",
+    "归零后 completeLabel 以可读文本替换数字；逐位滚动是纯动效，不影响语义。",
+    "无偏移的目标字符串按 timeZone 换算，不依赖访客本地时区，避免跨时区误读。",
+    "reduced motion 下数字直接替换，不做逐位翻转。",
+  ],
+  "usage-meter": [
+    "整体是带 label 命名的 role=\"group\"；用量轨是 role=\"img\"，其 aria-label 汇总已用、上限与剩余。",
+    "图例是可聚焦的按钮组，aria-pressed 表示锁定某一段，aria-label 给出「类别, 数值」；方向键在段间移动焦点。",
+    "悬停、聚焦或点击某段时高亮该段并淡出其它段；数值滚动是视觉补充，另有 aria-live=\"polite\" 的隐藏摘要播报。",
+    "临近上限与超限用徽标文案加语义色双重提示，不只依赖颜色；reduced motion 下取消填充与揭示动画。",
+  ],
+  "onboarding-checklist": [
+    "清单是带标题的 section；顶部圆环以 role=\"progressbar\" 暴露已完成数与总数，计数也提供隐藏的读屏文本。",
+    "每步的勾选是 role=\"checkbox\" 且带 aria-checked 与标题引用；标题按钮用 aria-expanded 与 aria-controls 控制详情面板，面板为带名称的 region。",
+    "有动作的步骤按钮在 pending 时 aria-disabled 与 aria-busy，失败用 role=\"alert\" 播报错误并保持展开；状态变化经 role=\"status\" 通报。",
+    "已完成步骤折叠进可展开的已完成分组，组内列表有名称；reduced motion 下折叠、勾线与数字都不做位移。",
+  ],
 };
