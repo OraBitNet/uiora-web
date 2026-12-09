@@ -3941,4 +3941,251 @@ export const props: Record<string, PropRow[]> = {
       description: "根节点的内联样式。",
     },
   ],
+  accordion: [
+    {
+      name: "items",
+      type: "{ title: string; content: ReactNode }[]",
+      description: "分区列表，每项含标题与内容。",
+    },
+    {
+      name: "defaultOpen",
+      type: "number",
+      defaultValue: "0",
+      description: "初始展开的分区索引；传 -1 表示全部收起。",
+    },
+    {
+      name: "size",
+      type: '"md" | "lg"',
+      defaultValue: '"md"',
+      description: "字号尺度。lg 适合页面级常见问题：问题用大字号、答案用正文。",
+    },
+  ],
+  "expandable-card": [
+    {
+      name: "title",
+      type: "string",
+      description: "卡片标题，也是展开按钮与卡片的可访问名称。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标题下方的一句话摘要，展开时随字数变化滚动切换。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "展开后显示的详细内容。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "boolean",
+      defaultValue: "false",
+      description: "初始是否展开。",
+    },
+    {
+      name: "width",
+      type: "number",
+      description: "收起时的最大宽度（px），居中且不超过容器；省略时填满容器。",
+    },
+    {
+      name: "expandedWidth",
+      type: "number",
+      description: "展开时的最大宽度（px），让卡片向外扩展更多空间；默认等于 width。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点（article）类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+    {
+      name: "...props",
+      type: 'ComponentPropsWithoutRef<"article">',
+      description: "其余 article 属性透传。",
+    },
+  ],
+  "expandable-text": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "要展示的文本；纯文本、段落或内联链接都可以。",
+    },
+    {
+      name: "lines",
+      type: "number",
+      defaultValue: "3",
+      description: "收起时显示的行数。",
+    },
+    {
+      name: "expanded",
+      type: "boolean",
+      description: "受控展开状态。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控时的初始展开状态。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(expanded: boolean) => void",
+      description: "展开状态变化时回调。",
+    },
+    {
+      name: "moreLabel",
+      type: "string",
+      defaultValue: '"Read more"',
+      description: "收起时的展开按钮文案。",
+    },
+    {
+      name: "lessLabel",
+      type: "string",
+      defaultValue: '"Show less"',
+      description: "展开后的收起按钮文案。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "resizable-panels": [
+    {
+      name: "label",
+      type: "string",
+      description: "组的可访问名称。",
+    },
+    {
+      name: "children",
+      type: "ResizablePanel[]",
+      description: "按顺序排列的面板；每个面板用下面的 ResizablePanel 属性配置。",
+    },
+    {
+      name: "onLayoutChange",
+      type: "(sizes: number[]) => void",
+      description: "拖动、折叠与重置时实时回调各面板的百分比份额。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点类名。",
+    },
+    {
+      name: "ResizablePanel.id",
+      type: "string",
+      description: "面板的稳定 id，同时用于分隔条的 aria-controls。",
+    },
+    {
+      name: "ResizablePanel.label",
+      type: "string",
+      description: "面板名称，用于分隔条的可访问名称。",
+    },
+    {
+      name: "ResizablePanel.defaultSize",
+      type: "number",
+      description: "初始份额，按相对比例分配，无需合计为 100。",
+    },
+    {
+      name: "ResizablePanel.minSize",
+      type: "number",
+      description: "开始阻力的宽度（px），低于它内容改为裁剪并淡出而不是重排。",
+    },
+    {
+      name: "ResizablePanel.maxSize",
+      type: "number",
+      description: "面板的最大宽度（px）。",
+    },
+    {
+      name: "ResizablePanel.collapsible",
+      type: "boolean",
+      description: "允许拖过最小值或快速甩动时收起，分隔条随即显示恢复标签。",
+    },
+    {
+      name: "ResizablePanel.defaultCollapsed",
+      type: "boolean",
+      description: "初始是否收起。",
+    },
+    {
+      name: "ResizablePanel.className",
+      type: "string",
+      description: "面板节点类名。",
+    },
+  ],
+  "scroll-area": [
+    {
+      name: "orientation",
+      type: '"vertical" | "horizontal" | "both"',
+      defaultValue: '"vertical"',
+      description: "可滚动的轴。",
+    },
+    {
+      name: "fade",
+      type: "number",
+      defaultValue: "28",
+      description: "边缘渐隐长度（px）；0 关闭渐隐。",
+    },
+    {
+      name: "scrollbars",
+      type: '"auto" | "always"',
+      defaultValue: '"auto"',
+      description: "auto 在滚动或悬停时显示滚动条；always 在溢出时常驻。",
+    },
+    {
+      name: "hideDelay",
+      type: "number",
+      defaultValue: "900",
+      description: "停止滚动后滚动条停留的时长（ms）。",
+    },
+    {
+      name: "maxHeight",
+      type: 'CSSProperties["maxHeight"]',
+      description: "视口最大高度，适合随内容增长的纵向区域。",
+    },
+    {
+      name: "snap",
+      type: 'CSSProperties["scrollSnapType"]',
+      description: '传给视口的 scroll-snap-type，例如 "x mandatory"；子项自行设置 scroll-snap-align。',
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "可访问名称；提供后视口成为可聚焦、可按键滚动的 region。",
+    },
+    {
+      name: "wheelToHorizontal",
+      type: "boolean",
+      defaultValue: "true",
+      description: "把纵向滚轮转为横向滚动，用于横向区域。",
+    },
+    {
+      name: "viewportClassName",
+      type: "string",
+      description: "视口节点的类名。",
+    },
+    {
+      name: "viewportStyle",
+      type: "CSSProperties",
+      description: "视口节点的内联样式。",
+    },
+    {
+      name: "onScroll",
+      type: "(event: UIEvent<HTMLDivElement>) => void",
+      description: "滚动事件回调。",
+    },
+    {
+      name: "onEdgeChange",
+      type: "(edges: ScrollAreaEdges) => void",
+      description: "内容开始或停止超出某条边时回调。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
 };
