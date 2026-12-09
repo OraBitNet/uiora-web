@@ -1,0 +1,95 @@
+/* Preview and code -------------------------------------------------------- */
+
+.s-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 148px;
+  padding: var(--space-6) var(--space-5);
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  border-bottom: 0;
+}
+
+.s-preview-block {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.s-code {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+.s-code pre {
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  tab-size: 2;
+}
+
+.s-code-copy {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-end: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  opacity: 0;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-code:hover .s-code-copy,
+.s-code-copy:focus-visible {
+  opacity: 1;
+}
+
+.s-code-copy:hover {
+  color: var(--foreground);
+}
+
+.s-install {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  overflow-x: auto;
+}
+
+.s-install code {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.s-install span {
+  color: var(--text-muted);
+  user-select: none;
+}
+

@@ -4188,4 +4188,315 @@ export const props: Record<string, PropRow[]> = {
       description: "其余属性透传给根节点。",
     },
   ],
+  dialog: [
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "受控或非受控的开合状态；关闭动画期间内容保持挂载。",
+    },
+    {
+      name: "DialogTrigger / DialogClose",
+      type: "Radix 原语",
+      description:
+        "打开与关闭对话框的触发器，asChild 时把样式与按压缩放交给子元素。",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "对话框标题，同时用作可访问名称。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标题下方的一句说明。",
+    },
+    {
+      name: "...props",
+      type: "DialogContentProps",
+      description:
+        "其余属性透传给 Radix 内容节点，包括 className 与 onPointerDownOutside。",
+    },
+  ],
+  drawer: [
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "受控或非受控的开合状态。",
+    },
+    {
+      name: "DrawerTrigger / DrawerClose",
+      type: "Radix 原语",
+      description: "打开与关闭抽屉的触发器，可交给子元素承担。",
+    },
+    {
+      name: "title / description",
+      type: "string / string",
+      description: "抽屉标题与副文案；标题同时作为可访问名称。",
+    },
+    {
+      name: "side",
+      type: '"left" | "right" | "top" | "bottom"',
+      defaultValue: '"right"',
+      description: "面板贴附的边；拖动超出阈值或按 Escape 关闭。",
+    },
+    {
+      name: "container",
+      type: "HTMLElement | null",
+      description:
+        "把抽屉渲染在指定元素内并贴合其边缘；该元素需 position: relative 与 overflow: hidden。",
+    },
+    {
+      name: "...props",
+      type: "DrawerContentProps",
+      description: "其余属性透传给 Radix 内容节点。",
+    },
+  ],
+  "bottom-sheet": [
+    {
+      name: "trigger",
+      type: "ReactNode",
+      description: "打开面板的控件；关闭后焦点返回它。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "受控或非受控的开合状态。",
+    },
+    {
+      name: "title / description",
+      type: "string / string",
+      description: "面板标题与副文案；标题同时作为可访问名称。",
+    },
+    {
+      name: "detents",
+      type: "number[]",
+      defaultValue: "[0.45, 0.92]",
+      description: "静止高度，按视口高度的比例给出；面板不会超过其中最高的档位。",
+    },
+    {
+      name: "initialDetent",
+      type: "number",
+      defaultValue: "0",
+      description: "打开时停靠的档位索引，默认最小档。",
+    },
+    {
+      name: "onDetentChange",
+      type: "(index: number) => void",
+      description: "档位变化时回调。",
+    },
+    {
+      name: "closeLabel",
+      type: "string",
+      defaultValue: '"Close"',
+      description: "关闭按钮的可访问名称。",
+    },
+    {
+      name: "...props",
+      type: "className / children",
+      description: "面板类名与内容。",
+    },
+  ],
+  popover: [
+    {
+      name: "Popover / PopoverTrigger / PopoverClose",
+      type: "Radix 原语",
+      description:
+        "根、触发器与关闭按钮；触发器不做按压缩放，避免打开时测量的位置漂移。",
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      defaultValue: '"start"',
+      description: "面板相对触发器的对齐方式。",
+    },
+    {
+      name: "sideOffset",
+      type: "number",
+      defaultValue: "6",
+      description: "面板与触发器之间的间距（px）。",
+    },
+    {
+      name: "collisionPadding",
+      type: "number",
+      defaultValue: "10",
+      description: "面板与视口边缘保持的距离（px）。",
+    },
+    {
+      name: "...props",
+      type: "PopoverContentProps",
+      description: "其余属性透传给 Radix 内容节点，包括 className。",
+    },
+  ],
+  "hover-card": [
+    {
+      name: "children",
+      type: "ReactElement",
+      description: "触发元素，例如提及按钮或链接；必须可聚焦并接受 ref。",
+    },
+    {
+      name: "content",
+      type: "ReactNode",
+      description: "预览内容；HoverCardProfile 面向人物，其他只读内容同样可用。",
+    },
+    {
+      name: "side / align",
+      type: '"top" | "bottom" | "left" | "right" / "start" | "center" | "end"',
+      defaultValue: '"bottom" / "start"',
+      description: "预览卡相对触发器的方向与对齐。",
+    },
+    {
+      name: "openDelay / closeDelay",
+      type: "number",
+      defaultValue: "500 / 140",
+      description: "首次悬停的延迟与离开后的宽限，便于指针移入卡片。",
+    },
+    {
+      name: "HoverCardProfile",
+      type: "组件",
+      description:
+        "人物预览：{ name, role, avatar?, bio, stats?, meta }，stats 为 { label, value } 列表。",
+    },
+  ],
+  tooltip: [
+    {
+      name: "content",
+      type: "ReactNode",
+      description: "气泡内容；文本变化时交叉淡入并弹性调整尺寸。",
+    },
+    {
+      name: "children",
+      type: "ReactElement",
+      description: "触发元素，必须可聚焦并接受 ref。",
+    },
+    {
+      name: "side",
+      type: '"top" | "bottom" | "left" | "right"',
+      defaultValue: '"top"',
+      description: "气泡相对触发器的方向。",
+    },
+  ],
+  "confirm-popover": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "静止状态的触发内容；卡片打开时原位隐藏。",
+    },
+    {
+      name: "title / description",
+      type: "ReactNode / ReactNode",
+      description: "卡片标题与说明。",
+    },
+    {
+      name: "confirmText",
+      type: "string",
+      description: "要求输入的确认词；大小写与首尾空格不敏感。",
+    },
+    {
+      name: "confirmLabel / cancelLabel",
+      type: "string",
+      defaultValue: '"Delete" / "Cancel"',
+      description: "确认与取消按钮的文字。",
+    },
+    {
+      name: "pendingLabel / successLabel",
+      type: "string",
+      defaultValue: '"Deleting" / "Deleted"',
+      description: "执行中与成功后的文字。",
+    },
+    {
+      name: "errorTitle / retryLabel",
+      type: "string",
+      defaultValue: '"That didn\'t work" / "Try again"',
+      description: "失败标题与重试按钮文字。",
+    },
+    {
+      name: "tone",
+      type: '"danger" | "neutral"',
+      defaultValue: '"danger"',
+      description: "确认按钮的填充色。",
+    },
+    {
+      name: "onConfirm",
+      type: "(ctx: ConfirmPopoverContext) => void | Promise<unknown>",
+      description:
+        "确认后执行；ctx.setProgress(0..1) 推进进度条，ctx.signal 用于中断。返回 Promise 时进入执行中。",
+    },
+    {
+      name: "onCancel / onDone / onError",
+      type: "() => void",
+      description: "取消、完成与失败回调。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange / onPhaseChange",
+      type: "boolean / boolean / (open: boolean) => void / (phase: ConfirmPopoverPhase) => void",
+      description: "受控或非受控的开合与阶段回调：idle、confirming、working、success、error。",
+    },
+    {
+      name: "align / side / width",
+      type: '"start" | "center" | "end" / "bottom" | "top" | "auto" / number',
+      defaultValue: '"start" / "auto" / 320',
+      description: "卡片对齐、优先方向与宽度；空间不足时自动翻转。",
+    },
+    {
+      name: "resultDuration / disabled",
+      type: "number / boolean",
+      defaultValue: "1600 / false",
+      description: "成功后停留的毫秒数与禁用状态。",
+    },
+  ],
+  "share-access": [
+    {
+      name: "title",
+      type: "string",
+      defaultValue: '"Q3 launch plan"',
+      description: "共享对象的名称；标题显示为 Share “title”，并作为面板的可访问名称。",
+    },
+    {
+      name: "members / defaultMembers / onMembersChange",
+      type: "ShareAccessMember[] / ShareAccessMember[] / (members: ShareAccessMember[]) => void",
+      description:
+        "成员：{ id, email, name?, src?, role, pending? }。受控或非受控。",
+    },
+    {
+      name: "access / defaultAccess / onAccessChange",
+      type: '"restricted" | "link"',
+      defaultValue: '"restricted"',
+      description: "通用访问范围：仅拥有访问权限的人，或任何持链接的人。",
+    },
+    {
+      name: "linkRole / defaultLinkRole / onLinkRoleChange",
+      type: "ShareRole",
+      defaultValue: '"viewer"',
+      description: "持链接者的角色：editor、commenter 或 viewer。",
+    },
+    {
+      name: "directory",
+      type: "ShareAccessContact[]",
+      description: "邀请建议：{ email, name?, src? }，输入时按邮箱过滤。",
+    },
+    {
+      name: "link",
+      type: "string",
+      description: "分享链接文本。",
+    },
+    {
+      name: "selfId",
+      type: "string",
+      description: "当前用户的成员 id；该行标记「you」且不可移除。",
+    },
+    {
+      name: "defaultInviteRole",
+      type: "ShareRole",
+      defaultValue: '"editor"',
+      description: "新邀请成员的默认角色。",
+    },
+    {
+      name: "onInvite / onCopyLink / onDone",
+      type: "(contacts, role) => void | Promise<unknown> / () => void | Promise<unknown> / () => void",
+      description: "邀请、复制链接与完成回调；返回 Promise 时显示进行中。",
+    },
+  ],
 };

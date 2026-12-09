@@ -1,0 +1,102 @@
+/* Typography -------------------------------------------------------------- */
+
+.s-display {
+  font-family: var(--font-display);
+  font-size: var(--site-text-display);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  color: var(--foreground);
+}
+
+.s-h1 {
+  font-family: var(--font-display);
+  font-size: var(--site-text-h1);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-display);
+  color: var(--foreground);
+}
+
+.s-h2 {
+  font-family: var(--font-display);
+  font-size: var(--site-text-h2);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+  line-height: var(--leading-tight);
+  color: var(--foreground);
+}
+
+.s-h3 {
+  font-size: var(--site-text-h3);
+  font-weight: 500;
+  letter-spacing: var(--tracking-body);
+  line-height: var(--leading-tight);
+  color: var(--foreground);
+}
+
+.s-lede {
+  max-width: 60ch;
+  font-size: var(--site-text-lede);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.s-body {
+  max-width: 68ch;
+  font-size: var(--site-text-body);
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.s-small {
+  font-size: var(--site-text-small);
+  color: var(--text-muted);
+}
+
+.s-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+/* Inline links and code inside prose. */
+.s-main a:not([class]) {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.s-main a:not([class]):hover {
+  text-decoration-color: var(--text-secondary);
+}
+
+.s-body code,
+.s-small code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background-color: var(--surface-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125em;
+  color: var(--foreground);
+}
+
+.s-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-8);
+}
+
+.s-section + .s-section {
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.s-page-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+

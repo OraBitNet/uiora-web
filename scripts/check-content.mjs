@@ -7,7 +7,7 @@
  *
  *   npm run check:content
  */
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { registry } from "../registry/registry.ts";
 
@@ -25,14 +25,22 @@ let propsSource = "";
 let a11ySource = "";
 let examplesSource = "";
 
+// 示例按组件分类拆分在 components/site/examples/，入口 examples.tsx 只负责汇总。
+const examplesDir = path.join(ROOT, "components", "site", "examples");
+
 try {
-  [propsSource, a11ySource, examplesSource] = await Promise.all([
+  const exampleFiles = (await readdir(examplesDir)).filter((name) => name.endsWith(".tsx"));
+  const [props, a11y, barrel, ...parts] = await Promise.all([
     readFile(path.join(ROOT, "content", "props.ts"), "utf8"),
     readFile(path.join(ROOT, "content", "a11y.ts"), "utf8"),
     readFile(path.join(ROOT, "components", "site", "examples.tsx"), "utf8"),
+    ...exampleFiles.map((name) => readFile(path.join(examplesDir, name), "utf8")),
   ]);
+  propsSource = props;
+  a11ySource = a11y;
+  examplesSource = [barrel, ...parts].join("\n");
 } catch (error) {
-  console.error("无法读取 content/props.ts、content/a11y.ts 或 components/site/examples.tsx。");
+  console.error("无法读取 content/props.ts、content/a11y.ts 或 components/site/examples/。");
   throw error;
 }
 
