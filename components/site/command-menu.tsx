@@ -24,6 +24,7 @@ const CATEGORY_ORDER = [
   "浮层",
   "消息",
   "进度",
+  "图表",
   "头像",
 ] as const;
 
