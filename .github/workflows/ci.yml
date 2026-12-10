@@ -21,30 +21,26 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # 源仓库放在工作目录之外：它自带 biome.json / tsconfig，落进工作区会被 Biome
-      # 视为嵌套的根配置（nested root configuration），lint 直接失败。
-      - name: Checkout uiora
-        run: git clone --depth 1 https://github.com/OraBitNet/uiora.git "$RUNNER_TEMP/uiora-source"
-
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
 
+      # registry 源码从线上产物拉取，不再检出 uiora 仓库。缓存上一次下载，
+      # 网络抖动时 fetch:registry 会自动回退到缓存。
+      - name: Restore registry cache
+        uses: actions/cache@v4
+        with:
+          path: .registry-cache
+          key: registry-cache-${{ github.sha }}
+          restore-keys: |
+            registry-cache-
+
       - name: Install
         run: npm ci
 
-      - name: Sync registry
-        env:
-          UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
-        run: npm run sync:registry
-
       - name: Check
-        env:
-          UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
         run: npm run check
 
       - name: Build
-        env:
-          UIORA_REGISTRY_PATH: ${{ runner.temp }}/uiora-source
         run: npm run build

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, FolderCheck, Inbox, Pause, Play, Search, Star } from "lucide-react";
+import { useInView } from "motion/react";
 
 import { Button } from "@/registry/uiora/button/button";
 import { Card } from "@/registry/uiora/card/card";

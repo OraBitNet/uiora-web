@@ -8,8 +8,9 @@
 /.vercel
 /.turbo
 
-# registry 源码由 uiora 仓库同步而来，属于生成物
+# registry 源码由线上产物拉取而来，属于生成物
 /registry
+/.registry-cache
 
 # TypeScript
 *.tsbuildinfo
