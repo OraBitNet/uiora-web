@@ -5254,4 +5254,173 @@ export const props: Record<string, PropRow[]> = {
       description: "根节点类名与内联样式；--presence-ring 可覆盖头像描边色。",
     },
   ],
+  card: [
+    {
+      name: "title",
+      type: "string",
+      description: "必填，卡片标题，同时是快速查看的触发按钮文案。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标题下方的一句话说明。",
+    },
+    {
+      name: "media",
+      type: "ReactNode",
+      description: "顶部视觉，例如图片或图形；指针悬停时轻微放大。",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "页脚末尾的控件，例如按钮；点击它不会打开快速查看。",
+    },
+    {
+      name: "avatar",
+      type: "ReactNode",
+      description: "页脚前导的小视觉，例如归属人的头像。",
+    },
+    {
+      name: "meta",
+      type: "ReactNode",
+      description: "卡片归属，例如归属人姓名。",
+    },
+    {
+      name: "status",
+      type: "string",
+      description:
+        "归属行下方的短状态，例如「2 小时前更新」；变化时逐词上浮，并由礼貌区域播报。",
+    },
+    {
+      name: "details",
+      type: "ReactNode",
+      description:
+        "快速查看内容。设置后整张卡片都能展开成更大的视图，Escape 或关闭控件把它收回原位。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      description: "快速查看的受控与非受控开关，形态与 Radix Dialog 一致。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "说明与页脚之间的补充内容。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "metric-card": [
+    {
+      name: "label",
+      type: "string",
+      description: "指标名，位于数值上方；变化时逐词上浮。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "当前读数；变化时数字逐位滚动，增位与减位都会补间。",
+    },
+    {
+      name: "suffix",
+      type: "string",
+      description: "紧跟在数值后的单位，例如 %。",
+    },
+    {
+      name: "change",
+      type: "string",
+      description:
+        "变化量文案，例如 +18.4%；以 + 开头显示为正向，以 - 开头显示为负向；省略时不显示。",
+    },
+    {
+      name: "context",
+      type: "string",
+      description: "变化量的对照说明，位于卡片底部；变化时逐词上浮。",
+    },
+  ],
+  "empty-state": [
+    {
+      name: "title",
+      type: "string",
+      description: "必填，主文案，说明当前为什么是空的。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "必填，补充说明，告诉用户下一步能做什么。",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "引导动作，例如新建按钮。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "自定义图标，默认是一个文件夹。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "区域的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "metric-ticker": [
+    {
+      name: "metrics",
+      type: "readonly TickerMetric[]",
+      description:
+        "指标列表 { id, label, value, format?, delta?, positive?, history?, caption? }；id 用于跨更新匹配同一个指标。",
+    },
+    {
+      name: "overflow",
+      type: '"marquee" | "scroll"',
+      defaultValue: '"marquee"',
+      description:
+        "放不下时的行为：缓慢跑马灯，或可横向滚动的吸附列表；减少动态效果时始终使用滚动。",
+    },
+    {
+      name: "speed",
+      type: "number",
+      defaultValue: "32",
+      description: "跑马灯速度，像素每秒。",
+    },
+    {
+      name: "flashDuration",
+      type: "number",
+      defaultValue: "1600",
+      description: "变化量保持强调的时长，毫秒。",
+    },
+    {
+      name: "historyLength",
+      type: "number",
+      defaultValue: "24",
+      description: "未传 history 时自行保留的折线点数。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "数字格式化的 locale，默认固定，保证服务端与客户端一致。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Live metrics"',
+      description: "整条指标带的区域名称。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "根节点类名与内联样式。",
+    },
+  ],
 };

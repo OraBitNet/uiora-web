@@ -1,0 +1,98 @@
+/* Cards ------------------------------------------------------------------- */
+
+.s-cards-canvas {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: var(--space-2);
+}
+
+.s-cards-demo {
+  width: min(100%, 340px);
+}
+
+.s-cards-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.s-cards-details {
+  display: grid;
+  gap: var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+.s-cards-details p {
+  margin: 0;
+}
+
+.s-cards-facts {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.s-cards-facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.s-cards-facts dt {
+  color: var(--text-muted);
+}
+
+.s-cards-facts dd {
+  margin: 0;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.s-cards-metric {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+  width: min(100%, 300px);
+  margin-inline: auto;
+}
+
+.s-cards-metric-card {
+  width: 100%;
+}
+
+.s-cards-empty-stage {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+  width: 100%;
+}
+
+.s-cards-ticker-demo {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.s-cards-ticker-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.s-cards-ticker-heading {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.s-cards-ticker-narrow {
+  width: 22rem;
+  max-width: 100%;
+}
