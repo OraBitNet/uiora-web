@@ -1,0 +1,213 @@
+"use client";
+
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { Search } from "lucide-react";
+import { useRouter } from "next/navigation";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { componentItems } from "@/registry/registry";
+
+const CATEGORY_ORDER = [
+  "基础",
+  "文本输入",
+  "编辑",
+  "选择",
+  "选择器",
+  "滑块",
+  "开关",
+  "按钮",
+  "手势",
+  "菜单",
+  "导航",
+  "展开",
+  "卡片",
+  "浮层",
+  "消息",
+  "进度",
+  "头像",
+] as const;
+
+const options = componentItems
+  .map((item) => ({
+    name: item.name,
+    title: item.title,
+    category: item.category,
+    description: item.descriptionZh ?? item.description,
+    search: [
+      item.name,
+      item.title,
+      item.category,
+      item.descriptionZh,
+      item.whenToUseZh,
+    ]
+      .filter(Boolean)
+      .join(" ")
+      .toLowerCase(),
+  }))
+  .sort(
+    (a, b) =>
+      CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category),
+  );
+
+export function CommandMenu() {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setOpen((value) => !value);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const matches = useMemo(() => {
+    const keyword = query.trim().toLowerCase();
+    if (!keyword) return options;
+    return options.filter((option) => option.search.includes(keyword));
+  }, [query]);
+
+  useEffect(() => {
+    if (!open || matches.length === 0) return;
+    document
+      .getElementById(`s-cmdk-option-${active}`)
+      ?.scrollIntoView({ block: "nearest" });
+  }, [active, matches.length, open]);
+
+  function close() {
+    setOpen(false);
+  }
+
+  function openItem(index: number) {
+    const option = matches[index];
+    if (!option) return;
+    close();
+    router.push(`/components/${option.name}`);
+  }
+
+  function onInputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (matches.length === 0) return;
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      setActive((active + step + matches.length) % matches.length);
+      return;
+    }
+    if (event.key === "Home") {
+      event.preventDefault();
+      setActive(0);
+      return;
+    }
+    if (event.key === "End") {
+      event.preventDefault();
+      setActive(matches.length - 1);
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      openItem(active);
+    }
+  }
+
+  return (
+    <DialogPrimitive.Root
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) {
+          setQuery("");
+          setActive(0);
+        }
+      }}
+    >
+      <DialogPrimitive.Trigger asChild>
+        <button type="button" className="s-search-trigger" aria-label="搜索组件">
+          <Search size={15} strokeWidth={1.75} aria-hidden="true" />
+          <span className="s-search-trigger-label">搜索组件</span>
+          <kbd className="s-search-kbd">⌘K</kbd>
+        </button>
+      </DialogPrimitive.Trigger>
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="s-cmdk-overlay" />
+        <DialogPrimitive.Content
+          className="s-cmdk"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            inputRef.current?.focus();
+          }}
+        >
+          <DialogPrimitive.Title className="s-cmdk-title">
+            搜索组件
+          </DialogPrimitive.Title>
+          <DialogPrimitive.Description className="s-cmdk-description">
+            按名称、分类或用途查找组件。
+          </DialogPrimitive.Description>
+          <label className="s-cmdk-field">
+            <Search size={16} strokeWidth={1.75} aria-hidden="true" />
+            <input
+              ref={inputRef}
+              type="search"
+              className="s-cmdk-input"
+              placeholder="输入组件名或分类"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setActive(0);
+              }}
+              onKeyDown={onInputKeyDown}
+              role="combobox"
+              aria-expanded="true"
+              aria-controls="s-cmdk-list"
+              aria-activedescendant={
+                matches.length > 0 ? `s-cmdk-option-${active}` : undefined
+              }
+              aria-label="搜索组件"
+              autoComplete="off"
+              spellCheck={false}
+            />
+          </label>
+          <div
+            id="s-cmdk-list"
+            className="s-cmdk-list"
+            role="listbox"
+            aria-label="组件"
+          >
+            {matches.map((option, index) => (
+              <button
+                key={option.name}
+                id={`s-cmdk-option-${index}`}
+                type="button"
+                role="option"
+                tabIndex={-1}
+                aria-selected={index === active}
+                className="s-cmdk-option"
+                onMouseMove={() => setActive(index)}
+                onClick={() => openItem(index)}
+              >
+                <span className="s-cmdk-option-title">{option.title}</span>
+                <span className="s-cmdk-option-category">
+                  {option.category}
+                </span>
+                <span className="s-cmdk-option-desc">{option.description}</span>
+              </button>
+            ))}
+            {matches.length === 0 ? (
+              <p className="s-cmdk-empty">没有匹配的组件</p>
+            ) : null}
+          </div>
+          <div className="s-cmdk-hint" aria-hidden="true">
+            <span>↑↓ 选择</span>
+            <span>Enter 打开</span>
+            <span>Esc 关闭</span>
+          </div>
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
+    </DialogPrimitive.Root>
+  );
+}

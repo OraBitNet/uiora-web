@@ -16,13 +16,32 @@ const inter = Inter({
   display: "swap",
 });
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+
+const DESCRIPTION =
+  "一套语义化 token、CSS Modules 与可复制的 React 组件。通过 shadcn registry 分发，代码属于你。";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
   title: {
     default: "uiora：开源 React 组件库",
     template: "%s · uiora",
   },
-  description:
-    "一套语义化 token、CSS Modules 与可复制的 React 组件。通过 shadcn registry 分发，代码属于你。",
+  description: DESCRIPTION,
+  applicationName: "uiora",
+  openGraph: {
+    type: "website",
+    siteName: "uiora",
+    locale: "zh_CN",
+    url: "/",
+    title: "uiora：开源 React 组件库",
+    description: DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "uiora：开源 React 组件库",
+    description: DESCRIPTION,
+  },
 };
 
 const themeScript = `try{var t=localStorage.getItem("uiora-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}var a=localStorage.getItem("uiora-accent");if(a){document.documentElement.dataset.accent=a}}catch(e){}`;

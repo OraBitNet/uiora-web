@@ -1,5 +1,6 @@
 /* 站点样式按区域拆分在 app/site/ 下，此处只按原顺序汇总，保持层叠关系不变。 */
 @import "./site/base.css";
+@import "./site/command-menu.css";
 @import "./site/typography.css";
 @import "./site/preview.css";
 @import "./site/home.css";
