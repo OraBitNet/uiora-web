@@ -19,6 +19,7 @@ next-env.d.ts
 # local artifacts
 /cache
 /.screenshots
+/.showcase
 
 # next dev / next build 每次都会重写这个提示块文件
 /AGENTS.md
