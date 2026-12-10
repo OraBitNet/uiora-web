@@ -85,7 +85,7 @@ const reload = () => {
 
 <Skeleton avatar label="Loading project summary" loading={loading}>
   <div className="s-progress-skeleton-loaded">
-    <img className="s-avatar s-avatar-lg" src="/avatars/jasmine.svg" alt="" />
+    <img className="s-avatar" src="/avatars/jasmine.svg" alt="" />
     <div>
       <strong>Quarterly launch</strong>
       <p>Emma shared the final interaction pass. Three files are ready for review.</p>
@@ -118,7 +118,7 @@ function SkeletonDemo() {
       <div className="s-progress-skeleton">
         <Skeleton avatar label="Loading project summary" loading={loading}>
           <div className="s-progress-skeleton-loaded">
-            <img className="s-avatar s-avatar-lg" src="/avatars/jasmine.svg" alt="" />
+            <img className="s-avatar" src="/avatars/jasmine.svg" alt="" />
             <div>
               <strong>Quarterly launch</strong>
               <p>Emma shared the final interaction pass. Three files are ready for review.</p>
