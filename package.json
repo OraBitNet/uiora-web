@@ -13,8 +13,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "fetch:registry": "node scripts/fetch-registry.mjs",
-    "check:registry-cache": "node scripts/fetch-registry.mjs --check",
+    "fetch:registry": "node --env-file-if-exists=.env.local scripts/fetch-registry.mjs",
+    "check:registry-cache": "node --env-file-if-exists=.env.local scripts/fetch-registry.mjs --check",
     "predev": "npm run fetch:registry",
     "dev": "next dev",
     "prebuild": "npm run fetch:registry",
