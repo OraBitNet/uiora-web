@@ -31,6 +31,14 @@ export async function generateMetadata({
   return {
     title: item.title,
     description: item.descriptionZh ?? item.description,
+    alternates: {
+      canonical: `/components/${item.name}`,
+    },
+    openGraph: {
+      title: `${item.title} · uiora`,
+      description: item.descriptionZh ?? item.description,
+      url: `/components/${item.name}`,
+    },
   };
 }
 
