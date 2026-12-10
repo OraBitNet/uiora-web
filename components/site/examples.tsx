@@ -33,6 +33,10 @@ const EXAMPLES: Record<string, Example[]> = {
   ...cardsExamples,
 };
 
+export function getExamples(slug: string): Example[] | undefined {
+  return EXAMPLES[slug];
+}
+
 export function Examples({ slug }: { slug: string }) {
   const examples = EXAMPLES[slug];
 

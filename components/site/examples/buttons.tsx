@@ -108,7 +108,7 @@ const confirmMorphCode = `<ConfirmMorph
   onUndo={restore}
 />`;
 
-const holdToConfirmCode = `<HoldToConfirm label="按住撤销访问" onConfirm={revoke} />`;
+const holdToConfirmCode = `<HoldToConfirm label="按住撤销访问" confirmedLabel="已撤销" onConfirm={revoke} />`;
 
 const actionSwapCode = `<ActionSwap states={states} />`;
 
@@ -637,7 +637,7 @@ export const buttonsExamples: Record<string, Example[]> = {
       title: "按住确认",
       code: holdToConfirmCode,
       node: (
-        <HoldToConfirm label="按住撤销访问" onConfirm={() => {}} />
+        <HoldToConfirm label="按住撤销访问" confirmedLabel="已撤销" onConfirm={() => {}} />
       ),
     },
   ],
