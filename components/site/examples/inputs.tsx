@@ -14,11 +14,26 @@ import { PhoneInput } from "@/registry/uiora/phone-input/phone-input";
 import { ScrubInput } from "@/registry/uiora/scrub-input/scrub-input";
 import { TagInput } from "@/registry/uiora/tag-input/tag-input";
 import { MentionInput } from "@/registry/uiora/mention-input/mention-input";
-import type { MentionValue } from "@/registry/uiora/mention-input/mention-input";
+import type {
+  MentionInputHandle,
+  MentionValue,
+} from "@/registry/uiora/mention-input/mention-input";
 import {
   ShortcutList,
   ShortcutRecorder,
 } from "@/registry/uiora/shortcut-recorder/shortcut-recorder";
+import { Button } from "@/registry/uiora/button/button";
+import { Switch } from "@/registry/uiora/switch/switch";
+import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
+import {
+  ArrowUp,
+  AtSign,
+  Blend,
+  Hash,
+  RotateCcw,
+  RotateCw,
+  SquareRoundCorner,
+} from "lucide-react";
 
 import type { Example } from "./types";
 
@@ -73,22 +88,37 @@ const expandingSearchCode = `<ExpandingSearch
   onSelect={(item) => open(item.id)}
 />`;
 
-const inlineEditCode = `<InlineEdit
-  as="h2"
-  label="项目名称"
-  value={name}
-  validate={(next) => (next.trim() ? null : "名称不能为空")}
-  onSave={saveName}
-/>`;
-
-const inlineEditMultilineCode = `<InlineEdit
-  as="p"
-  variant="body"
-  multiline
-  label="项目描述"
-  value={description}
-  onSave={saveDescription}
-/>`;
+const inlineEditCode = `<section className="s-inline-panel" aria-label="Project settings">
+  <div className="s-inline-field">
+    <span className="s-inline-label" aria-hidden="true">Project name</span>
+    <InlineEdit
+      as="h3"
+      label="Project name"
+      value={name}
+      validate={(next) => (next.trim() ? null : "Project name is required")}
+      onSave={saveName}
+    />
+  </div>
+  <div className="s-inline-field">
+    <span className="s-inline-label" aria-hidden="true">Description</span>
+    <InlineEdit
+      as="p"
+      variant="body"
+      multiline
+      label="Description"
+      value={description}
+      onSave={saveDescription}
+    />
+  </div>
+  <footer className="s-inline-footer">
+    <Switch label="Fail the next save" checked={failNext} onCheckedChange={setFailNext} />
+    <p className="s-inline-activity">
+      <span className="s-inline-rise">
+        <span className="s-inline-rise-line">{activity}</span>
+      </span>
+    </p>
+  </footer>
+</section>`;
 
 function InputDemo() {
   const [name, setName] = React.useState("季度产品评审");
@@ -228,186 +258,553 @@ function ExpandingSearchDemo() {
   );
 }
 
+const inlineActivity = "Last edited by Emma Collins on Mon 15 Sep";
+
 function InlineEditDemo() {
-  const [name, setName] = React.useState("季度增长计划");
-
-  return (
-    <div style={{ width: "100%", maxWidth: 360 }}>
-      <InlineEdit
-        as="h2"
-        label="项目名称"
-        value={name}
-        validate={(next) => (next.trim() ? null : "名称不能为空")}
-        onSave={async (next) => {
-          await new Promise((resolve) => setTimeout(resolve, 700));
-          setName(next);
-        }}
-      />
-    </div>
-  );
-}
-
-function InlineEditMultilineDemo() {
+  const [name, setName] = React.useState("Atlas web app");
   const [description, setDescription] = React.useState(
-    "每周同步一次进度，重点看留存与付费转化。",
+    "Offline-first field notes for the Atlas survey team. Drafts sync the moment a connection returns.",
   );
+  const [failNext, setFailNext] = React.useState(false);
+  const [activity, setActivity] = React.useState(inlineActivity);
+
+  async function save(next: string, apply: (value: string) => void) {
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    if (failNext) {
+      setFailNext(false);
+      throw new Error("Could not save");
+    }
+    apply(next);
+    setActivity("Last edited by Emma Collins just now");
+  }
 
   return (
-    <div style={{ width: "100%", maxWidth: 420 }}>
-      <InlineEdit
-        as="p"
-        variant="body"
-        multiline
-        label="项目描述"
-        value={description}
-        onSave={(next) => setDescription(next)}
-      />
-    </div>
+    <section className="s-inline-panel" aria-label="Project settings">
+      <div className="s-inline-field">
+        <span className="s-inline-label" aria-hidden="true">
+          Project name
+        </span>
+        <InlineEdit
+          as="h3"
+          label="Project name"
+          value={name}
+          validate={(next) => (next.trim() ? null : "Project name is required")}
+          onSave={(next) => save(next, setName)}
+        />
+      </div>
+      <div className="s-inline-field">
+        <span className="s-inline-label" aria-hidden="true">
+          Description
+        </span>
+        <InlineEdit
+          as="p"
+          variant="body"
+          multiline
+          label="Description"
+          value={description}
+          onSave={(next) => save(next, setDescription)}
+        />
+      </div>
+      <footer className="s-inline-footer">
+        <Switch label="Fail the next save" checked={failNext} onCheckedChange={setFailNext} />
+        <p className="s-inline-activity">
+          <span className="s-inline-rise">
+            <span className="s-inline-rise-line">{activity}</span>
+          </span>
+        </p>
+      </footer>
+    </section>
   );
 }
 
-const numberFieldCode = `<NumberField
-  label="团队席位"
-  value={seats}
-  onValueChange={setSeats}
-  min={1}
-  max={500}
-  suffix=" 人"
-  scrub
-  description="拖动标签可以连续调整"
-/>`;
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
-function NumberFieldDemo() {
-  const [seats, setSeats] = React.useState(12);
+function planTotal(seats: number) {
+  const total = seats * 12.5;
+  return `$${Number.isInteger(total) ? total : total.toFixed(2)}`;
+}
 
-  return (
-    <div style={{ width: "100%", maxWidth: 360 }}>
+const numberFieldCode = `<div className="s-number-preview">
+  <div className="s-number-surface">
+    <div className="s-number-number-field-demo">
       <NumberField
-        label="团队席位"
+        label="Seats"
         value={seats}
         onValueChange={setSeats}
         min={1}
-        max={500}
-        suffix=" 人"
+        max={10}
+        suffix={seats === 1 ? " seat" : " seats"}
         scrub
-        description="拖动标签可以连续调整"
+        description={\`\${planTotal(seats)} per month, billed monthly\`}
+      />
+      <NumberField
+        label="Guest passes"
+        size="sm"
+        value={guests}
+        onValueChange={setGuests}
+        min={0}
+        max={3}
+        description="$4 each, up to 3 per workspace"
       />
     </div>
-  );
-}
+    <div className="s-number-status" role="status">{status}</div>
+  </div>
+</div>`;
 
-const moneyInputCode = `<MoneyInput
-  label="金额"
-  value={cents}
-  onValueChange={setCents}
-  currencies={["CNY", "USD"]}
-  defaultCurrency="CNY"
-  quickAdd={[10, 50, 100]}
-  description="按最小货币单位保存"
-/>`;
-
-function MoneyInputDemo() {
-  const [cents, setCents] = React.useState<number | null>(1500);
+function NumberFieldDemo() {
+  const [seats, setSeats] = React.useState(8);
+  const [guests, setGuests] = React.useState(1);
+  const [status, setStatus] = React.useState("");
 
   return (
-    <div style={{ width: "100%", maxWidth: 360 }}>
-      <MoneyInput
-        label="金额"
-        value={cents}
-        onValueChange={setCents}
-        currencies={["CNY", "USD"]}
-        defaultCurrency="CNY"
-        quickAdd={[10, 50, 100]}
-        description="按最小货币单位保存"
-      />
+    <div className="s-number-preview">
+      <div className="s-number-surface">
+        <div className="s-number-number-field-demo">
+          <NumberField
+            label="Seats"
+            value={seats}
+            onValueChange={(next) => {
+              setSeats(next);
+              setStatus(`${next} ${next === 1 ? "seat" : "seats"} · ${planTotal(next)} per month`);
+            }}
+            min={1}
+            max={10}
+            suffix={seats === 1 ? " seat" : " seats"}
+            scrub
+            description={`${planTotal(seats)} per month, billed monthly`}
+          />
+          <NumberField
+            label="Guest passes"
+            size="sm"
+            value={guests}
+            onValueChange={setGuests}
+            min={0}
+            max={3}
+            description="$4 each, up to 3 per workspace"
+          />
+        </div>
+        <div className="s-number-status" role="status">
+          {status}
+        </div>
+      </div>
     </div>
   );
 }
 
-const phoneInputCode = `<PhoneInput
-  label="手机号"
-  value={phone}
-  onValueChange={(value, details) => {
-    setPhone(value);
-    setValid(details.valid);
-  }}
-  defaultCountry="CN"
-  preferredCountries={["CN", "US", "GB"]}
-  description={valid ? "号码格式正确" : "用于接收验证码"}
-/>`;
+const moneyInputCode = `<div className="s-money-demo">
+  <form className="s-money-card" onSubmit={submit}>
+    <header className="s-money-header">
+      <img
+        className="s-money-avatar"
+        src="/media/people/jasmine-brooks.svg"
+        alt=""
+        width={40}
+        height={40}
+      />
+      <div className="s-money-who">
+        <h3 className="s-money-title">Pay Jasmine Brooks</h3>
+        <p className="s-money-meta">Studio lunch, Thursday</p>
+      </div>
+    </header>
+    <MoneyInput
+      label="Amount"
+      value={cents}
+      onValueChange={setCents}
+      currencies={["USD"]}
+      min={100}
+      max={248000}
+      quickAdd={[10, 50, 100]}
+      description="Arrow keys step by 1, Shift by 10"
+    />
+    <footer className="s-money-footer">
+      <p className="s-money-balance">
+        Balance <span className="s-money-figure">$2,480.00</span>
+      </p>
+      <Button type="submit">Pay {usd.format((cents ?? 0) / 100)}</Button>
+    </footer>
+    {sent && (
+      <div className="s-money-sent">
+        <span className="s-money-sent-inner">Payment sent to Jasmine Brooks</span>
+      </div>
+    )}
+  </form>
+</div>`;
+
+function MoneyInputDemo() {
+  const [cents, setCents] = React.useState<number | null>(6000);
+  const [sent, setSent] = React.useState(false);
+
+  return (
+    <div className="s-money-demo">
+      <form
+        className="s-money-card"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setSent(true);
+        }}
+      >
+        <header className="s-money-header">
+          <img
+            className="s-money-avatar"
+            src="/media/people/jasmine-brooks.svg"
+            alt=""
+            width={40}
+            height={40}
+          />
+          <div className="s-money-who">
+            <h3 className="s-money-title">Pay Jasmine Brooks</h3>
+            <p className="s-money-meta">Studio lunch, Thursday</p>
+          </div>
+        </header>
+        <MoneyInput
+          label="Amount"
+          value={cents}
+          onValueChange={(next) => {
+            setCents(next);
+            setSent(false);
+          }}
+          currencies={["USD"]}
+          min={100}
+          max={248000}
+          quickAdd={[10, 50, 100]}
+          description="Arrow keys step by 1, Shift by 10"
+        />
+        <footer className="s-money-footer">
+          <p className="s-money-balance">
+            Balance <span className="s-money-figure">$2,480.00</span>
+          </p>
+          <Button type="submit">Pay {usd.format((cents ?? 0) / 100)}</Button>
+        </footer>
+        {sent && (
+          <div className="s-money-sent">
+            <span className="s-money-sent-inner">Payment sent to Jasmine Brooks</span>
+          </div>
+        )}
+      </form>
+    </div>
+  );
+}
+
+const phoneInputCode = `<div className="s-phone-demo">
+  <form className="s-phone-form" onSubmit={submit}>
+    <PhoneInput
+      label="Mobile number"
+      value={phone}
+      onValueChange={(value, details) => {
+        setPhone(value);
+        setValid(details.valid);
+      }}
+      defaultCountry="US"
+      description="Type + to search by calling code"
+    />
+    <div className="s-phone-foot">
+      <Button type="submit" className="s-phone-submit" disabled={!valid}>
+        Send code
+      </Button>
+    </div>
+    {sent && (
+      <div className="s-phone-sent">
+        <span className="s-phone-sent-inner">Code sent to {phone}</span>
+      </div>
+    )}
+  </form>
+</div>`;
 
 function PhoneInputDemo() {
   const [phone, setPhone] = React.useState("");
   const [valid, setValid] = React.useState(false);
+  const [sent, setSent] = React.useState(false);
 
   return (
-    <div style={{ width: "100%", maxWidth: 360 }}>
-      <PhoneInput
-        label="手机号"
-        value={phone}
-        onValueChange={(value, details) => {
-          setPhone(value);
-          setValid(details.valid);
+    <div className="s-phone-demo">
+      <form
+        className="s-phone-form"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setSent(true);
         }}
-        defaultCountry="CN"
-        preferredCountries={["CN", "US", "GB"]}
-        description={valid ? "号码格式正确" : "用于接收验证码"}
-      />
+      >
+        <PhoneInput
+          label="Mobile number"
+          value={phone}
+          onValueChange={(value, details) => {
+            setPhone(value);
+            setValid(details.valid);
+            setSent(false);
+          }}
+          defaultCountry="US"
+          description="Type + to search by calling code"
+        />
+        <div className="s-phone-foot">
+          <Button type="submit" className="s-phone-submit" disabled={!valid}>
+            Send code
+          </Button>
+        </div>
+        {sent && (
+          <div className="s-phone-sent">
+            <span className="s-phone-sent-inner">Code sent to {phone}</span>
+          </div>
+        )}
+      </form>
     </div>
   );
 }
 
-const scrubInputCode = `<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-  <ScrubInput
-    label="W"
-    value={width}
-    onValueChange={setWidth}
-    min={0}
-    max={1200}
-    units={["px", "%"]}
-    resetValue={240}
-  />
-  <ScrubInput
-    label="不透明度"
-    value={opacity}
-    onValueChange={setOpacity}
-    min={0}
-    max={100}
-    unit="%"
-  />
-</div>`;
-
-function ScrubInputDemo() {
-  const [width, setWidth] = React.useState(240);
-  const [opacity, setOpacity] = React.useState(100);
-
-  return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 8,
-        width: "100%",
-        maxWidth: 360,
-      }}
-    >
+const scrubInputCode = `<div className="s-scrub-demo">
+  <div className="s-scrub-layout">
+    <div className="s-scrub-stage">
+      <div className="s-scrub-origin">
+        <div
+          className="s-scrub-frame"
+          role="img"
+          aria-label={\`Wavy terracotta walls rising toward a blue sky. \${width} by \${height} px, rotated \${rotation} degrees\`}
+          style={{
+            width,
+            height,
+            borderRadius: cornerUnit === "%" ? \`\${corner}%\` : \`\${corner}px\`,
+            opacity: opacity / 100,
+            transform: \`translate3d(\${x}px, \${y}px, 0) rotate(\${rotation}deg)\`,
+          }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+        >
+          <img className="s-scrub-art" src="/media/photos/terracotta-waves.jpg" alt="" draggable={false} />
+        </div>
+      </div>
+      <div className="s-scrub-readout">{width} × {height}</div>
+    </div>
+    <fieldset className="s-scrub-panel" aria-label="Frame properties">
+      <div className="s-scrub-row">
+        <ScrubInput label="X" aria-label="X" value={x} onValueChange={setX} min={-240} max={240} unit="px" resetValue={0} />
+        <ScrubInput label="Y" aria-label="Y" value={y} onValueChange={setY} min={-160} max={160} unit="px" resetValue={0} />
+      </div>
+      <div className="s-scrub-row">
+        <ScrubInput label="W" aria-label="Width" value={width} onValueChange={setWidth} min={24} max={260} unit="px" resetValue={176} />
+        <ScrubInput label="H" aria-label="Height" value={height} onValueChange={setHeight} min={24} max={220} unit="px" resetValue={132} />
+      </div>
+      <div className="s-scrub-row">
+        <ScrubInput
+          label={<RotateCw size={16} strokeWidth={1.75} aria-hidden="true" />}
+          aria-label="Rotation"
+          value={rotation}
+          onValueChange={setRotation}
+          min={0}
+          max={360}
+          unit="°"
+          wrap
+          resetValue={0}
+        />
+        <ScrubInput
+          label={<SquareRoundCorner size={16} strokeWidth={1.75} aria-hidden="true" />}
+          aria-label="Corner radius"
+          value={corner}
+          onValueChange={setCorner}
+          min={0}
+          max={120}
+          unit={cornerUnit}
+          units={["px", "%"]}
+          onUnitChange={setCornerUnit}
+          resetValue={18}
+        />
+      </div>
       <ScrubInput
-        label="W"
-        value={width}
-        onValueChange={setWidth}
-        min={0}
-        max={1200}
-        units={["px", "%"]}
-        resetValue={240}
-      />
-      <ScrubInput
-        label="不透明度"
+        label={<Blend size={16} strokeWidth={1.75} aria-hidden="true" />}
+        aria-label="Opacity"
         value={opacity}
         onValueChange={setOpacity}
         min={0}
         max={100}
         unit="%"
+        resetValue={100}
       />
+      <footer className="s-scrub-footer">
+        <p className="s-scrub-hint" role="status">
+          Drag a label to scrub, or type math like 120/2. Shift moves in tens, Alt in tenths.
+        </p>
+        <Button variant="secondary" size="sm" onClick={reset} disabled={isDefault}>
+          <RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />
+          Reset frame
+        </Button>
+      </footer>
+    </fieldset>
+  </div>
+</div>`;
+
+function ScrubInputDemo() {
+  const [x, setX] = React.useState(0);
+  const [y, setY] = React.useState(0);
+  const [width, setWidth] = React.useState(176);
+  const [height, setHeight] = React.useState(132);
+  const [rotation, setRotation] = React.useState(0);
+  const [corner, setCorner] = React.useState(18);
+  const [cornerUnit, setCornerUnit] = React.useState("px");
+  const [opacity, setOpacity] = React.useState(100);
+  const drag = React.useRef<{ pointerX: number; pointerY: number; x: number; y: number } | null>(null);
+
+  const isDefault =
+    x === 0 &&
+    y === 0 &&
+    width === 176 &&
+    height === 132 &&
+    rotation === 0 &&
+    corner === 18 &&
+    cornerUnit === "px" &&
+    opacity === 100;
+
+  function reset() {
+    setX(0);
+    setY(0);
+    setWidth(176);
+    setHeight(132);
+    setRotation(0);
+    setCorner(18);
+    setCornerUnit("px");
+    setOpacity(100);
+  }
+
+  function onPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { pointerX: event.clientX, pointerY: event.clientY, x, y };
+  }
+
+  function onPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    if (!start) return;
+    setX(Math.max(-240, Math.min(240, start.x + event.clientX - start.pointerX)));
+    setY(Math.max(-160, Math.min(160, start.y + event.clientY - start.pointerY)));
+  }
+
+  function onPointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    drag.current = null;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  return (
+    <div className="s-scrub-demo">
+      <div className="s-scrub-layout">
+        <div className="s-scrub-stage">
+          <div className="s-scrub-origin">
+            <div
+              className="s-scrub-frame"
+              role="img"
+              aria-label={`Wavy terracotta walls rising toward a blue sky. ${width} by ${height} px, rotated ${rotation} degrees`}
+              style={{
+                width,
+                height,
+                borderRadius: cornerUnit === "%" ? `${corner}%` : `${corner}px`,
+                opacity: opacity / 100,
+                transform: `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`,
+              }}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+            >
+              <img
+                className="s-scrub-art"
+                src="/media/photos/terracotta-waves.jpg"
+                alt=""
+                draggable={false}
+              />
+            </div>
+          </div>
+          <div className="s-scrub-readout">
+            {width} × {height}
+          </div>
+        </div>
+        <fieldset className="s-scrub-panel" aria-label="Frame properties">
+          <div className="s-scrub-row">
+            <ScrubInput
+              label="X"
+              aria-label="X"
+              value={x}
+              onValueChange={setX}
+              min={-240}
+              max={240}
+              unit="px"
+              resetValue={0}
+            />
+            <ScrubInput
+              label="Y"
+              aria-label="Y"
+              value={y}
+              onValueChange={setY}
+              min={-160}
+              max={160}
+              unit="px"
+              resetValue={0}
+            />
+          </div>
+          <div className="s-scrub-row">
+            <ScrubInput
+              label="W"
+              aria-label="Width"
+              value={width}
+              onValueChange={setWidth}
+              min={24}
+              max={260}
+              unit="px"
+              resetValue={176}
+            />
+            <ScrubInput
+              label="H"
+              aria-label="Height"
+              value={height}
+              onValueChange={setHeight}
+              min={24}
+              max={220}
+              unit="px"
+              resetValue={132}
+            />
+          </div>
+          <div className="s-scrub-row">
+            <ScrubInput
+              label={<RotateCw size={16} strokeWidth={1.75} aria-hidden="true" />}
+              aria-label="Rotation"
+              value={rotation}
+              onValueChange={setRotation}
+              min={0}
+              max={360}
+              unit="°"
+              wrap
+              resetValue={0}
+            />
+            <ScrubInput
+              label={<SquareRoundCorner size={16} strokeWidth={1.75} aria-hidden="true" />}
+              aria-label="Corner radius"
+              value={corner}
+              onValueChange={setCorner}
+              min={0}
+              max={120}
+              unit={cornerUnit}
+              units={["px", "%"]}
+              onUnitChange={setCornerUnit}
+              resetValue={18}
+            />
+          </div>
+          <ScrubInput
+            label={<Blend size={16} strokeWidth={1.75} aria-hidden="true" />}
+            aria-label="Opacity"
+            value={opacity}
+            onValueChange={setOpacity}
+            min={0}
+            max={100}
+            unit="%"
+            resetValue={100}
+          />
+          <footer className="s-scrub-footer">
+            <p className="s-scrub-hint" role="status">
+              Drag a label to scrub, or type math like 120/2. Shift moves in tens, Alt in tenths.
+            </p>
+            <Button variant="secondary" size="sm" onClick={reset} disabled={isDefault}>
+              <RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />
+              Reset frame
+            </Button>
+          </footer>
+        </fieldset>
+      </div>
     </div>
   );
 }
@@ -435,96 +832,283 @@ function TagInputDemo() {
 }
 
 const mentionPeople = [
-  { id: "lin", name: "林清", role: "产品设计" },
-  { id: "zhou", name: "周予安", role: "前端" },
-  { id: "alex", name: "Alex Rivera", role: "内容" },
+  { id: "emma", name: "Emma Collins", role: "Design" },
+  { id: "jasmine", name: "Jasmine Brooks", role: "Studio" },
+  { id: "marcus", name: "Marcus Lee", role: "Engineering" },
 ];
 
 const mentionChannels = [
-  { id: "design", name: "design", members: 24 },
-  { id: "release", name: "release", members: 8 },
+  { id: "design", name: "design", members: 18 },
+  { id: "studio", name: "studio", members: 6 },
 ];
 
-const mentionInputCode = `<MentionInput
-  value={value}
-  onChange={setValue}
-  people={people}
-  channels={channels}
-  placeholder="输入 @ 提及成员，# 提及频道"
-  minRows={3}
-  maxRows={6}
-  aria-label="评论"
-/>`;
+const mentionInputCode = `<div className="s-mention-demo">
+  <div className="s-mention-composer">
+    <MentionInput
+      ref={composer}
+      value={value}
+      onChange={setValue}
+      onSubmit={post}
+      submitOnEnter
+      people={people}
+      channels={channels}
+      placeholder="Share an update, @ to mention"
+      aria-label="Write an update"
+    />
+    <div className="s-mention-bar">
+      <button
+        type="button"
+        className="s-mention-tool"
+        aria-label="Mention someone"
+        onClick={() => composer.current?.openSuggestions("person")}
+      >
+        <AtSign size={18} strokeWidth={1.75} />
+      </button>
+      <button
+        type="button"
+        className="s-mention-tool"
+        aria-label="Add a channel"
+        onClick={() => composer.current?.openSuggestions("channel")}
+      >
+        <Hash size={18} strokeWidth={1.75} />
+      </button>
+      <p className="s-mention-notify" aria-live="polite">
+        <span className="s-mention-notify-text">Enter to post</span>
+      </p>
+      <button
+        type="button"
+        className="s-mention-send"
+        data-ready={ready || undefined}
+        disabled={!ready}
+        onClick={post}
+      >
+        <span>Post</span>
+        <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
+      </button>
+    </div>
+  </div>
+  <p className="s-mention-status" role="status">
+    <span className="s-mention-status-text">{status}</span>
+  </p>
+</div>`;
 
 function MentionInputDemo() {
+  const composer = React.useRef<MentionInputHandle>(null);
   const [value, setValue] = React.useState<MentionValue>({
     text: "",
     mentions: [],
   });
+  const [status, setStatus] = React.useState("");
+  const ready = value.text.trim().length > 0;
+
+  const post = React.useCallback(() => {
+    if (!value.text.trim()) return;
+    setStatus("Update posted");
+    composer.current?.clear();
+  }, [value.text]);
 
   return (
-    <div style={{ width: "100%", maxWidth: 420 }}>
-      <MentionInput
-        value={value}
-        onChange={setValue}
-        people={mentionPeople}
-        channels={mentionChannels}
-        placeholder="输入 @ 提及成员，# 提及频道"
-        minRows={3}
-        maxRows={6}
-        aria-label="评论"
-      />
-    </div>
-  );
-}
-
-const shortcutRecorderCode = `<ShortcutRecorder
-  label="打开命令面板"
-  value={shortcut}
-  onValueChange={setShortcut}
-  bindings={[{ shortcut: "mod+k", label: "搜索" }]}
-  description="点击后按下新的组合键"
-/>`;
-
-function ShortcutRecorderDemo() {
-  const [shortcut, setShortcut] = React.useState<string | null>("mod+shift+k");
-
-  return (
-    <div style={{ width: "100%", maxWidth: 360 }}>
-      <ShortcutRecorder
-        label="打开命令面板"
-        value={shortcut}
-        onValueChange={setShortcut}
-        bindings={[{ shortcut: "mod+k", label: "搜索" }]}
-        description="点击后按下新的组合键"
-      />
+    <div className="s-mention-demo">
+      <div className="s-mention-composer">
+        <MentionInput
+          ref={composer}
+          value={value}
+          onChange={setValue}
+          onSubmit={post}
+          submitOnEnter
+          people={mentionPeople}
+          channels={mentionChannels}
+          placeholder="Share an update, @ to mention"
+          aria-label="Write an update"
+        />
+        <div className="s-mention-bar">
+          <button
+            type="button"
+            className="s-mention-tool"
+            aria-label="Mention someone"
+            onClick={() => composer.current?.openSuggestions("person")}
+          >
+            <AtSign size={18} strokeWidth={1.75} />
+          </button>
+          <button
+            type="button"
+            className="s-mention-tool"
+            aria-label="Add a channel"
+            onClick={() => composer.current?.openSuggestions("channel")}
+          >
+            <Hash size={18} strokeWidth={1.75} />
+          </button>
+          <p className="s-mention-notify" aria-live="polite">
+            <span className="s-mention-notify-text">Enter to post</span>
+          </p>
+          <button
+            type="button"
+            className="s-mention-send"
+            data-ready={ready || undefined}
+            disabled={!ready}
+            onClick={post}
+          >
+            <span>Post</span>
+            <ArrowUp size={16} strokeWidth={2} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <p className="s-mention-status" role="status">
+        <span className="s-mention-status-text">{status}</span>
+      </p>
     </div>
   );
 }
 
 const shortcutGroups = [
   {
-    label: "编辑",
+    label: "Workspace",
     items: [
-      { label: "撤销", shortcut: "mod+z" },
-      { label: "重做", shortcut: "mod+shift+z" },
+      { label: "Open command menu", shortcut: "mod+k" },
+      { label: "Create issue", shortcut: "alt+n" },
+      { label: "Toggle sidebar", shortcut: "mod+." },
     ],
   },
   {
-    label: "导航",
+    label: "Navigation",
     items: [
-      { label: "搜索", shortcut: "mod+k" },
-      { label: "命令面板", shortcut: "mod+shift+p" },
+      { label: "Go to inbox", shortcut: "alt+1" },
+      { label: "Go to projects", shortcut: "alt+2" },
+      { label: "Search everything", shortcut: "mod+shift+f" },
+    ],
+  },
+  {
+    label: "Editing",
+    items: [
+      { label: "Bold", shortcut: "mod+b" },
+      { label: "Insert link", shortcut: "mod+shift+l" },
+      { label: "Save draft", shortcut: "mod+s" },
     ],
   },
 ];
 
-const shortcutListCode = `<ShortcutList groups={groups} />`;
+const shortcutRecorderCode = `<div className="s-shortcut-demo">
+  <div className="s-shortcut-panel">
+    <section className="s-shortcut-settings" aria-label="Workspace shortcuts">
+      <header className="s-shortcut-header">
+        <h3 className="s-shortcut-title">Shortcuts</h3>
+        <SegmentedControl
+          label="Key style"
+          value={platform}
+          onValueChange={setPlatform}
+          options={[
+            { value: "mac", label: "Mac" },
+            { value: "other", label: "Windows" },
+          ]}
+        />
+      </header>
+      <ShortcutRecorder
+        label="Open command menu"
+        platform={platform}
+        value={commandMenu}
+        onValueChange={setCommandMenu}
+      />
+      <ShortcutRecorder
+        label="Create issue"
+        platform={platform}
+        value={createIssue}
+        onValueChange={setCreateIssue}
+      />
+      <ShortcutRecorder
+        label="Toggle sidebar"
+        platform={platform}
+        value={toggleSidebar}
+        onValueChange={setToggleSidebar}
+      />
+      <p className="s-shortcut-ran" aria-live="polite">
+        <span className="s-shortcut-ran-text" data-idle={ran ? undefined : ""}>
+          {ran ? (
+            ran
+          ) : (
+            <>
+              Press <kbd>⌘</kbd>
+              <kbd>K</kbd> here to open the command menu
+            </>
+          )}
+        </span>
+      </p>
+    </section>
+    <div className="s-shortcut-sheet">
+      <ShortcutList groups={groups} platform={platform} />
+    </div>
+  </div>
+</div>`;
 
-function ShortcutListDemo() {
+function ShortcutRecorderDemo() {
+  const [platform, setPlatform] = React.useState<"mac" | "other">("mac");
+  const [commandMenu, setCommandMenu] = React.useState<string | null>("mod+k");
+  const [createIssue, setCreateIssue] = React.useState<string | null>("alt+n");
+  const [toggleSidebar, setToggleSidebar] = React.useState<string | null>("mod+.");
+  const [ran, setRan] = React.useState("");
+
+  React.useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented) return;
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setRan("Opened the command menu");
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
-    <div style={{ width: "100%", maxWidth: 420 }}>
-      <ShortcutList groups={shortcutGroups} />
+    <div className="s-shortcut-demo">
+      <div className="s-shortcut-panel">
+        <section className="s-shortcut-settings" aria-label="Workspace shortcuts">
+          <header className="s-shortcut-header">
+            <h3 className="s-shortcut-title">Shortcuts</h3>
+            <SegmentedControl
+              label="Key style"
+              value={platform}
+              onValueChange={(next) => setPlatform(next === "other" ? "other" : "mac")}
+              options={[
+                { value: "mac", label: "Mac" },
+                { value: "other", label: "Windows" },
+              ]}
+            />
+          </header>
+          <ShortcutRecorder
+            label="Open command menu"
+            platform={platform}
+            value={commandMenu}
+            onValueChange={setCommandMenu}
+          />
+          <ShortcutRecorder
+            label="Create issue"
+            platform={platform}
+            value={createIssue}
+            onValueChange={setCreateIssue}
+          />
+          <ShortcutRecorder
+            label="Toggle sidebar"
+            platform={platform}
+            value={toggleSidebar}
+            onValueChange={setToggleSidebar}
+          />
+          <p className="s-shortcut-ran" aria-live="polite">
+            <span className="s-shortcut-ran-text" data-idle={ran ? undefined : ""}>
+              {ran ? (
+                ran
+              ) : (
+                <>
+                  Press <kbd>⌘</kbd>
+                  <kbd>K</kbd> here to open the command menu
+                </>
+              )}
+            </span>
+          </p>
+        </section>
+        <div className="s-shortcut-sheet">
+          <ShortcutList groups={shortcutGroups} platform={platform} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -593,14 +1177,9 @@ export const inputsExamples: Record<string, Example[]> = {
 
   "inline-edit": [
     {
-      title: "标题就地重命名",
+      title: "就地编辑项目名称与描述",
       code: inlineEditCode,
       node: <InlineEditDemo />,
-    },
-    {
-      title: "多行描述",
-      code: inlineEditMultilineCode,
-      node: <InlineEditMultilineDemo />,
     },
   ],
 
@@ -654,14 +1233,9 @@ export const inputsExamples: Record<string, Example[]> = {
 
   "shortcut-recorder": [
     {
-      title: "录制组合键",
+      title: "录制组合键与快捷键速查",
       code: shortcutRecorderCode,
       node: <ShortcutRecorderDemo />,
-    },
-    {
-      title: "快捷键速查",
-      code: shortcutListCode,
-      node: <ShortcutListDemo />,
     },
   ],
 
