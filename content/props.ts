@@ -5423,4 +5423,1065 @@ export const props: Record<string, PropRow[]> = {
       description: "根节点类名与内联样式。",
     },
   ],
+  "line-chart": [
+    {
+      name: "data",
+      type: "readonly LineChartDatum[]",
+      description:
+        "数据点 { key, label, axisLabel?, values }；values 以序列 key 对应数值，缺失值在折线上留空。",
+    },
+    {
+      name: "series",
+      type: "readonly LineChartSeries[]",
+      description:
+        "序列 { key, label, color?, dashed?, area? }；key 与每个数据点 values 的字段同名。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在每个数值后的单位，例如 人。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "220",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化读数栏、提示与表格中的数值。",
+    },
+    {
+      name: "formatTick",
+      type: "(value: number) => string",
+      description: "格式化 y 轴刻度；缺省为紧凑数字。",
+    },
+    {
+      name: "hiddenSeries",
+      type: "readonly string[]",
+      description: "受控的隐藏序列 key 列表。",
+    },
+    {
+      name: "defaultHiddenSeries",
+      type: "readonly string[]",
+      description: "非受控时的初始隐藏序列。",
+    },
+    {
+      name: "onHiddenSeriesChange",
+      type: "(hidden: string[]) => void",
+      description: "图例切换隐藏状态时回调。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(index: number | null, datum: LineChartDatum | null) => void",
+      description: "键盘或指针移动读数点时回调；清除时两个参数都为 null。",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      defaultValue: "false",
+      description: "变暗并显示占位网格，同时播报加载状态。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无该区间的数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      description: "是否显示可点击图例；缺省在两组及以上序列时显示。",
+    },
+    {
+      name: "categoryLabel",
+      type: "string",
+      defaultValue: '"日期"',
+      description: "分类轴名称，用于数值文本与表格表头。",
+    },
+    {
+      name: "curve",
+      type: '"smooth" | "linear"',
+      defaultValue: '"smooth"',
+      description: "折线插值方式：平滑或直线。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  "bar-chart": [
+    {
+      name: "data",
+      type: "readonly BarChartDatum[]",
+      description:
+        "柱数据 { key, label, axisLabel?, value }；key 用于跨更新匹配同一根柱。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "period",
+      type: "string",
+      description: "标题下方的说明，例如日期范围。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "averageLabel",
+      type: "string",
+      defaultValue: '"日均"',
+      description: "均值线的文字标签。",
+    },
+    {
+      name: "valueLabel",
+      type: "string",
+      defaultValue: '"合计"',
+      description: "汇总数值的名称，也是表格表头。",
+    },
+    {
+      name: "categoryLabel",
+      type: "string",
+      defaultValue: '"日期"',
+      description: "分类轴名称，用于读数文本与表格表头。",
+    },
+    {
+      name: "showAverage",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否绘制均值的虚线。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "176",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化汇总、读数与表格中的数值。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  sparkline: [
+    {
+      name: "data",
+      type: "readonly number[]",
+      description: "折线数值，按时间从旧到新。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "序列的可访问名称。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "头部展示的当前值；缺省取最后一个点。",
+    },
+    {
+      name: "change",
+      type: "number",
+      description:
+        "相对上一周期的变化，按小数传入（0.12 读作 12%）；正负决定变化标签的方向与颜色。",
+    },
+    {
+      name: "tone",
+      type: '"accent" | "success" | "warning" | "danger"',
+      defaultValue: '"accent"',
+      description: "线条颜色；状态色同时作用于变化标签。",
+    },
+    {
+      name: "width",
+      type: "number",
+      defaultValue: "160",
+      description: "未测量前首次渲染使用的备用宽度，像素。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "52",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "labels",
+      type: "readonly string[]",
+      description: "每个点的标签，显示在提示中并被读数器朗读。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化所有数值；缺省保留最多两位小数。",
+    },
+    {
+      name: "area",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否填充折线下方的面积。",
+    },
+    {
+      name: "interactive",
+      type: "boolean",
+      defaultValue: "true",
+      description: "启用悬停、拖拽与键盘读数；关闭后只作为静态缩略图。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "donut-chart": [
+    {
+      name: "data",
+      type: "readonly DonutChartDatum[]",
+      description:
+        "扇区数据 { key, label, value, color? }；value 必须为正数，零与负数会被丢弃。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化中心、图例与表格中的数值。",
+    },
+    {
+      name: "totalLabel",
+      type: "string",
+      defaultValue: '"合计"',
+      description: "无激活扇区时中心的汇总名称。",
+    },
+    {
+      name: "size",
+      type: "number",
+      defaultValue: "208",
+      description: "圆环直径，像素。",
+    },
+    {
+      name: "thickness",
+      type: "number",
+      defaultValue: "24",
+      description: "圆环带宽，像素。",
+    },
+    {
+      name: "groupBelow",
+      type: "number",
+      defaultValue: "0.04",
+      description: "占比低于该值的分类并入「其他」扇区。",
+    },
+    {
+      name: "maxSegments",
+      type: "number",
+      defaultValue: "6",
+      description: "最多绘制的扇区数，包含「其他」。",
+    },
+    {
+      name: "otherLabel",
+      type: "string",
+      defaultValue: '"其他"',
+      description: "汇总小占比的分类名称。",
+    },
+    {
+      name: "activeKey",
+      type: "string | null",
+      description: "受控的激活扇区 key。",
+    },
+    {
+      name: "defaultActiveKey",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始激活扇区。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(key: string | null) => void",
+      description: "激活扇区变化时回调。",
+    },
+    {
+      name: "hiddenKeys",
+      type: "readonly string[]",
+      description: "受控的隐藏分类 key 列表。",
+    },
+    {
+      name: "defaultHiddenKeys",
+      type: "readonly string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始隐藏分类。",
+    },
+    {
+      name: "onHiddenKeysChange",
+      type: "(keys: string[]) => void",
+      description: "隐藏分类变化时回调。",
+    },
+    {
+      name: "legendAction",
+      type: '"toggle" | "select"',
+      defaultValue: '"toggle"',
+      description: "点击图例行时隐藏该扇区，或将其固定为激活状态。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示图例；关闭后圆环本身承担键盘浏览。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "没有可绘制扇区时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  streamgraph: [
+    {
+      name: "data",
+      type: "readonly StreamgraphDatum[]",
+      description:
+        "时间轴数据点 { key, label, axisLabel?, values }；values 以序列 key 对应数值。",
+    },
+    {
+      name: "series",
+      type: "readonly StreamgraphSeriesInput[]",
+      description:
+        "序列 { key, label, color? }；堆叠顺序中第一个可见序列居中。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在读数后的单位。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "260",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "offset",
+      type: '"wiggle" | "silhouette" | "zero"',
+      defaultValue: '"wiggle"',
+      description: "堆叠基线：漂移居中、对称轮廓或贴轴。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化读数与表格中的数值。",
+    },
+    {
+      name: "hiddenSeries",
+      type: "readonly string[]",
+      description: "受控的隐藏序列 key 列表。",
+    },
+    {
+      name: "defaultHiddenSeries",
+      type: "readonly string[]",
+      description: "非受控时的初始隐藏序列。",
+    },
+    {
+      name: "onHiddenSeriesChange",
+      type: "(hidden: string[]) => void",
+      description: "序列开关变化时回调。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(index: number | null, seriesKey: string | null) => void",
+      description: "激活数据点或序列变化时回调。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示序列开关行。",
+    },
+    {
+      name: "directLabels",
+      type: "boolean",
+      defaultValue: "true",
+      description: "空间足够时是否在图层内直接绘制序列名称。",
+    },
+    {
+      name: "categoryLabel",
+      type: "string",
+      defaultValue: '"日期"',
+      description: "分类轴名称，用于说明与隐藏表格。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无该区间的数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "brush-chart": [
+    {
+      name: "data",
+      type: "readonly BrushChartDatum[]",
+      description: "按日期升序排列的点 { date, value }；至少两个点才能绘制。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图名称，也是四个键盘滑块的名称前缀。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在提示、朗读与隐藏表格数值后的单位。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化数值。",
+    },
+    {
+      name: "formatTick",
+      type: "(value: number) => string",
+      description: "格式化纵轴刻度。",
+    },
+    {
+      name: "formatDate",
+      type: "(date: Date) => string",
+      description: "格式化坐标轴、手柄与朗读中的日期；缺省为中文月日。",
+    },
+    {
+      name: "annotations",
+      type: "readonly BrushChartAnnotation[]",
+      description: "在主图上用第二序列色和文字标注的注释点。",
+    },
+    {
+      name: "range",
+      type: "readonly [number, number]",
+      description: "受控窗口，[起点, 终点] 的 epoch 毫秒。",
+    },
+    {
+      name: "defaultRange",
+      type: "readonly [number, number]",
+      description: "非受控时的初始窗口；缺省为完整区间。",
+    },
+    {
+      name: "onRangeChange",
+      type: "(range: [number, number]) => void",
+      description: "窗口变化时回调，单位为 epoch 毫秒。",
+    },
+    {
+      name: "minSpan",
+      type: "number",
+      defaultValue: "604800000",
+      description: "窗口最小跨度（终点减起点），毫秒；默认七天。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "240",
+      description: "主图高度，像素。",
+    },
+    {
+      name: "overviewHeight",
+      type: "number",
+      defaultValue: "52",
+      description: "概览条高度，像素。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "数据不足时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  "waffle-chart": [
+    {
+      name: "data",
+      type: "readonly WaffleCategory[]",
+      description: "分类 { key, label, value, color? }；每格代表总体的等分份额。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化图例与表格中的数值。",
+    },
+    {
+      name: "rows",
+      type: "number",
+      defaultValue: "10",
+      description: "网格行数。",
+    },
+    {
+      name: "columns",
+      type: "number",
+      defaultValue: "10",
+      description: "网格列数。",
+    },
+    {
+      name: "accentKey",
+      type: "string",
+      description: "使用强调色的分类 key；缺省为第一个分类。",
+    },
+    {
+      name: "activeKey",
+      type: "string | null",
+      description: "受控的激活分类 key。",
+    },
+    {
+      name: "defaultActiveKey",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始激活分类。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(key: string | null) => void",
+      description: "激活分类变化时回调。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示分类图例。",
+    },
+    {
+      name: "decimals",
+      type: "number",
+      defaultValue: "0",
+      description: "占比文字保留的小数位。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  "slope-chart": [
+    {
+      name: "data",
+      type: "readonly SlopeChartDatum[]",
+      description: "对比项 { key, label, start, end, color? }；key 跨更新保持不变。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "startLabel",
+      type: "string",
+      description: "起点一列的标题。",
+    },
+    {
+      name: "endLabel",
+      type: "string",
+      description: "终点一列的标题。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化标签、提示与表格中的数值。",
+    },
+    {
+      name: "formatChange",
+      type: "(change: number, item: SlopeChartDatum) => string",
+      description: "格式化带符号的变化量；缺省为带正负号的数字。",
+    },
+    {
+      name: "height",
+      type: "number",
+      description: "绘图区高度，像素；缺省每行 44。",
+    },
+    {
+      name: "highlightKey",
+      type: "string | null",
+      defaultValue: "null",
+      description: "无激活项时保持强调的项 key。",
+    },
+    {
+      name: "activeKey",
+      type: "string | null",
+      description: "受控的激活项 key。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(key: string | null) => void",
+      description: "激活项变化时回调。",
+    },
+    {
+      name: "ranks",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示名次箭头与数字。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  gauge: [
+    {
+      name: "value",
+      type: "number",
+      description: "当前读数，位于 min 与 max 之间。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "刻度下限。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "刻度上限。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "可访问名称，同时显示在表盘中心。",
+    },
+    {
+      name: "detail",
+      type: "string",
+      description: "表盘下方的次要说明，例如目标值。",
+    },
+    {
+      name: "tone",
+      type: '"accent" | "success" | "warning" | "danger"',
+      defaultValue: '"accent"',
+      description: "未命中任何阈值区间时使用的颜色。",
+    },
+    {
+      name: "thresholds",
+      type: "readonly GaugeThreshold[]",
+      description: "阈值区间 { from, tone, label }；按 from 排序后绘制在轨道上并用于匹配读数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "activity-heatmap": [
+    {
+      name: "days",
+      type: "readonly ActivityHeatmapDay[]",
+      description: "按日期从旧到新的记录 { date: 'YYYY-MM-DD', count }；缺失的日期按零处理。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "网格的可访问名称，例如「贡献」。",
+    },
+    {
+      name: "period",
+      type: "string",
+      description: "显示在总量上方的时间范围，例如 2025 或近 12 个月。",
+    },
+    {
+      name: "unit",
+      type: "{ one: string; other: string }",
+      defaultValue: '{ one: "次贡献", other: "次贡献" }',
+      description: "单次与多次计数的名词。",
+    },
+    {
+      name: "thresholds",
+      type: "[number, number, number]",
+      description: "1 至 3 级的计数上界；缺省取最繁忙日期的四分位。",
+    },
+    {
+      name: "weekStartsOn",
+      type: "0 | 1",
+      defaultValue: "0",
+      description: "每周起始日：0 为周日，1 为周一。",
+    },
+    {
+      name: "selectedDate",
+      type: "string",
+      description: "受控的选中日期。",
+    },
+    {
+      name: "onSelectDate",
+      type: "(date: string) => void",
+      description: "选中日期变化时回调。",
+    },
+    {
+      name: "actions",
+      type: "ReactNode",
+      description: "标题行右侧的附加操作。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "日期与数字格式化的 locale；默认固定，保证服务端与客户端一致。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "animated-counter": [
+    {
+      name: "value",
+      type: "number",
+      description: "要展示的数值。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "数字上方的小标题。",
+    },
+    {
+      name: "prefix",
+      type: "string",
+      defaultValue: '""',
+      description: "数字前的文本，例如货币符号。",
+    },
+    {
+      name: "suffix",
+      type: "string",
+      defaultValue: '""',
+      description: "数字后的文本，例如单位。",
+    },
+    {
+      name: "decimals",
+      type: "number",
+      defaultValue: "0",
+      description: "固定的小数位数，限制在 0 到 8 之间。",
+    },
+    {
+      name: "animateOnView",
+      type: "boolean",
+      defaultValue: "false",
+      description: "首次进入约 60% 可视区时是否从零滚动到目标值。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "分组与小数点的 locale。",
+    },
+  ],
+  ridgeline: [
+    {
+      name: "series",
+      type: "readonly RidgelineSeriesInput[]",
+      description: "分布序列 { id, label, values }，自上而下绘制，values 为原始观测值。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加到每个读数后的单位，例如 ms。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "覆盖默认的数值加单位格式化。",
+    },
+    {
+      name: "domain",
+      type: "readonly [number, number]",
+      description: "共享的横轴范围；缺省为所有观测值的合并范围。",
+    },
+    {
+      name: "overlap",
+      type: "number",
+      defaultValue: "2.4",
+      description: "山脊峰高，以行高为单位。",
+    },
+    {
+      name: "rowHeight",
+      type: "number",
+      defaultValue: "30",
+      description: "两条山脊基线之间的垂直距离，像素。",
+    },
+    {
+      name: "bandwidth",
+      type: "number",
+      description: "高斯核带宽；缺省按每条序列的 Silverman 规则计算。",
+    },
+    {
+      name: "tint",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否按中位数着色，由浅到深对应序列色。",
+    },
+    {
+      name: "active",
+      type: "string | null",
+      description: "受控的抬升序列 id。",
+    },
+    {
+      name: "defaultActive",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始抬升序列。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(id: string | null) => void",
+      description: "抬升序列变化时回调。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无有效观测值时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  treemap: [
+    {
+      name: "data",
+      type: "readonly TreemapNode[]",
+      description: "树节点 { id, label, value?, color?, children? }；叶子节点使用 value。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化瓦片与表格中的数值。",
+    },
+    {
+      name: "colorLabel",
+      type: "string",
+      description: "瓦片填充所编码的指标名；省略时按分支与层级着色。",
+    },
+    {
+      name: "formatColor",
+      type: "(value: number) => string",
+      description: "格式化颜色图例中的指标值。",
+    },
+    {
+      name: "colorDomain",
+      type: "readonly [number, number]",
+      description: "指标颜色的取值范围；缺省为叶子节点数值范围。",
+    },
+    {
+      name: "focus",
+      type: "string | null",
+      description: "受控的聚焦节点 id；null 或省略表示根层级。",
+    },
+    {
+      name: "defaultFocus",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始聚焦节点。",
+    },
+    {
+      name: "onFocusChange",
+      type: "(id: string | null) => void",
+      description: "钻取或返回时回调。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "420",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "split-bar": [
+    {
+      name: "segments",
+      type: "readonly SplitSegment[]",
+      description: "分段 { id, label, value, color? }；按 value 计算占比与宽度。",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      description: "标题内容。",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description: "标题下方的补充说明。",
+    },
+    {
+      name: "format",
+      type: "Intl.NumberFormatOptions",
+      description: "数值格式化选项。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "totalLabel",
+      type: "string",
+      defaultValue: '"合计"',
+      description: "汇总数值的名称。",
+    },
+    {
+      name: "hidden",
+      type: "readonly string[]",
+      description: "受控的隐藏分段 id 列表。",
+    },
+    {
+      name: "defaultHidden",
+      type: "readonly string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始隐藏分段。",
+    },
+    {
+      name: "onHiddenChange",
+      type: "(hidden: string[]) => void",
+      description: "分段显隐变化时回调。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示分段图例。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "数字格式化的 locale。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "根 figure 与条形组的可访问名称；缺省由标题推导。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
 };

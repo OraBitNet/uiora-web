@@ -1,0 +1,23 @@
+/* 图表演示外壳：宽图与窄图统一居中，控件行复用 .s-demo-seg 的胶囊按钮。 */
+
+.s-chart-demo {
+  display: grid;
+  width: min(100%, 760px);
+  gap: var(--space-5);
+  margin-inline: auto;
+}
+
+.s-chart-demo-narrow {
+  display: grid;
+  width: min(100%, 440px);
+  max-width: 440px;
+  gap: var(--space-5);
+  margin-inline: auto;
+}
+
+.s-chart-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
