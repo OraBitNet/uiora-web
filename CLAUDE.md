@@ -36,7 +36,7 @@ npm run check:content   # 每个组件都有 Props、可访问性与示例
 npm run check           # 以上三项串联（precheck 会先拉取），提交前必须通过
 ```
 
-调试 registry 输出：`http://localhost:3000/r/registry.json`（索引）、`http://localhost:3000/r/button.json`（单项）。构建时可用 `UIORA_REGISTRY_URL=http://localhost:8081` 指向本地静态产物服务。
+调试 registry 输出：`http://localhost:3000/r/registry.json`（索引）、`http://localhost:3000/r/button.json`（单项）。开发组件时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081`，指向 `uiaro/public` 的静态服务，`predev`/`prebuild`/`precheck` 会自动读取；CI 没有这个文件，仍用线上地址。
 
 ## 目录结构
 
