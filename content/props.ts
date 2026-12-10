@@ -5039,4 +5039,219 @@ export const props: Record<string, PropRow[]> = {
       description: "外部类名，与内部样式合并。",
     },
   ],
+  avatar: [
+    {
+      name: "name",
+      type: "string",
+      description: "全名。作为可访问名称，并在没有照片时取前两个词的首字母。",
+    },
+    {
+      name: "src",
+      type: "string",
+      description: "照片地址。加载完成前保持隐藏，解码后淡入；加载失败时回退到首字母。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg" | "xl"',
+      defaultValue: '"md"',
+      description: "头像直径：28 / 36 / 48 / 88px，状态点随之缩放。",
+    },
+    {
+      name: "status",
+      type: '"online" | "offline"',
+      description: "右下角状态点。在线使用成功色，离线使用弱化色。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLSpanElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "avatar-group": [
+    {
+      name: "members",
+      type: "AvatarGroupMember[]",
+      description:
+        "按展示顺序排列的成员 { name, src?, status? }；name 同时作为 key，请保持唯一。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "4",
+      description: "折叠进溢出计数之前展示的头像数量。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "头像直径：28 / 36 / 48px。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"团队成员"',
+      description: "整组的可访问名称，也用于溢出计数「还有 N 位…」的描述。",
+    },
+  ],
+  badge: [
+    {
+      name: "tone",
+      type: '"neutral" | "success" | "info" | "warning" | "danger"',
+      defaultValue: '"neutral"',
+      description: "状态角色。每种色调都是语义 token 的柔和着色，文字使用同色。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "高度 20 / 24 / 28px，文字 11 / 12 / 14px。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description:
+        "前置图标，按尺寸缩放到 12 / 14 / 16px 并绘制为色调颜色；图标组件变化时交叉淡入。",
+    },
+    {
+      name: "dot",
+      type: "boolean",
+      defaultValue: "false",
+      description: "前置状态圆点，使用色调颜色。设置 icon 时忽略。",
+    },
+    {
+      name: "color",
+      type: '"teal" | "sky" | "orchid" | "violet" | "rose" | "amber"',
+      description: "来自共享 --tone-* 调色板的分类颜色，用于方法标签等，会覆盖 tone。",
+    },
+    {
+      name: "outline",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在色调颜色上绘制发丝边框，默认关闭。",
+    },
+    {
+      name: "pill",
+      type: "boolean",
+      defaultValue: "false",
+      description: "完全圆角两端，替代默认的 5 / 6 / 7px 圆角。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLSpanElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  kbd: [
+    {
+      name: "keys",
+      type: 'string | readonly string[]',
+      description:
+        '快捷键，写作 "mod+shift+p" 或 ["mod", "enter"]。mod 在 Apple 平台读作 ⌘，其余平台读作 Ctrl。',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "keys 未设置时的单个自定义键帽，例如 <Kbd>Esc</Kbd>；纯字符串也能配合 listen 使用。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "键帽高度 18 / 22 / 28px。正文中用 sm，菜单和列表用 md，醒目提示用 lg。",
+    },
+    {
+      name: "platform",
+      type: '"auto" | "mac" | "pc"',
+      defaultValue: '"auto"',
+      description: "绘制哪种平台的符号。auto 在注水后按访客平台校正，避免闪烁。",
+    },
+    {
+      name: "listen",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "页面上任意位置按住对应键时按下每个键帽；输入框、可编辑区域与组合输入中不接管。",
+    },
+    {
+      name: "pressed",
+      type: "boolean",
+      defaultValue: "false",
+      description: "按下全部键帽，例如点击触发同一动作后保持 150ms。",
+    },
+    {
+      name: "onTrigger",
+      type: "(event: KeyboardEvent) => void",
+      description:
+        "listen 开启时完整快捷键匹配即调用；浏览器默认行为被阻止，按键重复会被忽略。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "presence-stack": [
+    {
+      name: "people",
+      type: "PresencePerson[]",
+      description:
+        "当前在这里的所有人 { id, name, src?, status?, detail? }，按展示顺序排列；增删、排序或状态变化都会驱动动画。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "4",
+      description: "折叠进 +N 计数之前展示的头像数量。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "头像直径：28 / 36 / 44px。重叠量、状态点与姓名标签随之缩放。",
+    },
+    {
+      name: "align",
+      type: '"start" | "end"',
+      defaultValue: '"start"',
+      description: "整组的锚定方向。end 时头像贴右边缘向左生长，适合页头右侧。",
+    },
+    {
+      name: "selfId",
+      type: "string",
+      description: "当前用户的 id，在姓名标签与名单中标记「你」。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"People here now"',
+      description: "整组按钮的可访问名称，人数会附加在后面。",
+    },
+    {
+      name: "heading",
+      type: "string",
+      defaultValue: '"Here now"',
+      description: "名单弹层的标题，与滚动的人数一起展示。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      description: "名单弹层的受控与非受控开关，形态与 Radix Popover 一致。",
+    },
+    {
+      name: "onPersonSelect",
+      type: "(person: PresencePerson) => void",
+      description: "让名单每一行成为按钮，选择后自动关闭，例如跟随对方光标。",
+    },
+    {
+      name: "announce",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在礼貌的实时区域播报加入与离开。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "根节点类名与内联样式；--presence-ring 可覆盖头像描边色。",
+    },
+  ],
 };
