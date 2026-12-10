@@ -92,7 +92,7 @@ export default function HomePage() {
                 className="s-tile"
               >
                 <span className="s-tile-name">{item.title}</span>
-                <span className="s-tile-desc">{item.description}</span>
+                <span className="s-tile-desc">{item.descriptionZh ?? item.description}</span>
               </Link>
             ))}
           </div>

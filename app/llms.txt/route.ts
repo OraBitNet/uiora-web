@@ -23,7 +23,7 @@ export function GET() {
     "",
     ...registry.map(
       (item) =>
-        `- [${item.title}](${SITE}/components/${item.name}): ${item.description} 安装: npx shadcn@latest add ${REGISTRY}/r/${item.name}.json`,
+        `- [${item.title}](${SITE}/components/${item.name}): ${item.descriptionZh ?? item.description} 安装: npx shadcn@latest add ${REGISTRY}/r/${item.name}.json`,
     ),
     "",
   ];

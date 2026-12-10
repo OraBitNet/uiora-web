@@ -30,7 +30,7 @@ export async function generateMetadata({
 
   return {
     title: item.title,
-    description: item.description,
+    description: item.descriptionZh ?? item.description,
   };
 }
 
@@ -58,9 +58,9 @@ export default async function ComponentPage({
     <DocsShell>
       <div className="s-page-head">
         <h1 className="s-h1">{item.title}</h1>
-        <p className="s-lede">{item.description}</p>
-        {item.whenToUse ? (
-          <p className="s-body">{item.whenToUse}</p>
+        <p className="s-lede">{item.descriptionZh ?? item.description}</p>
+        {item.whenToUseZh ?? item.whenToUse ? (
+          <p className="s-body">{item.whenToUseZh ?? item.whenToUse}</p>
         ) : null}
       </div>
 
