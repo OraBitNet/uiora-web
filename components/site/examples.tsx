@@ -17,6 +17,8 @@ import { avatarsExamples } from "./examples/avatars";
 import { cardsExamples } from "./examples/cards";
 import { chartsExamples } from "./examples/charts";
 import { tablesExamples } from "./examples/tables";
+import { activityExamples } from "./examples/activity";
+import { mediaExamples } from "./examples/media";
 import type { Example } from "./examples/types";
 
 const EXAMPLES: Record<string, Example[]> = {
@@ -35,6 +37,8 @@ const EXAMPLES: Record<string, Example[]> = {
   ...cardsExamples,
   ...chartsExamples,
   ...tablesExamples,
+  ...activityExamples,
+  ...mediaExamples,
 };
 
 export function getExamples(slug: string): Example[] | undefined {

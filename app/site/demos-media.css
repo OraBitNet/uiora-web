@@ -1,0 +1,222 @@
+/* 媒体类演示外壳：图片对比、轮播与卡片堆叠的容器与控件行。
+   尺寸与留白只用语义 token；520px 以下收紧控件与说明文案。 */
+
+.s-media-compare {
+  display: grid;
+  gap: var(--space-3);
+  width: min(100%, 540px);
+  margin: 0;
+}
+
+.s-media-compare-raw {
+  filter: grayscale(1) contrast(1.08);
+}
+
+.s-media-compare-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.s-media-compare-caption {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.s-media-compare-title,
+.s-media-compare-meta {
+  margin: 0;
+}
+
+.s-media-compare-title {
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.s-media-compare-meta {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.s-media-compare-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.s-media-compare-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding-inline: var(--space-3);
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.s-media-compare-reset:hover {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+.s-media-compare-reset svg {
+  width: 13px;
+  height: 13px;
+}
+
+.s-media-carousel {
+  display: grid;
+  gap: var(--space-4);
+  width: min(100%, 720px);
+}
+
+.s-media-carousel-card {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.s-media-carousel-photo {
+  aspect-ratio: 1;
+  width: 100%;
+  object-fit: cover;
+  background-color: var(--surface-muted);
+  border-radius: var(--radius-panel);
+}
+
+.s-media-carousel-caption {
+  display: grid;
+  gap: 2px;
+  padding-inline: 2px;
+}
+
+.s-media-carousel-name,
+.s-media-carousel-price {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.s-media-carousel-name {
+  font-weight: 500;
+}
+
+.s-media-carousel-price {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 卡片拖拽时会被平移到舞台之外；演示外壳按画布方式裁掉溢出，避免拖拽过程中出现页面横向滚动条。
+   clip 不以自身创建滚动容器，padding 区域仍可绘制，飞出与入场都保留一点余量。
+   负外边距抵消预览框内边距，让裁剪线落在预览框边缘，卡片看起来是滑出画面而不是在画面里被切断。 */
+.s-media-stack {
+  display: grid;
+  justify-items: center;
+  width: calc(100% + 2 * var(--space-5));
+  margin-inline: calc(var(--space-5) * -1);
+  padding-block: var(--space-4);
+  padding-inline: var(--space-5);
+  overflow: clip;
+}
+
+.s-media-stack-destination {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-5);
+}
+
+.s-media-stack-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-body);
+}
+
+.s-media-stack-name {
+  display: grid;
+  gap: 1px;
+}
+
+.s-media-stack-name h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  letter-spacing: var(--tracking-display);
+}
+
+.s-media-stack-name p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.s-media-stack-pitch {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.s-media-stack-facts {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-media-stack-facts li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.s-media-stack-facts svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.s-media-stack-summary {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+.s-media-stack-summary-title {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+
+.s-media-stack-summary-text {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 520px) {
+  .s-media-compare-bar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .s-media-compare-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
