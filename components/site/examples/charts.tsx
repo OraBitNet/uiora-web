@@ -519,35 +519,72 @@ function AnimatedCounterDemo() {
 
 /* 分段条 ------------------------------------------------------------------ */
 
-const q4Budget: SplitSegment[] = [
-  { id: "rnd", label: "研发", value: 420 },
-  { id: "marketing", label: "市场", value: 260 },
-  { id: "sales", label: "销售", value: 310 },
-  { id: "ops", label: "运营", value: 180 },
-  { id: "other", label: "其他", value: 90 },
+const splitBarRanges: Record<"7d" | "30d" | "90d", SplitSegment[]> = {
+  "7d": [
+    { id: "organic", label: "Organic search", value: 41280 },
+    { id: "direct", label: "Direct", value: 24630 },
+    { id: "paid", label: "Paid search", value: 18940 },
+    { id: "social", label: "Social", value: 9870 },
+    { id: "referral", label: "Referral", value: 3120 },
+    { id: "other", label: "Other", value: 1460 },
+  ],
+  "30d": [
+    { id: "organic", label: "Organic search", value: 168420 },
+    { id: "direct", label: "Direct", value: 88910 },
+    { id: "paid", label: "Paid search", value: 97350 },
+    { id: "social", label: "Social", value: 51240 },
+    { id: "referral", label: "Referral", value: 9870 },
+    { id: "other", label: "Other", value: 5310 },
+  ],
+  "90d": [
+    { id: "organic", label: "Organic search", value: 462900 },
+    { id: "direct", label: "Direct", value: 301450 },
+    { id: "paid", label: "Paid search", value: 214880 },
+    { id: "social", label: "Social", value: 93700 },
+    { id: "referral", label: "Referral", value: 38260 },
+    { id: "other", label: "Other", value: 12940 },
+  ],
+};
+
+const splitBarRangeOptions = [
+  { value: "7d", label: "7 days" },
+  { value: "30d", label: "30 days" },
+  { value: "90d", label: "90 days" },
 ];
 
 const splitBarCode = `<div className="s-chart-demo">
+  <SegmentedControl
+    label="Period"
+    options={splitBarRangeOptions}
+    value={range}
+    onValueChange={setRange}
+  />
   <SplitBar
-    segments={q4Budget}
-    title="Q4 预算分配"
-    description="按部门拆分，点击图例可以隐藏。"
-    label="Q4 预算分配"
-    unit=" 万元"
-    locale="zh-CN"
+    segments={splitBarRanges[range]}
+    title="Traffic by source"
+    description="Sessions on northwind.shop"
+    unit="sessions"
+    totalLabel="Total"
   />
 </div>`;
 
 function SplitBarDemo() {
+  const [range, setRange] = React.useState<"7d" | "30d" | "90d">("7d");
+
   return (
     <div className="s-chart-demo">
+      <SegmentedControl
+        label="Period"
+        options={splitBarRangeOptions}
+        value={range}
+        onValueChange={(next) => setRange(next as "7d" | "30d" | "90d")}
+      />
       <SplitBar
-        segments={q4Budget}
-        title="Q4 预算分配"
-        description="按部门拆分，点击图例可以隐藏。"
-        label="Q4 预算分配"
-        unit=" 万元"
-        locale="zh-CN"
+        segments={splitBarRanges[range]}
+        title="Traffic by source"
+        description="Sessions on northwind.shop"
+        unit="sessions"
+        totalLabel="Total"
       />
     </div>
   );
@@ -1813,5 +1850,7 @@ export const chartsExamples: Record<string, Example[]> = {
   treemap: [
     { title: "业务结构", code: treemapCode, node: <TreemapDemo />, canvas: true },
   ],
-  "split-bar": [{ title: "Q4 预算", code: splitBarCode, node: <SplitBarDemo /> }],
+  "split-bar": [
+    { title: "流量来源", code: splitBarCode, node: <SplitBarDemo />, canvas: true },
+  ],
 };
