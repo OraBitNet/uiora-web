@@ -1,5 +1,8 @@
-/* 图表演示外壳：宽图与窄图统一居中，控件行复用 .s-demo-seg 的胶囊按钮。 */
+/* 图表演示：画布内的卡片外壳、标题行与三个非卡片演示的包装。
+   选择器全部限定在 .s-preview-chart 内，避免与站点其他演示的同名类互相影响；
+   尺寸与留白对齐组件源码自带的演示层，所有颜色与间距只引用语义 token。 */
 
+/* 分段条（Pro）沿用原有的居中容器。 */
 .s-chart-demo {
   display: grid;
   width: min(100%, 760px);
@@ -7,17 +10,245 @@
   margin-inline: auto;
 }
 
-.s-chart-demo-narrow {
+.s-preview-chart .s-demo-card {
   display: grid;
-  width: min(100%, 440px);
-  max-width: 440px;
-  gap: var(--space-5);
-  margin-inline: auto;
+  min-width: 0;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background-color: var(--surface);
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-body);
+  width: min(100%, 620px);
 }
 
-.s-chart-toolbar {
+.s-preview-chart .s-demo-card-bar {
+  width: min(100%, 560px);
+}
+
+.s-preview-chart .s-demo-card-donut {
+  gap: var(--space-6);
+  width: min(100%, 620px);
+}
+
+.s-preview-chart .s-demo-card-streamgraph {
+  gap: var(--space-5);
+  width: min(100%, 680px);
+}
+
+.s-preview-chart .s-demo-card-brush {
+  gap: var(--space-5);
+  width: min(100%, 720px);
+}
+
+.s-preview-chart .s-demo-card-waffle {
+  gap: var(--space-6);
+  width: min(100%, 640px);
+}
+
+.s-preview-chart .s-demo-card-slope {
+  gap: var(--space-6);
+  width: min(100%, 600px);
+}
+
+.s-preview-chart .s-demo-card-ridgeline {
+  gap: var(--space-5);
+  width: min(100%, 680px);
+}
+
+.s-preview-chart .s-demo-card-treemap {
+  gap: var(--space-5);
+  width: min(100%, 820px);
+}
+
+.s-preview-chart .s-demo-card-heatmap {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(100%, 760px);
+}
+
+.s-preview-chart .s-demo-top {
   display: flex;
+  min-width: 0;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-3);
+}
+
+.s-preview-chart .s-demo-top-start {
+  align-items: flex-start;
+}
+
+.s-preview-chart .s-demo-heading {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.s-preview-chart .s-demo-title {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  letter-spacing: var(--tracking-body);
+  line-height: 1.1;
+}
+
+.s-preview-chart .s-demo-meta,
+.s-preview-chart .s-demo-period {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.s-preview-chart .s-demo-readout {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.s-preview-chart .s-demo-note {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-height: calc(1em * var(--leading-body));
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.s-preview-chart .s-demo-note[data-up] {
+  color: var(--success);
+}
+
+.s-preview-chart .s-demo-controls {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.s-preview-chart .s-demo-controls-tight {
+  gap: var(--space-2);
+}
+
+.s-preview-chart .s-demo-detail {
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}
+
+/* 迷你趋势线：竖排的行与范围切换。 */
+
+.s-preview-chart .s-demo-spark {
+  display: grid;
+  gap: 20px;
+  width: min(100%, 360px);
+  justify-items: start;
+}
+
+.s-preview-chart .s-demo-spark > figure {
+  width: 100%;
+}
+
+/* 仪表：环形图下方并排两个步进按钮。 */
+
+.s-preview-chart .s-demo-gauge {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  width: min(100%, 240px);
+}
+
+.s-preview-chart .s-demo-gauge-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.s-preview-chart .s-demo-gauge-controls > button {
+  width: var(--control-height-sm);
+  padding-inline: 0;
+}
+
+/* 计数器：整块可点的卡片，点击模拟新增数据。 */
+
+.s-preview-chart .s-demo-counter {
+  display: grid;
+  gap: 7px;
+  width: min(100%, 250px);
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  text-align: left;
+  color: inherit;
+  background-color: var(--surface-raised);
+  cursor: pointer;
+  transition:
+    transform var(--duration-spring) var(--ease-spring),
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.s-preview-chart .s-demo-counter-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-body);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .s-preview-chart .s-demo-counter:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-resting);
+  }
+}
+
+.s-preview-chart .s-demo-counter:active {
+  transform: scale(0.985);
+  transition-duration:
+    var(--duration-instant), var(--duration-fast), var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+@media (max-width: 420px) {
+  .s-preview-chart .s-demo-card,
+  .s-preview-chart .s-demo-card-heatmap {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .s-preview-chart .s-demo-card-heatmap {
+    border-radius: var(--radius-panel);
+  }
+
+  .s-preview-chart .s-demo-card-bar .s-demo-top {
+    gap: var(--space-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-preview-chart .s-demo-counter {
+    transition: none;
+  }
+
+  .s-preview-chart .s-demo-counter:active {
+    transform: none;
+  }
 }

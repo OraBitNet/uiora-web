@@ -19,6 +19,46 @@
   justify-content: flex-start;
 }
 
+/* 图表演示画布：固定最小高度并把演示卡片居中，代码块与画布分开。 */
+.s-preview-chart {
+  display: grid;
+  min-height: 520px;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(18px, 3.5vw, 44px);
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+}
+
+.s-demo-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 8px;
+  color: var(--foreground);
+}
+
+.s-demo-canvas > * {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .s-preview-chart {
+    min-height: 480px;
+    padding: 16px;
+  }
+}
+
+.s-preview-chart + .s-code {
+  margin-top: var(--space-4);
+  border-radius: var(--radius-panel);
+}
+
 .s-code {
   position: relative;
   border: 1px solid var(--border);
