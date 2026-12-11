@@ -6484,4 +6484,396 @@ export const props: Record<string, PropRow[]> = {
       description: "根节点的内联样式。",
     },
   ],
+  "sortable-data-table": [
+    {
+      name: "rows",
+      type: "T[]",
+      description: "表格的数据行，泛型 T 是行对象的形状；排序与选择都基于这份数组计算。",
+    },
+    {
+      name: "columns",
+      type: "DataColumn<T>[]",
+      description:
+        "列定义，泛型 T 与 rows 一致；每项含 key、label 与可选的 render、numeric、width，sortable 默认为 true，设为 false 可关闭该列排序。",
+    },
+    {
+      name: "rowKey",
+      type: "keyof T | ((row: T) => string)",
+      description: "行的唯一键来源，用于排序动画、选择集合与行定位。",
+    },
+    {
+      name: "caption",
+      type: "string",
+      defaultValue: '"Data table"',
+      description: "表格标题，同时作为表格的可访问名称。",
+    },
+    {
+      name: "emptyMessage",
+      type: "string",
+      defaultValue: '"No rows to show"',
+      description: "没有数据时横跨整行显示的文案。",
+    },
+    {
+      name: "defaultSort",
+      type: "SortState",
+      description: "首次渲染时使用的排序，形如 { key, direction }。",
+    },
+    {
+      name: "onSortChange",
+      type: "(sort: SortState) => void",
+      description: "点击可排序表头后回传当前排序键与方向。",
+    },
+    {
+      name: "selectable",
+      type: "boolean",
+      defaultValue: "false",
+      description: "增加复选框列、点击行选择，以及带清除操作的计数行。",
+    },
+    {
+      name: "selectedKeys",
+      type: "string[]",
+      description: "受控的已选行键；传入后选择状态完全跟随外部。",
+    },
+    {
+      name: "defaultSelectedKeys",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始已选行键。",
+    },
+    {
+      name: "onSelectionChange",
+      type: "(keys: string[]) => void",
+      description: "选择变化时回传已选行键，顺序与当前排序后的行序一致。",
+    },
+    {
+      name: "itemName",
+      type: "{ one: string; other: string }",
+      defaultValue: '{ one: "row", other: "rows" }',
+      description: "计数行里的名词，按数量分单数与复数。",
+    },
+  ],
+  "tree-table": [
+    {
+      name: "rows",
+      type: "TreeTableRow<T>[]",
+      description:
+        "树形数据行，泛型 T 是行数据的形状；每行含 id、data 与可选的 children、hasChildren。",
+    },
+    {
+      name: "columns",
+      type: "TreeTableColumn<T>[]",
+      description:
+        "列定义，泛型 T 与 rows 一致；每项含 id、header、cell，以及可选的 sortValue、width、align、hideBelow。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "树形表格的无障碍名称。",
+    },
+    {
+      name: "expanded",
+      type: "string[]",
+      description: "受控的展开行 id 集合。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时初始展开的行 id。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(ids: string[]) => void",
+      description: "展开集合变化时回调。",
+    },
+    {
+      name: "selectable",
+      type: "boolean",
+      defaultValue: "false",
+      description: "增加复选框列，勾选父行会同时勾选其下所有行。",
+    },
+    {
+      name: "selected",
+      type: "string[]",
+      description: "受控的已选行 id。",
+    },
+    {
+      name: "defaultSelected",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时初始已选的行 id。",
+    },
+    {
+      name: "onSelectedChange",
+      type: "(ids: string[]) => void",
+      description: "选择集合变化时回调。",
+    },
+    {
+      name: "sort",
+      type: "TreeTableSort | null",
+      description:
+        "受控排序 { columnId, direction }；只在同一父级内重排兄弟行，层级结构保持不变。",
+    },
+    {
+      name: "defaultSort",
+      type: "TreeTableSort | null",
+      defaultValue: "null",
+      description: "非受控时的初始排序。",
+    },
+    {
+      name: "onSortChange",
+      type: "(sort: TreeTableSort | null) => void",
+      description: "排序变化时回调，第三次点击同一列回到 null 表示取消排序。",
+    },
+    {
+      name: "loadChildren",
+      type: "(row: TreeTableRow<T>) => Promise<TreeTableRow<T>[]>",
+      description: "带 hasChildren 的行首次展开时按需加载子行，失败时显示重试行。",
+    },
+    {
+      name: "rowLabel",
+      type: "(data: T) => string",
+      description: "为复选框命名，例如文件或团队名称。",
+    },
+    {
+      name: "onRowActivate",
+      type: "(row: TreeTableRow<T>) => void",
+      description: "点击无子行的行，或在其上按 Enter 时触发；父行则切换展开。",
+    },
+    {
+      name: "maxHeight",
+      type: "number | string",
+      description: "限制高度，标题行固定而表体滚动。",
+    },
+    {
+      name: "emptyState",
+      type: "ReactNode",
+      description: "没有可见行时显示的内容。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      description: "根节点的引用。",
+    },
+    {
+      name: "collectExpandableIds(rows, loaded?)",
+      type: "(rows: TreeTableRow<T>[], loaded?: Record<string, TreeTableRow<T>[]>) => string[]",
+      description:
+        "一并导出的函数：返回所有可展开且子行已知的行 id；把按需加载得到的子行传进 loaded 也会被计入，用于全部展开。",
+    },
+  ],
+  "tree-view": [
+    {
+      name: "nodes",
+      type: "TreeNode[]",
+      description: "树的节点，每项含 id、label 与可选的 children、icon。",
+    },
+    {
+      name: "defaultExpandedIds",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "初始展开的分支 id，仅在非受控时生效。",
+    },
+    {
+      name: "expandedIds",
+      type: "string[]",
+      description: "受控的展开集合；传入后必须同时处理 onExpandedChange。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(expandedIds: string[]) => void",
+      description: "展开集合变化时回调。",
+    },
+    {
+      name: "onSelect",
+      type: "(node: TreeNode) => void",
+      description: "节点被选中时回调，点击、回车或空格都会触发。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"File tree"',
+      description: "树的可见名称，读屏进入树时播报。",
+    },
+  ],
+  "reorderable-list": [
+    {
+      name: "items",
+      type: "ReorderableItem[]",
+      description: "可拖动的项，每项含 id、title 与可选的 detail 副标题；顺序由这份数组决定。",
+    },
+    {
+      name: "onReorder",
+      type: "(items: ReorderableItem[]) => void",
+      description: "重排结果，用来把新顺序写回自己的状态。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Reorder items"',
+      description: "列表组的可访问名称。",
+    },
+  ],
+  "filter-toolbar": [
+    {
+      name: "filters",
+      type: "FilterChip[]",
+      description: "已生效的筛选，每项含 id、label 与可选的 value。",
+    },
+    {
+      name: "onRemove",
+      type: "(id: string) => void",
+      description: "点击 chip 上的移除按钮时按 id 回调。",
+    },
+    {
+      name: "onClearAll",
+      type: "() => void",
+      description: "点击 Clear all 时回调；不传时按钮仍会渲染，但不会移除筛选。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "追加在操作区、Clear all 之前的自定义控件。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Active filters"',
+      description: "工具条分组的可访问名称。",
+    },
+    {
+      name: "addFilter",
+      type: '{ fields: FilterField[]; onAdd: (filter: FilterChip, field: FilterField) => void; label?: string; align?: "start" | "end" }',
+      description: "加入 Add filter 触发器：点开后先选字段再选取值。",
+    },
+  ],
+  "code-block": [
+    {
+      name: "code",
+      type: "string",
+      description: "展示与复制的源码。",
+    },
+    {
+      name: "filename",
+      type: "string",
+      description: "头部显示的文件名，同时进入区块的可访问名称。",
+    },
+    {
+      name: "language",
+      type: "string",
+      defaultValue: '"tsx"',
+      description: "头部语言标签与轻量语法高亮使用的语言标识，大小写与前导点会被归一化。",
+    },
+    {
+      name: "maxLines",
+      type: "number",
+      description: "超过该行数时折叠，并在原位提供展开其余行的开关。",
+    },
+  ],
+  "json-viewer": [
+    {
+      name: "data",
+      type: "unknown",
+      description: "要展示的数据，可以是对象、数组或原始值。",
+    },
+    {
+      name: "rootName",
+      type: "string",
+      defaultValue: '"root"',
+      description: "路径里根节点的名字，例如 root.users[0].name。",
+    },
+    {
+      name: "defaultExpandDepth",
+      type: "number",
+      defaultValue: "1",
+      description: "未传 defaultExpanded 时首次渲染展开到第几层。",
+    },
+    {
+      name: "expanded",
+      type: "string[]",
+      description: "受控的展开分支路径。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "string[]",
+      description: "非受控时的初始展开路径，传入后覆盖 defaultExpandDepth。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(paths: string[]) => void",
+      description: "展开集合变化时回调。",
+    },
+    {
+      name: "searchable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示搜索框与匹配计数。",
+    },
+    {
+      name: "query",
+      type: "string",
+      description: "受控的搜索词。",
+    },
+    {
+      name: "defaultQuery",
+      type: "string",
+      defaultValue: '""',
+      description: "非受控时的初始搜索词。",
+    },
+    {
+      name: "onQueryChange",
+      type: "(query: string) => void",
+      description: "搜索词变化时回调。",
+    },
+    {
+      name: "pageSize",
+      type: "number",
+      defaultValue: "50",
+      description: "长数组或长对象每页显示的子项数量。",
+    },
+    {
+      name: "copyable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示复制值与复制路径按钮。",
+    },
+    {
+      name: "onCopy",
+      type: "(detail: JsonViewerCopyDetail) => void",
+      description: "复制成功后回传 { kind, path, text }，kind 为 value 或 path。",
+    },
+    {
+      name: "onSelect",
+      type: "(detail: { path: string; value: unknown; type: JsonValueType }) => void",
+      description: "某一行成为当前行时触发。",
+    },
+    {
+      name: "showPath",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否在树下方显示当前行的路径。",
+    },
+    {
+      name: "maxHeight",
+      type: "number | string",
+      defaultValue: "420",
+      description: "树滚动区域的高度。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"JSON"',
+      description: "树的可见名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
 };

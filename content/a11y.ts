@@ -646,4 +646,46 @@ export const a11y: Record<string, string[]> = {
     "隐藏表格列出各分段数值与占比，切换状态写入 aria-live 状态区域。",
     "reduced motion 下条形伸缩、越界抖动与提示浮层都关闭或即时完成。",
   ],
+  "sortable-data-table": [
+    "表格是带 caption 的 role=\"table\"，表头单元格是 columnheader；可排序表头里的按钮带「Sort by 列名」名称，columnheader 用 aria-sort 标记 ascending 与 descending。",
+    "行选择是可读名称的复选框：表头为「Select all rows」，行内为「Select 首列值」，Shift 加点击扩展一段范围。",
+    "键盘在表头控件带与行复选框之间移动：表头用左右方向键与 Home/End，全选框按向下进入第一行，行内用上下方向键与 Home/End，首行再向上回到全选；Escape 清空选择。",
+    "排序结果、选择数量与清空动作写入 role=\"status\" 状态区域；reduced motion 下行移动、表头箭头翻转与计数滚动都改为即时切换。",
+  ],
+  "tree-table": [
+    "根节点是带 label 的 role=\"treegrid\"，开启复选框选择时加 aria-multiselectable；表头是 columnheader 并用 aria-sort 表达排序列。",
+    "行是 role=\"row\"，带 aria-level、aria-posinset、aria-setsize、aria-expanded、aria-selected 与加载中的 aria-busy；第一列承载树结构与展开按钮。",
+    "键盘按 treegrid 模型工作：上下方向键移动，Home/End 跳首尾，PageUp/PageDown 跳十行，右方向键展开或进入第一个子行，左方向键收起或回到父行，星号展开同级，空格选择，Cmd 或 Ctrl 加 A 全选，Enter 切换展开或激活叶子行。",
+    "整个表格只保留一个 Tab 停点，当前行被收起时焦点交给最近的可见祖先；复选框单元格不进入 Tab 序列，名称来自 rowLabel 或「Select row i of n」。加载结果、失败与排序变化写入 aria-live，失败行带 Retry 按钮；reduced motion 下行高与箭头旋转即时完成。",
+  ],
+  "tree-view": [
+    "整棵树是 role=\"tree\"，名称来自 aria-label（默认「File tree」）并标记 aria-multiselectable=\"false\"；每个节点是 treeitem，带 aria-level、aria-posinset、aria-setsize、aria-expanded 与 aria-selected。",
+    "上下方向键移动，Home/End 跳首尾，右方向键展开分支或进入第一个子项，左方向键收起或回到父节点，Enter 或空格选中节点并切换分支。",
+    "图标、文件夹形变与滑动的选中底色都 aria-hidden，选中状态只由 aria-selected 表达；roving tabindex 让整棵树只有一个 Tab 停点。",
+    "展开分支时新出现的子项依次淡入；reduced motion 下行高、位移与图标切换即时完成，结构不变。",
+  ],
+  "reorderable-list": [
+    "列表组以 label 命名（默认「Reorder items」），每项由文本与一个拖动手柄组成，手柄名称读出标题、当前位置与总数，并提示使用方向键。",
+    "键盘在手柄上按上下方向键一次移动一位，重排后焦点留在被移动项的手柄上，拖动与键盘两条路径都能连续操作。",
+    "位置序号对读屏只读一次完整数字，滚动中的可视数字 aria-hidden，避免位置变化被重复播报。",
+    "reduced motion 下抬起缩放、序号滚动与落位回弹都取消，行仍跟随指针但直接落到槽位。",
+  ],
+  "filter-toolbar": [
+    "工具条是带 label 的 role=\"group\"（默认「Active filters」）；每个 chip 的移除按钮名称包含字段与取值，Add filter 触发器用 aria-haspopup=\"dialog\"、aria-expanded 与 aria-controls 关联面板。",
+    "面板是 role=\"dialog\"，两步菜单都是 role=\"menu\"：上下方向键循环移动，Home/End 跳首尾，右方向键进入字段取值，左方向键返回字段列表，字母键做前缀匹配，Escape 关闭并聚焦回触发器。",
+    "取值步骤的选项是 menuitemradio 并带 aria-checked；移除 chip 后焦点交给相邻 chip，列表清空时交给 Add filter 触发器，键盘打开时焦点落在第一项。",
+    "新增、修改、移除与全部清空都写入 role=\"status\"；reduced motion 下面板形变、chip 位移与高度弹簧即时到位。",
+  ],
+  "code-block": [
+    "整块是带 aria-label 的 section，文件名优先、其次语言；源码区是可聚焦的 role=\"region\" 滚动区域，名称是「Selectable source code」，便于键盘取文本。",
+    "源码区本身是一个 Tab 停点，其后依次是展开开关与复制按钮：展开开关用 aria-expanded 与 aria-controls 指向源码区，Enter 或空格切换。",
+    "文件名与展开文案切换时读屏读的是隐藏的完整文本，动画层 aria-hidden；复制结果由复制按钮的名称变化（Copied 与 Copy failed）表达。",
+    "reduced motion 下高度弹簧、换行文字与箭头旋转即时完成；是否折叠只由 maxLines 与行数决定，窄屏下结构不变。",
+  ],
+  "json-viewer": [
+    "外层是带 label（默认「JSON」）的 role=\"tree\"，每行是 treeitem，带 aria-level、aria-posinset、aria-setsize、aria-expanded 与 aria-selected，aria-label 描述该行的键、类型与数量。",
+    "上下方向键移动，Home/End 跳首尾，右方向键展开或进入第一个子项，左方向键收起或回到父级，Enter 或空格切换展开与加载更多，斜杠键聚焦搜索框。",
+    "Cmd 或 Ctrl 加 C 复制当前行的值，加 Shift 时复制路径；搜索框里 Enter 跳到下一个命中、Shift+Enter 上一个、Escape 清空搜索，匹配计数用 aria-live=\"polite\"，复制结果写入 role=\"status\"。",
+    "整棵树只有一个 Tab 停点，行内复制按钮 tabIndex 为 -1；当前行被折叠时由最近的可见祖先接手；reduced motion 或行数超过 400 时高度与滚动动画即时完成。",
+  ],
 };
