@@ -52,7 +52,9 @@ export function Examples({ slug }: { slug: string }) {
         <div key={example.title} className="s-stack-tight">
           <h2 className="s-h3">{example.title}</h2>
           <div>
-            <Preview block={example.block}>{example.node}</Preview>
+            <Preview block={example.block} canvas={example.canvas}>
+              {example.node}
+            </Preview>
             <CodeBlock code={example.code} />
           </div>
         </div>

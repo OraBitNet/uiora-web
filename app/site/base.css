@@ -44,6 +44,7 @@ pre {
 
 button {
   font: inherit;
+  letter-spacing: inherit;
 }
 
 /* Layout ------------------------------------------------------------------ */
@@ -212,6 +213,6 @@ button {
 
 .s-main {
   min-width: 0;
-  max-width: 768px;
+  max-width: 775px;
 }
 
