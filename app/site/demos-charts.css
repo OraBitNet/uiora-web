@@ -10,6 +10,11 @@
   margin-inline: auto;
 }
 
+/* 周期切换按内容宽度收缩，与 Arc 演示的顶行布局一致。 */
+.s-chart-demo > :first-child {
+  justify-self: start;
+}
+
 .s-preview-chart .s-demo-card {
   display: grid;
   min-width: 0;
