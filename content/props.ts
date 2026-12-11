@@ -6876,4 +6876,420 @@ export const props: Record<string, PropRow[]> = {
       description: "追加在根节点上的类名。",
     },
   ],
+  timeline: [
+    {
+      name: "events",
+      type: "TimelineEvent[]",
+      description:
+        "活动条目，可乱序传入，最新一条排在最前。每项含 id、at（ISO 字符串或毫秒）、title，可选的 actor、meta、detail、avatar、icon 与 tone。",
+    },
+    {
+      name: "now",
+      type: "number",
+      description: "计算相对时间与「今天」分组的参考时刻，单位毫秒；传入走动的时钟即可让标签保持新鲜。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整个活动流的可访问名称。",
+    },
+    {
+      name: "timeZone",
+      type: "string",
+      defaultValue: '"UTC"',
+      description: "分组与时钟时间使用的时区；默认固定，保证服务端与客户端一致。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "日期与时间标签使用的语言区域。",
+    },
+    {
+      name: "maxHeight",
+      type: "number | string",
+      description: "滚动区高度；不传时整条流随页面展开，并按页面滚动逐行揭示。",
+    },
+    {
+      name: "scrollToNew",
+      type: "boolean",
+      defaultValue: "true",
+      description: "新条目到达且列表已向下滚动时，滚回顶部并播报这条更新。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "string[]",
+      description: "初始展开的条目 id；带 detail 的行才可展开。",
+    },
+    {
+      name: "headingLevel",
+      type: "2 | 3 | 4 | 5 | 6",
+      defaultValue: "3",
+      description: "日期标签使用的标题层级，按页面大纲选择。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "comment-thread": [
+    {
+      name: "comments",
+      type: "ThreadComment[]",
+      description: "受控的评论树，可含 replies 嵌套；父评论的回复数由子树自动统计。",
+    },
+    {
+      name: "defaultComments",
+      type: "ThreadComment[]",
+      description: "非受控初始评论树；留空时从这份数据开始，由组件自己维护。",
+    },
+    {
+      name: "onCommentsChange",
+      type: "(comments: ThreadComment[], event: CommentThreadEvent) => void",
+      description: "评论树变化时回调，第一个参数始终是完整的新树，第二个参数说明变化类型（reply、edit、delete、react）。",
+    },
+    {
+      name: "currentUser",
+      type: "CommentAuthor",
+      description: "当前读者，决定哪些评论可以就地编辑与删除，以及 composer 的头像。",
+    },
+    {
+      name: "people",
+      type: "CommentAuthor[]",
+      defaultValue: "评论树里出现的人",
+      description: "可以 @提及 的候选人；默认取整条线程里出现过的人。",
+    },
+    {
+      name: "resolved",
+      type: "boolean",
+      description: "受控的已解决状态；为真时整帖折叠为带计数的 chip。",
+    },
+    {
+      name: "defaultResolved",
+      type: "boolean",
+      description: "非受控的初始已解决状态。",
+    },
+    {
+      name: "onResolvedChange",
+      type: "(resolved: boolean) => void",
+      description: "Resolve 或 Reopen 时回调，状态变化同时写入状态区域。",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      description: "卡片头展示的对象名称，例如「Hero headline」。",
+    },
+    {
+      name: "reactions",
+      type: "string[]",
+      defaultValue: "👍、❤️、🎉、👀、🚀、✅",
+      description: "反应选择器提供的表情。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      description: "composer 输入框的占位文案。",
+    },
+    {
+      name: "maxDepth",
+      type: "number",
+      defaultValue: "2",
+      description: "回复的最大层级；更深的回复会挂到允许的最深父评论下。",
+    },
+    {
+      name: "nowLabel",
+      type: "string",
+      description: "新写评论显示的时间标签。",
+    },
+    {
+      name: "labels",
+      type: "CommentThreadLabels",
+      description: "全部可见与播报文案；计数与名称是函数，方便按语言处理复数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "chat-thread": [
+    {
+      name: "participants",
+      type: "ChatParticipant[]",
+      description: "会话参与者，每项含 id、name 与可选头像；消息通过 authorId 关联。",
+    },
+    {
+      name: "currentUserId",
+      type: "string",
+      description: "当前用户的参与者 id，决定消息靠哪一侧、哪些回执与状态需要展示。",
+    },
+    {
+      name: "messages",
+      type: "ChatMessage[]",
+      description: "受控消息列表，从旧到新；每项可含 text、attachments、reactions 与 status。",
+    },
+    {
+      name: "defaultMessages",
+      type: "ChatMessage[]",
+      description: "非受控初始消息；发送后组件自行追加。",
+    },
+    {
+      name: "typing",
+      type: "string[]",
+      description: "正在输入中的参与者 id，显示为「正在输入」指示。",
+    },
+    {
+      name: "readBy",
+      type: "Record<string, string>",
+      description: "每位参与者已读到的最后一条消息 id；其头像停在该消息下并随回执滑动。",
+    },
+    {
+      name: "onSend",
+      type: "(draft: ChatDraft) => void | Promise<void>",
+      description: "发送回调，收到文本与待发文件；非受控线程也会自行追加这条消息。",
+    },
+    {
+      name: "onReact",
+      type: "(messageId: string, emoji: string) => void",
+      description: "选择或取消表情时回调。",
+    },
+    {
+      name: "onRetry",
+      type: "(messageId: string) => void",
+      description: "失败消息的 Retry 回调。",
+    },
+    {
+      name: "reactions",
+      type: "string[]",
+      defaultValue: "👍、❤️、😂、🎉、👀、🙏",
+      description: "消息反应选择器提供的表情。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      description: "composer 输入框的占位文案。",
+    },
+    {
+      name: "composer",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示 composer。",
+    },
+    {
+      name: "allowAttachments",
+      type: "boolean",
+      description: "是否显示附件按钮并接受粘贴与拖放。",
+    },
+    {
+      name: "accept",
+      type: "string",
+      description: "附件按钮允许的文件类型，与 input 的 accept 相同。",
+    },
+    {
+      name: "groupWindow",
+      type: "number",
+      defaultValue: "300000",
+      description: "同一人的消息间隔小于这个毫秒数时合并为一组。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      description: "日期分隔与时间标签使用的语言区域。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "消息记录的可访问名称。",
+    },
+    {
+      name: "labels",
+      type: "ChatThreadLabels",
+      description: "全部可见与播报文案，含 composer 的发送、附件与移除文件名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "image-compare": [
+    {
+      name: "before",
+      type: "ReactNode",
+      description: "原始画面，显示在左（或上）；传入自带 alt 的图片，会被裁切铺满整块。",
+    },
+    {
+      name: "after",
+      type: "ReactNode",
+      description: "结果画面，显示在右（或下）。",
+    },
+    {
+      name: "position",
+      type: "number",
+      description: "受控的分隔条位置，按从左（或上）起的百分比计算。",
+    },
+    {
+      name: "defaultPosition",
+      type: "number",
+      defaultValue: "50",
+      description: "非受控初始位置，单位百分比。",
+    },
+    {
+      name: "onPositionChange",
+      type: "(position: number) => void",
+      description: "拖拽、键盘或双击改变位置时回调。",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "vertical 把两张画面上下叠放，并让分隔条动画摆成竖线，当前比例保持不变。",
+    },
+    {
+      name: "labels",
+      type: '[string, string] | false',
+      defaultValue: '["Before", "After"]',
+      description: "两侧角标文案，靠近分隔条时淡出；传 false 隐藏。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Before and after"',
+      description: "分隔条的可访问名称。",
+    },
+    {
+      name: "aspectRatio",
+      type: "string",
+      defaultValue: '"3 / 2"',
+      description: "画框比例，写成 CSS aspect-ratio。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  carousel: [
+    {
+      name: "label",
+      type: "string",
+      description: "轮播的可访问名称，例如「From the studio」。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "每个子节点就是一页。",
+    },
+    {
+      name: "index",
+      type: "number",
+      description: "受控的当前页，与 onIndexChange 配对使用。",
+    },
+    {
+      name: "defaultIndex",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控初始页。",
+    },
+    {
+      name: "onIndexChange",
+      type: "(index: number) => void",
+      description: "当前页变化时回调。",
+    },
+    {
+      name: "slideSize",
+      type: "string",
+      defaultValue: '"min(80cqw, 340px)"',
+      description: "单页宽度，写成 CSS 长度；用 cqw 表示占轮播宽度的比例。",
+    },
+    {
+      name: "slideLabel",
+      type: "(index: number, count: number) => string",
+      defaultValue: '"2 of 5"',
+      description: "每页与其指示点的可读名称。",
+    },
+    {
+      name: "interval",
+      type: "number",
+      description:
+        "每页停留的毫秒数；提供后出现播放控件，悬停、聚焦与拖动时暂停，reduced motion 下不可用。",
+    },
+    {
+      name: "autoplay",
+      type: "boolean",
+      defaultValue: "false",
+      description: "挂载后立即开始轮播；默认关闭，让动效从阅读者开始。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "card-stack": [
+    {
+      name: "items",
+      type: "T[]",
+      description: "卡堆里的条目，泛型 T 是条目形状；按传入顺序从顶层开始决策。",
+    },
+    {
+      name: "getKey",
+      type: "(item: T) => string",
+      description: "条目的唯一键，用于卡片定位与动画。",
+    },
+    {
+      name: "getLabel",
+      type: "(item: T) => string",
+      description: "条目的短名称，用在卡片的可访问名称与播报里，例如「Lisbon」。",
+    },
+    {
+      name: "renderCard",
+      type: "(item: T) => ReactNode",
+      description: "渲染一张卡片的内容。",
+    },
+    {
+      name: "onDecide",
+      type: "(item: T, decision: CardDecision) => void",
+      description: "卡片被甩出或按钮决策后回调，decision 为 left 或 right。",
+    },
+    {
+      name: "onUndo",
+      type: "(item: T, decision: CardDecision) => void",
+      description: "撤销上一张决策时回调。",
+    },
+    {
+      name: "onReset",
+      type: "() => void",
+      description: "整堆重置时回调。",
+    },
+    {
+      name: "labels",
+      type: "{ left: string; right: string }",
+      defaultValue: '{ left: "Pass", right: "Keep" }',
+      description: "两侧动作名称，同时用于按钮与拖动时出现的印章。",
+    },
+    {
+      name: "outcomes",
+      type: "{ left: string; right: string }",
+      defaultValue: '{ left: "passed", right: "kept" }',
+      description: "播报时使用的过去式，例如「skipped」与「shortlisted」。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Cards"',
+      description: "整堆卡片的可访问名称。",
+    },
+    {
+      name: "renderEmpty",
+      type: "(reset: () => void) => ReactNode",
+      description: "全部决策完后的空态；参数是能把所有卡片放回来的函数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
 };
