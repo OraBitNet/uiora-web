@@ -7292,4 +7292,178 @@ export const props: Record<string, PropRow[]> = {
       description: "追加在根节点上的类名。",
     },
   ],
+  "in-view-title": [
+    {
+      name: "text",
+      type: "string",
+      description: "标题文案。逐词类变体按空格拆词，逐字类变体保留原文。",
+    },
+    {
+      name: "variant",
+      type: '"word" | "line" | "blur" | "tracking" | "wipe"',
+      defaultValue: '"blur"',
+      description:
+        "揭示样式：word 逐词从裁剪区升起，line 整行上移，blur 由模糊变清晰，tracking 字距由收紧展开，wipe 以柔边遮罩从左擦除。",
+    },
+    {
+      name: "as",
+      type: '"h1" | "h2" | "h3"',
+      defaultValue: '"h2"',
+      description: "渲染的标题层级，保持页面大纲正确。",
+    },
+    {
+      name: "lines",
+      type: "string[]",
+      description: "line 变体的显式断行；不传时整段文字作为一行揭示。",
+    },
+    {
+      name: "once",
+      type: "boolean",
+      defaultValue: "true",
+      description: "只在首次进入视口时播放；设为 false 则每次进入都重播。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在包裹节点上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给标题元素，供锚点与 aria-labelledby 引用。",
+    },
+  ],
+  "text-reveal": [
+    {
+      name: "text",
+      type: "string",
+      description: "要揭示的句子，用 \\n 指定强制断行；换行处单独成行揭示。",
+    },
+    {
+      name: "as",
+      type: '"h1" | "h2" | "h3" | "p"',
+      defaultValue: '"h2"',
+      description: "渲染的元素；p 从更宽的模糊起步，读起来更接近正文。",
+    },
+    {
+      name: "delay",
+      type: "number",
+      defaultValue: "0",
+      description: "第一个词升起前的等待秒数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给标题或段落元素，供锚点引用。",
+    },
+  ],
+  "text-morph": [
+    {
+      name: "children",
+      type: "string",
+      description: "当前标签，保持一到两个词、单行显示，形变只在传入的值之间发生。",
+    },
+    {
+      name: "as",
+      type: '"span" | "div" | "p" | "strong" | "h1" | "h2" | "h3"',
+      defaultValue: '"span"',
+      description: "外层包裹元素；内层字符与宽度由组件自己管理。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在外层元素上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给外层元素。",
+    },
+  ],
+  "text-shimmer": [
+    {
+      name: "children",
+      type: "string",
+      description: "状态文案，保持一行短句；文案变化时新文字在原位升起。",
+    },
+    {
+      name: "active",
+      type: "boolean",
+      defaultValue: "true",
+      description: "为 true 时高光持续扫过，为 false 时高光移出、文字回到实色。",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "1.8",
+      description: "单次扫过所需的秒数，数值越大越平缓。",
+    },
+    {
+      name: "as",
+      type: '"span" | "p" | "div" | "h2" | "h3" | "h4"',
+      defaultValue: '"span"',
+      description: "渲染的元素。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给根节点元素。",
+    },
+  ],
+  "wave-text": [
+    {
+      name: "children",
+      type: "string",
+      description: "要播放的文案，建议是标题或一行短句。",
+    },
+    {
+      name: "variant",
+      type: '"wave" | "bounce" | "scatter"',
+      defaultValue: '"wave"',
+      description: "字母的运动形状：wave 沿行滚过、bounce 原地弹跳、scatter 从随机位置散落；切换时只让字母归位，不重播。",
+    },
+    {
+      name: "hover",
+      type: "boolean",
+      defaultValue: "true",
+      description: "指针掠过字母时，从该字母向外扩散一圈涟漪；沿行移动会带起一小段跟随的涌动。触摸设备不触发。",
+    },
+    {
+      name: "playOnView",
+      type: "boolean",
+      defaultValue: "true",
+      description: "首次进入视口时自动播放一次。",
+    },
+    {
+      name: "as",
+      type: '"span" | "p" | "h1" | "h2" | "h3"',
+      defaultValue: '"span"',
+      description: "渲染的外层元素，按页面大纲选择标题层级。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名，字号与字体在这里设置。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "透传给根节点的内联样式。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给根节点元素。",
+    },
+  ],
 };

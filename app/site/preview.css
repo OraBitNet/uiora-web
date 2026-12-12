@@ -133,3 +133,341 @@
   user-select: none;
 }
 
+/* Arc 风格预览外骨骼：标签栏 + 尺寸切换 + 全屏 + 大画布 ------------------- */
+
+.s-preview-section {
+  margin-top: var(--space-1);
+}
+
+.s-view-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.s-view-tabs {
+  display: inline-flex;
+  gap: 18px;
+}
+
+.s-view-tabs button {
+  position: relative;
+  min-height: 34px;
+  border: 0;
+  padding: 0 1px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.16s var(--ease-standard);
+}
+
+.s-view-tabs button > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.s-view-tabs button:hover,
+.s-view-tabs button[aria-selected="true"] {
+  color: var(--foreground);
+}
+
+.s-view-indicator {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--foreground);
+}
+
+.s-view-tools {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+.s-view-hint {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.s-shell-tools {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.s-shell-switch {
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+
+.s-shell-option,
+.s-shell-expand {
+  position: relative;
+  display: grid;
+  width: 30px;
+  height: 26px;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  padding: 0;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.s-shell-option > svg,
+.s-shell-expand > svg {
+  position: relative;
+  z-index: 1;
+}
+
+.s-shell-option:hover,
+.s-shell-expand:hover,
+.s-shell-expand:active {
+  color: var(--foreground);
+  background: var(--surface-muted);
+}
+
+.s-shell-option[aria-checked="true"] {
+  color: var(--foreground);
+}
+
+.s-shell-highlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--surface);
+  box-shadow: var(--shadow-resting);
+}
+
+.s-shell-expand {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+/* 画布：内容居中于大留白，浅色底与圆角边框。 */
+.s-preview-canvas {
+  display: grid;
+  min-height: 520px;
+  place-items: center;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: clamp(18px, 3.5vw, 44px);
+  background: var(--surface-muted);
+}
+
+.s-preview-canvas > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.s-preview-shell {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  place-items: center;
+}
+
+.s-preview-shell[data-mode="mobile"] {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.s-preview-bezel {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
+  border-radius: inherit;
+  background: var(--surface-raised, var(--surface));
+  box-shadow: var(--shadow-floating);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.s-preview-fit {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  place-items: center;
+}
+
+.s-preview-fit > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Mobile 尺寸：把演示收进手机机身，模拟窄屏视口。 */
+.s-preview-phone {
+  position: relative;
+  z-index: 1;
+  width: min(360px, 100%);
+  aspect-ratio: 360 / 740;
+  margin-inline: auto;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 44px;
+  background: var(--surface-raised, var(--surface));
+  box-shadow: var(--shadow-floating);
+}
+
+.s-preview-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 36px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.s-preview-screen {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  padding: var(--space-4);
+  overflow: auto;
+  background: var(--background);
+}
+
+/* Code 标签页：与画布同高，避免切换时跳动。 */
+.s-preview-code .s-code {
+  min-height: 520px;
+  border-radius: var(--radius-panel);
+}
+
+/* 全屏：遮罩 + 悬浮面板。 */
+.s-preview-stage.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 48px);
+}
+
+.s-preview-backdrop {
+  position: absolute;
+  inset: 0;
+  background: oklch(0% 0 0 / 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.s-preview-stage.is-fullscreen .s-preview-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(1100px, 100%);
+  max-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--background);
+  box-shadow: var(--shadow-floating);
+}
+
+.s-preview-panel-head {
+  display: flex;
+  height: 48px;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.s-preview-panel-title {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.s-preview-close {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  padding: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.s-preview-close:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.s-preview-stage.is-fullscreen .s-preview-canvas {
+  min-height: min(66vh, 620px);
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 900px) {
+  .s-view-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .s-preview-canvas {
+    min-height: 480px;
+    padding: 16px;
+  }
+
+  .s-preview-code .s-code {
+    min-height: 480px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-view-tabs button,
+  .s-shell-option,
+  .s-shell-expand,
+  .s-preview-close {
+    transition: none;
+  }
+}
+
