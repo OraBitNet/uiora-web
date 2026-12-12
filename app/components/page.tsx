@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { DocsShell } from "@/components/site/docs-shell";
 import { componentItems } from "@/registry/registry";
 
@@ -11,40 +12,69 @@ export const metadata: Metadata = {
 const CATEGORIES = ["基础", "文本输入", "编辑", "选择", "选择器", "滑块", "开关", "按钮", "手势", "菜单", "导航", "展开", "卡片", "表格", "活动", "媒体", "浮层", "消息", "进度", "图表", "头像", "文本效果"] as const;
 
 export default function ComponentsPage() {
+  const groups = CATEGORIES.map((category) => ({
+    category,
+    items: componentItems.filter((item) => item.category === category),
+  })).filter((group) => group.items.length > 0);
+
   return (
     <DocsShell>
       <div className="s-page-head">
-        <h1 className="s-h1">组件</h1>
-        <p className="s-lede">
-          每个组件都以源码形式安装到你的项目里。点进去可以看到示例、可用的
-          props，以及什么时候不该用它。
-        </p>
+        <div className="s-page-head-main">
+          <h1 className="s-h1">组件</h1>
+          <p className="s-lede">
+            {componentItems.length} 个组件，全部以源码形式安装到你的项目里。点进去可以看到预览、示例、
+            可用的 props，以及什么时候不该用它。
+          </p>
+        </div>
       </div>
 
-      {CATEGORIES.map((category) => {
-        const items = componentItems.filter(
-          (item) => item.category === category,
-        );
-        if (items.length === 0) return null;
+      <nav aria-label="分类跳转" className="s-catalog-jump">
+        {groups.map((group) => (
+          <a key={group.category} href={`#category-${group.category}`}>
+            {group.category}
+            <span className="s-catalog-jump-count">{group.items.length}</span>
+          </a>
+        ))}
+      </nav>
 
-        return (
-          <section key={category} className="s-section">
-            <h2 className="s-h3">{category}</h2>
-            <div className="s-grid s-grid-tight">
-              {items.map((item) => (
-                <Link
-                  key={item.name}
-                  href={`/components/${item.name}`}
-                  className="s-tile"
-                >
-                  <span className="s-tile-name">{item.title}</span>
-                  <span className="s-tile-desc">{item.descriptionZh ?? item.description}</span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+      {groups.map((group) => (
+        <section
+          key={group.category}
+          id={`category-${group.category}`}
+          className="s-doc-section s-catalog-section"
+          aria-labelledby={`category-${group.category}-title`}
+        >
+          <div className="s-catalog-head">
+            <h2 id={`category-${group.category}-title`} className="s-h3">
+              {group.category}
+            </h2>
+            <span className="s-catalog-count">{group.items.length}</span>
+          </div>
+          <div className="s-catalog-grid">
+            {group.items.map((item) => (
+              <Link
+                key={item.name}
+                href={`/components/${item.name}`}
+                className="s-catalog-card"
+              >
+                <span className="s-catalog-card-head">
+                  <span className="s-catalog-card-name">{item.title}</span>
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="s-catalog-card-arrow"
+                    size={14}
+                    strokeWidth={1.8}
+                  />
+                </span>
+                <span className="s-catalog-card-desc">
+                  {item.descriptionZh ?? item.description}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
     </DocsShell>
   );
 }

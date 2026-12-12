@@ -2,6 +2,7 @@
 @import "./site/base.css";
 @import "./site/command-menu.css";
 @import "./site/typography.css";
+@import "./site/docs.css";
 @import "./site/preview.css";
 @import "./site/home.css";
 @import "./site/tables.css";
