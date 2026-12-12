@@ -19,6 +19,7 @@ import { chartsExamples } from "./examples/charts";
 import { tablesExamples } from "./examples/tables";
 import { activityExamples } from "./examples/activity";
 import { mediaExamples } from "./examples/media";
+import { textEffectsExamples } from "./examples/text-effects";
 import type { Example } from "./examples/types";
 
 const EXAMPLES: Record<string, Example[]> = {
@@ -39,6 +40,7 @@ const EXAMPLES: Record<string, Example[]> = {
   ...tablesExamples,
   ...activityExamples,
   ...mediaExamples,
+  ...textEffectsExamples,
 };
 
 export function getExamples(slug: string): Example[] | undefined {
@@ -58,10 +60,15 @@ export function Examples({ slug }: { slug: string }) {
         <div key={example.title} className="s-stack-tight">
           <h2 className="s-h3">{example.title}</h2>
           <div>
-            <Preview block={example.block} canvas={example.canvas}>
+            <Preview
+              block={example.block}
+              canvas={example.canvas}
+              shell={example.shell}
+              code={example.code}
+            >
               {example.node}
             </Preview>
-            <CodeBlock code={example.code} />
+            {example.shell ? null : <CodeBlock code={example.code} />}
           </div>
         </div>
       ))}
