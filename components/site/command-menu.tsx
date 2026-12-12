@@ -54,7 +54,14 @@ const options = componentItems
       CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category),
   );
 
-export function CommandMenu() {
+export function CommandMenu({
+  className,
+  hotkey = true,
+}: {
+  className?: string;
+  /** 只有一处实例监听 ⌘K，避免侧栏与顶栏同时打开两个面板。 */
+  hotkey?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -62,6 +69,7 @@ export function CommandMenu() {
   const router = useRouter();
 
   useEffect(() => {
+    if (!hotkey) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -70,7 +78,7 @@ export function CommandMenu() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [hotkey]);
 
   const matches = useMemo(() => {
     const keyword = query.trim().toLowerCase();
@@ -132,7 +140,11 @@ export function CommandMenu() {
       }}
     >
       <DialogPrimitive.Trigger asChild>
-        <button type="button" className="s-search-trigger" aria-label="搜索组件">
+        <button
+          type="button"
+          className={className ? `s-search-trigger ${className}` : "s-search-trigger"}
+          aria-label="搜索组件"
+        >
           <Search size={15} strokeWidth={1.75} aria-hidden="true" />
           <span className="s-search-trigger-label">搜索组件</span>
           <kbd className="s-search-kbd">⌘K</kbd>

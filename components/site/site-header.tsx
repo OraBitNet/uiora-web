@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Button } from "@/registry/uiora/button/button";
 import { CommandMenu } from "./command-menu";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -41,6 +42,9 @@ export function SiteHeader() {
         <div className="s-header-actions">
           <CommandMenu />
           <ThemeToggle />
+          <Button asChild size="sm">
+            <Link href="/docs">开始使用</Link>
+          </Button>
         </div>
       </div>
     </header>

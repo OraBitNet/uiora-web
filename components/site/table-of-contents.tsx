@@ -1,0 +1,65 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { TocItem } from "./docs-shell";
+
+/**
+ * 本页目录：随滚动高亮当前章节。
+ * 用「最后一个越过吸顶栏下沿的标题」判定当前章节，比 IntersectionObserver 在长短不一的章节间更稳定。
+ */
+export function TableOfContents({ items }: { items: TocItem[] }) {
+  const [active, setActive] = useState(items[0]?.id ?? "");
+  const signature = items.map((item) => item.id).join("|");
+
+  useEffect(() => {
+    const ids = signature ? signature.split("|") : [];
+    const headings = ids
+      .map((id) => document.getElementById(`${id}-title`))
+      .filter((element): element is HTMLElement => Boolean(element));
+    if (headings.length === 0) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = 148;
+      let current = headings[0]?.id.replace(/-title$/, "") ?? "";
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= line) {
+          current = heading.id.replace(/-title$/, "");
+        }
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [signature]);
+
+  return (
+    <aside className="s-toc" aria-label="本页目录">
+      <p className="s-toc-title">本页目录</p>
+      <ul className="s-toc-list">
+        {items.map((item) => (
+          <li key={item.id}>
+            <a
+              href={`#${item.id}`}
+              data-active={active === item.id ? "" : undefined}
+              aria-current={active === item.id ? "location" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
