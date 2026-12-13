@@ -27,27 +27,27 @@ import {
   Zap,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion, type Transition } from "motion/react";
-import { Button } from "@/registry/uiora/button/button";
-import { Select } from "@/registry/uiora/select/select";
-import { Combobox } from "@/registry/uiora/combobox/combobox";
-import { MultiSelect } from "@/registry/uiora/multi-select/multi-select";
-import { MorphSelect } from "@/registry/uiora/morph-select/morph-select";
-import { ChipGroup } from "@/registry/uiora/chip-group/chip-group";
-import { Switch } from "@/registry/uiora/switch/switch";
-import { Checkbox } from "@/registry/uiora/checkbox/checkbox";
-import { RadioGroup } from "@/registry/uiora/radio-group/radio-group";
-import { RadioCards } from "@/registry/uiora/radio-cards/radio-cards";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
-import { Rating } from "@/registry/uiora/rating/rating";
+import { Button } from "@/components/uiora/button/button";
+import { Select } from "@/components/uiora/select/select";
+import { Combobox } from "@/components/uiora/combobox/combobox";
+import { MultiSelect } from "@/components/uiora/multi-select/multi-select";
+import { MorphSelect } from "@/components/uiora/morph-select/morph-select";
+import { ChipGroup } from "@/components/uiora/chip-group/chip-group";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Checkbox } from "@/components/uiora/checkbox/checkbox";
+import { RadioGroup } from "@/components/uiora/radio-group/radio-group";
+import { RadioCards } from "@/components/uiora/radio-cards/radio-cards";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Rating } from "@/components/uiora/rating/rating";
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@/registry/uiora/toggle-group/toggle-group";
+} from "@/components/uiora/toggle-group/toggle-group";
 import {
   BillingPrice,
   BillingToggle,
-} from "@/registry/uiora/billing-toggle/billing-toggle";
-import { Textarea } from "@/registry/uiora/textarea/textarea";
+} from "@/components/uiora/billing-toggle/billing-toggle";
+import { Textarea } from "@/components/uiora/textarea/textarea";
 
 import type { Example } from "./types";
 

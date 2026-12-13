@@ -1,0 +1,329 @@
+.root {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  color: var(--foreground);
+  font-family: var(--font-body);
+  letter-spacing: var(--tracking-body);
+  line-height: var(--leading-body);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-width: 0;
+}
+
+.heading {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title {
+  color: var(--foreground);
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-body);
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
+.readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  min-width: 0;
+  margin-left: auto;
+}
+
+.readoutSwatch {
+  flex: none;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.readoutName {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.readoutShare {
+  color: var(--foreground);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.readoutValue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.barFrame {
+  position: relative;
+  min-width: 0;
+}
+
+.bar {
+  position: relative;
+  display: block;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-muted);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.bar:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.segment {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--segment-color) 40%, var(--surface));
+  transition: background-color var(--duration-fast) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+  will-change: clip-path;
+}
+
+.segment[data-active] {
+  background: color-mix(in oklab, var(--segment-color) 60%, var(--surface));
+}
+
+.segment[data-dim] {
+  opacity: 0.5;
+}
+
+.cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 3px;
+  height: 44px;
+  background: var(--segment-color);
+  pointer-events: none;
+}
+
+.inside {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: baseline;
+  height: 44px;
+  padding: 14px 0 0;
+  color: var(--foreground);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.insideName {
+  display: inline-block;
+  flex: none;
+  max-width: 0;
+  margin-right: 5px;
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: clip;
+}
+
+.insideShare {
+  flex: none;
+  font-weight: 500;
+}
+
+.emptyBarText {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.lane {
+  position: relative;
+  height: 40px;
+  overflow: hidden;
+}
+
+.leaders {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.leader {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.outside {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.outsideName {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.outsideShare {
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-1);
+  margin: 0 0 0 -8px;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  min-width: 0;
+}
+
+.legendButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  height: 32px;
+  padding: 6px 10px 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: var(--text-sm);
+  letter-spacing: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.legendButton:hover {
+  background: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.legendButton:focus-visible {
+  outline: var(--focus-outline-width) solid var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.legendButton[data-off] {
+  color: var(--text-muted);
+}
+
+.legendButton[data-off] .legendLabel {
+  text-decoration: line-through;
+}
+
+.swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--segment-color) 40%, var(--surface));
+}
+
+.legendButton[data-off] .swatch {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px
+    color-mix(in oklab, var(--segment-color) 50%, var(--surface));
+}
+
+.legendLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legendShare {
+  flex: none;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.offTag {
+  flex: none;
+  color: var(--text-muted);
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.dataTable {
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.dataTable th,
+.dataTable td {
+  padding: 2px var(--space-2);
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segment,
+  .legendButton {
+    transition: none;
+  }
+}

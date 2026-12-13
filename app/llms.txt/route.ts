@@ -1,4 +1,4 @@
-import { registry } from "@/registry/registry";
+import { registry } from "@/content/generated/registry";
 
 export const dynamic = "force-static";
 

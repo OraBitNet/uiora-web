@@ -11,18 +11,18 @@ import {
 } from "lucide-react";
 import { motion } from "motion/react";
 
-import { Switch } from "@/registry/uiora/switch/switch";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/uiora/tabs/tabs";
-import { Breadcrumb } from "@/registry/uiora/breadcrumb/breadcrumb";
-import { Pagination } from "@/registry/uiora/pagination/pagination";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
+import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
+import { Pagination } from "@/components/uiora/pagination/pagination";
 import {
   MegaMenuMorph,
   type MegaMenuItem,
-} from "@/registry/uiora/mega-menu-morph/mega-menu-morph";
+} from "@/components/uiora/mega-menu-morph/mega-menu-morph";
 import {
   TocProgress,
   type TocProgressItem,
-} from "@/registry/uiora/toc-progress/toc-progress";
+} from "@/components/uiora/toc-progress/toc-progress";
 
 
 import type { Example } from "./types";

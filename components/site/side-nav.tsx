@@ -4,7 +4,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { componentItems } from "@/registry/registry";
+import { componentItems } from "@/content/generated/registry";
 import { CommandMenu } from "./command-menu";
 
 const CATEGORIES = [

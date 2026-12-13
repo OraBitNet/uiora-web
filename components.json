@@ -12,13 +12,13 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@/registry",
-    "utils": "@/registry/uiora/lib/cx",
-    "ui": "@/registry/uiora",
-    "lib": "@/registry/uiora/lib",
-    "hooks": "@/registry/uiora/hooks"
+    "components": "@/components",
+    "utils": "@/components/uiora/lib/cx",
+    "ui": "@/components/uiora",
+    "lib": "@/components/uiora/lib",
+    "hooks": "@/components/uiora/hooks"
   },
   "registries": {
-    "@uiora": "http://localhost:3000/r/{name}.json"
+    "@uiora": "https://registry.orabit.net/r/{name}.json"
   }
 }

@@ -1,7 +1,12 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { and, desc, eq } from "drizzle-orm";
 import { buildComponentMarkdown } from "@/content/markdown";
-import { getRegistryItem, registry } from "@/registry/registry";
+import { getRegistryItem, registry } from "@/content/generated/registry";
+import { getDb } from "@/lib/db";
+import { deliveryLog, item as itemTable, itemFile, itemVersion } from "@/lib/db/schema";
+import { hasProAccess } from "@/lib/entitlements/access";
+import { resolveMcpIdentity, SITE_URL, type McpIdentity } from "@/lib/mcp/oauth";
 
 export const dynamic = "force-dynamic";
 
@@ -120,6 +125,17 @@ const TOOLS = [
       },
     },
   },
+  {
+    name: "get_changelog",
+    description:
+      "Read uiora release notes. Without a version, returns the latest releases; with a version, returns that release and flags any item that needs reinstalling.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        version: { type: "string", description: "Release version, e.g. '0.1.0'. Omit for all." },
+      },
+    },
+  },
 ];
 
 function searchComponents(args: Record<string, unknown>) {
@@ -196,16 +212,110 @@ function listComponents(args: Record<string, unknown>) {
   );
 }
 
-function getComponent(args: Record<string, unknown>) {
-  const name = String(args.name ?? "").replace(/^@uiora\//, "");
-  const item = getRegistryItem(name);
-  if (!item) {
-    return textResult(`Unknown component "${name}". Use search_components or list_components.`, true);
+class ProAuthRequiredError extends Error {
+  constructor() {
+    super("Authentication required for Pro content.");
   }
-  return textResult(buildComponentMarkdown(item, "en"));
 }
 
-function getInstallCommand(args: Record<string, unknown>) {
+async function findProItem(name: string) {
+  try {
+    const db = getDb();
+    const rows = await db
+      .select()
+      .from(itemTable)
+      .where(and(eq(itemTable.name, name), eq(itemTable.tier, "pro")))
+      .limit(1);
+    return rows[0] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+async function buildProComponentMarkdown(name: string, identity: McpIdentity) {
+  const db = getDb();
+  const rows = await db
+    .select()
+    .from(itemTable)
+    .where(and(eq(itemTable.name, name), eq(itemTable.tier, "pro")))
+    .limit(1);
+  const current = rows[0];
+  if (!current) return textResult(`Unknown Pro component "${name}".`, true);
+
+  if (!(await hasProAccess(identity.userId))) {
+    return textResult(`Pro plan required for "${name}".`, true);
+  }
+
+  const versions = await db
+    .select()
+    .from(itemVersion)
+    .where(eq(itemVersion.itemId, current.id))
+    .orderBy(desc(itemVersion.publishedAt))
+    .limit(1);
+  const version = versions[0];
+  if (!version) return textResult(`No published version for "${name}".`, true);
+
+  const files = await db
+    .select()
+    .from(itemFile)
+    .where(eq(itemFile.itemVersionId, version.id));
+
+  await db.insert(deliveryLog).values({
+    userId: identity.userId,
+    itemName: current.name,
+    version: version.version,
+  });
+
+  return textResult(
+    [
+      `# ${current.title}`,
+      "",
+      current.description,
+      "",
+      "## Install",
+      "",
+      "```bash",
+      `npx shadcn@latest add @uiora-pro/${current.name}`,
+      "```",
+      "",
+      "Set UIORA_PRO_TOKEN and configure the @uiora-pro registry in components.json first.",
+      "",
+      `Version: ${version.version}`,
+      "",
+      "## Files",
+      "",
+      ...files.flatMap((file) => [
+        `### ${file.target}`,
+        "",
+        "```tsx",
+        file.content,
+        "```",
+        "",
+      ]),
+    ].join("\n"),
+  );
+}
+
+async function getComponent(args: Record<string, unknown>, identity: McpIdentity | null) {
+  const name = String(args.name ?? "").replace(/^@uiora\//, "").replace(/^@uiora-pro\//, "");
+  const item = getRegistryItem(name);
+  if (item) {
+    return textResult(buildComponentMarkdown(item, "en"));
+  }
+
+  const pro = await findProItem(name);
+  if (pro) {
+    if (!identity) throw new ProAuthRequiredError();
+    return buildProComponentMarkdown(name, identity);
+  }
+
+  return textResult(`Unknown component "${name}". Use search_components or list_components.`, true);
+}
+
+async function getInstallCommand(
+  args: Record<string, unknown>,
+  identity: McpIdentity | null,
+) {
   const names = Array.isArray(args.names)
     ? args.names.map((value) => String(value).replace(/^@uiora\//, "")).filter(Boolean)
     : typeof args.name === "string"
@@ -214,13 +324,36 @@ function getInstallCommand(args: Record<string, unknown>) {
   if (names.length === 0) {
     return textResult("Provide one or more component names, e.g. names: ['dialog','switch'].", true);
   }
-  const urls = names.map((name) => `${REGISTRY_URL}/r/${name}.json`);
+
+  const freeNames: string[] = [];
+  const proNames: string[] = [];
+  for (const name of names) {
+    if (getRegistryItem(name)) freeNames.push(name);
+    else if (await findProItem(name)) proNames.push(name);
+    else return textResult(`Unknown component "${name}".`, true);
+  }
+
+  if (proNames.length > 0) {
+    if (!identity) throw new ProAuthRequiredError();
+    if (!(await hasProAccess(identity.userId))) {
+      return textResult(`Pro plan required for: ${proNames.join(", ")}`, true);
+    }
+  }
+
   const lines = [
-    `npx shadcn@latest add ${urls.join(" ")}`,
+    ...(freeNames.length > 0
+      ? [`npx shadcn@latest add ${freeNames.map((name) => `${REGISTRY_URL}/r/${name}.json`).join(" ")}`]
+      : []),
+    ...(proNames.length > 0
+      ? [`npx shadcn@latest add ${proNames.map((name) => `@uiora-pro/${name}`).join(" ")}`]
+      : []),
     "",
     "Install foundation once per project and import it in the root layout:",
     "npx shadcn@latest add @uiora/foundation",
     'import "@/components/uiora/foundation.css";',
+    ...(proNames.length > 0
+      ? ["", "Pro installs require UIORA_PRO_TOKEN in components.json headers."]
+      : []),
   ];
   return textResult(lines.join("\n"));
 }
@@ -232,24 +365,84 @@ async function getSkill(args: Record<string, unknown>) {
   return textResult(content);
 }
 
-async function callTool(name: string, args: Record<string, unknown>) {
+interface ReleaseNote {
+  version: string;
+  date: string;
+  summary?: string;
+  changes: Array<{
+    item: string;
+    kind: string;
+    tier: string;
+    type: string;
+    title: string;
+    body?: string;
+    action: string;
+  }>;
+}
+
+async function getChangelog(args: Record<string, unknown>) {
+  const requested = typeof args.version === "string" ? args.version.trim() : "";
+  let releases: ReleaseNote[] = [];
+  try {
+    const raw = await readFile(
+      path.join(process.cwd(), "content", "generated", "changelog.json"),
+      "utf8",
+    );
+    releases = (JSON.parse(raw) as { releases?: ReleaseNote[] }).releases ?? [];
+  } catch {
+    return textResult("No changelog has been published yet.", true);
+  }
+
+  const selected = requested
+    ? releases.filter((release) => release.version === requested)
+    : releases;
+
+  if (selected.length === 0) {
+    return textResult(`No release found for version "${requested}".`, true);
+  }
+
+  const lines = ["# uiora changelog", ""];
+  for (const release of selected) {
+    lines.push(`## ${release.version} — ${release.date}`, "");
+    if (release.summary) lines.push(release.summary, "");
+    for (const change of release.changes) {
+      lines.push(
+        `- [${change.type}] ${change.item} (${change.kind}, ${change.tier}): ${change.title}`,
+      );
+      if (change.body) lines.push(`  ${change.body}`);
+      if (change.action === "reinstall") {
+        lines.push(`  Reinstall: npx shadcn@latest add @uiora/${change.item}`);
+      }
+    }
+    lines.push("");
+  }
+  return textResult(lines.join("\n"));
+}
+
+async function callTool(
+  name: string,
+  args: Record<string, unknown>,
+  identity: McpIdentity | null,
+) {
   switch (name) {
     case "search_components":
       return searchComponents(args);
     case "list_components":
       return listComponents(args);
     case "get_component":
-      return getComponent(args);
+      return getComponent(args, identity);
     case "get_install_command":
-      return getInstallCommand(args);
+      return getInstallCommand(args, identity);
     case "get_skill":
       return getSkill(args);
+    case "get_changelog":
+      return getChangelog(args);
     default:
       return textResult(`Unknown tool "${name}".`, true);
   }
 }
 
-async function handleMessage(message: JsonRpcRequest) {
+async function handleMessage(message: JsonRpcRequest, identity: McpIdentity | null) {
   const { method, id } = message;
   const hasId = id !== undefined && id !== null;
 
@@ -265,7 +458,7 @@ async function handleMessage(message: JsonRpcRequest) {
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
         instructions:
-          "uiora is a React component library distributed as a shadcn registry. Use search_components / list_components to find a component, get_component to read it, get_install_command to install, and get_skill for the design, motion, accessibility, and responsive rules.",
+          "uiora is a React component library distributed as a shadcn registry. Free tools work without authentication. Pro components require an OAuth login or a uiora_pro_ PAT; a 401 response points to /.well-known/oauth-protected-resource. Use search_components / list_components to find a component, get_component to read it, get_install_command to install, and get_skill for design, motion, accessibility, and responsive rules.",
       });
     case "ping":
       return rpcResult(id, {});
@@ -277,9 +470,10 @@ async function handleMessage(message: JsonRpcRequest) {
         return rpcError(id, -32602, "Invalid params: missing tool name");
       }
       try {
-        const result = await callTool(params.name, params.arguments ?? {});
+        const result = await callTool(params.name, params.arguments ?? {}, identity);
         return rpcResult(id, result);
       } catch (error) {
+        if (error instanceof ProAuthRequiredError) throw error;
         return rpcError(id, -32603, "Tool execution failed", {
           message: error instanceof Error ? error.message : String(error),
         });
@@ -288,6 +482,24 @@ async function handleMessage(message: JsonRpcRequest) {
     default:
       return rpcError(id, -32601, `Method not found: ${method}`);
   }
+}
+
+function mcpUnauthorized() {
+  return new Response(
+    JSON.stringify(
+      rpcError(null, -32001, "Authentication required for Pro content.", {
+        resource_metadata: `${SITE_URL}/.well-known/oauth-protected-resource`,
+      }),
+    ),
+    {
+      status: 401,
+      headers: {
+        "content-type": "application/json",
+        "www-authenticate": `Bearer resource_metadata="${SITE_URL}/.well-known/oauth-protected-resource"`,
+        ...CORS_HEADERS,
+      },
+    },
+  );
 }
 
 /** 远端只读 MCP 服务器（Streamable HTTP，无状态）。 */
@@ -299,23 +511,30 @@ export async function POST(request: Request) {
     return jsonResponse(rpcError(null, -32700, "Parse error"), 400);
   }
 
-  if (Array.isArray(body)) {
-    const responses = [];
-    for (const message of body as JsonRpcRequest[]) {
-      const response = await handleMessage(message);
-      if (response) responses.push(response);
+  const identity = await resolveMcpIdentity(request).catch(() => null);
+
+  try {
+    if (Array.isArray(body)) {
+      const responses = [];
+      for (const message of body as JsonRpcRequest[]) {
+        const response = await handleMessage(message, identity);
+        if (response) responses.push(response);
+      }
+      if (responses.length === 0) {
+        return new Response(null, { status: 202, headers: CORS_HEADERS });
+      }
+      return jsonResponse(responses);
     }
-    if (responses.length === 0) {
+
+    const response = await handleMessage(body as JsonRpcRequest, identity);
+    if (!response) {
       return new Response(null, { status: 202, headers: CORS_HEADERS });
     }
-    return jsonResponse(responses);
+    return jsonResponse(response);
+  } catch (error) {
+    if (error instanceof ProAuthRequiredError) return mcpUnauthorized();
+    throw error;
   }
-
-  const response = await handleMessage(body as JsonRpcRequest);
-  if (!response) {
-    return new Response(null, { status: 202, headers: CORS_HEADERS });
-  }
-  return jsonResponse(response);
 }
 
 export function GET() {

@@ -25,25 +25,25 @@ import {
   UserRound,
 } from "lucide-react";
 
-import { Button } from "@/registry/uiora/button/button";
-import { ActionButton } from "@/registry/uiora/action-button/action-button";
-import { SplitButton } from "@/registry/uiora/split-button/split-button";
-import { ButtonGroup } from "@/registry/uiora/button-group/button-group";
-import { FloatingButtonGroup } from "@/registry/uiora/floating-button-group/floating-button-group";
-import { ExpandingButtonGroup } from "@/registry/uiora/expanding-button-group/expanding-button-group";
-import { CopyButton } from "@/registry/uiora/copy-button/copy-button";
-import { ConfirmMorph } from "@/registry/uiora/confirm-morph/confirm-morph";
-import { HoldToConfirm } from "@/registry/uiora/hold-to-confirm/hold-to-confirm";
-import { ActionSwap } from "@/registry/uiora/action-swap/action-swap";
-import { IconMorph } from "@/registry/uiora/icon-morph/icon-morph";
+import { Button } from "@/components/uiora/button/button";
+import { ActionButton } from "@/components/uiora/action-button/action-button";
+import { SplitButton } from "@/components/uiora/split-button/split-button";
+import { ButtonGroup } from "@/components/uiora/button-group/button-group";
+import { FloatingButtonGroup } from "@/components/uiora/floating-button-group/floating-button-group";
+import { ExpandingButtonGroup } from "@/components/uiora/expanding-button-group/expanding-button-group";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
+import { HoldToConfirm } from "@/components/uiora/hold-to-confirm/hold-to-confirm";
+import { ActionSwap } from "@/components/uiora/action-swap/action-swap";
+import { IconMorph } from "@/components/uiora/icon-morph/icon-morph";
 import {
   SwipeActions,
   SwipeActionsRow,
-} from "@/registry/uiora/swipe-actions/swipe-actions";
-import { Reactions } from "@/registry/uiora/reactions/reactions";
-import { DropdownMenu } from "@/registry/uiora/dropdown-menu/dropdown-menu";
-import { ContextMenu } from "@/registry/uiora/context-menu/context-menu";
-import { UserMenu } from "@/registry/uiora/user-menu/user-menu";
+} from "@/components/uiora/swipe-actions/swipe-actions";
+import { Reactions } from "@/components/uiora/reactions/reactions";
+import { DropdownMenu } from "@/components/uiora/dropdown-menu/dropdown-menu";
+import { ContextMenu } from "@/components/uiora/context-menu/context-menu";
+import { UserMenu } from "@/components/uiora/user-menu/user-menu";
 
 import type { Example } from "./types";
 

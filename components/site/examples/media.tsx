@@ -3,10 +3,10 @@
 import * as React from "react";
 import { BadgeEuro, CloudSun, Plane, RotateCcw } from "lucide-react";
 
-import { ImageCompare } from "@/registry/uiora/image-compare/image-compare";
-import { Carousel } from "@/registry/uiora/carousel/carousel";
-import { CardStack } from "@/registry/uiora/card-stack/card-stack";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
+import { ImageCompare } from "@/components/uiora/image-compare/image-compare";
+import { Carousel } from "@/components/uiora/carousel/carousel";
+import { CardStack } from "@/components/uiora/card-stack/card-stack";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 
 import type { Example } from "./types";
 

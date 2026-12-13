@@ -4,13 +4,13 @@ import * as React from "react";
 import { Check, FolderCheck, Inbox, Pause, Play, Search, Star } from "lucide-react";
 import { useInView } from "motion/react";
 
-import { Button } from "@/registry/uiora/button/button";
-import { Card } from "@/registry/uiora/card/card";
-import { EmptyState } from "@/registry/uiora/empty-state/empty-state";
-import { MetricCard } from "@/registry/uiora/metric-card/metric-card";
-import { MetricTicker } from "@/registry/uiora/metric-ticker/metric-ticker";
-import type { TickerMetric } from "@/registry/uiora/metric-ticker/metric-ticker";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
+import { Button } from "@/components/uiora/button/button";
+import { Card } from "@/components/uiora/card/card";
+import { EmptyState } from "@/components/uiora/empty-state/empty-state";
+import { MetricCard } from "@/components/uiora/metric-card/metric-card";
+import { MetricTicker } from "@/components/uiora/metric-ticker/metric-ticker";
+import type { TickerMetric } from "@/components/uiora/metric-ticker/metric-ticker";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 
 import type { Example } from "./types";
 

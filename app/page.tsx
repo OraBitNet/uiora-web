@@ -1,8 +1,27 @@
 import Link from "next/link";
-import { Button } from "@/registry/uiora/button/button";
+import type { Metadata } from "next";
+import { Button } from "@/components/uiora/button/button";
 import { InstallCommand } from "@/components/site/code-block";
 import { HeroPreview } from "@/components/site/hero-preview";
-import { componentItems } from "@/registry/registry";
+import { componentItems } from "@/content/generated/registry";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+
+const SOFTWARE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "uiora",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Web",
+  description:
+    "一套语义化 token、CSS Modules 与可复制的 React 组件，通过 shadcn registry 分发。",
+  url: SITE,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
+};
 
 const PRINCIPLES = [
   {
@@ -25,6 +44,10 @@ const PRINCIPLES = [
 export default function HomePage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SOFTWARE_JSON_LD) }}
+      />
       <div className="s-wrap">
         <section className="s-hero">
           <h1 className="s-display">一套 token 决定整个界面的样子</h1>

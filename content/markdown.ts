@@ -8,7 +8,7 @@
  */
 import { getDetail } from "@/content/details";
 import { resolveA11y, resolvePropRows, type Locale } from "@/content/i18n";
-import type { RegistryItem } from "@/registry/registry";
+import type { RegistryItem } from "@/content/generated/registry";
 
 function fileLabel(type: string) {
   if (type === "registry:ui") return "component source";

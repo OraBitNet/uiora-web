@@ -3,13 +3,13 @@
 import * as React from "react";
 import { CalendarClock, Plus, Rocket, ShieldAlert, WifiOff } from "lucide-react";
 
-import { Avatar } from "@/registry/uiora/avatar/avatar";
-import { Timeline } from "@/registry/uiora/timeline/timeline";
-import type { TimelineEvent } from "@/registry/uiora/timeline/timeline";
-import { CommentThread } from "@/registry/uiora/comment-thread/comment-thread";
-import type { CommentAuthor, ThreadComment } from "@/registry/uiora/comment-thread/comment-thread";
-import { ChatThread } from "@/registry/uiora/chat-thread/chat-thread";
-import type { ChatDraft, ChatMessage, ChatParticipant } from "@/registry/uiora/chat-thread/chat-thread";
+import { Avatar } from "@/components/uiora/avatar/avatar";
+import { Timeline } from "@/components/uiora/timeline/timeline";
+import type { TimelineEvent } from "@/components/uiora/timeline/timeline";
+import { CommentThread } from "@/components/uiora/comment-thread/comment-thread";
+import type { CommentAuthor, ThreadComment } from "@/components/uiora/comment-thread/comment-thread";
+import { ChatThread } from "@/components/uiora/chat-thread/chat-thread";
+import type { ChatDraft, ChatMessage, ChatParticipant } from "@/components/uiora/chat-thread/chat-thread";
 
 import type { Example } from "./types";
 

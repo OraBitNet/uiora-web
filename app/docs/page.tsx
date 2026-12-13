@@ -58,6 +58,14 @@ export default function DocsPage() {
       </div>
 
       <section className="s-section">
+        <h2 className="s-h3">前置条件</h2>
+        <p className="s-body">
+          需要一个 React 19 + TypeScript 项目，并配置了 @/* 路径别名。uiora
+          使用 CSS Modules 与 CSS 变量，不依赖 Tailwind。
+        </p>
+      </section>
+
+      <section className="s-section">
         <h2 className="s-h3">1. 登记 registry</h2>
         <p className="s-body">
           在项目根目录的 components.json 里加一条 registry 配置。公开地址是
@@ -65,7 +73,7 @@ export default function DocsPage() {
         </p>
         <CodeBlock code={registrySnippet} />
         <p className="s-small">
-          分发产物由 registry.orabit.net 静态托管，文档站构建时也从该地址拉取组件源码。
+          分发产物由 registry.orabit.net 静态托管；文档站作为消费端，不保存组件源码副本。
         </p>
       </section>
 
@@ -117,6 +125,20 @@ export default function DocsPage() {
           violet、blue、green、amber、orange、coral、rose。
         </p>
         <CodeBlock code={themeSnippet} />
+      </section>
+
+      <section className="s-section">
+        <h2 className="s-h3">手动安装</h2>
+        <div className="s-stack">
+          <p className="s-body">
+            不使用 CLI 时，按组件页 Installation 的 Manual 标签逐项复制：先安装该页列出的
+            npm 依赖，再把 foundation.css 与 lib 文件放到项目里，最后复制组件源码与样式。
+          </p>
+          <p className="s-small">
+            手动安装的文件保留仓库布局，组件之间的相对 import 不变；CLI 安装会自动改写落点。
+          </p>
+          <CodeBlock code={`# 1. 安装该组件页列出的依赖\nnpm install motion lucide-react\n\n# 2. 复制 foundation.css 与 lib/ 到 components/uiora/\n# 3. 复制组件目录，保持相对 import\n# 4. 在根布局导入 foundation.css`} />
+        </div>
       </section>
 
       <section className="s-section">

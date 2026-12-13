@@ -1,8 +1,8 @@
 "use client";
 
 import { Copy, Pencil, Trash2 } from "lucide-react";
-import { Button } from "@/registry/uiora/button/button";
-import { DropdownMenu } from "@/registry/uiora/dropdown-menu/dropdown-menu";
+import { Button } from "@/components/uiora/button/button";
+import { DropdownMenu } from "@/components/uiora/dropdown-menu/dropdown-menu";
 
 const actions = [
   {

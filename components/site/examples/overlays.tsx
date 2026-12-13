@@ -11,21 +11,21 @@ import {
   UserMinus,
 } from "lucide-react";
 
-import { Button } from "@/registry/uiora/button/button";
-import { Switch } from "@/registry/uiora/switch/switch";
-import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/registry/uiora/dialog/dialog";
-import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "@/registry/uiora/drawer/drawer";
-import { BottomSheet, BottomSheetClose } from "@/registry/uiora/bottom-sheet/bottom-sheet";
+import { Button } from "@/components/uiora/button/button";
+import { Switch } from "@/components/uiora/switch/switch";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/uiora/dialog/dialog";
+import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "@/components/uiora/drawer/drawer";
+import { BottomSheet, BottomSheetClose } from "@/components/uiora/bottom-sheet/bottom-sheet";
 import {
   Popover as PopoverPanel,
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
-} from "@/registry/uiora/popover/popover";
-import { HoverCard, HoverCardProfile } from "@/registry/uiora/hover-card/hover-card";
-import { Tooltip } from "@/registry/uiora/tooltip/tooltip";
-import { ConfirmPopover } from "@/registry/uiora/confirm-popover/confirm-popover";
-import { ShareAccess } from "@/registry/uiora/share-access/share-access";
+} from "@/components/uiora/popover/popover";
+import { HoverCard, HoverCardProfile } from "@/components/uiora/hover-card/hover-card";
+import { Tooltip } from "@/components/uiora/tooltip/tooltip";
+import { ConfirmPopover } from "@/components/uiora/confirm-popover/confirm-popover";
+import { ShareAccess } from "@/components/uiora/share-access/share-access";
 
 import type { Example } from "./types";
 

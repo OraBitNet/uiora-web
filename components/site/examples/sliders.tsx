@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { Slider } from "@/registry/uiora/slider/slider";
-import { ElasticSlider } from "@/registry/uiora/elastic-slider/elastic-slider";
-import { RangeHistogramSlider } from "@/registry/uiora/range-histogram-slider/range-histogram-slider";
-import { RulerSlider } from "@/registry/uiora/ruler-slider/ruler-slider";
-import { WindowRange } from "@/registry/uiora/window-range/window-range";
-import { LensRange } from "@/registry/uiora/lens-range/lens-range";
+import { Slider } from "@/components/uiora/slider/slider";
+import { ElasticSlider } from "@/components/uiora/elastic-slider/elastic-slider";
+import { RangeHistogramSlider } from "@/components/uiora/range-histogram-slider/range-histogram-slider";
+import { RulerSlider } from "@/components/uiora/ruler-slider/ruler-slider";
+import { WindowRange } from "@/components/uiora/window-range/window-range";
+import { LensRange } from "@/components/uiora/lens-range/lens-range";
 
 import type { Example } from "./types";
 

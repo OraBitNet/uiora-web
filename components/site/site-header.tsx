@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Button } from "@/registry/uiora/button/button";
+import { Button } from "@/components/uiora/button/button";
 import { CommandMenu } from "./command-menu";
 import { ThemeToggle } from "./theme-toggle";
 

@@ -6,18 +6,18 @@ import {
   SendHorizontal,
 } from "lucide-react";
 import * as Popover from "@radix-ui/react-popover";
-import { Calendar } from "@/registry/uiora/calendar/calendar";
-import { DatePicker } from "@/registry/uiora/date-picker/date-picker";
+import { Calendar } from "@/components/uiora/calendar/calendar";
+import { DatePicker } from "@/components/uiora/date-picker/date-picker";
 import {
   DateRangePicker,
   type DateRange,
-} from "@/registry/uiora/date-range-picker/date-range-picker";
-import { TimePicker } from "@/registry/uiora/time-picker/time-picker";
-import { ColorPicker } from "@/registry/uiora/color-picker/color-picker";
+} from "@/components/uiora/date-range-picker/date-range-picker";
+import { TimePicker } from "@/components/uiora/time-picker/time-picker";
+import { ColorPicker } from "@/components/uiora/color-picker/color-picker";
 import {
   EmojiPicker,
   type EmojiSelection,
-} from "@/registry/uiora/emoji-picker/emoji-picker";
+} from "@/components/uiora/emoji-picker/emoji-picker";
 
 import type { Example } from "./types";
 

@@ -26,16 +26,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      # registry 源码从线上产物拉取，不再检出 uiora 仓库。缓存上一次下载，
-      # 网络抖动时 fetch:registry 会自动回退到缓存。
-      - name: Restore registry cache
-        uses: actions/cache@v4
-        with:
-          path: .registry-cache
-          key: registry-cache-${{ github.sha }}
-          restore-keys: |
-            registry-cache-
-
       - name: Install
         run: npm ci
 
@@ -44,3 +34,7 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # 站点是消费端：产物中不允许出现旧的 registry/uiora 路径或 Pro 源码标记。
+      - name: Check build output
+        run: npm run check:build-output

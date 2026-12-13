@@ -3,49 +3,49 @@
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import * as React from "react";
 
-import { AnimatedCounter } from "@/registry/uiora/animated-counter/animated-counter";
+import { AnimatedCounter } from "@/components/uiora/animated-counter/animated-counter";
 import {
   ActivityHeatmap,
   type ActivityDay,
-} from "@/registry/uiora/activity-heatmap/activity-heatmap";
-import { BarChart, type BarChartDatum } from "@/registry/uiora/bar-chart/bar-chart";
-import { Button } from "@/registry/uiora/button/button";
+} from "@/components/uiora/activity-heatmap/activity-heatmap";
+import { BarChart, type BarChartDatum } from "@/components/uiora/bar-chart/bar-chart";
+import { Button } from "@/components/uiora/button/button";
 import {
   BrushChart,
   type BrushChartAnnotation,
   type BrushChartDatum,
-} from "@/registry/uiora/brush-chart/brush-chart";
+} from "@/components/uiora/brush-chart/brush-chart";
 import {
   DonutChart,
   type DonutChartDatum,
-} from "@/registry/uiora/donut-chart/donut-chart";
+} from "@/components/uiora/donut-chart/donut-chart";
 import {
   LineChart,
   type LineChartDatum,
   type LineChartSeries,
-} from "@/registry/uiora/line-chart/line-chart";
-import { Gauge } from "@/registry/uiora/gauge/gauge";
+} from "@/components/uiora/line-chart/line-chart";
+import { Gauge } from "@/components/uiora/gauge/gauge";
 import {
   Ridgeline,
   type RidgelineSeries,
-} from "@/registry/uiora/ridgeline/ridgeline";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
-import { SlopeChart, type SlopeItem } from "@/registry/uiora/slope-chart/slope-chart";
-import { Sparkline } from "@/registry/uiora/sparkline/sparkline";
-import { SplitBar, type SplitSegment } from "@/registry/uiora/split-bar/split-bar";
+} from "@/components/uiora/ridgeline/ridgeline";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { SlopeChart, type SlopeItem } from "@/components/uiora/slope-chart/slope-chart";
+import { Sparkline } from "@/components/uiora/sparkline/sparkline";
+import { SplitBar, type SplitSegment } from "@/components/uiora/split-bar/split-bar";
 import {
   Streamgraph,
   type StreamgraphDatum,
   type StreamgraphSeries,
-} from "@/registry/uiora/streamgraph/streamgraph";
+} from "@/components/uiora/streamgraph/streamgraph";
 import {
   Treemap,
   type TreemapNode,
-} from "@/registry/uiora/treemap/treemap";
+} from "@/components/uiora/treemap/treemap";
 import {
   WaffleChart,
   type WaffleCategory,
-} from "@/registry/uiora/waffle-chart/waffle-chart";
+} from "@/components/uiora/waffle-chart/waffle-chart";
 
 import type { Example } from "./types";
 

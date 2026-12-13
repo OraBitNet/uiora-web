@@ -13,15 +13,15 @@ import {
   Waves,
 } from "lucide-react";
 
-import { Accordion } from "@/registry/uiora/accordion/accordion";
-import { ExpandableCard } from "@/registry/uiora/expandable-card/expandable-card";
-import { ExpandableText } from "@/registry/uiora/expandable-text/expandable-text";
+import { Accordion } from "@/components/uiora/accordion/accordion";
+import { ExpandableCard } from "@/components/uiora/expandable-card/expandable-card";
+import { ExpandableText } from "@/components/uiora/expandable-text/expandable-text";
 import {
   ResizablePanel,
   ResizablePanels,
-} from "@/registry/uiora/resizable-panels/resizable-panels";
-import { ScrollArea } from "@/registry/uiora/scroll-area/scroll-area";
-import type { ScrollAreaEdges } from "@/registry/uiora/scroll-area/scroll-area";
+} from "@/components/uiora/resizable-panels/resizable-panels";
+import { ScrollArea } from "@/components/uiora/scroll-area/scroll-area";
+import type { ScrollAreaEdges } from "@/components/uiora/scroll-area/scroll-area";
 
 import type { Example } from "./types";
 

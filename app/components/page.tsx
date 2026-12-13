@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DocsShell } from "@/components/site/docs-shell";
-import { componentItems } from "@/registry/registry";
+import { componentItems } from "@/content/generated/registry";
 
 export const metadata: Metadata = {
   title: "组件",

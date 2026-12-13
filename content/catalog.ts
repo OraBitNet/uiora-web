@@ -5,7 +5,7 @@
  * 供 MCP 的 search/list 与 `npx shadcn add` 之前的选型参考。
  * 组件清单仍以 registry.ts 为唯一事实来源，这里只做派生，不另建平行清单。
  */
-import { registry, type RegistryItem } from "@/registry/registry";
+import { registry, type RegistryItem } from "@/content/generated/registry";
 
 const CATEGORY_EN: Record<string, string> = {
   基础: "foundation",

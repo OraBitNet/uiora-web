@@ -1,0 +1,26 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+import { TeamPageClient } from "@/components/site/team-page-client";
+
+export const dynamic = "force-dynamic";
+
+export default async function TeamPage() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user) redirect("/login");
+
+  return (
+    <div className="s-wrap">
+      <div className="s-page-head">
+        <h1 className="s-h1">团队</h1>
+        <p className="s-lede">
+          席位上限来自购买订单。成员加入后通过组织获得 Pro，无需单独购买。
+        </p>
+      </div>
+
+      <section className="s-section">
+        <TeamPageClient />
+      </section>
+    </div>
+  );
+}

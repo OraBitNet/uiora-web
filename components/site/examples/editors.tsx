@@ -5,17 +5,17 @@ import {
   RichTextEditor,
   type RichTextEditorHandle,
   type RichTextValue,
-} from "@/registry/uiora/rich-text-editor/rich-text-editor";
+} from "@/components/uiora/rich-text-editor/rich-text-editor";
 import {
   SignaturePad,
   type InkStroke,
-} from "@/registry/uiora/signature-pad/signature-pad";
+} from "@/components/uiora/signature-pad/signature-pad";
 import {
   FileDropzone,
   type FileDropzoneItem,
   type FileDropzoneUploadOptions,
-} from "@/registry/uiora/file-dropzone/file-dropzone";
-import { AvatarUpload } from "@/registry/uiora/avatar-upload/avatar-upload";
+} from "@/components/uiora/file-dropzone/file-dropzone";
+import { AvatarUpload } from "@/components/uiora/avatar-upload/avatar-upload";
 
 import type { Example } from "./types";
 

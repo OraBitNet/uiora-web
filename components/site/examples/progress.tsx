@@ -3,17 +3,17 @@
 import * as React from "react";
 import { Check, RotateCcw, Upload } from "lucide-react";
 
-import { Button } from "@/registry/uiora/button/button";
-import { Countdown, toEpoch } from "@/registry/uiora/countdown/countdown";
-import { Input } from "@/registry/uiora/input/input";
-import { OnboardingChecklist } from "@/registry/uiora/onboarding-checklist/onboarding-checklist";
-import type { OnboardingStep } from "@/registry/uiora/onboarding-checklist/onboarding-checklist";
-import { Progress } from "@/registry/uiora/progress/progress";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
-import { Skeleton } from "@/registry/uiora/skeleton/skeleton";
-import { Stepper } from "@/registry/uiora/stepper/stepper";
-import type { StepperOrientation } from "@/registry/uiora/stepper/stepper";
-import { UsageMeter } from "@/registry/uiora/usage-meter/usage-meter";
+import { Button } from "@/components/uiora/button/button";
+import { Countdown, toEpoch } from "@/components/uiora/countdown/countdown";
+import { Input } from "@/components/uiora/input/input";
+import { OnboardingChecklist } from "@/components/uiora/onboarding-checklist/onboarding-checklist";
+import type { OnboardingStep } from "@/components/uiora/onboarding-checklist/onboarding-checklist";
+import { Progress } from "@/components/uiora/progress/progress";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { Skeleton } from "@/components/uiora/skeleton/skeleton";
+import { Stepper } from "@/components/uiora/stepper/stepper";
+import type { StepperOrientation } from "@/components/uiora/stepper/stepper";
+import { UsageMeter } from "@/components/uiora/usage-meter/usage-meter";
 
 import type { Example } from "./types";
 

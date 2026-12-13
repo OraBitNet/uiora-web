@@ -2,18 +2,18 @@
 
 import * as React from "react";
 
-import { CodeBlock } from "@/registry/uiora/code-block/code-block";
-import { FilterToolbar } from "@/registry/uiora/filter-toolbar/filter-toolbar";
-import type { FilterChip, FilterField } from "@/registry/uiora/filter-toolbar/filter-toolbar";
-import { JsonViewer } from "@/registry/uiora/json-viewer/json-viewer";
-import { ReorderableList } from "@/registry/uiora/reorderable-list/reorderable-list";
-import type { ReorderableItem } from "@/registry/uiora/reorderable-list/reorderable-list";
-import { SortableDataTable } from "@/registry/uiora/sortable-data-table/sortable-data-table";
-import type { DataColumn } from "@/registry/uiora/sortable-data-table/sortable-data-table";
-import { TreeTable } from "@/registry/uiora/tree-table/tree-table";
-import type { TreeTableColumn, TreeTableRow } from "@/registry/uiora/tree-table/tree-table";
-import { TreeView } from "@/registry/uiora/tree-view/tree-view";
-import type { TreeNode } from "@/registry/uiora/tree-view/tree-view";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
+import { FilterToolbar } from "@/components/uiora/filter-toolbar/filter-toolbar";
+import type { FilterChip, FilterField } from "@/components/uiora/filter-toolbar/filter-toolbar";
+import { JsonViewer } from "@/components/uiora/json-viewer/json-viewer";
+import { ReorderableList } from "@/components/uiora/reorderable-list/reorderable-list";
+import type { ReorderableItem } from "@/components/uiora/reorderable-list/reorderable-list";
+import { SortableDataTable } from "@/components/uiora/sortable-data-table/sortable-data-table";
+import type { DataColumn } from "@/components/uiora/sortable-data-table/sortable-data-table";
+import { TreeTable } from "@/components/uiora/tree-table/tree-table";
+import type { TreeTableColumn, TreeTableRow } from "@/components/uiora/tree-table/tree-table";
+import { TreeView } from "@/components/uiora/tree-view/tree-view";
+import type { TreeNode } from "@/components/uiora/tree-view/tree-view";
 
 import type { Example } from "./types";
 

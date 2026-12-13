@@ -1,0 +1,44 @@
+name: uiora
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        UIORA_REGISTRY_URL: ${UIORA_REGISTRY_URL:-https://registry.orabit.net}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://ui.orabit.net}
+      DATABASE_URL: ${DATABASE_URL:-postgres://uiora:uiora@db:5432/uiora}
+      # 会话签名与 CI 发布入口；未配置时 /api/deploy/pro 返回 503。
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET 必须配置}
+      PRO_DEPLOY_TOKEN: ${PRO_DEPLOY_TOKEN:-}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      # 只绑定回环地址，公网流量必须经过宿主机 Nginx。
+      - "127.0.0.1:3000:3000"
+
+  db:
+    # 必须是带 pgvector 的镜像：初始化脚本会创建 vector 扩展。
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-uiora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-uiora}
+      POSTGRES_DB: ${POSTGRES_DB:-uiora}
+    volumes:
+      - uiora-db:/var/lib/postgresql/data
+      - ./deploy/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-uiora} -d ${POSTGRES_DB:-uiora}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    # 不暴露端口：只有同一网络内的 web 能访问。
+
+volumes:
+  uiora-db:

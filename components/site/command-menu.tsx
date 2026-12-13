@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { componentItems } from "@/registry/registry";
+import { componentItems } from "@/content/generated/registry";
 
 const CATEGORY_ORDER = [
   "基础",

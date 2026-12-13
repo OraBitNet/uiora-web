@@ -15,9 +15,9 @@ import { a11y } from "@/content/a11y";
 import { getDetail } from "@/content/details";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
-import { componentItems, getRegistryItem } from "@/registry/registry";
-import { Breadcrumb } from "@/registry/uiora/breadcrumb/breadcrumb";
-import { Kbd } from "@/registry/uiora/kbd/kbd";
+import { componentItems, getRegistryItem } from "@/content/generated/registry";
+import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
+import { Kbd } from "@/components/uiora/kbd/kbd";
 
 type PropRow = (typeof props)[string][number];
 
@@ -91,8 +91,42 @@ export default async function ComponentPage({
   if (detail?.notesForAi) toc.push({ id: "ai", label: "AI 说明" });
   if (related.length > 0) toc.push({ id: "related", label: "相关组件" });
 
+  const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      headline: item.title,
+      description: item.description,
+      url: `${SITE}/components/${item.name}`,
+      isPartOf: { "@type": "WebSite", name: "uiora", url: SITE },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "组件",
+          item: `${SITE}/components`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: item.title,
+          item: `${SITE}/components/${item.name}`,
+        },
+      ],
+    },
+  ];
+
   return (
     <DocsShell toc={toc}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="s-breadcrumb">
         <Breadcrumb
           ariaLabel="面包屑"

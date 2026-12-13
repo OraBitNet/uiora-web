@@ -1,32 +1,32 @@
 "use client";
 
 import * as React from "react";
-import { Input } from "@/registry/uiora/input/input";
-import { FormField } from "@/registry/uiora/form-field/form-field";
-import { Select } from "@/registry/uiora/select/select";
-import { Textarea } from "@/registry/uiora/textarea/textarea";
-import { PasswordField } from "@/registry/uiora/password-field/password-field";
-import { PasswordStrength } from "@/registry/uiora/password-strength/password-strength";
-import { SearchField } from "@/registry/uiora/search-field/search-field";
-import { ExpandingSearch } from "@/registry/uiora/expanding-search/expanding-search";
-import { InlineEdit } from "@/registry/uiora/inline-edit/inline-edit";
-import { NumberField } from "@/registry/uiora/number-field/number-field";
-import { MoneyInput } from "@/registry/uiora/money-input/money-input";
-import { PhoneInput } from "@/registry/uiora/phone-input/phone-input";
-import { ScrubInput } from "@/registry/uiora/scrub-input/scrub-input";
-import { TagInput } from "@/registry/uiora/tag-input/tag-input";
-import { MentionInput } from "@/registry/uiora/mention-input/mention-input";
+import { Input } from "@/components/uiora/input/input";
+import { FormField } from "@/components/uiora/form-field/form-field";
+import { Select } from "@/components/uiora/select/select";
+import { Textarea } from "@/components/uiora/textarea/textarea";
+import { PasswordField } from "@/components/uiora/password-field/password-field";
+import { PasswordStrength } from "@/components/uiora/password-strength/password-strength";
+import { SearchField } from "@/components/uiora/search-field/search-field";
+import { ExpandingSearch } from "@/components/uiora/expanding-search/expanding-search";
+import { InlineEdit } from "@/components/uiora/inline-edit/inline-edit";
+import { NumberField } from "@/components/uiora/number-field/number-field";
+import { MoneyInput } from "@/components/uiora/money-input/money-input";
+import { PhoneInput } from "@/components/uiora/phone-input/phone-input";
+import { ScrubInput } from "@/components/uiora/scrub-input/scrub-input";
+import { TagInput } from "@/components/uiora/tag-input/tag-input";
+import { MentionInput } from "@/components/uiora/mention-input/mention-input";
 import type {
   MentionInputHandle,
   MentionValue,
-} from "@/registry/uiora/mention-input/mention-input";
+} from "@/components/uiora/mention-input/mention-input";
 import {
   ShortcutList,
   ShortcutRecorder,
-} from "@/registry/uiora/shortcut-recorder/shortcut-recorder";
-import { Button } from "@/registry/uiora/button/button";
-import { Switch } from "@/registry/uiora/switch/switch";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
+} from "@/components/uiora/shortcut-recorder/shortcut-recorder";
+import { Button } from "@/components/uiora/button/button";
+import { Switch } from "@/components/uiora/switch/switch";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 import {
   ArrowUp,
   AtSign,

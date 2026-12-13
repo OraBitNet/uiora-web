@@ -1,6 +1,6 @@
 "use client";
 
-import { CopyButton } from "@/registry/uiora/copy-button/copy-button";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
 import { CodeBlock } from "./code-block";
 import { getExamples } from "./examples";
 import { Preview } from "./preview";

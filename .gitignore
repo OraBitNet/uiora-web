@@ -8,9 +8,7 @@
 /.vercel
 /.turbo
 
-# registry 源码由线上产物拉取而来，属于生成物
-/registry
-/.registry-cache
+# registry 源码不再复制进本仓库；组件通过 shadcn CLI 安装到 components/uiora
 
 # TypeScript
 *.tsbuildinfo

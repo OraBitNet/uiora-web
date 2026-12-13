@@ -21,7 +21,11 @@
   },
   "overrides": [
     {
-      "includes": ["app/layout.tsx"],
+      "includes": [
+        "app/layout.tsx",
+        "app/page.tsx",
+        "app/components/\\[slug\\]/page.tsx"
+      ],
       "linter": {
         "rules": {
           "security": {
@@ -31,7 +35,7 @@
       }
     },
     {
-      "includes": ["registry/uiora/**/*.{ts,tsx}"],
+      "includes": ["components/uiora/**/*.{ts,tsx}"],
       "linter": {
         "rules": {
           "a11y": {

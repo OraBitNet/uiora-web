@@ -1,5 +1,5 @@
 import { buildComponentMarkdown } from "@/content/markdown";
-import { componentItems } from "@/registry/registry";
+import { componentItems } from "@/content/generated/registry";
 
 export const dynamic = "force-static";
 

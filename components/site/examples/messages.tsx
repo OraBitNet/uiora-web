@@ -12,25 +12,25 @@ import {
   X,
 } from "lucide-react";
 
-import { Alert } from "@/registry/uiora/alert/alert";
+import { Alert } from "@/components/uiora/alert/alert";
 import {
   AnnouncementBar,
-} from "@/registry/uiora/announcement-bar/announcement-bar";
-import type { Announcement } from "@/registry/uiora/announcement-bar/announcement-bar";
-import { Button } from "@/registry/uiora/button/button";
-import { CookieConsent } from "@/registry/uiora/cookie-consent/cookie-consent";
-import type { CookieConsentValue } from "@/registry/uiora/cookie-consent/cookie-consent";
-import { Toast } from "@/registry/uiora/toast/toast";
+} from "@/components/uiora/announcement-bar/announcement-bar";
+import type { Announcement } from "@/components/uiora/announcement-bar/announcement-bar";
+import { Button } from "@/components/uiora/button/button";
+import { CookieConsent } from "@/components/uiora/cookie-consent/cookie-consent";
+import type { CookieConsentValue } from "@/components/uiora/cookie-consent/cookie-consent";
+import { Toast } from "@/components/uiora/toast/toast";
 import {
   ToastStack,
   ToastStackProvider,
   useToastStack,
-} from "@/registry/uiora/toast-stack/toast-stack";
+} from "@/components/uiora/toast-stack/toast-stack";
 import {
   UndoToast,
   UndoToastRow,
   UndoToastRowAction,
-} from "@/registry/uiora/undo-toast/undo-toast";
+} from "@/components/uiora/undo-toast/undo-toast";
 
 import type { Example } from "./types";
 

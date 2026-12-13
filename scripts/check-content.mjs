@@ -13,7 +13,7 @@ import { a11y } from "../content/a11y.ts";
 import { a11yEn } from "../content/a11y.en.ts";
 import { props } from "../content/props.ts";
 import { propsEn } from "../content/props.en.ts";
-import { registry } from "../registry/registry.ts";
+import { registry } from "../content/generated/registry.ts";
 
 const ROOT = process.cwd();
 const problems = [];

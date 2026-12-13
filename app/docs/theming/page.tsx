@@ -26,6 +26,18 @@ const importSnippet = `/* 先加载你自己的 theme，再加载 foundation，�
 @import "./theme.css";
 @import "@/components/uiora/foundation.css";`;
 
+const themeScriptSnippet = `const themeScript = \`try {
+  const saved = localStorage.getItem("uiora-theme");
+  const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+} catch {}\`;`;
+
+const darkOverrideSnippet = `:root[data-theme="dark"] {
+  --accent: #7dd3fc;
+  --accent-strong: #bae6fd;
+  --accent-subtle: rgb(125 211 252 / 0.16);
+}`;
+
 const COLORS = [
   { name: "--background", note: "页面底色" },
   { name: "--surface", note: "卡片、输入框" },
@@ -72,7 +84,21 @@ export default function ThemingPage() {
         <h2 className="s-h3">颜色角色</h2>
         <p className="s-body">
           组件只引用角色名。要改颜色，改角色，不要覆盖组件内部的类名。
+          下方色块直接读取当前主题的变量值，切换深浅色会同步变化。
         </p>
+        <div className="s-swatches">
+          {COLORS.map((token) => (
+            <div className="s-swatch" key={token.name}>
+              <span
+                className="s-swatch-chip"
+                style={{ background: `var(${token.name})` }}
+                aria-hidden="true"
+              />
+              <span className="s-swatch-name">{token.name}</span>
+              <span className="s-small">{token.note}</span>
+            </div>
+          ))}
+        </div>
         <div className="s-table-wrap">
           <table className="s-table">
             <thead>
@@ -93,6 +119,19 @@ export default function ThemingPage() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section className="s-section">
+        <h2 className="s-h3">深色模式</h2>
+        <p className="s-body">
+          深色不是把浅色反相，而是为深色单独调过的一组值。把 data-theme 写在 html
+          上，并在首次绘制前执行主题脚本，避免先闪一帧白色再切换。
+        </p>
+        <CodeBlock code={themeScriptSnippet} />
+        <p className="s-small">
+          自定义品牌色时，深色值必须单独声明；只改浅色会让深色模式回落到默认强调色。
+        </p>
+        <CodeBlock code={darkOverrideSnippet} />
       </section>
 
       <section className="s-section">

@@ -3,12 +3,12 @@
 import * as React from "react";
 import { Check, FolderSync, Plus, RotateCcw, Sparkles } from "lucide-react";
 
-import { InViewTitle, type InViewTitleVariant } from "@/registry/uiora/in-view-title/in-view-title";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
-import { TextMorph } from "@/registry/uiora/text-morph/text-morph";
-import { TextReveal } from "@/registry/uiora/text-reveal/text-reveal";
-import { TextShimmer } from "@/registry/uiora/text-shimmer/text-shimmer";
-import { WaveText, type WaveTextVariant } from "@/registry/uiora/wave-text/wave-text";
+import { InViewTitle, type InViewTitleVariant } from "@/components/uiora/in-view-title/in-view-title";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
+import { TextMorph } from "@/components/uiora/text-morph/text-morph";
+import { TextReveal } from "@/components/uiora/text-reveal/text-reveal";
+import { TextShimmer } from "@/components/uiora/text-shimmer/text-shimmer";
+import { WaveText, type WaveTextVariant } from "@/components/uiora/wave-text/wave-text";
 
 import type { Example } from "./types";
 

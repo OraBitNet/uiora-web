@@ -1,0 +1,4327 @@
+/**
+ * 本文件由 scripts/generate-registry.mjs 生成，请勿手工修改。
+ * 数据来源：../uiaro/public/r（registry.json + catalog.json）。
+ */
+
+export type RegistryFileType = "registry:ui" | "registry:file" | "registry:lib";
+
+export type RegistryKind = "component" | "special" | "block" | "screen";
+
+export type RegistryTier = "free" | "pro";
+
+export type RegistryCategory = "基础" | "按钮" | "手势" | "菜单" | "文本输入" | "选择" | "开关" | "滑块" | "选择器" | "编辑" | "导航" | "展开" | "浮层" | "消息" | "进度" | "头像" | "卡片" | "图表" | "表格" | "活动" | "媒体" | "文本效果";
+
+export interface RegistryFile {
+  path: string;
+  target: string;
+  type: RegistryFileType;
+}
+
+export interface RegistryItem {
+  name: string;
+  title: string;
+  description: string;
+  descriptionZh?: string;
+  type: "registry:ui" | "registry:block" | "registry:file" | "registry:lib";
+  kind: RegistryKind;
+  tier: RegistryTier;
+  category: RegistryCategory;
+  dependencies: string[];
+  registryDependencies: string[];
+  files: RegistryFile[];
+  whenToUse?: string;
+  whenToUseZh?: string;
+  sampleData: string[];
+}
+
+export const registry: RegistryItem[] = [
+  {
+    "name": "foundation",
+    "title": "Foundation",
+    "description": "All design tokens: color, type, spacing, radius, shadow, motion, and focus ring. Import once per project.",
+    "descriptionZh": "全部设计 token：颜色、字体、间距、圆角、阴影、动效与焦点环。每个项目只导入一次。",
+    "type": "registry:file",
+    "kind": "component",
+    "tier": "free",
+    "category": "基础",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      {
+        "path": "components/uiora/foundation.css",
+        "target": "components/uiora/foundation.css",
+        "type": "registry:file"
+      }
+    ],
+    "sampleData": []
+  },
+  {
+    "name": "cx",
+    "title": "cx",
+    "description": "Tiny zero-dependency utility for composing conditional classNames.",
+    "descriptionZh": "拼接条件 className 的小工具，零依赖。",
+    "type": "registry:lib",
+    "kind": "component",
+    "tier": "free",
+    "category": "基础",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      {
+        "path": "components/uiora/lib/cx.ts",
+        "target": "components/uiora/lib/cx.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "sampleData": []
+  },
+  {
+    "name": "motion-tokens",
+    "title": "Motion tokens",
+    "description": "Shared motion presets: durations, easing, springs, stagger, and blur. The button family depends on it.",
+    "descriptionZh": "共享动效预设：时长、缓动、弹簧、交错与模糊。按钮族组件依赖它。",
+    "type": "registry:lib",
+    "kind": "component",
+    "tier": "free",
+    "category": "基础",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      {
+        "path": "components/uiora/lib/motion-tokens.ts",
+        "target": "components/uiora/lib/motion-tokens.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "sampleData": []
+  },
+  {
+    "name": "button",
+    "title": "Button",
+    "description": "Triggers an action, with press feedback and label width morph. Keep one primary per view.",
+    "descriptionZh": "触发一个动作，带按压反馈与标签宽度形变。一个界面只保留一个 primary。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-slot"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/button/button.tsx",
+        "target": "components/uiora/button/button.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/button/button.module.css",
+        "target": "components/uiora/button/button.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Single actions such as submit, confirm, or create. primary fills with the foreground color and destructive actions use an outlined danger; use `action-button` when you only need to show an async result inside the button.",
+    "whenToUseZh": "提交、确认、创建等单一动作。primary 使用前景色填充，破坏性动作用描边的 danger；只需要在按钮内显示异步结果时用 action-button。",
+    "sampleData": []
+  },
+  {
+    "name": "action-button",
+    "title": "Action Button",
+    "description": "Action button with a trailing arrow that runs async work and shows pending and success inside the button.",
+    "descriptionZh": "带尾部箭头的行动按钮，异步执行并在按钮内显示 pending 与成功。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/action-button/action-button.tsx",
+        "target": "components/uiora/action-button/action-button.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/action-button/action-button.module.css",
+        "target": "components/uiora/action-button/action-button.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Actions such as save, publish, or submit that show their result in place. Use `button` for plain loading; use `action-swap` when the state persists long-term.",
+    "whenToUseZh": "保存、发布、提交等需要就地显示结果的动作。只是普通 loading 用 button；状态会长期保留时用 action-swap。",
+    "sampleData": []
+  },
+  {
+    "name": "split-button",
+    "title": "Split Button",
+    "description": "Combines a primary action with a dropdown menu of a few related actions.",
+    "descriptionZh": "主操作与一个下拉菜单合并，提供少量相近动作。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "@radix-ui/react-dropdown-menu"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/split-button/split-button.tsx",
+        "target": "components/uiora/split-button/split-button.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/split-button/split-button.module.css",
+        "target": "components/uiora/split-button/split-button.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "One default action plus two to five variants, such as merge strategy or export format. Use `button-group` or a dropdown menu when there is no default action.",
+    "whenToUseZh": "一个默认动作加两到五个变体，例如合并方式或导出格式。没有默认动作时用 button-group 或下拉菜单。",
+    "sampleData": []
+  },
+  {
+    "name": "button-group",
+    "title": "Button Group",
+    "description": "Related actions merged into a single surface, with shared highlight, separators, and an optional menu.",
+    "descriptionZh": "相关动作合并在一个表面内，带共享高亮、分隔线与可选菜单。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "@radix-ui/react-dropdown-menu"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/button-group/button-group.tsx",
+        "target": "components/uiora/button-group/button-group.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/button-group/button-group.module.css",
+        "target": "components/uiora/button-group/button-group.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A few related actions on the same object, such as reply, reply all, and forward. Use `toggle-group` when options need to stay selected; use `split-button` when there is one primary action.",
+    "whenToUseZh": "同一对象的少量相关动作，例如回复、全部回复与转发。选项需要保持选中时用 toggle-group；只有一个主操作时用 split-button。",
+    "sampleData": []
+  },
+  {
+    "name": "floating-button-group",
+    "title": "Floating Button Group",
+    "description": "Lightweight floating toolbar where a shared highlight moves between buttons and settles after a press.",
+    "descriptionZh": "轻量浮动工具条，一个共享高亮在按钮之间移动，按压后稳定落位。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-tooltip"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/tooltip"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/floating-button-group/floating-button-group.tsx",
+        "target": "components/uiora/floating-button-group/floating-button-group.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/floating-button-group/floating-button-group.module.css",
+        "target": "components/uiora/floating-button-group/floating-button-group.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Editor, canvas, or selection toolbars. Use `toggle-group` when options need to stay selected; use a dropdown menu when there are too many actions.",
+    "whenToUseZh": "编辑器、画布或选区工具条。选项需要保持选中时用 toggle-group；动作过多时改用下拉菜单。",
+    "sampleData": []
+  },
+  {
+    "name": "expanding-button-group",
+    "title": "Expanding Button Group",
+    "description": "Compact icon group that reveals labels on hover or focus and confirms inside the button after an action completes.",
+    "descriptionZh": "紧凑图标组，悬停或聚焦时展开标签，动作完成后在按钮内确认。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/expanding-button-group/expanding-button-group.tsx",
+        "target": "components/uiora/expanding-button-group/expanding-button-group.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/expanding-button-group/expanding-button-group.module.css",
+        "target": "components/uiora/expanding-button-group/expanding-button-group.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Message, file, or card action bars with tight space where labels still need to be visible at a glance. Use plain buttons for one or two actions; use a menu beyond about six actions.",
+    "whenToUseZh": "空间紧张但标签需要一眼可见的消息、文件或卡片操作条。只有一两个动作时用普通按钮；超过约六个动作时用菜单。",
+    "sampleData": []
+  },
+  {
+    "name": "copy-button",
+    "title": "Copy Button",
+    "description": "Copies text and shows Copied or a failure in place, with icon and text feedback together.",
+    "descriptionZh": "复制文本并在原位显示 Copied 或失败，图标与文字一起给出反馈。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/copy-button/copy-button.tsx",
+        "target": "components/uiora/copy-button/copy-button.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/copy-button/copy-button.module.css",
+        "target": "components/uiora/copy-button/copy-button.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/lib/use-copy-feedback.ts",
+        "target": "components/uiora/lib/use-copy-feedback.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "whenToUse": "Next to API keys, install commands, links, or code snippets. Use `split-button` when copying has several variants; use code-block for full code blocks.",
+    "whenToUseZh": "API key、安装命令、链接或代码片段旁。复制有多个变体时用 split-button；完整代码块用 code-block。",
+    "sampleData": []
+  },
+  {
+    "name": "confirm-morph",
+    "title": "Confirm Morph",
+    "description": "Destructive button that morphs in place into a confirmation question, a spinner, and a result with Undo.",
+    "descriptionZh": "破坏性按钮在原位变成确认问题、spinner 与带 Undo 的结果。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/confirm-morph/confirm-morph.tsx",
+        "target": "components/uiora/confirm-morph/confirm-morph.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/confirm-morph/confirm-morph.module.css",
+        "target": "components/uiora/confirm-morph/confirm-morph.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Actions such as delete, revoke access, or discard draft that need in-place confirmation. Do not use it when the consequence needs multiple lines of explanation; use `hold-to-confirm` when accidental activation is nearly impossible.",
+    "whenToUseZh": "删除、撤销访问或丢弃草稿等需要就地确认的动作。后果需要多行说明时不要用它；误触几乎不可能时用 hold-to-confirm。",
+    "sampleData": []
+  },
+  {
+    "name": "hold-to-confirm",
+    "title": "Hold to Confirm",
+    "description": "Submits only while held, with the fill tracking press progress and reverting on early release.",
+    "descriptionZh": "按住才提交，填充跟随按住进度，提前松开则回退。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "手势",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/hold-to-confirm/hold-to-confirm.tsx",
+        "target": "components/uiora/hold-to-confirm/hold-to-confirm.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/hold-to-confirm/hold-to-confirm.module.css",
+        "target": "components/uiora/hold-to-confirm/hold-to-confirm.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Destructive actions such as delete or revoke whose consequences are already visible on screen. Do not use it when instructions must be read first; use `button` for safe, reversible actions.",
+    "whenToUseZh": "删除、撤销等破坏性动作，且后果已经在屏幕上可见。需要先阅读说明时不要用它；安全且可撤销的动作用 button。",
+    "sampleData": []
+  },
+  {
+    "name": "action-swap",
+    "title": "Action Swap",
+    "description": "Capsule button that cycles through states and shows pending and failure during async work.",
+    "descriptionZh": "在多个状态间循环的胶囊按钮，异步工作时显示 pending 与失败。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/action-swap/action-swap.tsx",
+        "target": "components/uiora/action-swap/action-swap.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/action-swap/action-swap.module.css",
+        "target": "components/uiora/action-swap/action-swap.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "States that switch long-term, such as follow and followed, or send and sent. Use `action-button` for a one-time save result; use `button` when the label does not change.",
+    "whenToUseZh": "关注与已关注、发送与已发送等会长期切换的状态。单次保存结果用 action-button；标签不变时用 button。",
+    "sampleData": []
+  },
+  {
+    "name": "icon-morph",
+    "title": "Icon Morph",
+    "description": "Eight two-state icons that morph instead of switching instantly.",
+    "descriptionZh": "八个双状态图标，用形变代替直接切换。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "按钮",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/icon-morph/icon-morph.tsx",
+        "target": "components/uiora/icon-morph/icon-morph.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/icon-morph/icon-morph.module.css",
+        "target": "components/uiora/icon-morph/icon-morph.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Icon toggles such as menu and close, play and pause, copy and check. Use `copy-button` for a full copy control; use `theme-switch` for a labeled theme toggle.",
+    "whenToUseZh": "菜单与关闭、播放与暂停、复制与勾选等图标切换。完整复制控件用 copy-button；带文字的主题切换用 theme-switch。",
+    "sampleData": []
+  },
+  {
+    "name": "swipe-actions",
+    "title": "Swipe Actions",
+    "description": "List rows reveal actions on horizontal swipe and also offer a menu of the same actions.",
+    "descriptionZh": "列表行横向滑动露出操作，同时提供同名的更多操作菜单。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "手势",
+    "dependencies": [
+      "@radix-ui/react-dropdown-menu",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/swipe-actions/swipe-actions.tsx",
+        "target": "components/uiora/swipe-actions/swipe-actions.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/swipe-actions/swipe-actions.module.css",
+        "target": "components/uiora/swipe-actions/swipe-actions.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Touch-first three-part lists such as inbox, notifications, or tasks, with one or two quick actions per row. Use inline menus for desktop tables; use `hold-to-confirm` for a single destructive action outside a list.",
+    "whenToUseZh": "触屏优先的三件式列表：收件箱、通知、任务，每行一到两个快速操作。桌面表格用行内菜单；单条破坏性操作且不在列表里时用 hold-to-confirm。",
+    "sampleData": []
+  },
+  {
+    "name": "reactions",
+    "title": "Reactions",
+    "description": "Reaction bar with counts that toggles on tap, with a plus button opening the reaction panel.",
+    "descriptionZh": "带计数的回应条，点按即切换，加号打开回应面板。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "手势",
+    "dependencies": [
+      "@radix-ui/react-popover",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/reactions/reactions.tsx",
+        "target": "components/uiora/reactions/reactions.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/reactions/reactions.module.css",
+        "target": "components/uiora/reactions/reactions.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Lightweight sentiment on comments, posts, or release notes that needs counts and stacked people. Use `action-swap` to express a single long-term state; plain text is enough when only showing counts.",
+    "whenToUseZh": "评论、动态或发布说明上的轻量表态，需要计数与多人叠加。只想表达单一长期状态时用 action-swap；只展示计数时用纯文本即可。",
+    "sampleData": []
+  },
+  {
+    "name": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "description": "Action list anchored to a trigger, with a highlight sliding between options.",
+    "descriptionZh": "锚定在触发器上的动作列表，一个高亮在选项之间滑动。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "菜单",
+    "dependencies": [
+      "@radix-ui/react-dropdown-menu",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/dropdown-menu/dropdown-menu.tsx",
+        "target": "components/uiora/dropdown-menu/dropdown-menu.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/dropdown-menu/dropdown-menu.module.css",
+        "target": "components/uiora/dropdown-menu/dropdown-menu.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A set of commands on a row or card whose trigger should stay visible, such as rename, copy, and delete. Use `split-button` when one action is the default; use `context-menu` for right-click actions on a content object; use `user-menu` for the account entry.",
+    "whenToUseZh": "行或卡片上的一组命令，触发器应当常驻可见，例如重命名、复制与删除。某个动作是默认操作时用 split-button；对内容对象做右键操作时用 context-menu；账户入口用 user-menu。",
+    "sampleData": []
+  },
+  {
+    "name": "context-menu",
+    "title": "Context Menu",
+    "description": "Right-click menu close to the content object that also opens from the keyboard.",
+    "descriptionZh": "贴近内容对象的右键菜单，同时支持键盘打开。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "菜单",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/context-menu/context-menu.tsx",
+        "target": "components/uiora/context-menu/context-menu.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/context-menu/context-menu.module.css",
+        "target": "components/uiora/context-menu/context-menu.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Secondary actions on files, cards, or rows where no menu button appears on screen, and where a Shift+F10 keyboard entry is needed. Use `dropdown-menu` when the actions deserve a persistent trigger; use `swipe-actions` for touch lists; do not use it when the target needs its own click behavior.",
+    "whenToUseZh": "文件、卡片或行上的次要操作，屏幕上不出现菜单按钮时更安静，并且需要 Shift+F10 键盘入口。动作值得常驻触发器时用 dropdown-menu；触屏列表用 swipe-actions；目标自己需要点击行为时不要用它。",
+    "sampleData": []
+  },
+  {
+    "name": "user-menu",
+    "title": "User Menu",
+    "description": "Account menu behind the avatar: identity, account entries, theme, and sign out, becoming a bottom sheet on narrow screens.",
+    "descriptionZh": "头像后的账户菜单：身份、账户入口、主题与退出登录，窄屏变成底部抽屉。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "菜单",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/user-menu/user-menu.tsx",
+        "target": "components/uiora/user-menu/user-menu.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/user-menu/user-menu.module.css",
+        "target": "components/uiora/user-menu/user-menu.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "The single account entry in the app header, gathering identity, account links, theme, and sign out, automatically becoming a bottom sheet on narrow screens. Use `dropdown-menu` for generic command lists; use a standalone theme toggle when only light and dark switching is needed.",
+    "whenToUseZh": "应用顶栏唯一的账户入口，集中身份、账户链接、主题与退出登录，窄屏自动变成底部抽屉。通用命令列表用 dropdown-menu；只需要深浅色切换时用独立的主题切换控件。",
+    "sampleData": []
+  },
+  {
+    "name": "input",
+    "title": "Input",
+    "description": "Single-line text input with label, description, and error messaging, where numbers in helper text scroll to update.",
+    "descriptionZh": "单行文本输入，标签、描述与错误提示齐全，辅助文案中的数字会滚动更新。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/input/input.tsx",
+        "target": "components/uiora/input/input.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/input/input.module.css",
+        "target": "components/uiora/input/input.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Single-line values such as name, email, or title in forms that need errors and hints nearby. Use `textarea` for multiline content; use `inline-edit` for fields that are read often and renamed in place.",
+    "whenToUseZh": "表单里的姓名、邮箱、标题等单行取值，需要错误与说明就近呈现。多行内容用 textarea；读多写少、就地重命名的字段用 inline-edit。",
+    "sampleData": []
+  },
+  {
+    "name": "form-field",
+    "title": "Form Field",
+    "description": "Wraps any control with a label, a required or optional marker, a hint and a character count, swapping errors onto a reserved line so the form never shifts.",
+    "descriptionZh": "把任意控件包裹成带标签、必填/可选标记、提示与字数统计的字段，错误在预留行就地切换，表单不位移。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/form-field/form-field.tsx",
+        "target": "components/uiora/form-field/form-field.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/form-field/form-field.module.css",
+        "target": "components/uiora/form-field/form-field.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Every labelled control in a form that needs a consistent label, hint, character count and validation messaging, wrapping a native input, textarea, select or a composed control. Use `input` for a single standalone field with a fixed label; use `inline-edit` for in-place value editing; use a fieldset and legend to describe grouped choices such as radio groups.",
+    "whenToUseZh": "表单里需要统一标签、提示、字数与校验消息的带标签控件，可包裹原生 input、textarea、select 或组合控件。单个固定标签的独立字段用 input；就地编辑取值用 inline-edit；单选组等分组选择用 fieldset/legend 描述整组。",
+    "sampleData": []
+  },
+  {
+    "name": "textarea",
+    "title": "Textarea",
+    "description": "Multiline text input for notes, bios, and longer content, with optional live character count.",
+    "descriptionZh": "多行文本输入，用于备注、简介与较长内容，可带实时字数统计。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/textarea/textarea.tsx",
+        "target": "components/uiora/textarea/textarea.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/textarea/textarea.module.css",
+        "target": "components/uiora/textarea/textarea.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Free-form multiline text such as bios, notes, or feedback, especially suited to a live character count. Use `input` for single-line values; use the multiline mode of `inline-edit` for paragraphs edited in place on the page.",
+    "whenToUseZh": "简介、备注、反馈等自由多行文本，尤其适合实时字数统计。单行取值用 input；页面上就地编辑的段落用 inline-edit 的多行模式。",
+    "sampleData": []
+  },
+  {
+    "name": "password-field",
+    "title": "Password Field",
+    "description": "Password input with a show and hide toggle, where the eye icon expresses the current state through a slash.",
+    "descriptionZh": "带显示与隐藏切换的密码输入，眼睛图标通过划线表达当前状态。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/password-field/password-field.tsx",
+        "target": "components/uiora/password-field/password-field.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/password-field/password-field.module.css",
+        "target": "components/uiora/password-field/password-field.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Sensitive input that needs temporary reveal, such as sign in or confirm password. Use `password-strength` when creating or changing a password with strength feedback; use `input` for non-sensitive values.",
+    "whenToUseZh": "登录、确认密码等需要临时查看的敏感输入。创建或修改密码、需要强度反馈时用 password-strength；非敏感值用 input。",
+    "sampleData": []
+  },
+  {
+    "name": "password-strength",
+    "title": "Password Strength",
+    "description": "New-password input with a four-segment strength meter, a rules checklist, and strength copy that changes as you type.",
+    "descriptionZh": "新建密码输入，含四段强度计、规则清单与随输入变化的强度文案。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/password-strength/password-strength.tsx",
+        "target": "components/uiora/password-strength/password-strength.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/password-strength/password-strength.module.css",
+        "target": "components/uiora/password-strength/password-strength.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Sign up and password changes where rules light up one by one as you type. Use `password-field` for sign in; use `progress` for progress display unrelated to passwords.",
+    "whenToUseZh": "注册与修改密码，规则需要随输入逐条点亮。登录用 password-field；与密码无关的进度展示用 progress。",
+    "sampleData": []
+  },
+  {
+    "name": "search-field",
+    "title": "Search Field",
+    "description": "Controlled search input where the clear button scales in within a fixed slot so the field width does not jump.",
+    "descriptionZh": "受控搜索输入，清空按钮在固定槽位内缩放出现，字段宽度不跳动。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/search-field/search-field.tsx",
+        "target": "components/uiora/search-field/search-field.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/search-field/search-field.module.css",
+        "target": "components/uiora/search-field/search-field.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Filtering the visible list, table, or board in place. Use `expanding-search` for tight page-header search; use a dropdown or combobox when search determines a form value.",
+    "whenToUseZh": "就地过滤可见的列表、表格或看板。空间紧张的页头搜索用 expanding-search；搜索用于确定表单取值时用下拉或组合框。",
+    "sampleData": []
+  },
+  {
+    "name": "expanding-search",
+    "title": "Expanding Search",
+    "description": "Icon expands into a search box that shows grouped results, suggestions, and a sliding highlight below while typing.",
+    "descriptionZh": "图标展开成搜索框，输入时在下方展示分组结果、建议与滑动高亮。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/expanding-search/expanding-search.tsx",
+        "target": "components/uiora/expanding-search/expanding-search.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/expanding-search/expanding-search.module.css",
+        "target": "components/uiora/expanding-search/expanding-search.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Page headers or toolbars with tight space that still need result previews and quick jumps. Use `search-field` to filter the current list in place; use a command palette for cross-app command search.",
+    "whenToUseZh": "页头或工具栏空间紧张，但需要结果预览与快速跳转。就地过滤当前列表用 search-field；跨应用命令搜索用命令面板。",
+    "sampleData": []
+  },
+  {
+    "name": "inline-edit",
+    "title": "Inline Edit",
+    "description": "Text turns into an input in place, saves optimistically, and rolls back with a retry on failure.",
+    "descriptionZh": "文本原位变成输入框，乐观保存，失败时回滚并提供重试。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/inline-edit/inline-edit.tsx",
+        "target": "components/uiora/inline-edit/inline-edit.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/inline-edit/inline-edit.module.css",
+        "target": "components/uiora/inline-edit/inline-edit.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A single title or description that is read often and edited rarely, such as a project name. Use a regular form with input / textarea when multiple fields must submit together; use input when the field should always look editable.",
+    "whenToUseZh": "读多写少的单个标题或描述，例如项目名称。多个字段需要一起提交时用普通表单与 input / textarea；字段应始终看起来可编辑时也用 input。",
+    "sampleData": []
+  },
+  {
+    "name": "number-field",
+    "title": "Number Field",
+    "description": "Numeric input with bounds, step buttons, rolling digits, and a scrub-to-adjust label.",
+    "descriptionZh": "有上下界的数字输入，带步进按钮、滚动数字与拖动标签微调。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/number-field/number-field.tsx",
+        "target": "components/uiora/number-field/number-field.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/number-field/number-field.module.css",
+        "target": "components/uiora/number-field/number-field.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Numbers with bounds that need precise values, such as seats or quantity. Use a slider when only an approximate position matters; use `input` for digit strings such as phone numbers or postal codes.",
+    "whenToUseZh": "座位数、数量等有上下界、需要精确取值的数字。只要大致位置时用滑块；电话、邮编这类数字串用 input。",
+    "sampleData": []
+  },
+  {
+    "name": "money-input",
+    "title": "Money Input",
+    "description": "Money input with live thousands separators, stable width, and rolling digits that outputs minor currency units.",
+    "descriptionZh": "金额输入：实时千分位、稳定宽度、滚动数字，输出最小货币单位。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/money-input/money-input.tsx",
+        "target": "components/uiora/money-input/money-input.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/money-input/money-input.module.css",
+        "target": "components/uiora/money-input/money-input.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Amounts typed by users for payment, transfer, or budget, especially when switching currency or adding quick amounts. Use `number-field` for non-currency numbers; use a slider to pick a price from a range.",
+    "whenToUseZh": "支付、转账、预算等由用户手输的金额，尤其需要切换币种或快捷加数。非货币数字用 number-field；从区间挑选价格用滑块。",
+    "sampleData": []
+  },
+  {
+    "name": "phone-input",
+    "title": "Phone Input",
+    "description": "Phone input with a country selector that formats as you type and outputs E.164.",
+    "descriptionZh": "电话输入：国家选择器、随输入格式化，输出 E.164。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/phone-input/phone-input.tsx",
+        "target": "components/uiora/phone-input/phone-input.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/phone-input/phone-input.module.css",
+        "target": "components/uiora/phone-input/phone-input.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Forms in sign up, checkout, or two-factor setup that need international numbers stored as E.164. Use the tel type of `input` when only free text is stored and numbers are never dialed; use a separate control for verification codes.",
+    "whenToUseZh": "注册、结算、双因素设置中需要国际号码并落库为 E.164 的表单。只存自由文本、从不拨号时用 input 的 tel 类型；验证码用独立控件。",
+    "sampleData": []
+  },
+  {
+    "name": "scrub-input",
+    "title": "Scrub Input",
+    "description": "Design-tool-style numeric input that adjusts by dragging the label and accepts expressions and units.",
+    "descriptionZh": "设计工具式数字输入：拖动标签微调，可输入算式与单位。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/scrub-input/scrub-input.tsx",
+        "target": "components/uiora/scrub-input/scrub-input.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/scrub-input/scrub-input.module.css",
+        "target": "components/uiora/scrub-input/scrub-input.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Values in property panels such as position, size, rotation, or opacity that need both scrub adjustment and precise entry. Use `number-field` for plain form numbers with plus and minus buttons; use a slider when the range is the focus.",
+    "whenToUseZh": "属性面板里的位置、尺寸、旋转、透明度等既要拖动微调又要精确输入的值。普通表单的加减按钮数字用 number-field；关注范围用滑块。",
+    "sampleData": []
+  },
+  {
+    "name": "tag-input",
+    "title": "Tag Input",
+    "description": "Turns short text into removable tags, with keyboard selection and duplicate warnings.",
+    "descriptionZh": "把短文本变成可删除的标签，支持键盘挑选与去重提示。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/tag-input/tag-input.tsx",
+        "target": "components/uiora/tag-input/tag-input.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/tag-input/tag-input.module.css",
+        "target": "components/uiora/tag-input/tag-input.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "User-added short value lists such as tags, keywords, or emails. Use multi-select or `chip-group` when values come from fixed options; use `input` when there is only one value.",
+    "whenToUseZh": "标签、关键词、邮箱等由用户自由添加的短值列表。取值来自固定选项时用多选或 chip-group；只有一个值时用 input。",
+    "sampleData": []
+  },
+  {
+    "name": "mention-input",
+    "title": "Mention Input",
+    "description": "Multiline input that supports @ people and # channels, with mentions kept as whole tokens that can be serialized.",
+    "descriptionZh": "支持 @ 人与 # 频道的多行输入，提及作为整体 token 并可序列化。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/mention-input/mention-input.tsx",
+        "target": "components/uiora/mention-input/mention-input.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/mention-input/mention-input.module.css",
+        "target": "components/uiora/mention-input/mention-input.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Inputs for comments, replies, or task descriptions that need @ people and # channels while preserving reference ids. Use `textarea` for plain notes; use `tag-input` for a standalone list of tags.",
+    "whenToUseZh": "评论、回复、任务描述里需要 @ 人、# 频道并保留引用 id 的输入。纯文本备注用 textarea；独立的一串标签用 tag-input。",
+    "sampleData": []
+  },
+  {
+    "name": "shortcut-recorder",
+    "title": "Shortcut Recorder",
+    "description": "Records key combos as keycaps, with conflict hints, key display, and a searchable cheat sheet.",
+    "descriptionZh": "把按键组合录制为键帽，带冲突提示、按键展示与可搜索速查表。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本输入",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/shortcut-recorder/shortcut-recorder.tsx",
+        "target": "components/uiora/shortcut-recorder/shortcut-recorder.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/shortcut-recorder/shortcut-recorder.module.css",
+        "target": "components/uiora/shortcut-recorder/shortcut-recorder.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Remapping shortcuts in settings, or using ShortcutList for a cheat sheet and ShortcutKbd to show keys in menus and hints. Use ShortcutKbd directly when only showing fixed combos; do not use it for touch-only products.",
+    "whenToUseZh": "设置页重映射快捷键，或用 ShortcutList 做速查表、ShortcutKbd 在菜单与提示里展示按键。只展示固定组合时直接用 ShortcutKbd；纯触屏产品不要用它。",
+    "sampleData": []
+  },
+  {
+    "name": "select",
+    "title": "Select",
+    "description": "Compact dropdown select where the current value scrolls with the list direction and the menu matches the trigger width.",
+    "descriptionZh": "紧凑的下拉选择：当前值随列表方向滚动，菜单贴合触发器宽度。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择",
+    "dependencies": [
+      "@radix-ui/react-select",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/select/select.tsx",
+        "target": "components/uiora/select/select.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/select/select.module.css",
+        "target": "components/uiora/select/select.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Single selection from short fixed lists such as region, sort, or status, submitted natively with the form. Use `combobox` for long lists or type-to-filter; use `multi-select` when multiple values are allowed.",
+    "whenToUseZh": "地区、排序、状态等固定短列表的单选，且需要随表单原生提交。列表很长或需要输入筛选时用 combobox；可以多选时用 multi-select。",
+    "sampleData": []
+  },
+  {
+    "name": "combobox",
+    "title": "Combobox",
+    "description": "Single-select field that can search and select directly in the input, with result height changing smoothly.",
+    "descriptionZh": "可以在输入框里直接搜索并选择的单选字段，结果高度随之平滑变化。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/combobox/combobox.tsx",
+        "target": "components/uiora/combobox/combobox.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/combobox/combobox.module.css",
+        "target": "components/uiora/combobox/combobox.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Single selection from long lists such as time zones, cities, or members where users prefer typing a keyword. Use `select` for a dozen fixed options without typing; use `input` for free text.",
+    "whenToUseZh": "时区、城市、成员等长列表的单选，用户更愿意输入关键字。只有十来个固定选项且无需输入时用 select；自由文本用 input。",
+    "sampleData": []
+  },
+  {
+    "name": "multi-select",
+    "title": "Multi Select",
+    "description": "Multi-select from a fixed list with selected items shown as chips and overflow folded into a +N count.",
+    "descriptionZh": "从固定列表里多选，选中项以 chip 呈现，超出部分收进 +N 计数。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/multi-select/multi-select.tsx",
+        "target": "components/uiora/multi-select/multi-select.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/multi-select/multi-select.module.css",
+        "target": "components/uiora/multi-select/multi-select.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Compact fields that select multiple values from fixed options, such as tags, assignees, or visibility. Use `chip-group` when there are few options that should stay visible; use `tag-input` when users type values freely.",
+    "whenToUseZh": "标签、负责人、可见范围等从固定选项中多选的紧凑字段。选项很少且应常驻可见时用 chip-group；值由用户自由输入时用 tag-input。",
+    "sampleData": []
+  },
+  {
+    "name": "morph-select",
+    "title": "Morph Select",
+    "description": "Select whose trigger expands into an options panel, with a gliding highlight, groups, type-ahead, and optional search.",
+    "descriptionZh": "触发器展开成选项面板的选择器，带滑行高亮、分组、type-ahead 与可选搜索。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/morph-select/morph-select.tsx",
+        "target": "components/uiora/morph-select/morph-select.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/morph-select/morph-select.module.css",
+        "target": "components/uiora/morph-select/morph-select.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Grouped selection with dozens to hundreds of options in property panels or settings, where the expand motion itself should make spatial relationships clear. Use `select` for few options; use `combobox` when typing is the main way to find results.",
+    "whenToUseZh": "属性面板、设置项里几十到几百个选项的分组选择，希望展开动作本身有明确的空间关系。选项少用 select；主要靠打字检索时用 combobox。",
+    "sampleData": []
+  },
+  {
+    "name": "chip-group",
+    "title": "Chip Group",
+    "description": "Filter chips that toggle anytime, with a check morph when selected and long lists folded into +N more.",
+    "descriptionZh": "可随时开关的筛选 chip：选中时勾选形变，长列表折叠为 +N more。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/chip-group/chip-group.tsx",
+        "target": "components/uiora/chip-group/chip-group.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/chip-group/chip-group.module.css",
+        "target": "components/uiora/chip-group/chip-group.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Faceted filters that stay visible, such as topics, status, or tags. Use `multi-select` when space is tight and options belong in a popover; use `checkbox` for multiple checks submitted in a form.",
+    "whenToUseZh": "主题、状态、标签等常驻可见的多面筛选。空间紧张、选项需要收进弹层时用 multi-select；表单里需要提交的多个勾选用 checkbox。",
+    "sampleData": []
+  },
+  {
+    "name": "switch",
+    "title": "Switch",
+    "description": "Setting that takes effect immediately, with the thumb stretching while pressed and springing into place on release.",
+    "descriptionZh": "立即生效的开关，滑块按下时拉伸，松手后弹簧落位。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "@radix-ui/react-switch",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/switch/switch.tsx",
+        "target": "components/uiora/switch/switch.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/switch/switch.module.css",
+        "target": "components/uiora/switch/switch.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "On and off settings that take effect immediately, such as notifications or public visibility. Use `checkbox` for multi-select applied on submit; use `radio-group` for a few mutually exclusive options.",
+    "whenToUseZh": "设置项里立即生效的开与关，例如通知与公开范围。表单中随提交一起生效的多选用 checkbox；少量互斥选项用 radio-group。",
+    "sampleData": []
+  },
+  {
+    "name": "checkbox",
+    "title": "Checkbox",
+    "description": "Binary choice whose check mark morphs into a dash when indeterminate.",
+    "descriptionZh": "二元选择，勾选标记在半选时形变为横线。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "@radix-ui/react-checkbox",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/checkbox/checkbox.tsx",
+        "target": "components/uiora/checkbox/checkbox.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/checkbox/checkbox.module.css",
+        "target": "components/uiora/checkbox/checkbox.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Form items that can be checked independently, or indeterminate states such as select all. Use `switch` for settings that apply immediately; use `radio-group` for a few mutually exclusive options.",
+    "whenToUseZh": "表单里可独立勾选的多项，或「全选」这类半选状态。立即生效的设置用 switch；少量互斥选项用 radio-group。",
+    "sampleData": []
+  },
+  {
+    "name": "radio-group",
+    "title": "Radio Group",
+    "description": "A set of always visible radio options with a highlight bar gliding between them.",
+    "descriptionZh": "一组始终可见的单选，高亮条在选项之间滑行。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/radio-group/radio-group.tsx",
+        "target": "components/uiora/radio-group/radio-group.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/radio-group/radio-group.module.css",
+        "target": "components/uiora/radio-group/radio-group.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Two to five visible, mutually exclusive options that need explanation. Use `select` and `combobox` when there are many options or filtering by typing is needed; use `radio-cards` when prices or icons are needed.",
+    "whenToUseZh": "2 到 5 个互斥且需要说明的可见选项。选项很多或需要输入筛选时用 select 与 combobox；需要价格或图标时用 radio-cards。",
+    "sampleData": []
+  },
+  {
+    "name": "radio-cards",
+    "title": "Radio Cards",
+    "description": "Selectable option cards with a selection ring gliding between cards and slots for price and description.",
+    "descriptionZh": "可选择的选项卡片，选中环在卡片之间滑行，带价格与说明槽位。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/radio-cards/radio-cards.tsx",
+        "target": "components/uiora/radio-cards/radio-cards.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/radio-cards/radio-cards.module.css",
+        "target": "components/uiora/radio-cards/radio-cards.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Single selection that needs price, icon, or multiline description, such as plans or delivery methods. Use `radio-group` when there is only one line of text; use `chip-group` when multiple selection is allowed.",
+    "whenToUseZh": "套餐、配送方式等需要价格、图标或多行说明的单选。只有一行文字时用 radio-group；可多选时用 chip-group。",
+    "sampleData": []
+  },
+  {
+    "name": "segmented-control",
+    "title": "Segmented Control",
+    "description": "2 to 5 segment control for switching views, with the selection block gliding with the choice.",
+    "descriptionZh": "2 到 5 个视图之间切换的分段控件，选中块随选择滑行。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/segmented-control/segmented-control.tsx",
+        "target": "components/uiora/segmented-control/segmented-control.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/segmented-control/segmented-control.module.css",
+        "target": "components/uiora/segmented-control/segmented-control.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A few views of the same data, such as list and grid. Use `tabs` when the whole content is replaced; use `toggle-group` for independent pressable actions.",
+    "whenToUseZh": "同一份数据的少量视图切换，例如列表与网格。整块内容需要替换时用 tabs；独立的可按下动作用 toggle-group。",
+    "sampleData": []
+  },
+  {
+    "name": "toggle-group",
+    "title": "Toggle Group",
+    "description": "Single-row icon or text toggles whose press fill glides between options or fades in individually.",
+    "descriptionZh": "单行图标或文字开关，按压填充在选项之间滑行或各自淡入。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/toggle-group/toggle-group.tsx",
+        "target": "components/uiora/toggle-group/toggle-group.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/toggle-group/toggle-group.module.css",
+        "target": "components/uiora/toggle-group/toggle-group.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Editor toolbar actions that stay pressed, such as bold or align. Use `segmented-control` for mutually exclusive view switching; use `button` for one-time commands.",
+    "whenToUseZh": "编辑器工具条里的加粗、对齐等可保持按下的动作。互斥的视图切换用 segmented-control；一次性命令用 button。",
+    "sampleData": []
+  },
+  {
+    "name": "rating",
+    "title": "Rating",
+    "description": "Star rating with half stars, clearing, and copy that scrolls with the value.",
+    "descriptionZh": "星级评分，支持半星、清除与随数值滚动的文案。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/rating/rating.tsx",
+        "target": "components/uiora/rating/rating.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/rating/rating.module.css",
+        "target": "components/uiora/rating/rating.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Collecting one-to-five-point reviews. Use `number-field` when precise values are needed; use static icons plus text when only showing results.",
+    "whenToUseZh": "收集一到五分的评价。需要精确数值时用 number-field；只展示结果时用静态图标加文字。",
+    "sampleData": []
+  },
+  {
+    "name": "billing-toggle",
+    "title": "Billing Toggle",
+    "description": "Monthly and yearly period toggle where price digits roll to the new amount.",
+    "descriptionZh": "按月与按年的周期切换，价格数字滚动到新金额。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "开关",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/billing-toggle/billing-toggle.tsx",
+        "target": "components/uiora/billing-toggle/billing-toggle.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/billing-toggle/billing-toggle.module.css",
+        "target": "components/uiora/billing-toggle/billing-toggle.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Billing period switching on pricing pages, scrolling in sync with prices. Use `switch` for binary settings unrelated to price; use `segmented-control` for more than two periods.",
+    "whenToUseZh": "定价页的计费周期切换，并与价格同步滚动。与价格无关的二元设置用 switch；多于两个周期用 segmented-control。",
+    "sampleData": []
+  },
+  {
+    "name": "slider",
+    "title": "Slider",
+    "description": "Drag along a track to pick a value or range, with the thumb following the pointer, bouncing at bounds, and a rolling number bubble while dragging.",
+    "descriptionZh": "在轨道上拖动取值或取区间，滑钮跟手、越界回弹，拖动时浮出滚动数字气泡。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "滑块",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/slider/slider.tsx",
+        "target": "components/uiora/slider/slider.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/slider/slider.module.css",
+        "target": "components/uiora/slider/slider.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Scenarios that need one or a pair of values such as volume, brightness, or filter thresholds, where the process of picking should be perceptible. Use `number-field` when users enter precise values; use `segmented-control` for a few discrete options.",
+    "whenToUseZh": "音量、亮度、筛选阈值等需要一个或一对数值的场景，取值过程本身需要可感知。精确数值由用户输入时用 number-field；离散的少量选项用 segmented-control。",
+    "sampleData": []
+  },
+  {
+    "name": "elastic-slider",
+    "title": "Elastic Slider",
+    "description": "Single-value slider whose track stretches like rubber past its bounds and springs back on release, with detents and a swinging value label.",
+    "descriptionZh": "越界时轨道像橡胶一样被拉长、松手回弹的单值滑块，带卡点与摆动的数值标签。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "滑块",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/elastic-slider/elastic-slider.tsx",
+        "target": "components/uiora/elastic-slider/elastic-slider.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/elastic-slider/elastic-slider.module.css",
+        "target": "components/uiora/elastic-slider/elastic-slider.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Single-value adjustment in settings panels where the feel should be the focus. Use `slider` when a range, tick labels, or tighter form density is needed; use `ruler-slider` for fine values along a scale.",
+    "whenToUseZh": "设置面板里希望手感成为主角的单值调节。需要区间、刻度标签或表单密度更高时用 slider；以刻度尺为主的精细取值用 ruler-slider。",
+    "sampleData": []
+  },
+  {
+    "name": "range-histogram-slider",
+    "title": "Range Histogram Slider",
+    "description": "Price range slider layered over a data histogram, with bars inside the range highlighted and release snapping to bar edges.",
+    "descriptionZh": "叠在数据直方图上的价格区间滑块，区间内的柱子高亮，松手落在柱体边缘。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "滑块",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/range-histogram-slider/range-histogram-slider.tsx",
+        "target": "components/uiora/range-histogram-slider/range-histogram-slider.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/range-histogram-slider/range-histogram-slider.module.css",
+        "target": "components/uiora/range-histogram-slider/range-histogram-slider.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Range filtering with real distribution data such as price or area, where users need to see where the data clusters. Use `slider` without distribution data; use `window-range` for time windows.",
+    "whenToUseZh": "价格、面积等有真实分布数据的区间筛选，用户需要看到数据集中在哪。没有分布数据时用 slider；时间窗口用 window-range。",
+    "sampleData": []
+  },
+  {
+    "name": "ruler-slider",
+    "title": "Ruler Slider",
+    "description": "Single-value slider where the ruler moves under a fixed pointer, with inertia, snapping, and a large rolling readout.",
+    "descriptionZh": "刻度尺在固定指针下滑动的单值滑块，带惯性、吸附与大号滚动读数。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "滑块",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/ruler-slider/ruler-slider.tsx",
+        "target": "components/uiora/ruler-slider/ruler-slider.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/ruler-slider/ruler-slider.module.css",
+        "target": "components/uiora/ruler-slider/ruler-slider.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Values that need precision to a single tick, such as height, duration, or amounts, where the readout itself is important. Use `slider` for coarse adjustment; use `lens-range` for ranges.",
+    "whenToUseZh": "身高、时长、额度等需要精细到单个刻度的取值，读数本身就是重要信息。粗略调节用 slider；区间用 lens-range。",
+    "sampleData": []
+  },
+  {
+    "name": "window-range",
+    "title": "Window Range",
+    "description": "Time window over an area chart: drag either end to zoom, drag the middle to pan, fling for inertial glide, with date readouts rolling.",
+    "descriptionZh": "面积图上的时间窗口：拖动两端缩放、拖动中间平移、甩动后惯性滑行，日期读数滚动更新。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "滑块",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/window-range/window-range.tsx",
+        "target": "components/uiora/window-range/window-range.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/window-range/window-range.module.css",
+        "target": "components/uiora/window-range/window-range.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Selecting a time window in analytics reports while seeing the data shape. Use the date picker to pick exact dates from a calendar; use `slider` when there is no data curve to show.",
+    "whenToUseZh": "分析报表里选择时间窗口，同时需要看到数据形状的场景。按日历挑选精确日期用日期选择器；没有数据曲线可展示时用 slider。",
+    "sampleData": []
+  },
+  {
+    "name": "lens-range",
+    "title": "Lens Range",
+    "description": "Dual-thumb range over dense ticks where ticks near a thumb magnify like a dock, presets form magnetic detents, and bubbles merge when they meet.",
+    "descriptionZh": "细密刻度组成的双滑钮区间，滑钮附近的刻度像 dock 一样放大，预设值形成磁吸卡点，气泡在相遇时合并。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "滑块",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/lens-range/lens-range.tsx",
+        "target": "components/uiora/lens-range/lens-range.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/lens-range/lens-range.module.css",
+        "target": "components/uiora/lens-range/lens-range.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Ranges such as salary or budget that must align with a few reference values. Use `slider` for ordinary single values or form-dense ranges; use `ruler-slider` for precise single values along a ruler.",
+    "whenToUseZh": "薪资、预算等区间需要与几个参考值对齐时。普通单值或表单密度高的区间用 slider；沿刻度尺精确取单值用 ruler-slider。",
+    "sampleData": []
+  },
+  {
+    "name": "calendar",
+    "title": "Calendar",
+    "description": "Inline month calendar with arrow month switching, a sliding selection mark, and dates disabled by range and rules.",
+    "descriptionZh": "内联月历：箭头切换月份、滑动的选中标记，可按范围与规则禁用日期。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择器",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/calendar/calendar.tsx",
+        "target": "components/uiora/calendar/calendar.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/calendar/calendar.module.css",
+        "target": "components/uiora/calendar/calendar.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/lib/use-today.ts",
+        "target": "components/uiora/lib/use-today.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "whenToUse": "Scenarios such as booking or scheduling that need the whole month visible at all times. Use `date-picker` to pick one date inside a popover; use `date-range-picker` for a start and end range.",
+    "whenToUseZh": "预订、排期等需要始终看到整月的场景。只在弹层里挑一个日期用 date-picker；要选起止区间用 date-range-picker。",
+    "sampleData": []
+  },
+  {
+    "name": "date-picker",
+    "title": "Date Picker",
+    "description": "Field-style date selection that expands into a month calendar, with date readouts rolling segment by segment.",
+    "descriptionZh": "字段样式的日期选择：展开月历，日期读数逐段滚动。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择器",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/calendar"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/date-picker/date-picker.tsx",
+        "target": "components/uiora/date-picker/date-picker.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/date-picker/date-picker.module.css",
+        "target": "components/uiora/date-picker/date-picker.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Start or due dates in forms that need localized formats and optional range limits. Use `calendar` when the whole month should stay visible; use `date-range-picker` for a start and end range.",
+    "whenToUseZh": "表单里的开始日期、截止日期，需要本地化格式与可选范围限制。需要常驻整月用 calendar；起止区间用 date-range-picker。",
+    "sampleData": []
+  },
+  {
+    "name": "date-range-picker",
+    "title": "Date Range Picker",
+    "description": "Range picker whose trigger expands into a two-month panel, with preset shortcuts and a stretched range highlight.",
+    "descriptionZh": "从触发器展开成双月面板的区间选择器，带预设快捷项与拉伸的区间高亮。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择器",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/date-range-picker/date-range-picker.tsx",
+        "target": "components/uiora/date-range-picker/date-range-picker.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/date-range-picker/date-range-picker.module.css",
+        "target": "components/uiora/date-range-picker/date-range-picker.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/lib/use-today.ts",
+        "target": "components/uiora/lib/use-today.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "whenToUse": "Start and end dates in reports, filters, or booking. Use `date-picker` for a single day; use `calendar` when an inline persistent month view is needed.",
+    "whenToUseZh": "报表、筛选、预订里的起止日期。只选单日用 date-picker；需要内联常驻月历时用 calendar。",
+    "sampleData": []
+  },
+  {
+    "name": "time-picker",
+    "title": "Time Picker",
+    "description": "List of times at fixed minute steps, with the time on the trigger rolling like a clock.",
+    "descriptionZh": "按固定分钟步长的时刻列表，触发器上的时间像时钟一样滚动。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择器",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/time-picker/time-picker.tsx",
+        "target": "components/uiora/time-picker/time-picker.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/time-picker/time-picker.module.css",
+        "target": "components/uiora/time-picker/time-picker.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Specific times within a day for meetings or reminders, stored as 24-hour HH:mm values. Use `date-picker` when a date is needed; use `input` when any time text is allowed.",
+    "whenToUseZh": "会议、提醒等一天内的具体时刻，值以 24 小时 HH:mm 保存。需要日期用 date-picker；允许任意时间输入时用 input。",
+    "sampleData": []
+  },
+  {
+    "name": "color-picker",
+    "title": "Color Picker",
+    "description": "Color swatch expands into a picker: saturation area, hue and alpha sliders, format switching, contrast readout, and saved colors.",
+    "descriptionZh": "色块展开成取色器：饱和区、色相与透明度滑道、格式切换、对比度读数与收藏色。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择器",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/color-picker/color-picker.tsx",
+        "target": "components/uiora/color-picker/color-picker.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/color-picker/color-picker.module.css",
+        "target": "components/uiora/color-picker/color-picker.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Scenarios that need precise colors, such as theme or tag colors. Use `chip-group` to choose among preset colors; still use it when alpha and format conversion are needed.",
+    "whenToUseZh": "主题色、标签色等需要精确取值的场景。只在一组预设色中选择时用 chip-group；需要 alpha 与格式转换时仍用它。",
+    "sampleData": []
+  },
+  {
+    "name": "emoji-picker",
+    "title": "Emoji Picker",
+    "description": "Full emoji picker with instant search, categories synced to scroll, skin tones, recent use, and a virtualized grid.",
+    "descriptionZh": "完整表情选择器：即时搜索、随滚动同步的分类、肤色、最近使用与虚拟化网格。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "选择器",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/emoji-picker/emoji-picker.tsx",
+        "target": "components/uiora/emoji-picker/emoji-picker.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/emoji-picker/emoji-picker.module.css",
+        "target": "components/uiora/emoji-picker/emoji-picker.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/emoji-picker/emoji-data.ts",
+        "target": "components/uiora/emoji-picker/emoji-data.ts",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Message inputs, comment boxes, statuses, or page icons that need a full emoji set and search. Use `reactions` for a few fixed reactions; use `select` for a short fixed list.",
+    "whenToUseZh": "消息输入框、评论框、状态或页面图标等需要完整表情集与搜索的场景。少量固定回应用 reactions；短固定列表用 select。",
+    "sampleData": []
+  },
+  {
+    "name": "rich-text-editor",
+    "title": "Rich Text Editor",
+    "description": "Lightweight rich text editor with Markdown shortcuts, a format popover that follows the selection, a slash insert menu, and clean HTML and Markdown output.",
+    "descriptionZh": "轻量富文本编辑器：Markdown 快捷键、跟随选区的格式浮层、斜杠插入菜单，输出干净的 HTML 与 Markdown。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "编辑",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/rich-text-editor/rich-text-editor.tsx",
+        "target": "components/uiora/rich-text-editor/rich-text-editor.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/rich-text-editor/rich-text-editor.module.css",
+        "target": "components/uiora/rich-text-editor/rich-text-editor.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Body text for comments, notes, or articles that needs headings, lists, quotes, and links. Use `textarea` for plain text; use `mention-input` when the only structure is @ mentions; use code-block to display code.",
+    "whenToUseZh": "评论、笔记、文章这类需要标题、列表、引用与链接的正文。纯文本用 textarea；唯一的结构是 @ 提及时用 mention-input；展示代码用 code-block。",
+    "sampleData": []
+  },
+  {
+    "name": "signature-pad",
+    "title": "Signature Pad",
+    "description": "Handwritten signature pad with stroke width varying by speed, undo, clear, replay, and PNG / SVG export.",
+    "descriptionZh": "手写签名板：笔迹随速度变粗细，支持撤销、清除、回放与 PNG / SVG 导出。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "编辑",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/signature-pad/signature-pad.tsx",
+        "target": "components/uiora/signature-pad/signature-pad.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/signature-pad/signature-pad.module.css",
+        "target": "components/uiora/signature-pad/signature-pad.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Scenarios that need handwritten strokes, such as contracts, receipts, or authorizations. Use `input` to just confirm a name; use `file-dropzone` for existing scans; use `hold-to-confirm` for a simple guard against accidental taps.",
+    "whenToUseZh": "合同、签收、授权这类需要手写笔迹的场景。只是确认姓名用 input；已有扫描件时用 file-dropzone；单纯防误触的确认用 hold-to-confirm。",
+    "sampleData": []
+  },
+  {
+    "name": "file-dropzone",
+    "title": "File Dropzone",
+    "description": "Upload area for dropping, selecting, or pasting files, with per-file progress, retry, and a collapsible list.",
+    "descriptionZh": "拖放、选择或粘贴文件的上传区，带逐文件进度、重试与折叠列表。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "编辑",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/file-dropzone/file-dropzone.tsx",
+        "target": "components/uiora/file-dropzone/file-dropzone.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/file-dropzone/file-dropzone.module.css",
+        "target": "components/uiora/file-dropzone/file-dropzone.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Attachments, receipts, or bulk assets that need upload progress. Use a native input type=file when only opening the system picker once; use `empty-state` for the sole call to action on an empty page.",
+    "whenToUseZh": "附件、凭证、批量素材等需要上传进度的场景。只弹一次系统选择框时用原生 input type=file；空页面上唯一的行动入口用 empty-state。",
+    "sampleData": []
+  },
+  {
+    "name": "avatar-upload",
+    "title": "Avatar Upload",
+    "description": "Click or drop a photo to zoom it in place into a circular crop surface, then drag and zoom to upload through a progress ring with retry on failure.",
+    "descriptionZh": "点击或拖入照片后原地放大成圆形裁剪台，拖动与缩放后经进度环上传，失败可重试。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "编辑",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/avatar-upload/avatar-upload.tsx",
+        "target": "components/uiora/avatar-upload/avatar-upload.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/avatar-upload/avatar-upload.module.css",
+        "target": "components/uiora/avatar-upload/avatar-upload.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Profile photos, team avatars, or organization logos that need only one square image. Use `file-dropzone` for multi-file or document uploads; use `avatar` to only display an avatar; use a dedicated cropping tool for free aspect ratios.",
+    "whenToUseZh": "个人资料、团队头像、组织标识这类只需要一张方形图片的场景。多文件或文档上传用 file-dropzone；只展示头像用 avatar；需要自由裁切比例用专用裁剪工具。",
+    "sampleData": []
+  },
+  {
+    "name": "tabs",
+    "title": "Tabs",
+    "description": "Peer view switching under the same object, with a shared sliding selection block and panels that slide by direction and morph in height.",
+    "descriptionZh": "同一对象下的对等视图切换，共享滑动选中块，面板带方向滑动与高度形变。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "导航",
+    "dependencies": [
+      "@radix-ui/react-tabs",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/tabs/tabs.tsx",
+        "target": "components/uiora/tabs/tabs.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/tabs/tabs.module.css",
+        "target": "components/uiora/tabs/tabs.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Peer views of the same object (overview, activity, settings), and panels of differing height that need elastic transitions. Use `segmented-control` for compact value switching; use `accordion` for sectioned content read in order.",
+    "whenToUseZh": "同一对象的对等视图（概览、动态、设置），以及面板高度不一、需要弹性过渡的场景。紧凑的取值切换用 segmented-control；顺序阅读的分段内容用 accordion。",
+    "sampleData": []
+  },
+  {
+    "name": "breadcrumb",
+    "title": "Breadcrumb",
+    "description": "Hierarchy path navigation where the last item is the current page and new levels slide in from the left.",
+    "descriptionZh": "层级路径导航，最后一项为当前页，新增层级从左侧滑入。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "导航",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/breadcrumb/breadcrumb.tsx",
+        "target": "components/uiora/breadcrumb/breadcrumb.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/breadcrumb/breadcrumb.module.css",
+        "target": "components/uiora/breadcrumb/breadcrumb.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Showing where a page sits in the hierarchy, or client paths that drill down in place such as file browsing. Use tree-view to browse a whole hierarchy; use `tabs` to switch peer views.",
+    "whenToUseZh": "展示页面在层级中的位置，或文件浏览这类需要在原地下钻的客户端路径。浏览整棵层级用 tree-view；切换同级视图用 tabs。",
+    "sampleData": []
+  },
+  {
+    "name": "pagination",
+    "title": "Pagination",
+    "description": "Five-page window with previous and next, where the current-page marker moves with the selection.",
+    "descriptionZh": "五格页码窗口与前后翻页，当前页标记随选择移动。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "导航",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/pagination/pagination.tsx",
+        "target": "components/uiora/pagination/pagination.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/pagination/pagination.module.css",
+        "target": "components/uiora/pagination/pagination.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Paginated server results and long tables. Use carousel for slideshows; timelines with continuous scroll do not page.",
+    "whenToUseZh": "分页的服务端结果与长表格。浏览幻灯片用 carousel；连续滚动的时间线不翻页。",
+    "sampleData": []
+  },
+  {
+    "name": "mega-menu-morph",
+    "title": "Mega Menu Morph",
+    "description": "Site header that shares one floating panel, morphing the panel and sliding content by direction when switching sections, and folding into an accordion on narrow screens.",
+    "descriptionZh": "共享一块浮层面板的站点页头，切换分区时面板形变、内容按方向滑入，窄屏折叠为手风琴面板。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "导航",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/mega-menu-morph/mega-menu-morph.tsx",
+        "target": "components/uiora/mega-menu-morph/mega-menu-morph.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/mega-menu-morph/mega-menu-morph.module.css",
+        "target": "components/uiora/mega-menu-morph/mega-menu-morph.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Top navigation of marketing or product sites with 3 to 6 sections, each with several destinations worth explaining. Use `dropdown-menu` for a single action list; use a sidebar for in-app view switching.",
+    "whenToUseZh": "营销站或产品站的顶部导航，3 到 6 个分区、每个分区有值得说明的多个目的地。单个动作列表用 dropdown-menu；应用内视图切换用侧边栏。",
+    "sampleData": []
+  },
+  {
+    "name": "toc-progress",
+    "title": "Toc Progress",
+    "description": "Table of contents that advances with reading: a polyline crossing nested headings, stroke filled by scroll, and remaining reading time.",
+    "descriptionZh": "随阅读推进的目录：折线穿过嵌套标题、按滚动填充描边，并显示剩余阅读时间。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "导航",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/toc-progress/toc-progress.tsx",
+        "target": "components/uiora/toc-progress/toc-progress.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/toc-progress/toc-progress.module.css",
+        "target": "components/uiora/toc-progress/toc-progress.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Tables of contents for long documents, guides, or changelogs. Use `tabs` for peer alternative views; use a plain anchor list when there are fewer than four headings.",
+    "whenToUseZh": "文档、指南、变更日志这类长文的目录。同级替代视图用 tabs；不足四个标题时用普通锚点列表。",
+    "sampleData": []
+  },
+  {
+    "name": "accordion",
+    "title": "Accordion",
+    "description": "A column of collapsible sections that expands one at a time, with the header arrow rotating with state and a smooth height transition.",
+    "descriptionZh": "一列可折叠的分区，同一时间只展开一项，标题箭头随展开状态旋转，带平滑高度过渡。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "展开",
+    "dependencies": [
+      "@radix-ui/react-accordion",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/accordion/accordion.tsx",
+        "target": "components/uiora/accordion/accordion.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/accordion/accordion.module.css",
+        "target": "components/uiora/accordion/accordion.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A column of collapsible content such as FAQs or settings groups that expands one at a time. Use expandable cards to expand several at once; lay out directly when content is too short to collapse.",
+    "whenToUseZh": "常见问题、设置分组等一列可折叠内容，同一时间只展开一项。需要同时展开多项时用可展开卡片；内容很短无需折叠时直接排版。",
+    "sampleData": []
+  },
+  {
+    "name": "expandable-card",
+    "title": "Expandable Card",
+    "description": "A card whose header expands in place to reveal details, growing wider and taller and returning to a compact shape when collapsed.",
+    "descriptionZh": "一张卡片，点击标题区就地展开补充详情，卡片随之变宽变高，收起时恢复紧凑外形。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "展开",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/expandable-card/expandable-card.tsx",
+        "target": "components/uiora/expandable-card/expandable-card.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/expandable-card/expandable-card.module.css",
+        "target": "components/uiora/expandable-card/expandable-card.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "List items that expand more information in place without navigating, such as members, invoices, or tasks. Navigate instead when details need a separate page; use expandable text for plain text collapsing.",
+    "whenToUseZh": "列表里需要就地展开更多信息而不跳转的条目，例如成员、账单或任务。详情需要独立页面时改为跳转；纯文本折叠用可展开文本。",
+    "sampleData": []
+  },
+  {
+    "name": "expandable-text",
+    "title": "Expandable Text",
+    "description": "Long text truncated by line count with a soft fade on the last line, an expand and collapse toggle whose label changes with state and appears only when content truly overflows.",
+    "descriptionZh": "长文本按行数截断，末行柔化淡出，提供展开与收起，按钮文案随状态切换且只在真正溢出时出现。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "展开",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/expandable-text/expandable-text.tsx",
+        "target": "components/uiora/expandable-text/expandable-text.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/expandable-text/expandable-text.module.css",
+        "target": "components/uiora/expandable-text/expandable-text.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Potentially long paragraphs such as comments, bios, or terms that occupy a few lines and expand on demand. Lay out directly when the full text should show; use expandable cards for multi-section structured content.",
+    "whenToUseZh": "评论、简介、条款这类可能很长的段落，只占几行、按需展开。整段都要展示时直接排版；多段结构化内容用可展开卡片。",
+    "sampleData": []
+  },
+  {
+    "name": "resizable-panels",
+    "title": "Resizable Panels",
+    "description": "Draggable multi-column layout with adjustable, collapsible columns, a separator that supports keyboard resizing, and live size hints.",
+    "descriptionZh": "可拖拽分隔的多栏布局，栏宽可调、可折叠，分隔条支持键盘调整并带实时尺寸提示。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "展开",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/resizable-panels/resizable-panels.tsx",
+        "target": "components/uiora/resizable-panels/resizable-panels.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/resizable-panels/resizable-panels.module.css",
+        "target": "components/uiora/resizable-panels/resizable-panels.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Workbenches such as mail clients, editors, or inspectors that need user-defined column widths. Use a plain grid for fixed widths; use tabs or collapsible panels when there are many columns and the whole layout must rearrange.",
+    "whenToUseZh": "邮件客户端、编辑器、检查器这类需要用户自定栏宽的工作台。固定栏宽用普通网格；栏数很多、需要整体重排时用标签或折叠面板。",
+    "sampleData": []
+  },
+  {
+    "name": "scroll-area",
+    "title": "Scroll Area",
+    "description": "Native scroll container layered with thin scrollbars that fade out, with per-edge fade hints for remaining content, while keyboard and scroll snapping keep working.",
+    "descriptionZh": "原生滚动容器，叠加会淡出的细滚动条，每条边按剩余内容渐隐提示，键盘与滚动吸附照常工作。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "展开",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      {
+        "path": "components/uiora/scroll-area/scroll-area.tsx",
+        "target": "components/uiora/scroll-area/scroll-area.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/scroll-area/scroll-area.module.css",
+        "target": "components/uiora/scroll-area/scroll-area.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Lists, sidebars, code, or long forms that need bounded scrolling while keeping scrollbars light. Do not wrap content that fits at once; let the browser handle entire-page scrolling.",
+    "whenToUseZh": "列表、侧栏、代码或长表单等需要限高滚动、又要保持滚动条轻量的区域。内容能一次放下时不必包裹；整页滚动交给浏览器即可。",
+    "sampleData": []
+  },
+  {
+    "name": "dialog",
+    "title": "Dialog",
+    "description": "Focused modal dialog where scrim and panel soften in and title and description cross-fade in place on change, suited to interrupting decisions and short forms.",
+    "descriptionZh": "聚焦的模态对话框，遮罩与面板柔入，标题与说明在切换时原地交叉淡入，适合必须打断的决策与短表单。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "@radix-ui/react-dialog",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/dialog/dialog.tsx",
+        "target": "components/uiora/dialog/dialog.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/dialog/dialog.module.css",
+        "target": "components/uiora/dialog/dialog.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Short decisions and short forms that must interrupt the current flow, such as confirm, rename, or invite. Use `drawer` for long forms or when page context must be preserved; use `bottom-sheet` for mobile-first secondary tasks; use `popover` for lightweight non-modal content.",
+    "whenToUseZh": "确认、重命名、邀请等需要打断当前流程的短决策与短表单。长篇表单或需要保留页面上下文时改用 drawer；移动优先的次要任务用 bottom-sheet；轻量非模态内容用 popover。",
+    "sampleData": []
+  },
+  {
+    "name": "drawer",
+    "title": "Drawer",
+    "description": "Side panel sliding from any edge, whose title bar doubles as a drag handle, closing past one third or with a quick fling while the scrim fades with position.",
+    "descriptionZh": "从任一边缘滑出的侧面板，标题栏兼作拖拽把手，越过三分之一或快速甩动即关闭，遮罩随位置淡变。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "@radix-ui/react-dialog",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/drawer/drawer.tsx",
+        "target": "components/uiora/drawer/drawer.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/drawer/drawer.module.css",
+        "target": "components/uiora/drawer/drawer.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Long forms or side panels that must preserve page context, such as filters, settings, or record details. Use `dialog` for short decisions; use `bottom-sheet` for mobile-first panels that need detents; use `popover` for small panels without a scrim.",
+    "whenToUseZh": "筛选、设置、记录详情等需要保留页面上下文的长表单或侧面板。短决策用 dialog；移动优先且需要停靠点的面板用 bottom-sheet；无需遮罩的小面板用 popover。",
+    "sampleData": []
+  },
+  {
+    "name": "bottom-sheet",
+    "title": "Bottom Sheet",
+    "description": "Mobile-first bottom panel that follows the finger between detent heights, settling or closing by velocity on release, with a grab handle usable by keyboard.",
+    "descriptionZh": "移动优先的底部面板，在多个停靠高度之间跟随手指移动，松手后按速度落位或关闭，抓取条支持键盘操作。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "@radix-ui/react-dialog",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/bottom-sheet/bottom-sheet.tsx",
+        "target": "components/uiora/bottom-sheet/bottom-sheet.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/bottom-sheet/bottom-sheet.module.css",
+        "target": "components/uiora/bottom-sheet/bottom-sheet.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Secondary tasks on phones such as details, filters, or share, peeking at a peek height before expanding near full screen. Use `dialog` for decisions that must interrupt at any size; use `drawer` for wide side panels; use `popover` for small content that should not dim the page.",
+    "whenToUseZh": "手机上的详情、筛选、分享等次要任务，先露出 peek 高度再展开到接近全屏。任何尺寸都需要打断的决策用 dialog；宽屏侧面板用 drawer；不应压暗页面的小内容用 popover。",
+    "sampleData": []
+  },
+  {
+    "name": "popover",
+    "title": "Popover",
+    "description": "Small floating panel anchored beside the trigger, opened by click and non-modal, pushed in from the trigger edge and flipping sides when space runs out.",
+    "descriptionZh": "锚定在触发元素旁的小型浮层，点击打开、非模态，面板从触发边轻推入场，空间不足时自动换边。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "@radix-ui/react-popover"
+    ],
+    "registryDependencies": [],
+    "files": [
+      {
+        "path": "components/uiora/popover/popover.tsx",
+        "target": "components/uiora/popover/popover.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/popover/popover.module.css",
+        "target": "components/uiora/popover/popover.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Non-modal panels with interactive content, such as share settings or lightweight filter forms. Use `tooltip` for short hover labels; use `hover-card` for read-only previews; use `dialog` for choices that must block the page, and `dropdown-menu` for command lists.",
+    "whenToUseZh": "分享设置、轻量筛选表单等包含交互内容的非模态面板。短悬停标签用 tooltip；只读预览用 hover-card；必须阻断页面的选择用 dialog，命令列表用 dropdown-menu。",
+    "sampleData": []
+  },
+  {
+    "name": "hover-card",
+    "title": "Hover Card",
+    "description": "Read-only preview card that appears on hover or keyboard focus, with the pointer able to move into the card to keep reading, previewing people, links, and references without leaving the page.",
+    "descriptionZh": "悬停或键盘聚焦后出现的只读预览卡，指针可移入卡片继续阅读，人物、链接与引用都可在不离开页面的情况下预览。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "@radix-ui/react-popover",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/hover-card/hover-card.tsx",
+        "target": "components/uiora/hover-card/hover-card.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/hover-card/hover-card.module.css",
+        "target": "components/uiora/hover-card/hover-card.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Previews of mentions, avatars, author names, or links where clicks are still reserved for navigation. Use `tooltip` for plain text labels; use `popover` when content contains buttons or inputs; use `user-menu` for your own account entry.",
+    "whenToUseZh": "提及、头像、作者名或链接的预览，点击仍需保留用于导航。纯文本标签用 tooltip；内容含按钮或输入时用 popover；自己的账号入口用 user-menu。",
+    "sampleData": []
+  },
+  {
+    "name": "tooltip",
+    "title": "Tooltip",
+    "description": "One-line hint for icon buttons and truncated text that appears after a delay, then switches instantly between hints, with the bubble resizing elastically as the text changes.",
+    "descriptionZh": "图标按钮与截断文本的一行提示，首次延迟出现，之后在提示之间即时切换，文本变化时气泡弹性调整尺寸。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "@radix-ui/react-tooltip",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/tooltip/tooltip.tsx",
+        "target": "components/uiora/tooltip/tooltip.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/tooltip/tooltip.module.css",
+        "target": "components/uiora/tooltip/tooltip.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Short labels for toolbar icon buttons, or full text revealed on hover or focus. Use `popover` for content with links and controls; use `hover-card` for rich previews; information invisible on touch devices should not live only here.",
+    "whenToUseZh": "工具栏图标按钮的短标签，或悬停/聚焦时展开完整文本。含链接与控件的内容用 popover；丰富预览用 hover-card；触摸设备上看不到的信息不应只放在这里。",
+    "sampleData": []
+  },
+  {
+    "name": "share-access",
+    "title": "Share Access",
+    "description": "Share and permission panel: email chips and suggestions, in-place role switching, undoable removals, link access and copy link, with every change settling in place.",
+    "descriptionZh": "分享与权限面板：邮箱芯片与建议、就地切换角色、移除可撤销、链接访问与复制链接，所有变化都在原位落定。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "@radix-ui/react-dropdown-menu",
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/share-access/share-access.tsx",
+        "target": "components/uiora/share-access/share-access.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/share-access/share-access.module.css",
+        "target": "components/uiora/share-access/share-access.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Share buttons on documents, boards, or projects that invite members and manage who can view or edit. Use `copy-button` when there is only one public link; use a dedicated page for whole-workspace invites that involve seats and plans.",
+    "whenToUseZh": "文档、看板或项目的分享按钮，用于邀请成员并管理谁可以查看或编辑。只有一条公开链接时用 copy-button；需要席位与套餐的整工作区邀请用独立页面。",
+    "sampleData": []
+  },
+  {
+    "name": "confirm-popover",
+    "title": "Confirm Popover",
+    "description": "Destructive button that grows in place into a confirmation card showing consequences, an optional confirm word input, confirmation progress, and success or failure feedback, then folds back into the button.",
+    "descriptionZh": "破坏性按钮就地长成确认卡片，展示后果、可选的输入确认词、确认进度与成功或失败反馈，随后折回按钮。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "浮层",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/confirm-popover/confirm-popover.tsx",
+        "target": "components/uiora/confirm-popover/confirm-popover.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/confirm-popover/confirm-popover.module.css",
+        "target": "components/uiora/confirm-popover/confirm-popover.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Operations in a danger zone such as delete, transfer ownership, or revoke member that need one line of consequence without losing row context. Use undo toasts for reversible removal; use `confirm-morph` for one-word toolbar confirmation; use `dialog` for multi-step decisions.",
+    "whenToUseZh": "危险区里的删除、转移所有权、撤销成员等需要一句后果说明又不能丢掉行上下文的操作。可撤销的移除用撤销提示；工具栏的一词确认用 confirm-morph；多步决策用 dialog。",
+    "sampleData": []
+  },
+  {
+    "name": "alert",
+    "title": "Alert",
+    "description": "Persistent notice inside a page or form: status icon, title, and description, with the icon morphing, copy swapping, and height adapting elastically when the tone changes, folding away on dismiss.",
+    "descriptionZh": "页面或表单里的持久提示：状态图标、标题与说明，切换语气时图标形变、文案更替且高度弹性适配，关闭时折叠收起。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "消息",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/alert/alert.tsx",
+        "target": "components/uiora/alert/alert.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/alert/alert.module.css",
+        "target": "components/uiora/alert/alert.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Notices that must stay in the content flow, such as cards about to expire, form-level errors, or dismissible site notices. Use `toast` to report a one-off action result; use the empty state when there is no content to show; use `dialog` when the user must answer before continuing.",
+    "whenToUseZh": "需要一直留在内容流里的提示，例如即将到期的卡片、表单级错误或可关闭的站点通知。只汇报一次动作结果时用 toast；没有内容可展示时用空状态；必须先作答才能继续时用 dialog。",
+    "sampleData": []
+  },
+  {
+    "name": "toast",
+    "title": "Toast",
+    "description": "Single swipeable confirmation toast that draws a check on entry and morphs in place as content changes, with auto-dismiss and horizontal fling to close.",
+    "descriptionZh": "单条可滑走的确认提示：入场时绘制勾选、内容变化时原地形变，支持自动消失与横向甩出关闭。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "消息",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/toast/toast.tsx",
+        "target": "components/uiora/toast/toast.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/toast/toast.module.css",
+        "target": "components/uiora/toast/toast.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Single success confirmation controlled by local state, such as save, copy, or sync complete. Use `toast-stack` for an app-level notification queue; use `alert` for in-page notices that must persist; placement is left to the caller.",
+    "whenToUseZh": "由本地状态控制的单条成功确认，例如保存、复制或同步完成。应用级的通知队列用 toast-stack；需要长期停留的页内提示用 alert；放置位置由调用方决定。",
+    "sampleData": []
+  },
+  {
+    "name": "toast-stack",
+    "title": "Toast Stack",
+    "description": "App-level notification queue: notifications rise from the bottom, older ones fold into a staircase and expand on hover or focus, with types, actions, in-place updates, and swipe-to-dismiss.",
+    "descriptionZh": "应用级通知队列：通知从底边升起、旧通知收拢成阶梯、悬停或聚焦时展开，支持类型、操作、原地更新与滑走关闭。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "消息",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/toast-stack/toast-stack.tsx",
+        "target": "components/uiora/toast-stack/toast-stack.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/toast-stack/toast-stack.module.css",
+        "target": "components/uiora/toast-stack/toast-stack.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "App-level notifications such as async results, errors, and undo, or a loading toast that turns success/failure in place. Use `toast` for a single local confirmation; use `alert` for in-page notices that must persist; use a notification center when history must be reviewable.",
+    "whenToUseZh": "异步结果、错误与撤销等应用级通知，或 loading 提示完成后原地变成成功/失败。单条本地确认用 toast；需要长期停留的页内提示用 alert；需要可回看历史时用通知中心。",
+    "sampleData": []
+  },
+  {
+    "name": "announcement-bar",
+    "title": "Announcement Bar",
+    "description": "Slim announcement bar at the top of the site with rotating messages, a pause ring, action links, and a live countdown, folding on dismiss and remembered locally.",
+    "descriptionZh": "站点顶部的细条公告：多条消息轮播、暂停环、行动链接与实时倒计时，关闭时折叠并可在本地记住。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "消息",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/announcement-bar/announcement-bar.tsx",
+        "target": "components/uiora/announcement-bar/announcement-bar.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/announcement-bar/announcement-bar.module.css",
+        "target": "components/uiora/announcement-bar/announcement-bar.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Site-level promotions, releases, or maintenance notices placed above the header. Use `alert` for notices tied to a block or form; use `toast` to report a just-completed action; use `cookie-consent` when consent is needed.",
+    "whenToUseZh": "站点级促销、发布或维护通知，置于页头之上。只与某个区块或表单相关的提示用 alert；汇报刚刚完成的动作用 toast；需要征求同意时用 cookie-consent。",
+    "sampleData": []
+  },
+  {
+    "name": "cookie-consent",
+    "title": "Cookie Consent",
+    "description": "Consent bar that can grow into a preferences panel and fold back into a small reopen button: per-category toggles, remembered choices, controlled mode, and re-asking when the version expires.",
+    "descriptionZh": "同意条可以长成偏好面板，再折叠成小型重开按钮：按类别开关、记住选择、支持受控与版本失效重问。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "消息",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/button",
+      "@uiora/switch"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/cookie-consent/cookie-consent.tsx",
+        "target": "components/uiora/cookie-consent/cookie-consent.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/cookie-consent/cookie-consent.module.css",
+        "target": "components/uiora/cookie-consent/cookie-consent.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "First-time cookie and tracking consent on marketing sites or apps that needs per-category choices and can be reopened later. Use `announcement-bar` for site-wide notices without choices; use `toast` for one-off auto-dismissing hints; use `dialog` when the page must be blocked until a decision.",
+    "whenToUseZh": "营销站或应用首次征求 cookie 与追踪同意，且需要按类别选择、日后可重新打开。无需选择的全站通告用 announcement-bar；一次性自动消失的提示用 toast；必须阻断页面直至决定时用 dialog。",
+    "sampleData": []
+  },
+  {
+    "name": "undo-toast",
+    "title": "Undo Toast",
+    "description": "Reversible archive and delete: the row collapses in place while rows below fill in, a countdown toast batches consecutive operations, and Undo or a shortcut puts every row back.",
+    "descriptionZh": "可撤销的归档与删除：行在原位收起让下方补位，倒计时提示合并连续操作，Undo 或快捷键把每一行放回原处。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "消息",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/undo-toast/undo-toast.tsx",
+        "target": "components/uiora/undo-toast/undo-toast.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/undo-toast/undo-toast.module.css",
+        "target": "components/uiora/undo-toast/undo-toast.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Reversible archive and delete in inbox, notification, task, or file lists, and batch cleanup that summarizes multiple row operations at once. Explain consequences with `confirm-popover` first for irreversible destructive actions; use `toast-stack` for general notifications unrelated to deletion.",
+    "whenToUseZh": "收件箱、通知、任务或文件列表里可逆的归档与删除，以及需要一次摘要多行操作的批量整理。不可逆的破坏性操作先用 confirm-popover 说明后果；与删除无关的通用通知用 toast-stack。",
+    "sampleData": []
+  },
+  {
+    "name": "progress",
+    "title": "Progress",
+    "description": "Labeled linear progress bar with a count: the fill advances on a spring, turns green and draws a check on completion, and the count width is reserved to avoid jumping.",
+    "descriptionZh": "带标签与计数的线性进度条：填充在弹簧上推进，完成时变绿并画出勾，计数宽度预留以免跳动。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "进度",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/progress/progress.tsx",
+        "target": "components/uiora/progress/progress.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/progress/progress.module.css",
+        "target": "components/uiora/progress/progress.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Task progress with a known total that must show the used percentage, such as upload, import, or install. Use `skeleton` for waits of unknown duration; use `stepper` for step-by-step flows; use `usage-meter` for quota usage.",
+    "whenToUseZh": "上传、导入、安装这类有明确总量、需要展示已用百分比的任务进度。未知总时长的等待用 skeleton；分步流程用 stepper；配额占用用 usage-meter。",
+    "sampleData": []
+  },
+  {
+    "name": "skeleton",
+    "title": "Skeleton",
+    "description": "Placeholder skeleton before content loads: avatars and multiline text pulse in sequence and cross-fade out as real content arrives.",
+    "descriptionZh": "内容加载前的占位骨架：头像与多行文本逐拍脉冲，进入真实内容时交叉淡出。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "进度",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/skeleton/skeleton.tsx",
+        "target": "components/uiora/skeleton/skeleton.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/skeleton/skeleton.module.css",
+        "target": "components/uiora/skeleton/skeleton.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Placeholders while a list or detail of known shape is being fetched. Use `progress` for loading with a definite percentage; use `toast` for brief action feedback; use the empty state to explain a confirmed empty state.",
+    "whenToUseZh": "已知内容形状、正在拉取列表或详情时的占位。有明确百分比的加载用 progress；操作结果的短暂反馈用 toast；已经确定无需提示的空态用空状态说明。",
+    "sampleData": []
+  },
+  {
+    "name": "stepper",
+    "title": "Stepper",
+    "description": "Multi-step flow indicator: the current step enlarges, completed steps check off, connector lines fill with progress, and horizontal, vertical, and jump-back modes are supported.",
+    "descriptionZh": "多步流程指示器：当前步放大、完成步打勾、连接线随进度填充，支持横向与纵向以及回跳。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "进度",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/stepper/stepper.tsx",
+        "target": "components/uiora/stepper/stepper.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/stepper/stepper.module.css",
+        "target": "components/uiora/stepper/stepper.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Sign-up, checkout, or wizard flows with a clear order that allow reviewing and jumping back to completed steps. Use `progress` to only show an overall percentage; use `accordion` for expandable sectioned content; use `tabs` for peer view switching.",
+    "whenToUseZh": "顺序明确的注册、结账或向导，且允许查看与回跳已完成步骤。只需展示整体百分比的用 progress；可展开阅读的分段内容用 accordion；对等视图切换用 tabs。",
+    "sampleData": []
+  },
+  {
+    "name": "countdown",
+    "title": "Countdown",
+    "description": "Countdown to a target moment: digits roll per place, a callback fires at zero, units can be trimmed, and a compact inline form is supported.",
+    "descriptionZh": "目标时刻倒计时：数字按位滚动、到点触发回调，可按单位裁剪并支持紧凑行内形态。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "进度",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/countdown/countdown.tsx",
+        "target": "components/uiora/countdown/countdown.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/countdown/countdown.module.css",
+        "target": "components/uiora/countdown/countdown.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Countdowns to a fixed moment before a release, sale, or event starts. Use `toc-progress` for rough estimates such as remaining reading time; use `progress` to show completion; use `skeleton` for loading waits.",
+    "whenToUseZh": "发布、开售或活动开始前的固定时刻倒计时。只需要剩余阅读时间等粗略估计时用 toc-progress；展示已完成度用 progress；加载等待用 skeleton。",
+    "sampleData": []
+  },
+  {
+    "name": "usage-meter",
+    "title": "Usage Meter",
+    "description": "Quota usage bar: segments stack by category, over-limit amounts show with hatching, hovering or focusing previews one category, and crossing a threshold switches to a warning state.",
+    "descriptionZh": "配额使用条：分段按类别堆叠、超出限额以斜纹提示，悬停或聚焦预览单类用量，达阈值切换警示状态。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "进度",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/usage-meter/usage-meter.tsx",
+        "target": "components/uiora/usage-meter/usage-meter.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/usage-meter/usage-meter.module.css",
+        "target": "components/uiora/usage-meter/usage-meter.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Usage displays such as storage, seats, or quota that sum several categories and are compared against a limit. Use `progress` for a single task; use an ordinary chart for uncapped category shares; plain descriptive text is enough for a single number.",
+    "whenToUseZh": "存储、席位或额度这类由多类消费合计、需要对照上限的用量展示。单一任务进度用 progress；无上限的分项占比用普通图表；纯数值用描述文本即可。",
+    "sampleData": []
+  },
+  {
+    "name": "onboarding-checklist",
+    "title": "Onboarding Checklist",
+    "description": "Onboarding checklist: the ring and count update with each check, completed items strike through and fold into a collapsible completed row, and the flow advances to the next step automatically.",
+    "descriptionZh": "新手引导清单：圆环与计数随每项勾选更新，完成项划掉后折入可再次展开的已完成行，并自动推进到下一步。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "进度",
+    "dependencies": [
+      "lucide-react",
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/onboarding-checklist/onboarding-checklist.tsx",
+        "target": "components/uiora/onboarding-checklist/onboarding-checklist.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/onboarding-checklist/onboarding-checklist.module.css",
+        "target": "components/uiora/onboarding-checklist/onboarding-checklist.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "One-time setup of three to eight steps for a new account or workspace, with loose ordering between steps. Use `stepper` for strictly ordered form flows; use `progress` for overall tasks with percentages; use `toast` or `alert` for a single guidance hint.",
+    "whenToUseZh": "新账号或新工作区三到八步的一次性设置，步骤之间顺序宽松。顺序严格的表单流程用 stepper；带百分比的整体任务用 progress；单条引导提示用 toast 或 alert。",
+    "sampleData": []
+  },
+  {
+    "name": "avatar",
+    "title": "Avatar",
+    "description": "Avatar: hidden until the photo finishes downloading and fades in when ready, falls back to initials on failure or when no image is provided, and can mark online or offline status in the bottom-right corner.",
+    "descriptionZh": "头像：照片下载完成前保持隐藏并在就绪后淡入，失败或未提供图片时回退为首字母，右下角可标在线或离线状态。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "头像",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/avatar/avatar.tsx",
+        "target": "components/uiora/avatar/avatar.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/avatar/avatar.module.css",
+        "target": "components/uiora/avatar/avatar.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Showing the identity of one person or entity, with emphasis on the face rather than the name. Use `avatar-group` or `presence-stack` to show several people at once; use `avatar-upload` when actions such as loading or deleting are layered on the avatar; use `badge` for a text-only identity.",
+    "whenToUseZh": "展示单个人或实体的身份，重点在脸而不是名字。一次展示多人时用 avatar-group 或 presence-stack；头像上叠加载入、删除等操作时用 avatar-upload；纯文字身份直接用徽标。",
+    "sampleData": []
+  },
+  {
+    "name": "avatar-group",
+    "title": "Avatar Group",
+    "description": "Avatar group: members stack at 68% overlap, overflow folds into a +N count, and avatars lift slightly with their names on hover or focus.",
+    "descriptionZh": "头像组：按 68% 重叠叠放成员，超出上限折叠成 +N 计数，悬停或聚焦时头像轻轻抬升并浮出姓名。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "头像",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/avatar"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/avatar-group/avatar-group.tsx",
+        "target": "components/uiora/avatar-group/avatar-group.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/avatar-group/avatar-group.module.css",
+        "target": "components/uiora/avatar-group/avatar-group.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Showing a group of members in limited width, such as project collaborators or participants. Use `avatar` for a single identity; use `presence-stack` when members join, leave, or show typing in real time; use `multi-select` to select members one by one.",
+    "whenToUseZh": "在有限宽度里展示一组成员，例如项目协作者或参与者。只需要一个身份时用 avatar；成员会实时加入、离开或显示正在输入时用 presence-stack；需要逐个选择成员时用 multi-select。",
+    "sampleData": []
+  },
+  {
+    "name": "badge",
+    "title": "Badge",
+    "description": "Badge: springs open as text width changes, with icon and text cross-fading; supports neutral, accent, success, warning, and danger tones, outline, dot, and small sizes.",
+    "descriptionZh": "徽标：文本宽度变化时以弹簧展开，图标与文字交叉淡入；支持中性、强调、成功、警告与危险等色调、描边、圆点与小尺寸。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "头像",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/badge/badge.tsx",
+        "target": "components/uiora/badge/badge.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/badge/badge.module.css",
+        "target": "components/uiora/badge/badge.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Adding short status, counts, or categories beside titles, list items, or avatars. Use `chip-group` when clicking filters; use `alert` or `toast` for full notifications; put online status directly on the avatar status dot instead of duplicating it as two signals.",
+    "whenToUseZh": "在标题、列表项或头像旁补充简短状态、计数或分类。需要点击筛选时用 chip-group；完整通知用 alert 或 toast；在线状态直接放在 avatar 的状态点上，不要重复成两个信号。",
+    "sampleData": []
+  },
+  {
+    "name": "kbd",
+    "title": "Kbd",
+    "description": "Shortcut key: maps modifiers to ⌘ or Ctrl by platform and can listen to global keys so keycaps sink on press and release; explicit keys can also be passed in.",
+    "descriptionZh": "快捷键：按平台把修饰键映射为 ⌘ 或 Ctrl，可监听全局按键让键帽随按下与松开沉降；也支持自行传入键位。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "头像",
+    "dependencies": [],
+    "registryDependencies": [],
+    "files": [
+      {
+        "path": "components/uiora/kbd/kbd.tsx",
+        "target": "components/uiora/kbd/kbd.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/kbd/kbd.module.css",
+        "target": "components/uiora/kbd/kbd.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Showing one shortcut or a set of shortcuts, such as a command palette entry or a hint beside a button. Use `shortcut-recorder` when users record their own shortcuts; purely decorative hints need no key listener and can stay static.",
+    "whenToUseZh": "展示一个或一组快捷键，例如命令面板入口或按钮旁的提示。需要用户录入自己的快捷键时用 shortcut-recorder；纯装饰性提示不必监听按键，保持静态即可。",
+    "sampleData": []
+  },
+  {
+    "name": "presence-stack",
+    "title": "Presence Stack",
+    "description": "Presence stack: shows who is here in real time, with elastic transitions as avatars join and leave, a name label sliding out on hover, and a full roster on click marked online, away, or typing.",
+    "descriptionZh": "在场堆叠：实时展示当前在这里的人，头像加入与离开时有弹性过渡，悬停滑出一条姓名标签，点击展开完整名单并标注在线、空闲与正在输入。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "头像",
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-popover"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/presence-stack/presence-stack.tsx",
+        "target": "components/uiora/presence-stack/presence-stack.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/presence-stack/presence-stack.module.css",
+        "target": "components/uiora/presence-stack/presence-stack.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Collaborative surfaces that show who is here right now as the count and statuses change. Use `avatar-group` for a static member list; use `avatar` for a single identity; pass onPersonSelect when someone must be picked, treating the popover as a lightweight presence menu.",
+    "whenToUseZh": "协作界面里展示「谁现在在这里」，人数会增减、状态会变化。静态成员名单用 avatar-group；只需要一个身份时用 avatar；需要从中选择某人时接上 onPersonSelect，把弹层当作轻量的在场菜单。",
+    "sampleData": []
+  },
+  {
+    "name": "card",
+    "title": "Card",
+    "description": "Card: the image eases in slowly and status words roll letter by letter; a layer floats over the collapsed details, and the card itself morphs into a reading panel when expanded.",
+    "descriptionZh": "卡片：图片缓慢推近，状态词逐字滚动；在收起的详情上浮起一层，展开时卡片本身变形为阅读面板。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "卡片",
+    "dependencies": [
+      "motion",
+      "@radix-ui/react-dialog",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/card/card.tsx",
+        "target": "components/uiora/card/card.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/card/card.module.css",
+        "target": "components/uiora/card/card.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A set of side-by-side content thumbnails that open to reveal full details, such as articles, projects, or album items. Do not wrap content that is itself the page body into a card; use `metric-card` when only one metric readout is needed; use `empty-state` when the list is empty.",
+    "whenToUseZh": "一组并列的内容缩略，需要点开看完整详情，例如文章、项目或相册条目。内容本身就是页面主体时不要把它包成卡片；只需要一个指标读数时用 metric-card；列表为空时用 empty-state。",
+    "sampleData": []
+  },
+  {
+    "name": "metric-card",
+    "title": "Metric Card",
+    "description": "Metric card: digits roll place by place like an odometer, the delta rises from the direction the value moved, and the caption springs with width.",
+    "descriptionZh": "指标卡：数字像里程表一样逐位滚动，变化量从数值移动的方向升起，说明文字随宽度弹簧伸缩。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "卡片",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/metric-card/metric-card.tsx",
+        "target": "components/uiora/metric-card/metric-card.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/metric-card/metric-card.module.css",
+        "target": "components/uiora/metric-card/metric-card.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/metric-card/animated-counter.tsx",
+        "target": "components/uiora/metric-card/animated-counter.tsx",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/metric-card/animated-counter.module.css",
+        "target": "components/uiora/metric-card/animated-counter.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A single key readout at the top of a dashboard whose value keeps updating. Use `metric-ticker` for a whole row of readouts that keep refreshing; use `empty-state` to explain when there is no data.",
+    "whenToUseZh": "仪表盘顶部的单个关键读数，数值会持续更新。一整排会不断刷新的读数用 metric-ticker；没有数据时用 empty-state 说明原因。",
+    "sampleData": []
+  },
+  {
+    "name": "empty-state",
+    "title": "Empty State",
+    "description": "Empty state: the icon settles and stays quiet, title and description rise from below as copy changes, and container height transitions on a spring.",
+    "descriptionZh": "空状态：图标落位后保持安静，标题与说明换文案时从下方升起，容器高度跟着弹簧过渡。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "卡片",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/empty-state/empty-state.tsx",
+        "target": "components/uiora/empty-state/empty-state.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/empty-state/empty-state.module.css",
+        "target": "components/uiora/empty-state/empty-state.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "When a list, search result, or panel has no content, explain the reason in one line and offer the next action. Use `metric-card` when content exists but the metric is zero; use `skeleton` for the loading placeholder.",
+    "whenToUseZh": "列表、搜索结果或面板没有内容时，用一句话说明原因并给出下一步动作。内容存在但指标为零时用 metric-card；加载中骨架用 skeleton。",
+    "sampleData": []
+  },
+  {
+    "name": "metric-ticker",
+    "title": "Metric Ticker",
+    "description": "Metric ticker: a readout strip that drifts automatically, loops seamlessly or scrolls horizontally when it does not fit, and reveals a sparkline with high and low values on hover, focus, or click.",
+    "descriptionZh": "指标带：一条会自动漂移的读数条，放不下时无缝循环或横向滚动；悬停、聚焦或点开时浮出折线与高低值。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "卡片",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/metric-ticker/metric-ticker.tsx",
+        "target": "components/uiora/metric-ticker/metric-ticker.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/metric-ticker/metric-ticker.module.css",
+        "target": "components/uiora/metric-ticker/metric-ticker.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Multiple live readouts across the top of a screen that do not all fit, such as latency, throughput, and error rate. Use `metric-card` for one or two fixed readouts; use an ordinary text list when readouts do not need continuous updates.",
+    "whenToUseZh": "一屏顶部的多条实时读数，宽度不够全部铺开，例如延迟、吞吐与错误率。只有一两个读数且位置固定时用 metric-card；读数不需要持续更新时用普通的文本列表。",
+    "sampleData": []
+  },
+  {
+    "name": "chart-primitives",
+    "title": "Chart primitives",
+    "description": "Internal building blocks for charts: scales, paths, stacking, density estimation, treemap layout, tooltips, and rolling numbers. Installed automatically with every chart.",
+    "descriptionZh": "图表的内部构件：刻度、路径、堆叠、密度估计、树图布局、提示气泡与滚动数字。随每个图表组件自动安装。",
+    "type": "registry:lib",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/chart-primitives/chart-primitives.tsx",
+        "target": "components/uiora/chart-primitives/chart-primitives.tsx",
+        "type": "registry:lib"
+      },
+      {
+        "path": "components/uiora/chart-primitives/chart-primitives.module.css",
+        "target": "components/uiora/chart-primitives/chart-primitives.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "sampleData": []
+  },
+  {
+    "name": "line-chart",
+    "title": "Line Chart",
+    "description": "Line chart: smooth or straight series with an optional area fill, a synced readout column, a draggable crosshair, keyboard stepping, and a legend that toggles series.",
+    "descriptionZh": "折线图：平滑或直线序列，可选的面积填充，右侧同步读数栏，可拖动的十字线，键盘逐点浏览，图例可切换序列显隐。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/line-chart/line-chart.tsx",
+        "target": "components/uiora/line-chart/line-chart.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/line-chart/line-chart.module.css",
+        "target": "components/uiora/line-chart/line-chart.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Comparing one to four series over ordered time, where the shape of change matters more than individual values. Use `bar-chart` for discrete period totals; use `sparkline` when there is no room for axes or labels.",
+    "whenToUseZh": "按时间比较一到四个序列，关注变化趋势而非单点数值。按周期汇总用 bar-chart；没有轴与标签空间时用 sparkline。",
+    "sampleData": []
+  },
+  {
+    "name": "bar-chart",
+    "title": "Bar Chart",
+    "description": "Bar chart: rounded columns with an average reference line, a headline total that swaps to the hovered column, keyboard traversal, and a hidden data table.",
+    "descriptionZh": "柱状图：圆角柱体配均值参考线，头条合计会切换为当前柱的读数，支持键盘遍历，并附带隐藏数据表。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/bar-chart/bar-chart.tsx",
+        "target": "components/uiora/bar-chart/bar-chart.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/bar-chart/bar-chart.module.css",
+        "target": "components/uiora/bar-chart/bar-chart.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Period totals where each bucket is a whole unit, such as daily active minutes. Use `line-chart` for continuous change across many points; use `split-bar` for the composition of a single total.",
+    "whenToUseZh": "每个分桶都是完整单位的周期汇总，例如每日活跃分钟数。连续变化用 line-chart；单个总量的构成用 split-bar。",
+    "sampleData": []
+  },
+  {
+    "name": "sparkline",
+    "title": "Sparkline",
+    "description": "Sparkline: a compact trend line with an optional soft area, an end dot, and pointer plus keyboard readout of individual points.",
+    "descriptionZh": "迷你趋势线：紧凑的折线，可选的淡面积与末点，支持指针拖动与键盘逐点读数。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/sparkline/sparkline.tsx",
+        "target": "components/uiora/sparkline/sparkline.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/sparkline/sparkline.module.css",
+        "target": "components/uiora/sparkline/sparkline.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A small trend beside a KPI value inside a card, table row, or toolbar. Use `line-chart` when axes, multiple series, or reading across time are needed.",
+    "whenToUseZh": "卡片、表格行或工具栏中 KPI 数值旁的小趋势。需要坐标轴、多序列或跨时间读数时用 line-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "donut-chart",
+    "title": "Donut Chart",
+    "description": "Donut chart: a ring split into up to six segments plus Other, with a hover preview, a center share readout, and a legend that can toggle or pin segments.",
+    "descriptionZh": "环形图：最多六个分段加“其他”，悬停预览，中心显示份额读数，图例可切换显隐或固定分段。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/donut-chart/donut-chart.tsx",
+        "target": "components/uiora/donut-chart/donut-chart.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/donut-chart/donut-chart.module.css",
+        "target": "components/uiora/donut-chart/donut-chart.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "The composition of a total across a handful of categories. Use `waffle-chart` when countable units matter more than proportion; use `split-bar` when the total should read as one horizontal strip.",
+    "whenToUseZh": "少量分类构成一个总量的比例。关注可数的单位时用 waffle-chart；希望总量读起来是一条横条时用 split-bar。",
+    "sampleData": []
+  },
+  {
+    "name": "streamgraph",
+    "title": "Streamgraph",
+    "description": "Streamgraph: layered flowing bands with direct labels, a centered stack offset, and a legend that isolates a series.",
+    "descriptionZh": "流图：分层的流动色带，层内直接标签，堆叠居中，图例可隔离单个序列。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/streamgraph/streamgraph.tsx",
+        "target": "components/uiora/streamgraph/streamgraph.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/streamgraph/streamgraph.module.css",
+        "target": "components/uiora/streamgraph/streamgraph.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "How several categories rise and fall together across many periods, where the overall silhouette matters. Use `line-chart` when exact values at each date need to be compared.",
+    "whenToUseZh": "多个分类在较长时间里共同起伏，整体轮廓比单点数值更重要。需要逐日比较精确值用 line-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "brush-chart",
+    "title": "Brush Chart",
+    "description": "Brush chart: a line over time with an overview strip whose window pans and resizes, annotated events, a mean line for wide windows, and full keyboard control.",
+    "descriptionZh": "区间刷选图：时间折线配概览条，窗口可平移与缩放，支持事件注释，宽区间显示均值线，并提供完整键盘操作。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/brush-chart/brush-chart.tsx",
+        "target": "components/uiora/brush-chart/brush-chart.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/brush-chart/brush-chart.module.css",
+        "target": "components/uiora/brush-chart/brush-chart.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Exploring a long series where people need to zoom into a window and read the selected dates. Use `line-chart` when the whole range fits and no window selection is needed.",
+    "whenToUseZh": "探索长时间序列，需要缩放到某个窗口并读日期范围。整段能放下、不需要选窗时用 line-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "waffle-chart",
+    "title": "Waffle Chart",
+    "description": "Waffle chart: a square grid where each cell is an equal share of the total, with a category legend, keyboard traversal, and a hovered share readout.",
+    "descriptionZh": "华夫图：方格网格中每格代表总量的等份，配分类图例、键盘遍历与悬停份额读数。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/waffle-chart/waffle-chart.tsx",
+        "target": "components/uiora/waffle-chart/waffle-chart.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/waffle-chart/waffle-chart.module.css",
+        "target": "components/uiora/waffle-chart/waffle-chart.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Part-to-whole with countable units, such as a ten by ten grid of one hundred. Use `donut-chart` for proportional composition with fewer categories.",
+    "whenToUseZh": "以可数单位表达部分与整体，例如 10×10 的百分格。分类更少、只看比例时用 donut-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "slope-chart",
+    "title": "Slope Chart",
+    "description": "Slope chart: two columns of values joined by lines that show direction and rank change between two points in time.",
+    "descriptionZh": "斜率图：两列数值由斜线相连，展示两个时间点之间的方向与名次变化。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/slope-chart/slope-chart.tsx",
+        "target": "components/uiora/slope-chart/slope-chart.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/slope-chart/slope-chart.module.css",
+        "target": "components/uiora/slope-chart/slope-chart.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Comparing the same set of items between two moments, especially who overtook whom. Use `bar-chart` when each moment is read on its own.",
+    "whenToUseZh": "比较同一组项目在两个时点的变化，尤其是谁反超了谁。每个时点独立阅读时用 bar-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "gauge",
+    "title": "Gauge",
+    "description": "Gauge: a 270 degree arc that fills to the current value, with threshold bands, a rolling center percentage, and a range label.",
+    "descriptionZh": "仪表盘：270° 圆弧填充到当前值，带阈值色带、中心滚动百分比与区间标签。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/gauge/gauge.tsx",
+        "target": "components/uiora/gauge/gauge.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/gauge/gauge.module.css",
+        "target": "components/uiora/gauge/gauge.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A single bounded reading against a known maximum, such as disk usage or a health score. Use `progress` for task completion; use `metric-card` when no range is defined.",
+    "whenToUseZh": "单个有界读数与已知上限比较，例如磁盘占用或健康分。任务进度用 progress；没有区间定义时用 metric-card。",
+    "sampleData": []
+  },
+  {
+    "name": "activity-heatmap",
+    "title": "Activity Heatmap",
+    "description": "Activity heatmap: a year of daily activity as a weekday grid, with month labels, an intensity legend, hover details, and date selection.",
+    "descriptionZh": "活动热力图：以星期网格呈现全年每日活动，带月份标签、强度图例、悬停详情与日期选择。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/activity-heatmap/activity-heatmap.tsx",
+        "target": "components/uiora/activity-heatmap/activity-heatmap.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/activity-heatmap/activity-heatmap.module.css",
+        "target": "components/uiora/activity-heatmap/activity-heatmap.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Daily contribution or activity across a long range, where streaks and gaps are the story. Use `bar-chart` when a short period needs exact values.",
+    "whenToUseZh": "较长时间里的每日贡献或活动，连续记录与空档本身就是信息。短周期需要精确数值时用 bar-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "animated-counter",
+    "title": "Animated Counter",
+    "description": "Animated counter: a number whose digits roll column by column when the value changes, optionally starting when it scrolls into view.",
+    "descriptionZh": "动态计数器：数值变化时逐位滚动，可选在进入视口时开始滚动。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/animated-counter/animated-counter.tsx",
+        "target": "components/uiora/animated-counter/animated-counter.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/animated-counter/animated-counter.module.css",
+        "target": "components/uiora/animated-counter/animated-counter.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A single headline figure that updates in place, such as a fund total or a live count. Use `metric-ticker` for several readouts in a strip.",
+    "whenToUseZh": "原地更新的单个头条数字，例如筹款总额或实时计数。一条包含多个读数时用 metric-ticker。",
+    "sampleData": []
+  },
+  {
+    "name": "ridgeline",
+    "title": "Ridgeline",
+    "description": "Ridgeline: overlapping density curves, one per category, that lift on hover with a median marker and a shared value axis.",
+    "descriptionZh": "山脊图：每个分类一条重叠的密度曲线，悬停时抬起并显示中位数标记，共用一条数值轴。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/ridgeline/ridgeline.tsx",
+        "target": "components/uiora/ridgeline/ridgeline.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/ridgeline/ridgeline.module.css",
+        "target": "components/uiora/ridgeline/ridgeline.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Comparing the distribution of many categories at once, such as latency by region. Use `bar-chart` when only the average or total matters.",
+    "whenToUseZh": "一次性比较多个分类的分布，例如各地区延迟。只关心均值或总量时用 bar-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "treemap",
+    "title": "Treemap",
+    "description": "Treemap: nested rectangles sized by value, with a breadcrumb, drill-down by click or keyboard, and an optional color metric.",
+    "descriptionZh": "树图：按数值缩放的嵌套矩形，带面包屑，点击或键盘下钻，可选着色指标。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/treemap/treemap.tsx",
+        "target": "components/uiora/treemap/treemap.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/treemap/treemap.module.css",
+        "target": "components/uiora/treemap/treemap.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Hierarchical composition where area should track value across many items. Use `donut-chart` for a flat handful of categories.",
+    "whenToUseZh": "层级构成，面积需要对应众多项目的数值。扁平且分类很少时用 donut-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "split-bar",
+    "title": "Split Bar",
+    "description": "Split bar: one full-width strip divided by segment, with hover expansion, inline or guided labels, a crossfading readout, and a legend that can switch segments off.",
+    "descriptionZh": "分段条：一条全宽横条按分段划分，悬停扩张，内嵌或引导标签，读数交叉淡入，图例可关闭分段。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "图表",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/chart-primitives"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/split-bar/split-bar.tsx",
+        "target": "components/uiora/split-bar/split-bar.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/split-bar/split-bar.module.css",
+        "target": "components/uiora/split-bar/split-bar.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "The composition of one total where segments must stay comparable at a glance, such as a budget split. Use `donut-chart` when shape matters more than width.",
+    "whenToUseZh": "一个总量中各分段需要一眼可比，例如预算分配。更看重形状而非宽度时用 donut-chart。",
+    "sampleData": []
+  },
+  {
+    "name": "sortable-data-table",
+    "title": "Sortable Data Table",
+    "description": "Sortable table: header clicks sort with an arrow that rolls, rows glide to their new order, the count strip scrolls as selection changes, and rows fold into two lines on narrow screens.",
+    "descriptionZh": "可排序表格：点击表头排序，箭头滚动；行平滑滑到新顺序，选择数变化时计数条滚动；窄屏下每行折成两行。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "表格",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/sortable-data-table/sortable-data-table.tsx",
+        "target": "components/uiora/sortable-data-table/sortable-data-table.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/sortable-data-table/sortable-data-table.module.css",
+        "target": "components/uiora/sortable-data-table/sortable-data-table.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Comparing records across a few columns, with sorting and optional multi-select, up to a few hundred rows. Use `tree-table` when rows nest into a hierarchy; pair a plain table with `pagination` when the set is too large for one screen.",
+    "whenToUseZh": "在少量列之间比较记录，需要排序与可选的多选，行数在几百以内。行有层级嵌套时用 tree-table；数据量一屏放不下时配合 pagination 使用普通表格。",
+    "sampleData": []
+  },
+  {
+    "name": "tree-table",
+    "title": "Tree Table",
+    "description": "Tree table: expandable rows with per-level sorting, tri-state selection that cascades to children, lazy child loading with a retry row, a sticky header, and column priorities for narrow screens.",
+    "descriptionZh": "树形表格：可展开的行按层级排序，三态选择向下级联，子级懒加载失败可重试，表头固定，窄屏按优先级隐藏列。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "表格",
+    "dependencies": [
+      "motion",
+      "lucide-react",
+      "@radix-ui/react-checkbox"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/cx",
+      "@uiora/checkbox"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/tree-table/tree-table.tsx",
+        "target": "components/uiora/tree-table/tree-table.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/tree-table/tree-table.module.css",
+        "target": "components/uiora/tree-table/tree-table.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Records that nest into a hierarchy and still need columns, such as folders with size and owner. Use `tree-view` when only names and nesting matter; use `sortable-data-table` when the list is flat.",
+    "whenToUseZh": "既有层级嵌套又需要列信息的记录，例如带大小与负责人的文件夹。只关心名称与层级时用 tree-view；列表是平面结构时用 sortable-data-table。",
+    "sampleData": []
+  },
+  {
+    "name": "tree-view",
+    "title": "Tree View",
+    "description": "Tree view: an expandable file tree where children unfold with a short stagger, the selection highlight glides between rows, and arrow keys move focus through the hierarchy.",
+    "descriptionZh": "树形视图：可展开的文件树，子级带轻微交错展开，选中高亮在行间滑行，方向键在层级中移动焦点。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "表格",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/tree-view/tree-view.tsx",
+        "target": "components/uiora/tree-view/tree-view.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/tree-view/tree-view.module.css",
+        "target": "components/uiora/tree-view/tree-view.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Browsing nested content where only names matter, such as files, folders, or sections. Use `tree-table` when each row also needs columns; use `accordion` for one stack of sections rather than a hierarchy.",
+    "whenToUseZh": "浏览只关心名称的嵌套内容，例如文件、文件夹或章节。每行还需要列信息时用 tree-table；单层可堆叠的章节用 accordion。",
+    "sampleData": []
+  },
+  {
+    "name": "reorderable-list",
+    "title": "Reorderable List",
+    "description": "Reorderable list: drag the handle to move a row, the lifted row tilts with a shadow while others make space, position numbers roll, and arrow keys reorder without a pointer.",
+    "descriptionZh": "可排序列表：拖动把手移动行，抬起的行带阴影倾斜，其他行让位，位置数字滚动，方向键也能完成重排。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "表格",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/reorderable-list/reorderable-list.tsx",
+        "target": "components/uiora/reorderable-list/reorderable-list.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/reorderable-list/reorderable-list.module.css",
+        "target": "components/uiora/reorderable-list/reorderable-list.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A short list whose order the user sets, such as playlist tracks, steps, or priorities. Use `sortable-data-table` when the order comes from a sortable column; use `stepper` when the sequence is fixed.",
+    "whenToUseZh": "顺序由用户决定的短列表，例如播放列表、步骤或优先级。顺序来自可排序列时用 sortable-data-table；顺序固定时用 stepper。",
+    "sampleData": []
+  },
+  {
+    "name": "filter-toolbar",
+    "title": "Filter Toolbar",
+    "description": "Filter toolbar: active filters as chips that spring in and out, a two-step menu that slides from field to value and flips when it would overflow, and a clear-all that appears only when filters exist.",
+    "descriptionZh": "筛选工具条：已选条件以 chip 弹簧进出，两步菜单从字段滑到取值，空间不足时翻转，清空按钮只在有筛选时出现。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "表格",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/filter-toolbar/filter-toolbar.tsx",
+        "target": "components/uiora/filter-toolbar/filter-toolbar.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/filter-toolbar/filter-toolbar.module.css",
+        "target": "components/uiora/filter-toolbar/filter-toolbar.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Narrowing a list by several fields at once, above a table or search result, with the active filters staying visible. Use `select` for one value; use `search-field` when a single keyword is enough.",
+    "whenToUseZh": "在表格或搜索结果上方按多个字段同时收窄列表，并让已选条件保持可见。只需要一个取值时用 select；一个关键词就够时用 search-field。",
+    "sampleData": []
+  },
+  {
+    "name": "code-block",
+    "title": "Code Block",
+    "description": "Code block: a filename header with language and copy, syntax coloring from theme tokens, long lines scrolling inside the block, and a spring that expands the block to full height.",
+    "descriptionZh": "代码块：头部显示文件名、语言与复制，主题 token 提供语法着色，长行在块内滚动，展开时高度以弹簧过渡。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "表格",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/copy-button"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/code-block/code-block.tsx",
+        "target": "components/uiora/code-block/code-block.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/code-block/code-block.module.css",
+        "target": "components/uiora/code-block/code-block.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Showing a short snippet that readers may copy or expand, in docs and settings. Use `rich-text-editor` when the content must be edited; use `json-viewer` when the payload is structured data.",
+    "whenToUseZh": "在文档与设置页展示可复制、可展开的短代码片段。需要编辑内容时用 rich-text-editor；内容是结构化数据时用 json-viewer。",
+    "sampleData": []
+  },
+  {
+    "name": "json-viewer",
+    "title": "JSON Viewer",
+    "description": "JSON viewer: collapsible branches colored by type, search that expands matching paths and steps through hits, paged loading, value or path copying, and a 400-row fallback that skips row animation.",
+    "descriptionZh": "JSON 查看器：按类型着色的可折叠分支，搜索会自动展开命中路径并逐条跳转，分页加载，可复制值或路径，超过 400 行时跳过行动画。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "表格",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/json-viewer/json-viewer.tsx",
+        "target": "components/uiora/json-viewer/json-viewer.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/json-viewer/json-viewer.module.css",
+        "target": "components/uiora/json-viewer/json-viewer.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/lib/use-copy-feedback.ts",
+        "target": "components/uiora/lib/use-copy-feedback.ts",
+        "type": "registry:lib"
+      }
+    ],
+    "whenToUse": "Inspecting an API response or config object inside a panel, where users need to expand, search, and copy values. Use `code-block` for source code; use `tree-view` for content that is not JSON.",
+    "whenToUseZh": "在面板里查看接口响应或配置对象，需要展开、搜索与复制取值。源码用 code-block；非 JSON 的内容用 tree-view。",
+    "sampleData": []
+  },
+  {
+    "name": "timeline",
+    "title": "Timeline",
+    "description": "Activity feed grouped by day, newest first, with sticky date labels, inline expandable detail, avatars or icons, and relative plus absolute times.",
+    "descriptionZh": "按天分组、最新在上的活动流，日期标签吸附滚动区，详情原地展开，行内显示头像或图标、相对时间与完整时间。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "活动",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/timeline/timeline.tsx",
+        "target": "components/uiora/timeline/timeline.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/timeline/timeline.module.css",
+        "target": "components/uiora/timeline/timeline.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Showing who changed what over time on a project, ticket, or order, where the newest entry matters most. Use `comment-thread` when entries are replies people write to each other.",
+    "whenToUseZh": "展示项目、工单或订单上随时间发生的变更，最新一条最重要。条目是人与人之间的回复时用 comment-thread。",
+    "sampleData": []
+  },
+  {
+    "name": "comment-thread",
+    "title": "Comment Thread",
+    "description": "Nested comments with collapsible replies, reactions and rolling counts, in-place edit and delete, `@` mention suggestions, a composer, and a Resolve state that folds the thread into a chip.",
+    "descriptionZh": "嵌套评论：回复可折叠，表情反应计数滚动更新，就地编辑与删除，输入 `@` 出现人物候选，带 composer，Resolve 后整帖折叠为 chip。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "活动",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/comment-thread/comment-thread.tsx",
+        "target": "components/uiora/comment-thread/comment-thread.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/comment-thread/comment-thread.module.css",
+        "target": "components/uiora/comment-thread/comment-thread.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Discussion attached to a document, design, or issue, where threads are resolved rather than endless. Use `chat-thread` for realtime messaging; use `timeline` for system activity.",
+    "whenToUseZh": "附在文档、设计稿或 issue 上的讨论，需要把线程标记为已解决。实时聊天用 chat-thread；系统动态用 timeline。",
+    "sampleData": []
+  },
+  {
+    "name": "chat-thread",
+    "title": "Chat Thread",
+    "description": "Messaging thread with grouped messages, date separators, reactions, read receipts, typing indicator, image and file attachments, a jump-to-latest pill, and a composer that sends on Enter.",
+    "descriptionZh": "聊天线程：消息分组、日期分隔、表情反应、已读回执、正在输入、图片与文件附件、回到最新气泡，composer 按 Enter 发送。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "活动",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/chat-thread/chat-thread.tsx",
+        "target": "components/uiora/chat-thread/chat-thread.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/chat-thread/chat-thread.module.css",
+        "target": "components/uiora/chat-thread/chat-thread.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Realtime one-to-one or small-group conversation inside a product. Use `comment-thread` for threaded discussion on an object; use `timeline` for read-only activity.",
+    "whenToUseZh": "产品内的实时单聊或小群聊。对象上的可回复讨论用 comment-thread；只读动态用 timeline。",
+    "sampleData": []
+  },
+  {
+    "name": "image-compare",
+    "title": "Image Compare",
+    "description": "Two stacked media layers with a draggable divider, horizontal or vertical orientation, spring settling, edge resistance, and a focusable slider handle for the keyboard.",
+    "descriptionZh": "两层媒体叠放，分隔条可拖拽，支持水平与垂直方向，松手后弹簧落位、到边有橡皮筋，手柄可聚焦并用键盘控制。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "媒体",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/image-compare/image-compare.tsx",
+        "target": "components/uiora/image-compare/image-compare.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/image-compare/image-compare.module.css",
+        "target": "components/uiora/image-compare/image-compare.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Comparing a before and after pair such as a raw photo and its grade, or an old and new design. Use `carousel` to browse unrelated slides.",
+    "whenToUseZh": "比较前后成对的画面，例如原片与调色、旧版与新版设计。浏览互不相关的多张内容用 carousel。",
+    "sampleData": []
+  },
+  {
+    "name": "carousel",
+    "title": "Carousel",
+    "description": "Slide track where each child is a slide, with drag and flick, arrow keys, dots, optional autoplay that pauses on hover, focus, and drag, and a neighbour peeking in to hint at more.",
+    "descriptionZh": "子节点即 slide 的轨道，支持拖拽与甩动、方向键、圆点与箭头，可选自动播放在悬停、聚焦、拖动时暂停，邻页露出提示还有内容。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "媒体",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/carousel/carousel.tsx",
+        "target": "components/uiora/carousel/carousel.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/carousel/carousel.module.css",
+        "target": "components/uiora/carousel/carousel.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Browsing a small set of images or products side by side inside a page. Use `card-stack` when the user must decide on each item; use `image-compare` for a paired before and after.",
+    "whenToUseZh": "在页面内横向浏览少量图片或商品。需要逐张做决定时用 card-stack；成对比较前后用 image-compare。",
+    "sampleData": []
+  },
+  {
+    "name": "card-stack",
+    "title": "Card Stack",
+    "description": "Card deck that decides one card at a time through drag and flick, arrow keys, or buttons, with swipe-out animation, undo, and a shallow peek of the cards behind.",
+    "descriptionZh": "一次决策一张的卡堆：拖拽甩出、方向键或按钮决策，带动画甩出与撤销，后层卡片露出浅浅边缘。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "媒体",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/card-stack/card-stack.tsx",
+        "target": "components/uiora/card-stack/card-stack.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/card-stack/card-stack.module.css",
+        "target": "components/uiora/card-stack/card-stack.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Sorting a queue of candidates such as shortlisting photos or triaging places, where each card needs a quick left or right call. Use `carousel` when the user only browses.",
+    "whenToUseZh": "筛选一批候选，例如挑选照片或初步筛选地点，每张只需要快速左或右的决定。只浏览时用 carousel。",
+    "sampleData": []
+  },
+  {
+    "name": "in-view-title",
+    "title": "In-view Title",
+    "description": "A section title that reveals itself once it scrolls into view, with word, line, blur, tracking, and wipe reveal styles.",
+    "descriptionZh": "滚动进入视口时自我揭示的区块标题，支持逐词、整行、模糊、字距与柔边擦除五种揭示样式。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本效果",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/in-view-title/in-view-title.tsx",
+        "target": "components/uiora/in-view-title/in-view-title.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/in-view-title/in-view-title.module.css",
+        "target": "components/uiora/in-view-title/in-view-title.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Section headings that animate once as they scroll into view. Use `text-reveal` for above-the-fold hero copy and `text-shimmer` for status lines.",
+    "whenToUseZh": "滚动进入视口时播放一次的区块标题。首屏大标题用 text-reveal，状态行用 text-shimmer。",
+    "sampleData": []
+  },
+  {
+    "name": "text-reveal",
+    "title": "Text Reveal",
+    "description": "Reveals a headline once on mount: each word rises out of its own clip and sharpens from a soft blur, in pure CSS on first paint.",
+    "descriptionZh": "挂载时逐词揭示标题：每个词从裁剪区升起并由柔模糊变清晰，纯 CSS 在首帧即开始。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本效果",
+    "dependencies": [],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/text-reveal/text-reveal.tsx",
+        "target": "components/uiora/text-reveal/text-reveal.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/text-reveal/text-reveal.module.css",
+        "target": "components/uiora/text-reveal/text-reveal.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Above-the-fold hero headlines that animate on page load. For titles further down the page use `in-view-title`.",
+    "whenToUseZh": "首屏、随页面加载动画的标题。页面更下方的标题用 in-view-title。",
+    "sampleData": []
+  },
+  {
+    "name": "text-morph",
+    "title": "Text Morph",
+    "description": "Morphs one short label into the next in place: shared letters glide, new ones sharpen in, removed ones blur away, and the width springs to fit.",
+    "descriptionZh": "把一个短标签就地逐字符形变到下一个状态：共享字符滑动、新字符锐化进入、消失字符模糊退出，宽度弹簧跟随。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本效果",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/text-morph/text-morph.tsx",
+        "target": "components/uiora/text-morph/text-morph.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/text-morph/text-morph.module.css",
+        "target": "components/uiora/text-morph/text-morph.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Short status labels that change a few letters at a time, such as Follow and Following, or a button label without the rest of the button; keep it to one line.",
+    "whenToUseZh": "几个字符变化的短状态标签，如 Follow 与 Following，或只需要标签形变的按钮；保持单行。",
+    "sampleData": []
+  },
+  {
+    "name": "text-shimmer",
+    "title": "Text Shimmer",
+    "description": "A calm light sweep across a short status line to show ongoing work, settling to solid when the work finishes.",
+    "descriptionZh": "在短状态行上扫过一道柔和光带表示进行中，结束时过渡为实色。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本效果",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/text-shimmer/text-shimmer.tsx",
+        "target": "components/uiora/text-shimmer/text-shimmer.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/text-shimmer/text-shimmer.module.css",
+        "target": "components/uiora/text-shimmer/text-shimmer.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "AI thinking or loading labels such as Generating summary. Use `skeleton` for content placeholders and `progress` for measurable progress.",
+    "whenToUseZh": "AI 思考或加载标签，如 Generating summary。内容占位用 skeleton，可度量进度用 progress。",
+    "sampleData": []
+  },
+  {
+    "name": "wave-text",
+    "title": "Wave Text",
+    "description": "Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants.",
+    "descriptionZh": "悬停或进入视口时，字母沿着弹簧般的行进波起伏，提供 wave、bounce 与 scatter 三种形状。",
+    "type": "registry:ui",
+    "kind": "component",
+    "tier": "free",
+    "category": "文本效果",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/motion-tokens",
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/wave-text/wave-text.tsx",
+        "target": "components/uiora/wave-text/wave-text.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/wave-text/wave-text.module.css",
+        "target": "components/uiora/wave-text/wave-text.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Section titles, hero lines, and wordmarks that should feel alive on hover, plus celebration moments where `play()` fires after a success. Use `text-shimmer` for ongoing work; avoid it on body copy or long headings.",
+    "whenToUseZh": "悬停时应该显得有活力的区块标题、首屏标题与字标，以及成功后调用 play() 的庆祝时刻。进行中的工作用 text-shimmer；正文与长标题不要用。",
+    "sampleData": []
+  }
+];
+
+export function getRegistryItem(name: string): RegistryItem | undefined {
+  return registry.find((item) => item.name === name);
+}
+
+export const componentItems = registry.filter(
+  (item) => item.type === "registry:ui",
+);

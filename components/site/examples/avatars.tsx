@@ -17,18 +17,18 @@ import {
   X,
 } from "lucide-react";
 
-import { Avatar } from "@/registry/uiora/avatar/avatar";
-import { AvatarGroup } from "@/registry/uiora/avatar-group/avatar-group";
-import { Badge } from "@/registry/uiora/badge/badge";
-import type { BadgeTone } from "@/registry/uiora/badge/badge";
-import { Button } from "@/registry/uiora/button/button";
-import { Kbd } from "@/registry/uiora/kbd/kbd";
-import { PresenceStack } from "@/registry/uiora/presence-stack/presence-stack";
+import { Avatar } from "@/components/uiora/avatar/avatar";
+import { AvatarGroup } from "@/components/uiora/avatar-group/avatar-group";
+import { Badge } from "@/components/uiora/badge/badge";
+import type { BadgeTone } from "@/components/uiora/badge/badge";
+import { Button } from "@/components/uiora/button/button";
+import { Kbd } from "@/components/uiora/kbd/kbd";
+import { PresenceStack } from "@/components/uiora/presence-stack/presence-stack";
 import type {
   PresencePerson,
   PresenceStatus,
-} from "@/registry/uiora/presence-stack/presence-stack";
-import { SegmentedControl } from "@/registry/uiora/segmented-control/segmented-control";
+} from "@/components/uiora/presence-stack/presence-stack";
+import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 
 import type { Example } from "./types";
 

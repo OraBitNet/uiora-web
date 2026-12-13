@@ -1,0 +1,3 @@
+-- 首次启动时启用向量检索与 UUID 生成。
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;

@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { AccountShell } from "@/components/site/account-shell";
+import { auth } from "@/lib/auth";
+import { proEntitlementsFor } from "@/lib/entitlements/access";
+import { isActive } from "@/lib/entitlements";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "账户",
+  description: "查看套餐状态、Pro 访问与团队席位。",
+};
+
+export default async function AccountPage() {
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session?.user) redirect("/login");
+
+  const entitlements = await proEntitlementsFor(session.user.id);
+  const active = entitlements.find((state) => isActive(state));
+  const lifetime = active && active.expiresAt === null;
+
+  return (
+    <AccountShell>
+      <div className="s-page-head">
+        <h1 className="s-h1">账户</h1>
+        <p className="s-lede">管理套餐、Pro 访问令牌与团队席位。</p>
+      </div>
+
+      <section className="s-section">
+        <h2 className="s-h3">当前套餐</h2>
+        <div className="s-metrics">
+          <div className="s-metric">
+            <p className="s-metric-label">套餐</p>
+            <p className="s-metric-value">{active ? "Pro" : "免费"}</p>
+          </div>
+          <div className="s-metric">
+            <p className="s-metric-label">有效期</p>
+            <p className="s-metric-value">
+              {active ? (lifetime ? "永久" : active.expiresAt?.toLocaleDateString("zh-CN")) : "—"}
+            </p>
+          </div>
+        </div>
+        <p className="s-small">
+          买断版不显示到期日。退款后 Pro 访问与全部令牌会立即失效。
+        </p>
+      </section>
+
+      <section className="s-section">
+        <h2 className="s-h3">下一步</h2>
+        <p className="s-body">
+          在 Pro 访问页创建令牌，把它写进 components.json 的 `@uiora-pro` 配置或 MCP 客户端。
+          每个账户最多 3 个有效令牌。
+        </p>
+      </section>
+    </AccountShell>
+  );
+}

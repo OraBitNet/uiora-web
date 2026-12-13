@@ -1,11 +1,13 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { buildCatalog } from "@/content/catalog";
-import { getRegistryItem, registry } from "@/registry/registry";
+import { getRegistryItem, registry } from "@/content/generated/registry";
 
 export const dynamic = "force-dynamic";
 
-const REGISTRY_ROOT = path.join(process.cwd(), "registry");
+const REGISTRY_URL = (
+  process.env.UIORA_REGISTRY_URL ?? "https://registry.orabit.net"
+).replace(/\/+$/, "");
 const SKILL_DIR = path.join(process.cwd(), "content", "skills", "uiora");
 const SKILL_FILES = [
   "SKILL.md",
@@ -41,18 +43,20 @@ async function buildSkillItem() {
   };
 }
 
-async function inlineFiles(item: NonNullable<ReturnType<typeof getRegistryItem>>) {
-  return Promise.all(
-    item.files.map(async (file) => ({
-      path: file.path,
-      target: file.target,
-      type: file.type,
-      content: await readFile(
-        path.join(REGISTRY_ROOT, file.path.replace(/^registry[\\/]/, "")),
-        "utf8",
-      ),
-    })),
-  );
+async function proxyItem(name: string) {
+  const response = await fetch(`${REGISTRY_URL}/r/${name}.json`, {
+    headers: { "cache-control": "no-cache" },
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) {
+    return Response.json(
+      { error: `Upstream returned ${response.status} for ${name}` },
+      { status: response.status },
+    );
+  }
+  return new Response(await response.text(), {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=300" },
+  });
 }
 
 export async function GET(
@@ -91,14 +95,6 @@ export async function GET(
     return Response.json({ error: `Unknown item: ${name}` }, { status: 404 });
   }
 
-  return Response.json({
-    $schema: "https://ui.shadcn.com/schema/registry-item.json",
-    name: item.name,
-    type: item.type,
-    title: item.title,
-    description: item.description,
-    dependencies: item.dependencies ?? [],
-    registryDependencies: item.registryDependencies ?? [],
-    files: await inlineFiles(item),
-  });
+  // 站点不保存组件源码：单项 JSON 直接代理已发布的 registry 产物。
+  return proxyItem(name);
 }

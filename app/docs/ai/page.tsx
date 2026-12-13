@@ -40,7 +40,7 @@ export default function AiDocsPage() {
           Claude Code 可以用命令行登记。
         </p>
         <CodeBlock code={mcpAddSnippet} />
-        <p className="s-body">它提供五个工具：</p>
+        <p className="s-body">它提供六个工具：</p>
         <ul className="s-body">
           <li>
             <code>search_components</code>：按意图检索组件，例如「确认破坏性操作」。
@@ -58,7 +58,33 @@ export default function AiDocsPage() {
           <li>
             <code>get_skill</code>：读取 Skill 的任意分册。
           </li>
+          <li>
+            <code>get_changelog</code>：读取发布记录，判断某个组件是否需要重装。
+          </li>
         </ul>
+      </section>
+
+      <section className="s-section">
+        <h2 className="s-h3">Pro 访问</h2>
+        <p className="s-body">
+          免费组件无需登录即可检索与阅读。请求 Pro 组件时，服务器返回 401，并在
+          WWW-Authenticate 中指向上面的 OAuth 元数据地址；支持 MCP OAuth 的客户端
+          会打开站内登录并自动换取访问令牌。也可以使用账户页创建的
+          <code> uiora_pro_ </code> 令牌直接作为 Bearer。
+        </p>
+        <CodeBlock
+          code={`GET /.well-known/oauth-protected-resource
+GET /.well-known/oauth-authorization-server
+
+# 手动调试：把 PAT 放进 Authorization
+curl -X POST https://ui.orabit.net/api/mcp \\
+  -H "Content-Type: application/json" \\
+  -H "Authorization: Bearer $UIORA_PRO_TOKEN" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_component","arguments":{"name":"button"}}}'`}
+        />
+        <p className="s-small">
+          MCP 访问令牌有效期 30 天；账户 PAT 在退款或撤销后立即失效。
+        </p>
       </section>
 
       <section className="s-section">
