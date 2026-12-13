@@ -1,3 +1,17 @@
+/* ---------- form field ---------- */
+.s-form-field-demo {display:grid;width:min(100%,560px);grid-template-columns:1fr 1fr;align-items:start;gap:var(--space-4) var(--space-5);font-family:var(--font-body);letter-spacing:var(--tracking-body)}
+
+.s-form-field-full {grid-column:1 / -1}
+
+.s-form-field-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3)}
+
+.s-form-field-status {flex:1;min-width:0;margin:0;color:var(--text-muted);font-size:var(--text-xs);line-height:var(--leading-body)}
+
+@media (max-width:560px) {
+  .s-form-field-demo {grid-template-columns:1fr}
+}
+
+
 /* ---------- inline edit ---------- */
 .s-inline-panel {container-type:inline-size;display:grid;width:min(100%,440px);grid-template-columns:minmax(0,1fr);gap:var(--space-5);padding:var(--space-6);border:1px solid var(--border);border-radius:var(--radius-surface);background:var(--surface);font-family:var(--font-body);letter-spacing:var(--tracking-body)}
 
