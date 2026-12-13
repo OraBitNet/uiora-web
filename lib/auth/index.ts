@@ -16,10 +16,17 @@ function build() {
   });
   const db = drizzle(pool, { schema });
 
+  // 允许同一份部署同时通过 IP、临时域名与正式域名访问，逗号分隔。
+  const trustedOrigins = (process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
   return betterAuth({
     database: drizzleAdapter(db, { provider: "pg", schema }),
     secret: authSecret(),
     baseURL: siteUrl(),
+    ...(trustedOrigins.length > 0 ? { trustedOrigins } : {}),
     emailAndPassword: {
       enabled: true,
     },

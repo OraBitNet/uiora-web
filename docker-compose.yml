@@ -20,9 +20,9 @@ services:
       # 安装向导写入的配置；容器重建不丢。
       - uiora-config:/app/config
     ports:
-      # 只绑定回环地址，公网流量必须经过宿主机 Nginx。
-      # 3000 被占用时在 .env 里改 UIORA_WEB_PORT，并同步 Nginx 的代理地址。
-      - "127.0.0.1:${UIORA_WEB_PORT:-3000}:3000"
+      # 默认只绑定回环地址，流量必须经过 Nginx。
+      # 想用 IP 直接访问时把 UIORA_BIND_HOST 设为 0.0.0.0，并在安全组放行对应端口。
+      - "${UIORA_BIND_HOST:-127.0.0.1}:${UIORA_WEB_PORT:-3000}:3000"
 
   # 一次性迁移工具：正常安装用 /setup 页面，这里是运维与 CI 的后备手段。
   #   docker compose run --rm migrate
