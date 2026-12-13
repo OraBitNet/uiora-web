@@ -89,6 +89,13 @@ export const a11y: Record<string, string[]> = {
     "滚动更新的辅助文案对读屏器隐藏，另提供视觉隐藏的纯文本，避免重复朗读。",
     "键盘焦点由 foundation 的 :focus-visible 统一提供，字段只用边框颜色表达焦点，不额外画环。",
   ],
+  "form-field": [
+    "真实 <label htmlFor> 指向控件 id；子元素自带 id 时优先使用它，标签始终落在承载取值的元素上。",
+    "hint、error/success 消息行与字数计数的 id 合并进 aria-describedby；库内 Select 这类只透传 id 的组合控件，由组件把同样的 aria 属性镜像到承载 id 的元素上，并保留其原有的描述。",
+    "error 存在或字数超出软上限时设置 aria-invalid，required 设置 aria-required；不写原生 required，避免浏览器自带气泡。",
+    "消息行是 aria-live=\"polite\" 的区域，错误与成功同时配有图标和文字，颜色不是唯一表达；字数只在临近或超出上限时朗读剩余与超出数量。",
+    "键盘焦点沿用 foundation 的 :focus-visible，边框同时变色；reduced motion 下消息只做淡入淡出、数字就地替换，去掉位移与模糊。",
+  ],
   textarea: [
     "原生 textarea 配真实 label，说明与错误 id 合并进 aria-describedby。",
     "错误设置 aria-invalid，并通过 role=\"alert\" 行播报。",

@@ -770,6 +770,80 @@ export const props: Record<string, PropRow[]> = {
         "其余属性透传给原生 input，包括 ref、type、value、onChange、placeholder 与 disabled。",
     },
   ],
+  "form-field": [
+    {
+      name: "label",
+      type: "ReactNode",
+      description:
+        "必填，可见标签，通过 htmlFor 指向控件；子元素自带 id 时以该 id 为准。",
+    },
+    {
+      name: "children",
+      type: "ReactElement | ((control: FormFieldControlProps) => ReactNode)",
+      description:
+        "单个控件元素，可以是原生 input、textarea、select 或库内 Select；也可以传渲染函数，把组件给出的 id 与 aria 属性展开到自定义控件上。",
+    },
+    {
+      name: "hint",
+      type: "ReactNode",
+      description:
+        "控件下方的辅助说明，与 error、success 共用同一行，出现消息时就地替换。",
+    },
+    {
+      name: "error",
+      type: "ReactNode",
+      description:
+        "校验文案，任何真值都会设置 aria-invalid 并把控件边框转为危险色；清除后 success 或 hint 回到该行。",
+    },
+    {
+      name: "success",
+      type: "ReactNode",
+      description:
+        "正向确认，例如“用户名可用”；存在 error 时忽略，error 清除后再显示。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "给控件设置 aria-required，并在标签右侧显示 Required 标记；标记对读屏器隐藏，不加原生 required 以避免浏览器气泡。",
+    },
+    {
+      name: "optional",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "改为在标签右侧显示 Optional 标记，标记会被读作标签的一部分；与 required 同时传入时 required 优先。",
+    },
+    {
+      name: "maxLength",
+      type: "number",
+      description:
+        "显示“当前/上限”字数；上限是软性的，超出不清空输入，而是把计数与控件标记为超限。",
+    },
+    {
+      name: "count",
+      type: "number",
+      description:
+        "无法从控件读取长度时提供的当前字数；默认由组件从冒泡的输入事件或子元素的 value 自行统计。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "控件 id，省略时自动生成；子元素自带 id 时以子元素的为准。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用控件，并把标签转为弱化色。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传到外层 div，包括 className 与 style。",
+    },
+  ],
   textarea: [
     {
       name: "label",
