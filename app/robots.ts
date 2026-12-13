@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/config";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+const SITE = siteUrl();
 
 const AI_CRAWLERS = [
   "GPTBot",

@@ -3,6 +3,7 @@ import { Geist, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
+import { siteUrl } from "@/lib/config";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -16,7 +17,7 @@ const inter = Inter({
   display: "swap",
 });
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+const SITE = siteUrl();
 
 const DESCRIPTION =
   "一套语义化 token、CSS Modules 与可复制的 React 组件。通过 shadcn registry 分发，代码属于你。";

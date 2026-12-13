@@ -4,12 +4,13 @@ import { Button } from "@/components/uiora/button/button";
 import { InstallCommand } from "@/components/site/code-block";
 import { HeroPreview } from "@/components/site/hero-preview";
 import { componentItems } from "@/content/generated/registry";
+import { siteUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+const SITE = siteUrl();
 
 const SOFTWARE_JSON_LD = {
   "@context": "https://schema.org",

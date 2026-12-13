@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { siteUrl } from "@/lib/config";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+const SITE = siteUrl();
 
 interface Release {
   version: string;

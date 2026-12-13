@@ -1,6 +1,8 @@
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import { invitation } from "@/lib/db/schema";import { sessionUser } from "@/lib/auth/session";
+import { invitation } from "@/lib/db/schema";
+import { sessionUser } from "@/lib/auth/session";
+import { siteUrl } from "@/lib/config";
 import { can, type Role } from "@/lib/auth/roles";
 import { inviteMember, membershipFor } from "@/lib/team";
 
@@ -53,7 +55,7 @@ export async function POST(request: Request) {
     return Response.json({ error: result.error }, { status: result.status });
   }
 
-  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const base = siteUrl();
   return Response.json(
     {
       invitation: result.invitation,

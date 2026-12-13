@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { componentItems } from "@/content/generated/registry";
+import { siteUrl } from "@/lib/config";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+const SITE = siteUrl();
 const LAST_MODIFIED = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {

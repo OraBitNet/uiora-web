@@ -16,6 +16,7 @@ import { getDetail } from "@/content/details";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
 import { componentItems, getRegistryItem } from "@/content/generated/registry";
+import { siteUrl } from "@/lib/config";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/components/uiora/kbd/kbd";
 
@@ -91,7 +92,7 @@ export default async function ComponentPage({
   if (detail?.notesForAi) toc.push({ id: "ai", label: "AI 说明" });
   if (related.length > 0) toc.push({ id: "related", label: "相关组件" });
 
-  const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net";
+  const SITE = siteUrl();
   const jsonLd = [
     {
       "@context": "https://schema.org",
