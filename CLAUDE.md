@@ -40,7 +40,7 @@ npm run db:migrate      # 应用迁移
 npm run deploy:pro      # 把 uiora-pro 的 dist/pro-bundle.json 推送到 /api/deploy/pro 入库
 ```
 
-部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。`DATABASE_URL` 必填：生产指向外部 Postgres（需自行启用 `vector` 与 `pgcrypto`，`item_embedding` 依赖前者）；使用内置数据库时写 `postgres://uiora:uiora@db:5432/uiora` 并用 `--profile local-db` 启动 `db` 容器（镜像必须是 `pgvector/pgvector:pg17`，初始化脚本会建扩展）。
+部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。`DATABASE_URL` 与 `BETTER_AUTH_SECRET` 都可以留空：首次访问 `/setup` 在浏览器里完成连接、建表与创建 owner，配置写入 `uiora-config` 卷（容器内 `/app/config/setup.json`）。默认使用 compose 内的 `db` 服务（镜像必须是 `pgvector/pgvector:pg17`，`item_embedding` 依赖 `vector` 扩展）；改用外部 Postgres 时在向导里填完整连接串即可，外部库需能创建 `vector` 与 `pgcrypto`。环境变量优先级高于向导写入的配置。
 
 调试 registry 输出：`http://localhost:3000/r/registry.json`（索引）、`http://localhost:3000/r/button.json`（单项，转发到 `UIORA_REGISTRY_URL`）。本地联调时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081`，指向 `uiaro/public` 的静态服务。
 
@@ -60,6 +60,7 @@ app/
   docs/motion/page.tsx        动效约定：弹簧、时长、减弱动效
   changelog/page.tsx          更新日志（读取 content/generated/changelog.json）
   login/page.tsx              登录与注册
+  setup/page.tsx              首次安装向导：数据库、初始化、管理员
   account/                    账户中心：套餐、Pro 访问令牌、团队席位
   admin/                      管理端：概览、用户与授权、观测、审计（员工角色门槛）
   design/page.tsx             设计 token 展示
@@ -69,6 +70,7 @@ app/
   api/account/tokens/route.ts 令牌创建、列表、撤销
   api/admin/users/route.ts    管理端用户查询、手工发放与撤销
   api/deploy/pro/route.ts     CI 发布入口：校验载荷、写入条目与发布队列
+  api/setup/*/route.ts        安装向导：状态、连接测试、初始化、完成安装
   api/webhooks/payment/route.ts 支付回调（幂等）
   oauth/authorize|token|register  MCP OAuth 授权、换令牌、动态注册
   .well-known/oauth-*          MCP 授权服务器与资源元数据
@@ -78,6 +80,8 @@ content/generated/            由发布产物生成的 registry 与 changelog
 content/props.ts              各组件 Props 表格数据
 content/a11y.ts               各组件可访问性说明
 lib/db/schema.ts              数据库模型（Drizzle）
+lib/config.ts                 运行期配置：环境变量优先，其次 config/setup.json
+lib/setup/index.ts            安装向导服务端逻辑：连接测试、迁移、创建 owner
 lib/auth/roles.ts             静态角色与能力矩阵
 lib/auth/staff.ts             管理端员工角色读取（user.staff_role）
 lib/admin/audit.ts            管理端审计写入，只追加
@@ -120,6 +124,8 @@ scripts/check-consumer.mjs    消费端约束校验
 
 ## 管理端规范
 
+- `/setup` 是唯一的一次性安装入口：未安装时可用，写入 `config/setup.json` 后页面 404、接口 409。安装接口按 IP 限流，避免公网探测。
+- 安装完成后不需要重启：`getDb()` 与 `getAuth()` 按当前配置指纹重建连接池与鉴权实例，因此调用方必须在请求内取用，不要把它们保存成模块级常量。
 - `/admin/**` 由 `user.staff_role` 控制：`owner`、`admin`、`support` 三种员工角色，普通用户为空。角色只在数据库中手工设置，不提供页面自助升级；页面与 API 都必须在服务端重新校验，不能只靠布局守卫。
 - 管理端页面统一 `dynamic = "force-dynamic"`，不参与静态预渲染。
 - 手工发放与撤销要同时写 `entitlement` 与 `admin_audit`；审计只追加，不提供更新与删除入口。

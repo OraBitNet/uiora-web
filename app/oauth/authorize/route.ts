@@ -2,7 +2,7 @@ import { eq } from "drizzle-orm";
 import { headers } from "next/headers";
 import { getDb } from "@/lib/db";
 import { mcpClient, mcpGrant } from "@/lib/db/schema";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { createAuthorizationCode, SITE_URL } from "@/lib/mcp/oauth";
 
 export const dynamic = "force-dynamic";
@@ -38,7 +38,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "invalid_redirect_uri" }, { status: 400 });
   }
 
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session?.user) {
     const self = `${SITE_URL}/oauth/authorize${url.search}`;
     return Response.redirect(`${SITE_URL}/login?redirect=${encodeURIComponent(self)}`, 302);

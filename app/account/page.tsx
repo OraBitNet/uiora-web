@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AccountShell } from "@/components/site/account-shell";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { proEntitlementsFor } from "@/lib/entitlements/access";
 import { isActive } from "@/lib/entitlements";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AccountPage() {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session?.user) redirect("/login");
 
   const entitlements = await proEntitlementsFor(session.user.id);

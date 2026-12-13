@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { user } from "@/lib/db/schema";
 import type { Role } from "@/lib/auth/roles";
@@ -20,7 +20,7 @@ export async function staffRoleFor(userId: string): Promise<Role | null> {
 }
 
 export async function sessionStaff(headers: Headers): Promise<StaffSession | null> {
-  const session = await auth.api.getSession({ headers });
+  const session = await getAuth().api.getSession({ headers });
   if (!session?.user) return null;
   const role = await staffRoleFor(session.user.id);
   if (!role) return null;

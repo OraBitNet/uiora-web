@@ -1,0 +1,102 @@
+/* 首次安装向导：只服务 /setup，不参与组件预览。 */
+.s-setup {
+  display: grid;
+  gap: var(--space-6);
+  max-inline-size: 44rem;
+}
+
+.s-setup-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-setup-step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+}
+
+.s-setup-step[data-active] {
+  border-color: var(--accent);
+  color: var(--foreground);
+}
+
+.s-setup-step[data-done] {
+  color: var(--foreground);
+}
+
+.s-setup-step-index {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: var(--surface);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-xs);
+}
+
+.s-setup-step[data-active] .s-setup-step-index {
+  background: var(--accent);
+  color: var(--background);
+}
+
+.s-setup-panel {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background: var(--surface);
+}
+
+.s-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.s-setup-result {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.s-setup-result > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--border);
+}
+
+.s-setup-result dt {
+  color: var(--text-secondary);
+}
+
+.s-setup-result dd {
+  margin: 0;
+  text-align: end;
+}
+
+.s-setup-error {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-control);
+  color: var(--danger);
+}
+
+.s-setup-note {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-secondary);
+}

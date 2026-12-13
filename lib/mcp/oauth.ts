@@ -4,10 +4,9 @@ import { getDb } from "@/lib/db";
 import { mcpToken, oauthCode } from "@/lib/db/schema";
 import { findTokenOwner } from "@/lib/entitlements/access";
 import { bearerFrom, hashToken } from "@/lib/tokens";
+import { siteUrl } from "@/lib/config";
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://ui.orabit.net"
-).replace(/\/+$/, "");
+export const SITE_URL = siteUrl();
 
 export const MCP_RESOURCE = `${SITE_URL}/api/mcp`;
 export const SCOPES = ["mcp:read", "pro"] as const;

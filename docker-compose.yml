@@ -9,19 +9,24 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://ui.orabit.net}
-      # 必填。外部数据库写完整连接串；用内置数据库时写 postgres://uiora:uiora@db:5432/uiora
-      # 并启用 local-db profile。
-      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL 必须配置}
-      # 会话签名与 CI 发布入口；未配置时 /api/deploy/pro 返回 503。
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET 必须配置}
+      # 都可以留空：首次访问 /setup 在浏览器里填写，写入 config 卷。
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
+      DATABASE_URL: ${DATABASE_URL:-}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
       PRO_DEPLOY_TOKEN: ${PRO_DEPLOY_TOKEN:-}
       PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-}
+      UIORA_CONFIG_DIR: /app/config
+    volumes:
+      # 安装向导写入的配置；容器重建不丢。
+      - uiora-config:/app/config
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       # 只绑定回环地址，公网流量必须经过宿主机 Nginx。
       - "127.0.0.1:3000:3000"
 
-  # 一次性迁移工具：standalone 运行镜像不含 drizzle-kit，这里用轻量 tools 阶段。
+  # 一次性迁移工具：正常安装用 /setup 页面，这里是运维与 CI 的后备手段。
   #   docker compose run --rm migrate
   migrate:
     profiles: ["tools"]
@@ -29,14 +34,13 @@ services:
       context: .
       target: tools
     environment:
-      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL 必须配置}
+      DATABASE_URL: ${DATABASE_URL:-postgres://uiora:uiora@db:5432/uiora}
+    depends_on:
+      db:
+        condition: service_healthy
     command: ["npx", "drizzle-kit", "migrate"]
 
-  # 内置数据库：默认不启动。需要时显式启用，启动顺序也由调用方掌握。
-  #   docker compose --profile local-db up -d db
-  # HTTP 端口不暴露，只有同一网络内的 web / migrate 能访问。
   db:
-    profiles: ["local-db"]
     # 必须是带 pgvector 的镜像：初始化脚本会创建 vector 扩展。
     image: pgvector/pgvector:pg17
     restart: unless-stopped
@@ -52,6 +56,8 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    # 不暴露端口：只有同一网络内的 web 能访问。使用外部数据库时它只会闲置，不影响功能。
 
 volumes:
   uiora-db:
+  uiora-config:

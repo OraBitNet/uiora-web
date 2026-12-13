@@ -1,5 +1,5 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
-import { auth } from "@/lib/auth";
+import { getAuth } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { apiToken } from "@/lib/db/schema";
 import { generateApiToken } from "@/lib/tokens";
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 const MAX_ACTIVE_TOKENS = 3;
 
 async function currentUserId(request: Request): Promise<string | null> {
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getAuth().api.getSession({ headers: request.headers });
   return session?.user?.id ?? null;
 }
 
