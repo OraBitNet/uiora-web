@@ -19,9 +19,6 @@ services:
     volumes:
       # 安装向导写入的配置；容器重建不丢。
       - uiora-config:/app/config
-    depends_on:
-      db:
-        condition: service_healthy
     ports:
       # 只绑定回环地址，公网流量必须经过宿主机 Nginx。
       - "127.0.0.1:3000:3000"
@@ -34,13 +31,23 @@ services:
       context: .
       target: tools
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgres://uiora:uiora@db:5432/uiora}
-    depends_on:
-      db:
-        condition: service_healthy
-    command: ["npx", "drizzle-kit", "migrate"]
+      DATABASE_URL: ${DATABASE_URL:-}
+    # 用运行时检查而不是 compose 的 :?，避免未启用该 profile 时也阻断 up。
+    command:
+      - sh
+      - -c
+      - |
+        if [ -z "$$DATABASE_URL" ]; then
+          echo "migrate 需要 DATABASE_URL，请在 .env 或命令行提供。"
+          exit 1
+        fi
+        npx drizzle-kit migrate
 
+  # 可选的内置数据库：默认不启动，只在需要单机演练时显式启用。
+  #   docker compose --profile local-db up -d db
+  # 并在 .env 或安装向导里填 postgres://uiora:uiora@db:5432/uiora
   db:
+    profiles: ["local-db"]
     # 必须是带 pgvector 的镜像：初始化脚本会创建 vector 扩展。
     image: pgvector/pgvector:pg17
     restart: unless-stopped
@@ -56,7 +63,7 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    # 不暴露端口：只有同一网络内的 web 能访问。使用外部数据库时它只会闲置，不影响功能。
+    # 不暴露端口：只有同一网络内的 web / migrate 能访问。
 
 volumes:
   uiora-db:

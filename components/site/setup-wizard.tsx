@@ -27,9 +27,7 @@ function errorOf(payload: unknown, fallback: string) {
 
 export function SetupWizard() {
   const [step, setStep] = React.useState(1);
-  const [databaseUrl, setDatabaseUrl] = React.useState(
-    "postgres://uiora:uiora@db:5432/uiora",
-  );
+  const [databaseUrl, setDatabaseUrl] = React.useState("");
   const [siteUrl, setSiteUrl] = React.useState("https://ui.orabit.net");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -155,8 +153,10 @@ export function SetupWizard() {
         <section className="s-setup-panel">
           <h2 className="s-h3">连接数据库</h2>
           <p className="s-body">
-            填写 PostgreSQL 连接串。使用 compose 内置数据库时保持默认值即可；使用外部数据库时填写完整地址并开启
-            SSL，例如 <code>postgres://user:pass@host:5432/uiora?sslmode=require</code>。
+            填写 PostgreSQL 连接串，通常是云厂商提供的外网或内网地址，并开启 SSL，例如
+            <code> postgres://user:pass@host:5432/uiora?sslmode=require </code>。
+            想用 compose 自带数据库时，先执行 <code>docker compose --profile local-db up -d db</code>，
+            再填 <code>postgres://uiora:uiora@db:5432/uiora</code>。
           </p>
           <Input
             label="数据库连接串"
@@ -167,7 +167,11 @@ export function SetupWizard() {
             spellCheck={false}
           />
           <div className="s-setup-actions">
-            <Button variant="primary" onClick={testConnection} disabled={busy !== null}>
+            <Button
+              variant="primary"
+              onClick={testConnection}
+              disabled={busy !== null || !databaseUrl.trim()}
+            >
               {busy === "test" ? "正在连接…" : "测试连接"}
             </Button>
           </div>
