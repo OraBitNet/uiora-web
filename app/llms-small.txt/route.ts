@@ -1,0 +1,32 @@
+import { componentItems } from "@/registry/registry";
+
+export const dynamic = "force-static";
+
+const SITE = "https://ui.orabit.net";
+const REGISTRY = "https://registry.orabit.net";
+
+/** 概览版 Markdown：每个组件一行，适合小上下文窗口快速了解全部条目。 */
+export function GET() {
+  const lines: string[] = [
+    "# uiora",
+    "",
+    "> React component library distributed as a shadcn registry: copy-in source, no runtime dependency, CSS Modules and semantic tokens.",
+    "",
+    `Docs: ${SITE}/docs`,
+    `Registry index: ${REGISTRY}/r/registry.json`,
+    `Catalog: ${REGISTRY}/r/catalog.json`,
+    `Full context: ${SITE}/llms-full.txt`,
+    "",
+    "## Components",
+    "",
+  ];
+
+  for (const item of componentItems) {
+    lines.push(`- ${item.name} (${item.category}) — ${item.description}`);
+  }
+  lines.push("");
+
+  return new Response(lines.join("\n"), {
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
+}
