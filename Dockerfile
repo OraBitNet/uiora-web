@@ -6,6 +6,14 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
+# 迁移工具：只带依赖与 drizzle 目录，不触发 Next 构建。
+FROM node:22.18-alpine AS tools
+WORKDIR /app
+COPY --from=deps /app/node_modules ./node_modules
+COPY package.json tsconfig.json drizzle.config.ts ./
+COPY drizzle ./drizzle
+COPY lib ./lib
+
 FROM node:22.18-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
