@@ -40,7 +40,7 @@ npm run db:migrate      # 应用迁移
 npm run deploy:pro      # 把 uiora-pro 的 dist/pro-bundle.json 推送到 /api/deploy/pro 入库
 ```
 
-部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。默认使用 compose 内的 `db` 服务（镜像必须是 `pgvector/pgvector:pg17`，`item_embedding` 依赖 `vector` 扩展）；改用外部 Postgres 时只需在 `.env` 覆盖 `DATABASE_URL`，外部库需自行启用 `vector` 与 `pgcrypto`。
+部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。`DATABASE_URL` 必填：生产指向外部 Postgres（需自行启用 `vector` 与 `pgcrypto`，`item_embedding` 依赖前者）；使用内置数据库时写 `postgres://uiora:uiora@db:5432/uiora` 并用 `--profile local-db` 启动 `db` 容器（镜像必须是 `pgvector/pgvector:pg17`，初始化脚本会建扩展）。
 
 调试 registry 输出：`http://localhost:3000/r/registry.json`（索引）、`http://localhost:3000/r/button.json`（单项，转发到 `UIORA_REGISTRY_URL`）。本地联调时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081`，指向 `uiaro/public` 的静态服务。
 

@@ -10,15 +10,13 @@ services:
     environment:
       NODE_ENV: production
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://ui.orabit.net}
-      # 默认连本文件内的 db；改用外部数据库时在 .env 覆盖即可。
-      DATABASE_URL: ${DATABASE_URL:-postgres://uiora:uiora@db:5432/uiora}
+      # 必填。外部数据库写完整连接串；用内置数据库时写 postgres://uiora:uiora@db:5432/uiora
+      # 并启用 local-db profile。
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL 必须配置}
       # 会话签名与 CI 发布入口；未配置时 /api/deploy/pro 返回 503。
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET 必须配置}
       PRO_DEPLOY_TOKEN: ${PRO_DEPLOY_TOKEN:-}
       PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-}
-    depends_on:
-      db:
-        condition: service_healthy
     ports:
       # 只绑定回环地址，公网流量必须经过宿主机 Nginx。
       - "127.0.0.1:3000:3000"
@@ -31,13 +29,14 @@ services:
       context: .
       target: tools
     environment:
-      DATABASE_URL: ${DATABASE_URL:-postgres://uiora:uiora@db:5432/uiora}
-    depends_on:
-      db:
-        condition: service_healthy
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL 必须配置}
     command: ["npx", "drizzle-kit", "migrate"]
 
+  # 内置数据库：默认不启动。需要时显式启用，启动顺序也由调用方掌握。
+  #   docker compose --profile local-db up -d db
+  # HTTP 端口不暴露，只有同一网络内的 web / migrate 能访问。
   db:
+    profiles: ["local-db"]
     # 必须是带 pgvector 的镜像：初始化脚本会创建 vector 扩展。
     image: pgvector/pgvector:pg17
     restart: unless-stopped
@@ -53,7 +52,6 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-    # 不暴露端口：只有同一网络内的 web 能访问。
 
 volumes:
   uiora-db:
