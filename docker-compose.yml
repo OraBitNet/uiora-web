@@ -22,6 +22,22 @@ services:
       # 只绑定回环地址，公网流量必须经过宿主机 Nginx。
       - "127.0.0.1:3000:3000"
 
+  # 一次性迁移工具：standalone 运行镜像不含 drizzle-kit，所以借用 builder 阶段。
+  #   docker compose run --rm migrate
+  migrate:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: builder
+      args:
+        UIORA_REGISTRY_URL: ${UIORA_REGISTRY_URL:-https://registry.orabit.net}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://uiora:uiora@db:5432/uiora}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["npx", "drizzle-kit", "migrate"]
+
   db:
     # 必须是带 pgvector 的镜像：初始化脚本会创建 vector 扩展。
     image: pgvector/pgvector:pg17
