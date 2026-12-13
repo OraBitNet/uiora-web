@@ -9,6 +9,7 @@ export function SiteFooter() {
           <Link href="/docs">安装</Link>
           <Link href="/docs/theming">主题</Link>
           <Link href="/docs/accessibility">可访问性</Link>
+          <Link href="/docs/ai">AI 与 MCP</Link>
           <Link href="/design">设计规范</Link>
           <Link href="/components">组件</Link>
         </span>

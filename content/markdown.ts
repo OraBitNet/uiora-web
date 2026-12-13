@@ -1,0 +1,101 @@
+/**
+ * 组件页 Markdown 构建
+ * ---------------------------------------------------------------------------
+ * 详情页的「复制页面」按钮与 `/components/[slug]/markdown` 接口、`/llms-full.txt`
+ * 以及 MCP 的 `get_component` 都复用这里的同一份拼装逻辑，保证三处输出完全一致。
+ * locale 控制摘要与 Props/可访问性语言：en 走英文覆盖层（缺失逐条回退中文），
+ * zh 用中文主源；details 章节（键盘/动效等）仍为中文，待 Phase 4 再英文化。
+ */
+import { getDetail } from "@/content/details";
+import { resolveA11y, resolvePropRows, type Locale } from "@/content/i18n";
+import type { RegistryItem } from "@/registry/registry";
+
+function fileLabel(type: string) {
+  if (type === "registry:ui") return "component source";
+  if (type === "registry:lib") return "utility";
+  return "style (CSS Modules)";
+}
+
+/** 从首个 registry:ui 文件推导导入语句，供「用法」章节展示。 */
+export function importSnippetFor(item: RegistryItem) {
+  const entry = item.files.find((file) => file.type === "registry:ui");
+  if (!entry) return null;
+  const importName = item.title.replace(/\s+/g, "");
+  return `import { ${importName} } from "@/${entry.target.replace(/\.tsx$/, "")}";`;
+}
+
+/**
+ * 拼装单个组件的 Markdown。英文摘要在前，事实章节沿用 content/ 里的中文文案。
+ * 同一份字符串既用于站点「复制页面」，也用于 AI 可读接口，避免两套逻辑漂移。
+ */
+export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
+  const rows = resolvePropRows(item.name, locale);
+  const notes = resolveA11y(item.name, locale);
+  const detail = getDetail(item.name);
+
+  const summary = locale === "zh" ? (item.descriptionZh ?? item.description) : item.description;
+  const whenToUse = locale === "zh" ? (item.whenToUseZh ?? item.whenToUse) : item.whenToUse;
+
+  const lines: string[] = [`# ${item.title}`, "", summary, ""];
+
+  if (whenToUse) {
+    lines.push(locale === "zh" ? "## 何时使用" : "## When to use", "", whenToUse, "");
+  }
+  if (detail?.whenNotToUse?.length) {
+    lines.push("## When not to use", "");
+    for (const line of detail.whenNotToUse) lines.push(`- ${line}`);
+    lines.push("");
+  }
+
+  lines.push(
+    "## Install",
+    "",
+    "```bash",
+    `npx shadcn@latest add @uiora/${item.name}`,
+    "```",
+    "",
+    "## Files",
+    "",
+  );
+  for (const file of item.files) lines.push(`- \`${file.target}\` (${fileLabel(file.type)})`);
+  lines.push("");
+
+  const importSnippet = importSnippetFor(item);
+  if (importSnippet) {
+    lines.push("## Usage", "", "```tsx", importSnippet, "```", "");
+  }
+
+  if (rows.length > 0) {
+    lines.push("## API 参考", "", "| 属性 | 类型 | 默认 | 说明 |", "| --- | --- | --- | --- |");
+    for (const row of rows) {
+      lines.push(
+        `| \`${row.name}\` | \`${row.type}\` | ${row.defaultValue ?? "无"} | ${row.description} |`,
+      );
+    }
+    lines.push("");
+  }
+
+  if (detail?.keyboard?.length) {
+    lines.push("## 键盘交互", "", "| 按键 | 行为 |", "| --- | --- |");
+    for (const row of detail.keyboard) lines.push(`| \`${row.keys}\` | ${row.action} |`);
+    lines.push("");
+  }
+
+  if (notes.length > 0) {
+    lines.push("## 可访问性", "");
+    for (const note of notes) lines.push(`- ${note}`);
+    lines.push("");
+  }
+
+  for (const [title, text] of [
+    ["动效", detail?.motion],
+    ["响应式", detail?.responsive],
+    ["性能", detail?.performance],
+    ["AI 说明", detail?.notesForAi],
+  ] as const) {
+    if (text) lines.push(`## ${title}`, "", text, "");
+  }
+
+  lines.push("---", "", `来源：uiora 文档站 /components/${item.name}`);
+  return lines.join("\n");
+}

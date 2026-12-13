@@ -13,9 +13,9 @@ import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { a11y } from "@/content/a11y";
 import { getDetail } from "@/content/details";
+import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
 import { componentItems, getRegistryItem } from "@/registry/registry";
-import type { RegistryItem } from "@/registry/registry";
 import { Breadcrumb } from "@/registry/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/registry/uiora/kbd/kbd";
 
@@ -25,83 +25,6 @@ function fileLabel(type: string) {
   if (type === "registry:ui") return "组件源码";
   if (type === "registry:lib") return "工具函数";
   return "样式（CSS Modules）";
-}
-
-function importSnippetFor(item: RegistryItem) {
-  const entry = item.files.find((file) => file.type === "registry:ui");
-  if (!entry) return null;
-  const importName = item.title.replace(/\s+/g, "");
-  return `import { ${importName} } from "@/${entry.target.replace(/\.tsx$/, "")}";`;
-}
-
-/** 把详情页内容拼成 Markdown，「复制页面」直接交给剪贴板。 */
-function buildMarkdown(
-  item: RegistryItem,
-  rows: PropRow[],
-  notes: string[],
-) {
-  const detail = getDetail(item.name);
-  const lines: string[] = [`# ${item.title}`, "", item.descriptionZh ?? item.description, ""];
-
-  const whenToUse = item.whenToUseZh ?? item.whenToUse;
-  if (whenToUse) lines.push("## 何时使用", "", whenToUse, "");
-  if (detail?.whenNotToUse?.length) {
-    lines.push("## 何时不要使用", "");
-    for (const line of detail.whenNotToUse) lines.push(`- ${line}`);
-    lines.push("");
-  }
-
-  lines.push(
-    "## 安装",
-    "",
-    "```bash",
-    `npx shadcn@latest add @uiora/${item.name}`,
-    "```",
-    "",
-    "文件位置：",
-    "",
-  );
-  for (const file of item.files) lines.push(`- \`${file.target}\`（${fileLabel(file.type)}）`);
-  lines.push("");
-
-  const importSnippet = importSnippetFor(item);
-  if (importSnippet) {
-    lines.push("## 用法", "", "```tsx", importSnippet, "```", "");
-  }
-
-  if (rows.length > 0) {
-    lines.push("## API 参考", "", "| 属性 | 类型 | 默认 | 说明 |", "| --- | --- | --- | --- |");
-    for (const row of rows) {
-      lines.push(
-        `| \`${row.name}\` | \`${row.type}\` | ${row.defaultValue ?? "无"} | ${row.description} |`,
-      );
-    }
-    lines.push("");
-  }
-
-  if (detail?.keyboard?.length) {
-    lines.push("## 键盘交互", "", "| 按键 | 行为 |", "| --- | --- |");
-    for (const row of detail.keyboard) lines.push(`| \`${row.keys}\` | ${row.action} |`);
-    lines.push("");
-  }
-
-  if (notes.length > 0) {
-    lines.push("## 可访问性", "");
-    for (const note of notes) lines.push(`- ${note}`);
-    lines.push("");
-  }
-
-  for (const [title, text] of [
-    ["动效", detail?.motion],
-    ["响应式", detail?.responsive],
-    ["性能", detail?.performance],
-    ["AI 说明", detail?.notesForAi],
-  ] as const) {
-    if (text) lines.push(`## ${title}`, "", text, "");
-  }
-
-  lines.push("---", "", `来源：uiora 文档站 /components/${item.name}`);
-  return lines.join("\n");
 }
 
 export function generateStaticParams() {
@@ -183,7 +106,7 @@ export default async function ComponentPage({
           <p className="s-lede">{item.descriptionZh ?? item.description}</p>
         </div>
         <div className="s-page-actions">
-          <CopyPageButton markdown={buildMarkdown(item, rows, notes)} />
+          <CopyPageButton markdown={buildComponentMarkdown(item)} />
         </div>
       </div>
 

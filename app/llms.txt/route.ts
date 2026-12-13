@@ -18,12 +18,16 @@ export function GET() {
     `- [主题与 token](${SITE}/docs/theming)`,
     `- [可访问性](${SITE}/docs/accessibility)`,
     `- [registry 索引](${REGISTRY}/r/registry.json)`,
+    `- [catalog（关键词）](${REGISTRY}/r/catalog.json)`,
+    `- [整库 Markdown](${SITE}/llms-full.txt)`,
+    `- [概览 Markdown](${SITE}/llms-small.txt)`,
+    `- [MCP 服务器（远端只读）](${SITE}/api/mcp)`,
     "",
     "## 组件",
     "",
     ...registry.map(
       (item) =>
-        `- [${item.title}](${SITE}/components/${item.name}): ${item.descriptionZh ?? item.description} 安装: npx shadcn@latest add ${REGISTRY}/r/${item.name}.json`,
+        `- [${item.title}](${SITE}/components/${item.name}): ${item.descriptionZh ?? item.description} 安装: npx shadcn@latest add ${REGISTRY}/r/${item.name}.json · [markdown](${SITE}/components/${item.name}/markdown)`,
     ),
     "",
   ];
