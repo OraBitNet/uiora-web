@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/components",
     "/design",
     "/docs",
+    "/docs/introduction",
     "/docs/motion",
     "/docs/theming",
     "/docs/accessibility",

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Inter } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
 import { siteUrl } from "@/lib/config";
 
 const geist = Geist({
@@ -54,6 +53,7 @@ export default function RootLayout({
     <html
       lang="zh-CN"
       data-accent="neutral"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geist.variable} ${inter.variable}`}
     >
@@ -63,7 +63,6 @@ export default function RootLayout({
       <body>
         <SiteHeader />
         {children}
-        <SiteFooter />
       </body>
     </html>
   );
