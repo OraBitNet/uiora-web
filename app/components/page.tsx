@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { DocsShell } from "@/components/site/docs-shell";
+import { Badge } from "@/components/uiora/badge/badge";
 import { componentItems } from "@/content/generated/registry";
 
 export const metadata: Metadata = {
@@ -23,8 +24,12 @@ export default function ComponentsPage() {
         <div className="s-page-head-main">
           <h1 className="s-h1">组件</h1>
           <p className="s-lede">
-            {componentItems.length} 个组件，全部以源码形式安装到你的项目里。点进去可以看到预览、示例、
-            可用的 props，以及什么时候不该用它。
+            全部以源码形式安装进你的项目。详情页里有预览、示例、可用的 props，以及什么时候不该用它。
+          </p>
+          <p className="s-catalog-meta">
+            <span className="s-catalog-meta-item">{componentItems.length} 个组件</span>
+            <span aria-hidden="true" className="s-catalog-meta-rule" />
+            <span className="s-catalog-meta-item">{groups.length} 个分类</span>
           </p>
         </div>
       </div>
@@ -49,7 +54,9 @@ export default function ComponentsPage() {
             <h2 id={`category-${group.category}-title`} className="s-h3">
               {group.category}
             </h2>
-            <span className="s-catalog-count">{group.items.length}</span>
+            <Badge size="sm" pill>
+              {group.items.length} 个组件
+            </Badge>
           </div>
           <div className="s-catalog-grid">
             {group.items.map((item) => (

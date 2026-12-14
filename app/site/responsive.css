@@ -37,6 +37,7 @@
     gap: var(--space-3);
     max-height: none;
     overflow: visible;
+    padding-inline: 0;
     padding-bottom: var(--space-3);
     border-bottom: 1px solid var(--border-subtle);
   }
@@ -62,12 +63,28 @@
   .s-side-body {
     gap: var(--space-3);
     max-height: 60dvh;
+    overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: var(--space-1);
   }
 
   .s-catalog-grid,
   .s-related-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 分类锚点条改成一条横向滑轨：换行会让 22 个分类占掉半屏，滚动条隐藏但键盘与触控仍可横向滚动。 */
+  .s-catalog-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    padding-block: var(--space-1) var(--space-4);
+  }
+
+  .s-catalog-jump::-webkit-scrollbar {
+    display: none;
   }
 }
 
@@ -77,8 +94,27 @@
     padding-inline: var(--space-5);
   }
 
+  /* 主导航收进「打开导航」面板，搜索缩成图标，主操作让位给折叠入口。 */
   .s-nav {
     display: none;
+  }
+
+  .s-header .s-search-trigger {
+    width: 34px;
+    min-width: 34px;
+  }
+
+  /* Button 自带的模块类在级联里更靠后，这里提高一级选择器才压得住。 */
+  .s-header .s-header-cta {
+    display: none;
+  }
+
+  .s-nav-toggle {
+    display: inline-flex;
+  }
+
+  .s-nav-panel[data-open="true"] {
+    display: block;
   }
 
   .s-display {
@@ -96,6 +132,30 @@
   .s-page-head-split {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  /* 标题区改为纵向后，主列按容器宽度收缩，避免安装命令的 nowrap 内容反向撑宽。 */
+  .s-page-head-main {
+    width: 100%;
+  }
+
+  /* 窄屏放不下并排的两块翻页卡片，改为上下两条，方向按阅读顺序对齐。 */
+  .s-page-pager {
+    flex-direction: column;
+  }
+
+  .s-pager-link {
+    max-width: none;
+  }
+
+  .s-pager-prev,
+  .s-pager-next {
+    margin-inline: 0;
+  }
+
+  .s-pager-next {
+    align-items: flex-start;
+    text-align: start;
   }
 
   .s-catalog-grid,

@@ -22,15 +22,11 @@
   color: var(--foreground);
 }
 
-.s-search-kbd {
-  padding: 1px 5px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background-color: var(--surface-muted);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.4;
+/* 快捷键提示由 Kbd 组件绘制，这里只负责把它推到触发器右侧。 */
+.s-search-hint {
+  display: inline-flex;
+  margin-left: auto;
+  align-items: center;
 }
 
 .s-cmdk-overlay {
@@ -161,7 +157,7 @@
 
 @media (max-width: 640px) {
   .s-search-trigger-label,
-  .s-search-kbd {
+  .s-search-hint {
     display: none;
   }
 

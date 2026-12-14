@@ -40,3 +40,13 @@
   color: var(--foreground);
 }
 
+/* 文件路径整段可选中，双击即可全选复制。 */
+.s-path {
+  user-select: all;
+}
+
+/* API 表格：长联合类型在列内断行，必要时由 .s-table-wrap 横向滚动，不撑破正文。 */
+.s-api-table code {
+  overflow-wrap: anywhere;
+}
+

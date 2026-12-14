@@ -176,13 +176,23 @@
   display: none;
 }
 
-.s-home-faq-item summary::after {
-  content: "+";
+.s-home-faq-chevron {
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
   color: var(--text-muted);
+  transform: rotate(0deg);
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.s-home-faq-item[open] summary::after {
-  content: "−";
+.s-home-faq-item[open] .s-home-faq-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-home-faq-chevron {
+    transition: none;
+  }
 }
 
 .s-home-faq-item p {

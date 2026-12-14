@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Kbd } from "@/components/uiora/kbd/kbd";
 import { componentItems } from "@/content/generated/registry";
 
 const CATEGORY_ORDER = [
@@ -71,10 +72,26 @@ export function CommandMenu({
   useEffect(() => {
     if (!hotkey) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         setOpen((value) => !value);
+        return;
       }
+      // 斜杠和 ⌘K 一样是入口；在输入框里打斜杠仍然是输入。
+      if (event.key !== "/" || event.metaKey || event.ctrlKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        target?.isContentEditable ||
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT"
+      ) {
+        return;
+      }
+      event.preventDefault();
+      setOpen(true);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -147,7 +164,9 @@ export function CommandMenu({
         >
           <Search size={15} strokeWidth={1.75} aria-hidden="true" />
           <span className="s-search-trigger-label">搜索组件</span>
-          <kbd className="s-search-kbd">⌘K</kbd>
+          <span className="s-search-hint" aria-hidden="true">
+            <Kbd keys="mod+k" size="sm" />
+          </span>
         </button>
       </DialogPrimitive.Trigger>
       <DialogPrimitive.Portal>

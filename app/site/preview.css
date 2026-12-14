@@ -78,6 +78,25 @@
   tab-size: 2;
 }
 
+/* 语言标签占住左上角，与右上角的复制按钮同一行；首行代码让出标签高度。 */
+.s-code-lang {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-start: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  user-select: none;
+  pointer-events: none;
+}
+
+.s-code[data-language] pre {
+  padding-top: calc(var(--space-4) + var(--space-6));
+}
+
 .s-code-copy {
   position: absolute;
   top: var(--space-2);
@@ -131,6 +150,16 @@
 .s-install span {
   color: var(--text-muted);
   user-select: none;
+}
+
+/* 终端命令同样标注语言：标签与提示符之间用一条发丝线分开。 */
+.s-install-lang {
+  flex: none;
+  padding-inline-end: var(--space-3);
+  border-inline-end: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1;
 }
 
 /* Arc 风格预览外骨骼：标签栏 + 尺寸切换 + 全屏 + 大画布 ------------------- */

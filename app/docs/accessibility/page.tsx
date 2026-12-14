@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocsShell } from "@/components/site/docs-shell";
+import { DocSection, DocsShell } from "@/components/site/docs-shell";
 
 export const metadata: Metadata = {
   title: "可访问性",
   description:
     "uiora 的键盘焦点、屏幕阅读器、加载态与 reduced motion 约定。",
 };
+
+const TOC = [
+  { id: "keyboard", label: "键盘焦点" },
+  { id: "names", label: "名称与图标" },
+  { id: "overlays", label: "浮层与菜单" },
+  { id: "loading", label: "加载态" },
+  { id: "motion", label: "动效" },
+  { id: "states", label: "状态矩阵" },
+  { id: "checklist", label: "自检清单" },
+];
 
 const STATES = [
   "默认",
@@ -24,7 +34,7 @@ const STATES = [
 
 export default function AccessibilityPage() {
   return (
-    <DocsShell>
+    <DocsShell toc={TOC}>
       <div className="s-page-head">
         <h1 className="s-h1">可访问性</h1>
         <p className="s-lede">
@@ -33,8 +43,7 @@ export default function AccessibilityPage() {
         </p>
       </div>
 
-      <section className="s-section">
-        <h2 className="s-h3">键盘焦点</h2>
+      <DocSection id="keyboard" title="键盘焦点">
         <div className="s-stack">
           <p className="s-body">
             foundation.css 用 :focus-visible 统一提供 2px 焦点环。组件内部不再画第二套，
@@ -45,10 +54,9 @@ export default function AccessibilityPage() {
             由 Radix 驱动，方向键、typeahead 与关闭后的焦点归还已经处理好。
           </p>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">名称与图标</h2>
+      <DocSection id="names" title="名称与图标">
         <div className="s-stack">
           <p className="s-body">
             每个控件都要有可读名称：优先使用可见标签，没有可见标签时用 aria-label。
@@ -58,10 +66,9 @@ export default function AccessibilityPage() {
             纯装饰图标加 aria-hidden="true"，图标按钮必须有 aria-label。
           </p>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">浮层与菜单</h2>
+      <DocSection id="overlays" title="浮层与菜单">
         <div className="s-stack">
           <p className="s-body">
             菜单使用 role="menu" 与 menuitem，触发器标注 aria-haspopup 与
@@ -72,10 +79,9 @@ export default function AccessibilityPage() {
             aria-label，关闭后焦点回到触发元素。
           </p>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">加载态</h2>
+      <DocSection id="loading" title="加载态">
         <div className="s-stack">
           <p className="s-body">
             Button 的 loading 使用 aria-disabled 标记不可用，并在 click 中阻止默认行为，
@@ -86,20 +92,18 @@ export default function AccessibilityPage() {
             aria-busy 用来说明当前区域仍在处理。
           </p>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">动效</h2>
+      <DocSection id="motion" title="动效">
         <div className="s-stack">
           <p className="s-body">
             每个动画都要有 prefers-reduced-motion: reduce 分支：去掉位移、缩放与循环，
             只保留必要的淡入淡出。加载指示可以继续转，但应降低速度。
           </p>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">状态矩阵</h2>
+      <DocSection id="states" title="状态矩阵">
         <p className="s-body">
           交付一个组件前，至少确认这些状态都有设计，而不是只做正常路径：
         </p>
@@ -108,10 +112,9 @@ export default function AccessibilityPage() {
             <li key={state}>{state}</li>
           ))}
         </ul>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">自检清单</h2>
+      <DocSection id="checklist" title="自检清单">
         <ul className="s-list">
           <li>只用键盘走完主要流程，焦点顺序与视觉顺序一致。</li>
           <li>打开读屏器，确认控件有名称、状态与错误提示。</li>
@@ -123,7 +126,7 @@ export default function AccessibilityPage() {
           具体到每个组件的注意事项，见<Link href="/components">组件页</Link>
           底部的可访问性小节。
         </p>
-      </section>
+      </DocSection>
     </DocsShell>
   );
 }

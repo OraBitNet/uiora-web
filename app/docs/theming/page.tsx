@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocsShell } from "@/components/site/docs-shell";
+import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import { CodeBlock } from "@/components/site/code-block";
 
 export const metadata: Metadata = {
@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   description:
     "uiora 的颜色、字体、间距、圆角与动效都由 foundation.css 的语义 token 决定。",
 };
+
+const TOC = [
+  { id: "switches", label: "两个开关" },
+  { id: "colors", label: "颜色角色" },
+  { id: "dark-mode", label: "深色模式" },
+  { id: "typography", label: "字体与排版" },
+  { id: "scale", label: "间距、圆角与动效" },
+  { id: "override", label: "覆盖方式" },
+];
 
 const themeSnippet = `<html lang="zh-CN" data-theme="light" data-accent="neutral">`;
 
@@ -58,7 +67,7 @@ const COLORS = [
 
 export default function ThemingPage() {
   return (
-    <DocsShell>
+    <DocsShell toc={TOC}>
       <div className="s-page-head">
         <h1 className="s-h1">主题与 token</h1>
         <p className="s-lede">
@@ -67,8 +76,7 @@ export default function ThemingPage() {
         </p>
       </div>
 
-      <section className="s-section">
-        <h2 className="s-h3">两个开关</h2>
+      <DocSection id="switches" title="两个开关">
         <p className="s-body">
           data-theme 控制浅色与深色，data-accent 控制强调色。八个强调色：
           neutral、violet、blue、green、amber、orange、coral、rose。
@@ -78,10 +86,9 @@ export default function ThemingPage() {
           深色值是为深色单独调过的，不是把浅色反相。运行时切换只需要改 html 上的属性，
           不需要重新挂载组件。
         </p>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">颜色角色</h2>
+      <DocSection id="colors" title="颜色角色">
         <p className="s-body">
           组件只引用角色名。要改颜色，改角色，不要覆盖组件内部的类名。
           下方色块直接读取当前主题的变量值，切换深浅色会同步变化。
@@ -119,10 +126,9 @@ export default function ThemingPage() {
             </tbody>
           </table>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">深色模式</h2>
+      <DocSection id="dark-mode" title="深色模式">
         <p className="s-body">
           深色不是把浅色反相，而是为深色单独调过的一组值。把 data-theme 写在 html
           上，并在首次绘制前执行主题脚本，避免先闪一帧白色再切换。
@@ -132,10 +138,9 @@ export default function ThemingPage() {
           自定义品牌色时，深色值必须单独声明；只改浅色会让深色模式回落到默认强调色。
         </p>
         <CodeBlock code={darkOverrideSnippet} />
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">字体与排版</h2>
+      <DocSection id="typography" title="字体与排版">
         <div className="s-stack">
           <p className="s-body">
             --font-body 用于正文，--font-display 用于标题，--font-mono 用于代码。
@@ -146,10 +151,9 @@ export default function ThemingPage() {
             不要在业务样式里写 13px 这样的固定字号。
           </p>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">间距、圆角与动效</h2>
+      <DocSection id="scale" title="间距、圆角与动效">
         <div className="s-stack">
           <p className="s-body">
             间距是 4px 网格：--space-1 到 --space-16。控件高度只有
@@ -165,10 +169,9 @@ export default function ThemingPage() {
             所有动画都必须有 prefers-reduced-motion 分支。
           </p>
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">覆盖方式</h2>
+      <DocSection id="override" title="覆盖方式">
         <p className="s-body">
           在自己的主题样式里覆盖 token，并确保 foundation.css 在它之后加载。
           只改角色值，不改组件文件。
@@ -182,7 +185,7 @@ export default function ThemingPage() {
         <p className="s-small">
           想看每个 token 的实际效果：<Link href="/design">打开设计页</Link>。
         </p>
-      </section>
+      </DocSection>
     </DocsShell>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocsShell } from "@/components/site/docs-shell";
+import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import { CodeBlock, InstallCommand } from "@/components/site/code-block";
 
 export const metadata: Metadata = {
@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   description:
     "把 uiora 接入 Next.js 或 Vite：登记 registry、安装组件、导入 foundation.css。",
 };
+
+const TOC = [
+  { id: "prerequisites", label: "前置条件" },
+  { id: "registry", label: "登记 registry" },
+  { id: "install", label: "安装组件" },
+  { id: "foundation", label: "foundation.css" },
+  { id: "vite", label: "Vite 项目" },
+  { id: "fonts", label: "字体（可选）" },
+  { id: "theme", label: "切换主题" },
+  { id: "manual", label: "手动安装与约定" },
+];
 
 const registrySnippet = `{
   "registries": {
@@ -48,7 +59,7 @@ const themeSnippet = `<html lang="zh-CN" data-theme="dark" data-accent="violet">
 
 export default function DocsPage() {
   return (
-    <DocsShell>
+    <DocsShell toc={TOC}>
       <div className="s-page-head">
         <h1 className="s-h1">安装</h1>
         <p className="s-lede">
@@ -57,16 +68,14 @@ export default function DocsPage() {
         </p>
       </div>
 
-      <section className="s-section">
-        <h2 className="s-h3">前置条件</h2>
+      <DocSection id="prerequisites" title="前置条件">
         <p className="s-body">
           需要一个 React 19 + TypeScript 项目，并配置了 @/* 路径别名。uiora
           使用 CSS Modules 与 CSS 变量，不依赖 Tailwind。
         </p>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">1. 登记 registry</h2>
+      <DocSection id="registry" title="1. 登记 registry">
         <p className="s-body">
           在项目根目录的 components.json 里加一条 registry 配置。公开地址是
           registry.orabit.net；本地开发时可换成 http://localhost:3000/r/&#123;name&#125;.json。
@@ -75,10 +84,9 @@ export default function DocsPage() {
         <p className="s-small">
           分发产物由 registry.orabit.net 静态托管；文档站作为消费端，不保存组件源码副本。
         </p>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">2. 安装组件</h2>
+      <DocSection id="install" title="2. 安装组件">
         <p className="s-body">
           每个组件落在 components/uiora/ 下自己的目录里，源码与样式同名相邻，
           导入时带上目录名。安装只会带上它自己的文件与 cx 工具，不会触碰
@@ -86,49 +94,44 @@ export default function DocsPage() {
         </p>
         <InstallCommand command="npx shadcn@latest add @uiora/button @uiora/action-button @uiora/dropdown-menu" />
         <CodeBlock code={componentSnippet} />
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">3. 安装并导入 foundation.css</h2>
+      <DocSection id="foundation" title="3. 安装并导入 foundation.css">
         <p className="s-body">
           每个项目装一次 token 层，然后在根布局或全局样式里导入。
           它提供全部语义 token、基础排版与键盘焦点环。
         </p>
         <InstallCommand command="npx shadcn@latest add @uiora/foundation" />
         <CodeBlock code={foundationSnippet} />
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">4. 在 Vite 中使用</h2>
+      <DocSection id="vite" title="4. 在 Vite 中使用">
         <p className="s-body">
           Vite 需要让 TypeScript 与打包器都认识 @/* 别名。下面的配置假设源码在
           src/ 下，如果项目没有 src/，把路径改成项目根目录。
         </p>
         <CodeBlock code={tsconfigSnippet} />
         <CodeBlock code={viteSnippet} />
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">5. 字体（可选）</h2>
+      <DocSection id="fonts" title="5. 字体（可选）">
         <p className="s-body">
           foundation.css 直接使用 --font-geist 与 --font-inter，缺失时会退回系统字体。
           用 next/font 注入这两个变量就能拿到设计稿里的字形；Vite 项目可以用
           @fontsource 或在全局 CSS 里声明同名的字体变量。
         </p>
         <CodeBlock code={fontSnippet} />
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">6. 切换主题</h2>
+      <DocSection id="theme" title="6. 切换主题">
         <p className="s-body">
           data-theme 控制深浅，data-accent 控制强调色，八个可选值：neutral、
           violet、blue、green、amber、orange、coral、rose。
         </p>
         <CodeBlock code={themeSnippet} />
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">手动安装</h2>
+      <DocSection id="manual" title="手动安装">
         <div className="s-stack">
           <p className="s-body">
             不使用 CLI 时，按组件页 Installation 的 Manual 标签逐项复制：先安装该页列出的
@@ -139,10 +142,9 @@ export default function DocsPage() {
           </p>
           <CodeBlock code={`# 1. 安装该组件页列出的依赖\nnpm install motion lucide-react\n\n# 2. 复制 foundation.css 与 lib/ 到 components/uiora/\n# 3. 复制组件目录，保持相对 import\n# 4. 在根布局导入 foundation.css`} />
         </div>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">约定</h2>
+      <DocSection id="conventions" title="约定">
         <div className="s-stack">
           <p className="s-body">
             组件内部不使用十六进制颜色、不写任意字号、不做渐变。改样式请改 token，
@@ -161,7 +163,7 @@ export default function DocsPage() {
             <Link href="/docs/accessibility"> 可访问性约定</Link>。
           </p>
         </div>
-      </section>
+      </DocSection>
     </DocsShell>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { CodeBlock, InstallCommand } from "@/components/site/code-block";
 import {
@@ -17,10 +18,28 @@ import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
 import { componentItems, getRegistryItem } from "@/content/generated/registry";
 import { siteUrl } from "@/lib/config";
+import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/components/uiora/kbd/kbd";
 
 type PropRow = (typeof props)[string][number];
+
+/** registry 的 kind 只用来分组，这里换成读者能直接看懂的中文。 */
+const KIND_LABELS: Record<string, string> = {
+  component: "组件",
+  special: "Special",
+  block: "区块",
+  screen: "整屏",
+};
+
+function kindLabel(kind: string): string {
+  return KIND_LABELS[kind] ?? "组件";
+}
+
+/** 授权只有两档，缺省按免费处理，保证徽标永远有内容。 */
+function tierLabel(tier: string): string {
+  return tier === "pro" ? "Pro" : "免费";
+}
 
 function fileLabel(type: string) {
   if (type === "registry:ui") return "组件源码";
@@ -76,6 +95,17 @@ export default async function ComponentPage({
   const related = componentItems
     .filter((entry) => entry.category === item.category && entry.name !== item.name)
     .slice(0, 6);
+
+  // 上一个 / 下一个按同分类在 registry 里的顺序取，与侧栏顺序一致。
+  const siblings = componentItems.filter((entry) => entry.category === item.category);
+  const position = siblings.findIndex((entry) => entry.name === item.name);
+  const previous = position > 0 ? siblings[position - 1] : undefined;
+  const next =
+    position >= 0 && position < siblings.length - 1
+      ? siblings[position + 1]
+      : undefined;
+
+  const jsonHref = `/r/${item.name}.json`;
 
   const toc: TocItem[] = [{ id: "preview", label: "预览" }];
   if (whenToUse) toc.push({ id: "when-to-use", label: "何时使用" });
@@ -139,9 +169,32 @@ export default async function ComponentPage({
         <div className="s-page-head-main">
           <h1 className="s-h1">{item.title}</h1>
           <p className="s-lede">{item.descriptionZh ?? item.description}</p>
+          <p className="s-page-meta">
+            <Badge size="sm" pill>
+              {item.category}
+            </Badge>
+            <Badge size="sm" pill>
+              {kindLabel(item.kind)}
+            </Badge>
+            <Badge size="sm" pill tone={item.tier === "pro" ? "info" : "neutral"}>
+              {tierLabel(item.tier)}
+            </Badge>
+          </p>
+          <div className="s-page-install">
+            <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
+          </div>
         </div>
         <div className="s-page-actions">
           <CopyPageButton markdown={buildComponentMarkdown(item)} />
+          <Link
+            className="s-page-action"
+            href={jsonHref}
+            target="_blank"
+            rel="noreferrer"
+          >
+            查看源码
+            <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.75} />
+          </Link>
         </div>
       </div>
 
@@ -165,7 +218,7 @@ export default async function ComponentPage({
         </DocSection>
       ) : null}
 
-      <DocSection id="installation" title="安装">
+      <DocSection id="installation" title="安装" description="一条命令把源码装进项目，文件落点与依赖列在下面。">
         <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
         <p className="s-small">
           首次使用需要先登记 registry，并安装一次 foundation 提供 token，见
@@ -183,7 +236,7 @@ export default async function ComponentPage({
               {item.files.map((file) => (
                 <tr key={file.target}>
                   <td>
-                    <code>{file.target}</code>
+                    <code className="s-path">{file.target}</code>
                   </td>
                   <td>{fileLabel(file.type)}</td>
                 </tr>
@@ -200,21 +253,20 @@ export default async function ComponentPage({
       </DocSection>
 
       {importSnippet ? (
-        <DocSection id="usage" title="用法">
-          <p className="s-body">从安装目录导入，直接放进页面即可；样式由组件自带的 CSS Modules 提供。</p>
-          <CodeBlock code={importSnippet} />
+        <DocSection id="usage" title="用法" description="从安装目录导入，直接放进页面；样式由组件自带的 CSS Modules 提供。">
+          <CodeBlock code={importSnippet} language="tsx" />
           <ComponentUsage slug={item.name} />
         </DocSection>
       ) : null}
 
-      <DocSection id="examples" title="示例">
+      <DocSection id="examples" title="示例" description="更多变体与状态，每段代码都可以直接复制。">
         <ComponentExamples slug={item.name} />
       </DocSection>
 
       {rows.length > 0 ? (
-        <DocSection id="api" title="API 参考">
+        <DocSection id="api" title="API 参考" description="全部 props、类型与默认值；类型过长时在表格内横向滚动。">
           <div className="s-table-wrap">
-            <table className="s-table">
+            <table className="s-table s-api-table">
               <thead>
                 <tr>
                   <th scope="col">属性</th>
@@ -306,6 +358,35 @@ export default async function ComponentPage({
             ))}
           </div>
         </DocSection>
+      ) : null}
+
+      {previous || next ? (
+        <nav className="s-page-pager" aria-label={`${item.category}组件的上一个与下一个`}>
+          {previous ? (
+            <Link
+              className="s-pager-link s-pager-prev"
+              href={`/components/${previous.name}`}
+            >
+              <span className="s-pager-label">
+                <ArrowLeft aria-hidden="true" size={14} strokeWidth={1.75} />
+                上一个
+              </span>
+              <span className="s-pager-title">{previous.title}</span>
+            </Link>
+          ) : null}
+          {next ? (
+            <Link
+              className="s-pager-link s-pager-next"
+              href={`/components/${next.name}`}
+            >
+              <span className="s-pager-label">
+                下一个
+                <ArrowRight aria-hidden="true" size={14} strokeWidth={1.75} />
+              </span>
+              <span className="s-pager-title">{next.title}</span>
+            </Link>
+          ) : null}
+        </nav>
       ) : null}
     </DocsShell>
   );

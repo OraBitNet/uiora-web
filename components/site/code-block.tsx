@@ -19,11 +19,19 @@ function useCopy(text: string) {
   return { copied, copy };
 }
 
-export function CodeBlock({ code }: { code: string }) {
+export function CodeBlock({
+  code,
+  language,
+}: {
+  code: string;
+  /** 左上角语言标签，例如 tsx、css；不传则不渲染标签。 */
+  language?: string;
+}) {
   const { copied, copy } = useCopy(code);
 
   return (
-    <div className="s-code">
+    <div className="s-code" data-language={language}>
+      {language ? <span className="s-code-lang">{language}</span> : null}
       <pre><code>{code}</code></pre>
       <button type="button" className="s-code-copy" onClick={copy}>
         {copied ? (
@@ -42,11 +50,19 @@ export function CodeBlock({ code }: { code: string }) {
   );
 }
 
-export function InstallCommand({ command }: { command: string }) {
+export function InstallCommand({
+  command,
+  language = "bash",
+}: {
+  command: string;
+  /** 终端命令的语言标签，默认 bash。 */
+  language?: string;
+}) {
   const { copied, copy } = useCopy(command);
 
   return (
     <div className="s-install">
+      <span className="s-install-lang">{language}</span>
       <span aria-hidden="true">$</span>
       <code>{command}</code>
       <button

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { DocsShell } from "@/components/site/docs-shell";
+import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import { CodeBlock, InstallCommand } from "@/components/site/code-block";
 
 export const metadata: Metadata = {
@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   description:
     "让编码 agent 用上 uiora：远端 MCP 服务器、Agent Skill、以及面向 AI 的可读上下文。",
 };
+
+const TOC = [
+  { id: "mcp", label: "MCP 服务器" },
+  { id: "pro-access", label: "Pro 访问" },
+  { id: "skill", label: "Agent Skill" },
+  { id: "context", label: "可读上下文" },
+  { id: "prompt", label: "试一条提示词" },
+];
 
 const mcpAddSnippet = `claude mcp add --transport http uiora https://ui.orabit.net/api/mcp`;
 
@@ -21,7 +29,7 @@ const promptSnippet = `用 uiora 做一个设置页：通过 uiora MCP 找到
 
 export default function AiDocsPage() {
   return (
-    <DocsShell>
+    <DocsShell toc={TOC}>
       <div className="s-page-head">
         <h1 className="s-h1">AI 与 MCP</h1>
         <p className="s-lede">
@@ -31,12 +39,11 @@ export default function AiDocsPage() {
         </p>
       </div>
 
-      <section className="s-section">
-        <h2 className="s-h3">MCP 服务器</h2>
+      <DocSection id="mcp" title="MCP 服务器">
         <p className="s-body">
           远端只读服务器，地址是
           <code> https://ui.orabit.net/api/mcp </code>
-          。在 Claude 的 Settings → Connectors 里添加自定义连接器并粘贴该地址；
+          。在 Claude 的 Settings 页面打开 Connectors，添加自定义连接器并粘贴该地址；
           Claude Code 可以用命令行登记。
         </p>
         <CodeBlock code={mcpAddSnippet} />
@@ -62,10 +69,9 @@ export default function AiDocsPage() {
             <code>get_changelog</code>：读取发布记录，判断某个组件是否需要重装。
           </li>
         </ul>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">Pro 访问</h2>
+      <DocSection id="pro-access" title="Pro 访问">
         <p className="s-body">
           免费组件无需登录即可检索与阅读。请求 Pro 组件时，服务器返回 401，并在
           WWW-Authenticate 中指向上面的 OAuth 元数据地址；支持 MCP OAuth 的客户端
@@ -85,10 +91,9 @@ curl -X POST https://ui.orabit.net/api/mcp \\
         <p className="s-small">
           MCP 访问令牌有效期 30 天；账户 PAT 在退款或撤销后立即失效。
         </p>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">Agent Skill</h2>
+      <DocSection id="skill" title="Agent Skill">
         <p className="s-body">
           安装到项目内，agent 打开就会读到。用 shadcn CLI 一条命令即可，会落到
           <code> .claude/skills/uiora/ </code>：
@@ -100,10 +105,9 @@ curl -X POST https://ui.orabit.net/api/mcp \\
           Skill 包含 SKILL.md（入口）、INSTRUCTIONS.md、checklist.md、components.md、
           design.md、motion.md、accessibility.md、responsive.md 与 copy.md。
         </p>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">可读上下文</h2>
+      <DocSection id="context" title="可读上下文">
         <p className="s-body">纯文本与 JSON，给 agent、检索与你自己的工具读取：</p>
         <ul className="s-body">
           <li>
@@ -125,17 +129,16 @@ curl -X POST https://ui.orabit.net/api/mcp \\
             <code>/components/&#123;name&#125;/markdown</code>：任意组件页的 Markdown 版本。
           </li>
         </ul>
-      </section>
+      </DocSection>
 
-      <section className="s-section">
-        <h2 className="s-h3">试一条提示词</h2>
+      <DocSection id="prompt" title="试一条提示词">
         <p className="s-body">点名要做的事，而不是具体的标签。agent 会先检索 uiora，再动手写。</p>
         <CodeBlock code={promptSnippet} />
         <p className="s-small">
           组件清单仍以 registry 为准：<Link href="/components">浏览组件</Link>，或看
           <Link href="/docs"> 安装指南</Link>。
         </p>
-      </section>
+      </DocSection>
     </DocsShell>
   );
 }

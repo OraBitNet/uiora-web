@@ -49,14 +49,62 @@
   gap: var(--space-2);
 }
 
+/* 标题区元信息：分类、层级、授权各一枚徽标，间距本身就是分隔，不用字符圆点。 */
+.s-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 安装命令跟在标题区里，限制宽度避免横贯整行；窄屏由列布局自然拉满。 */
+.s-page-install {
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  padding-top: var(--space-1);
+}
+
+/* 命令本身在窄屏内部横向滚动，不把标题区撑出视口。 */
+.s-page-install .s-install {
+  max-width: 100%;
+}
+
+/* 主操作：填充色跟随前景色，深浅色模式自动反转。 */
+.s-page-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-sm);
+  padding-inline: var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background-color: var(--foreground);
+  color: var(--background);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+/* 悬停只压低一点不透明度：填充与文字的对比在深浅两种模式下都保持稳定。 */
+.s-page-action:hover {
+  opacity: 0.88;
+}
+
 /* Sections ---------------------------------------------------------------- */
 
 .s-doc-section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  scroll-margin-top: 84px;
+  gap: var(--space-4);
+  scroll-margin-top: var(--site-anchor-offset);
   padding-top: var(--space-10);
+}
+
+/* 标题区之后的第一个章节收紧一段：标题与正文连成一体，章节之间才是真正的停顿。 */
+.s-main > .s-doc-section:first-of-type {
+  padding-top: var(--space-4);
 }
 
 .s-doc-section + .s-doc-section {
@@ -64,11 +112,19 @@
   border-top: 1px solid var(--border-subtle);
 }
 
+/* 章节导语：只说这一节讲什么，读与不读都不影响正文。 */
+.s-doc-section-desc {
+  max-width: 62ch;
+  font-size: var(--site-text-small);
+  line-height: var(--leading-body);
+  color: var(--text-muted);
+}
+
 .s-doc-section-title {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  scroll-margin-top: 84px;
+  scroll-margin-top: var(--site-anchor-offset);
   font-family: var(--font-display);
   font-size: var(--site-text-h3);
   font-weight: 500;
@@ -151,19 +207,103 @@
   -webkit-line-clamp: 2;
 }
 
+/* Prev / next ------------------------------------------------------------- */
+
+/* 同一分类内按 registry 顺序翻页；只存在一侧时靠向它所在的那一边。 */
+.s-page-pager {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-12);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.s-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 50%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  text-decoration: none;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.s-pager-link:hover,
+.s-pager-link:focus-visible {
+  border-color: var(--border-strong);
+  background-color: var(--surface-muted);
+}
+
+.s-pager-prev {
+  margin-inline-end: auto;
+}
+
+.s-pager-next {
+  align-items: flex-end;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+.s-pager-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.s-pager-title {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--foreground);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Overview catalog -------------------------------------------------------- */
 
+/* 页头元信息：两段可读文本，中间用发丝线分开，不用字符圆点。 */
+.s-catalog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--site-text-small);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.s-catalog-meta-rule {
+  width: 1px;
+  height: 12px;
+  background-color: var(--border);
+}
+
+/* 分类锚点条：宽屏换行，窄屏在 responsive.css 里切成横向滑轨。 */
 .s-catalog-jump {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  max-width: 100%;
   padding-bottom: var(--space-6);
+  overscroll-behavior: contain;
 }
 
 .s-main .s-catalog-jump a {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-2);
   padding: 3px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
@@ -173,11 +313,14 @@
   text-decoration: none;
   transition:
     border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
-.s-main .s-catalog-jump a:hover {
+.s-main .s-catalog-jump a:hover,
+.s-main .s-catalog-jump a:focus-visible {
   border-color: var(--border-strong);
+  background-color: var(--surface-raised);
   color: var(--foreground);
   text-decoration: none;
 }
@@ -187,20 +330,16 @@
   color: var(--text-muted);
 }
 
+/* 分类区块的垂直节奏由 .s-doc-section 统一给出，这里只把标题与网格之间的距离调匀。 */
 .s-catalog-section {
-  scroll-margin-top: 84px;
+  gap: var(--space-4);
+  scroll-margin-top: var(--site-anchor-offset);
 }
 
 .s-catalog-head {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
-
-.s-catalog-count {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
+  align-items: center;
+  gap: var(--space-3);
 }
 
 .s-catalog-grid {
@@ -212,19 +351,22 @@
 .s-catalog-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-2);
+  min-width: 0;
   padding: var(--space-4);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
   background-color: var(--surface);
+  text-decoration: none;
   transition:
     border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out);
 }
 
-.s-catalog-card:hover {
+.s-catalog-card:hover,
+.s-catalog-card:focus-visible {
   border-color: var(--border-strong);
-  background-color: var(--surface-muted);
+  background-color: var(--surface-raised);
 }
 
 .s-catalog-card-head {
@@ -235,28 +377,34 @@
 }
 
 .s-catalog-card-name {
+  min-width: 0;
   font-size: var(--text-base);
   font-weight: 500;
+  letter-spacing: var(--tracking-body);
   color: var(--foreground);
 }
 
 .s-catalog-card-arrow {
   flex: none;
   color: var(--text-muted);
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
-.s-catalog-card:hover .s-catalog-card-arrow {
+.s-catalog-card:hover .s-catalog-card-arrow,
+.s-catalog-card:focus-visible .s-catalog-card-arrow {
   color: var(--foreground);
-  transform: translate(1px, -1px);
 }
 
+/* 固定两行，长短描述不会把网格撑得参差不齐。 */
 .s-catalog-card-desc {
-  font-size: var(--text-xs);
-  line-height: 1.55;
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: calc(1.5em * 2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
   color: var(--text-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 /* Side navigation --------------------------------------------------------- */
@@ -268,10 +416,6 @@
 .s-side-search-trigger {
   flex: 1;
   justify-content: flex-start;
-}
-
-.s-side-search-trigger .s-search-kbd {
-  margin-left: auto;
 }
 
 .s-side-toggle {
@@ -374,14 +518,23 @@
 
 .s-toc {
   position: sticky;
-  top: 84px;
+  top: var(--site-anchor-offset);
   align-self: start;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   max-height: calc(100dvh - 108px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  /* 滚动容器会裁切横向溢出，这里留出余量，让焦点环完整可见。 */
+  padding-inline: var(--space-1);
   padding-bottom: var(--space-4);
+}
+
+.s-toc::-webkit-scrollbar {
+  width: 0;
+  height: 0;
 }
 
 .s-toc-title {

@@ -148,7 +148,7 @@ function PreviewShell({
 
       {tab === "code" ? (
         <div className="s-preview-code">
-          <CodeBlock code={code ?? ""} />
+          <CodeBlock code={code ?? ""} language="tsx" />
         </div>
       ) : (
         <div className={`s-preview-stage${fullscreen ? " is-fullscreen" : ""}`}>

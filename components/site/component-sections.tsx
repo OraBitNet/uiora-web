@@ -21,7 +21,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
 export function ComponentUsage({ slug }: { slug: string }) {
   const first = getExamples(slug)?.[0];
   if (!first) return null;
-  return <CodeBlock code={first.code} />;
+  return <CodeBlock code={first.code} language="tsx" />;
 }
 
 /** 示例：其余示例，保持各自的画布形态。 */
@@ -50,7 +50,7 @@ export function ComponentExamples({ slug }: { slug: string }) {
             >
               {example.node}
             </Preview>
-            {example.shell ? null : <CodeBlock code={example.code} />}
+            {example.shell ? null : <CodeBlock code={example.code} language="tsx" />}
           </div>
         </div>
       ))}

@@ -31,10 +31,13 @@ export function DocsShell({
 export function DocSection({
   id,
   title,
+  description,
   children,
 }: {
   id: string;
   title: string;
+  /** 可选的章节导语，放在标题与正文之间，只说这一节讲什么。 */
+  description?: string;
   children: ReactNode;
 }) {
   return (
@@ -42,6 +45,7 @@ export function DocSection({
       <h2 id={`${id}-title`} className="s-doc-section-title">
         {title}
       </h2>
+      {description ? <p className="s-doc-section-desc">{description}</p> : null}
       <div className="s-doc-section-body">{children}</div>
     </section>
   );

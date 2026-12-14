@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/uiora/button/button";
 import { InstallCommand } from "@/components/site/code-block";
 import { componentItems } from "@/content/generated/registry";
@@ -239,7 +239,15 @@ export default function HomePage() {
           <div className="s-home-faq">
             {FAQ.map((item) => (
               <details key={item.question} className="s-home-faq-item">
-                <summary>{item.question}</summary>
+                <summary>
+                  {item.question}
+                  <ChevronDown
+                    className="s-home-faq-chevron"
+                    aria-hidden="true"
+                    size={16}
+                    strokeWidth={1.8}
+                  />
+                </summary>
                 <p className="s-small">{item.answer}</p>
               </details>
             ))}
