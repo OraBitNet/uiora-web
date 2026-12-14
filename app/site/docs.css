@@ -5,9 +5,9 @@
 
 /* Shell ------------------------------------------------------------------- */
 
-/* 正文与目录两列填满内容区：正文吃掉剩余宽度，目录固定在右侧 200px。
-   不再给正文设阅读宽度上限，宽屏下也不会出现两侧大块留白。 */
-.s-docs[data-toc="true"] .s-docs-content {
+/* 正文与目录两列固定：即使当前页没有本页目录，也保留右侧 200px，
+   避免在文档页、更新日志与组件页之间切换时正文宽度跳动。 */
+.s-docs-content {
   grid-template-columns: minmax(0, 1fr) 200px;
   column-gap: var(--space-8);
 }
@@ -122,7 +122,7 @@
 
 /* 章节导语：只说这一节讲什么，读与不读都不影响正文。 */
 .s-doc-section-desc {
-  max-width: 62ch;
+  max-width: var(--site-prose-width);
   font-size: var(--site-text-small);
   line-height: var(--leading-body);
   color: var(--text-muted);

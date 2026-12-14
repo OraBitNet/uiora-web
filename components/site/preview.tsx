@@ -23,12 +23,16 @@ export function Preview({
   shell?: boolean;
 }) {
   if (shell) {
-    return <PreviewShell code={code}>{children}</PreviewShell>;
+    return (
+      <PreviewShell code={code} canvas={canvas}>
+        {children}
+      </PreviewShell>
+    );
   }
 
   if (canvas) {
     return (
-      <div className="s-preview-chart">
+      <div className="s-preview-chart s-chart-canvas">
         <div className="s-demo-canvas">{children}</div>
       </div>
     );
@@ -45,9 +49,11 @@ export function Preview({
 function PreviewShell({
   children,
   code,
+  canvas,
 }: {
   children: ReactNode;
   code?: string;
+  canvas?: boolean;
 }) {
   const [tab, setTab] = React.useState<PreviewTab>("preview");
   const [mode, setMode] = React.useState<PreviewMode>("fit");
@@ -179,11 +185,15 @@ function PreviewShell({
                 {mode === "mobile" ? (
                   <div className="s-preview-phone">
                     <div className="s-preview-phone-screen">
-                      <div className="s-preview-screen">{children}</div>
+                      <div className={canvas ? "s-preview-screen s-chart-canvas" : "s-preview-screen"}>
+                        {children}
+                      </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="s-preview-fit">{children}</div>
+                  <div className={canvas ? "s-preview-fit s-chart-canvas" : "s-preview-fit"}>
+                    {children}
+                  </div>
                 )}
               </div>
             </div>

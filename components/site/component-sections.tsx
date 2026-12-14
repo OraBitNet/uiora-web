@@ -2,7 +2,7 @@
 
 import { CopyButton } from "@/components/uiora/copy-button/copy-button";
 import { CodeBlock } from "./code-block";
-import { getExamples } from "./examples";
+import { ExampleBody, getExamples } from "./examples";
 import { Preview } from "./preview";
 
 /** 预览：首个示例放进带 Preview/Code 标签栏的外骨骼画布。 */
@@ -11,8 +11,8 @@ export function ComponentPreview({ slug }: { slug: string }) {
   if (!first) return null;
 
   return (
-    <Preview shell code={first.code}>
-      {first.node}
+    <Preview shell canvas={first.canvas} code={first.code}>
+      <ExampleBody slug={slug} example={first} />
     </Preview>
   );
 }
@@ -48,7 +48,7 @@ export function ComponentExamples({ slug }: { slug: string }) {
               shell={example.shell}
               code={example.code}
             >
-              {example.node}
+              <ExampleBody slug={slug} example={example} />
             </Preview>
             {example.shell ? null : <CodeBlock code={example.code} language="tsx" />}
           </div>

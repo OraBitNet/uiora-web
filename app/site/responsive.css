@@ -10,7 +10,7 @@
     padding-inline: var(--space-5);
   }
 
-  .s-docs[data-toc="true"] .s-docs-content {
+  .s-docs-content {
     grid-template-columns: minmax(0, 1fr) 200px;
     gap: var(--space-5);
   }
@@ -22,7 +22,7 @@
     grid-template-columns: 208px minmax(0, 1fr);
   }
 
-  .s-docs[data-toc="true"] .s-docs-content {
+  .s-docs-content {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -40,6 +40,7 @@
   }
 
   .s-docs-content {
+    grid-template-columns: minmax(0, 1fr);
     padding: 0;
   }
 
@@ -54,6 +55,7 @@
     height: auto;
     max-height: none;
     overflow: visible;
+    margin-top: 0;
     margin-right: 0;
     padding: 0 0 var(--space-3);
     border: 0;

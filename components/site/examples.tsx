@@ -2,6 +2,7 @@
 
 import { CodeBlock } from "./code-block";
 import { Preview } from "./preview";
+import { RemotePreview } from "./remote-preview";
 import { buttonsExamples } from "./examples/buttons";
 import { inputsExamples } from "./examples/inputs";
 import { selectorsExamples } from "./examples/selectors";
@@ -47,6 +48,20 @@ export function getExamples(slug: string): Example[] | undefined {
   return EXAMPLES[slug];
 }
 
+/** 演示要么来自预编译包，要么是站点内联节点；两种形态共用同一套画布。 */
+export function ExampleBody({
+  slug,
+  example,
+}: {
+  slug: string;
+  example: Example;
+}) {
+  if (example.demo) {
+    return <RemotePreview entry={slug} demo={example.demo} />;
+  }
+  return <>{example.node}</>;
+}
+
 export function Examples({ slug }: { slug: string }) {
   const examples = EXAMPLES[slug];
 
@@ -66,7 +81,7 @@ export function Examples({ slug }: { slug: string }) {
               shell={example.shell}
               code={example.code}
             >
-              {example.node}
+              <ExampleBody slug={slug} example={example} />
             </Preview>
             {example.shell ? null : <CodeBlock code={example.code} />}
           </div>
