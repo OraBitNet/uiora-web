@@ -8,8 +8,9 @@ import { ThemeToggle } from "./theme-toggle";
 
 const NAV = [
   { href: "/components", label: "组件" },
-  { href: "/design", label: "设计" },
-  { href: "/docs", label: "安装" },
+  { href: "/docs", label: "文档" },
+  { href: "/changelog", label: "更新日志" },
+  { href: "/docs/ai", label: "AI 与 MCP" },
 ];
 
 function isActive(pathname: string, href: string) {

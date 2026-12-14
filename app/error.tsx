@@ -16,7 +16,7 @@ export default function GlobalError({
         <p className="s-lede">
           可以重试一次；如果问题持续，请返回组件总览或稍后再访问。
         </p>
-        <div className="s-hero-actions">
+        <div className="s-home-actions">
           <Button onClick={() => reset()}>重试</Button>
           <Button asChild variant="secondary">
             <a href="/components">浏览组件</a>

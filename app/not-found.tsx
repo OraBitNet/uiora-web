@@ -16,7 +16,7 @@ export default function NotFound() {
         <p className="s-lede">
           页面可能已经改名或被移除。可以从组件总览重新查找，或者在安装指南里确认分发地址。
         </p>
-        <div className="s-hero-actions">
+        <div className="s-home-actions">
           <Button asChild>
             <Link href="/components">浏览组件</Link>
           </Button>
