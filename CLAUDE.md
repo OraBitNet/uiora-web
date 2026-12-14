@@ -49,8 +49,7 @@ npm run deploy:pro      # 把 uiora-pro 的 dist/pro-bundle.json 推送到 /api/
 ```text
 app/
   layout.tsx                  根布局：字体、主题脚本、页头页脚
-  page.tsx                    首页
-  globals.css                 全局入口：components/uiora/foundation.css + site.css
+  page.tsx                    首页  globals.css                 全局入口：components/uiora/foundation.css + site.css
   site.css                    站点样式（s- 前缀，不进 registry）
   components/page.tsx         组件总览
   components/[slug]/page.tsx  组件详情页
@@ -91,6 +90,7 @@ deploy/postgres/init/         数据库扩展初始化
 scripts/generate-registry.mjs 从发布产物生成元数据模块
 scripts/check-content.mjs     文档覆盖校验
 scripts/check-consumer.mjs    消费端约束校验
+proxy.ts                      安装门槛：未安装时把页面访问引导到 /setup
 ```
 
 ## 心智模型
@@ -125,6 +125,7 @@ scripts/check-consumer.mjs    消费端约束校验
 ## 管理端规范
 
 - `/setup` 是唯一的一次性安装入口：未安装时可用，写入 `config/setup.json` 后页面 404、接口 409。安装接口按 IP 限流，避免公网探测。
+- `proxy.ts` 负责未安装时的引导：页面访问 307 到 `/setup`；`/api`、`/oauth`、`/.well-known`、`/r`、`/skills` 与静态文件放行。它只做安装状态判断，不承担登录鉴权。
 - 安装完成后不需要重启：`getDb()` 与 `getAuth()` 按当前配置指纹重建连接池与鉴权实例，因此调用方必须在请求内取用，不要把它们保存成模块级常量。
 - `/admin/**` 由 `user.staff_role` 控制：`owner`、`admin`、`support` 三种员工角色，普通用户为空。角色只在数据库中手工设置，不提供页面自助升级；页面与 API 都必须在服务端重新校验，不能只靠布局守卫。
 - 管理端页面统一 `dynamic = "force-dynamic"`，不参与静态预渲染。
