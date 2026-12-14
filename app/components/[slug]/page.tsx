@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import { CodeBlock, InstallCommand } from "@/components/site/code-block";
 import {
@@ -10,6 +10,7 @@ import {
   ComponentUsage,
   CopyPageButton,
 } from "@/components/site/component-sections";
+import { SaveButton } from "@/components/site/save-button";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { a11y } from "@/content/a11y";
@@ -96,15 +97,6 @@ export default async function ComponentPage({
     .filter((entry) => entry.category === item.category && entry.name !== item.name)
     .slice(0, 6);
 
-  // 上一个 / 下一个按同分类在 registry 里的顺序取，与侧栏顺序一致。
-  const siblings = componentItems.filter((entry) => entry.category === item.category);
-  const position = siblings.findIndex((entry) => entry.name === item.name);
-  const previous = position > 0 ? siblings[position - 1] : undefined;
-  const next =
-    position >= 0 && position < siblings.length - 1
-      ? siblings[position + 1]
-      : undefined;
-
   const jsonHref = `/r/${item.name}.json`;
 
   const toc: TocItem[] = [{ id: "preview", label: "预览" }];
@@ -185,6 +177,7 @@ export default async function ComponentPage({
           </div>
         </div>
         <div className="s-page-actions">
+          <SaveButton name={item.name} />
           <CopyPageButton markdown={buildComponentMarkdown(item)} />
           <Link
             className="s-page-action"
@@ -360,34 +353,6 @@ export default async function ComponentPage({
         </DocSection>
       ) : null}
 
-      {previous || next ? (
-        <nav className="s-page-pager" aria-label={`${item.category}组件的上一个与下一个`}>
-          {previous ? (
-            <Link
-              className="s-pager-link s-pager-prev"
-              href={`/components/${previous.name}`}
-            >
-              <span className="s-pager-label">
-                <ArrowLeft aria-hidden="true" size={14} strokeWidth={1.75} />
-                上一个
-              </span>
-              <span className="s-pager-title">{previous.title}</span>
-            </Link>
-          ) : null}
-          {next ? (
-            <Link
-              className="s-pager-link s-pager-next"
-              href={`/components/${next.name}`}
-            >
-              <span className="s-pager-label">
-                下一个
-                <ArrowRight aria-hidden="true" size={14} strokeWidth={1.75} />
-              </span>
-              <span className="s-pager-title">{next.title}</span>
-            </Link>
-          ) : null}
-        </nav>
-      ) : null}
     </DocsShell>
   );
 }

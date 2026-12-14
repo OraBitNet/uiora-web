@@ -5,14 +5,11 @@
 
 /* Shell ------------------------------------------------------------------- */
 
-.s-docs[data-toc="true"] {
-  max-width: 1320px;
-  grid-template-columns: 232px minmax(0, 1fr) 208px;
-  gap: var(--space-8);
-}
-
-.s-docs[data-toc="true"] .s-main {
-  max-width: 820px;
+/* 正文与目录两列填满内容区：正文吃掉剩余宽度，目录固定在右侧 200px。
+   不再给正文设阅读宽度上限，宽屏下也不会出现两侧大块留白。 */
+.s-docs[data-toc="true"] .s-docs-content {
+  grid-template-columns: minmax(0, 1fr) 200px;
+  column-gap: var(--space-8);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -90,6 +87,17 @@
 /* 悬停只压低一点不透明度：填充与文字的对比在深浅两种模式下都保持稳定。 */
 .s-page-action:hover {
   opacity: 0.88;
+}
+
+.s-page-action-secondary {
+  border-color: var(--border);
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+.s-page-action-secondary:hover {
+  background-color: var(--surface-muted);
+  opacity: 1;
 }
 
 /* Sections ---------------------------------------------------------------- */
@@ -205,69 +213,6 @@
   color: var(--text-muted);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-/* Prev / next ------------------------------------------------------------- */
-
-/* 同一分类内按 registry 顺序翻页；只存在一侧时靠向它所在的那一边。 */
-.s-page-pager {
-  display: flex;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-top: var(--space-12);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--border);
-}
-
-.s-pager-link {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  min-width: 0;
-  max-width: 50%;
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background-color: var(--surface);
-  text-decoration: none;
-  transition:
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
-}
-
-.s-pager-link:hover,
-.s-pager-link:focus-visible {
-  border-color: var(--border-strong);
-  background-color: var(--surface-muted);
-}
-
-.s-pager-prev {
-  margin-inline-end: auto;
-}
-
-.s-pager-next {
-  align-items: flex-end;
-  margin-inline-start: auto;
-  text-align: end;
-}
-
-.s-pager-label {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-}
-
-.s-pager-title {
-  overflow: hidden;
-  max-width: 100%;
-  font-size: var(--text-base);
-  font-weight: 500;
-  color: var(--foreground);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Overview catalog -------------------------------------------------------- */
@@ -418,6 +363,156 @@
   justify-content: flex-start;
 }
 
+/* 授权筛选与数量行：Arc 侧栏在搜索下面先给筛选，再进入目录。 */
+.s-side-filters {
+  display: flex;
+  gap: var(--space-1);
+  min-width: 0;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-muted);
+}
+
+.s-side-filter {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  padding: 4px 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-side-filter:hover {
+  background-color: var(--surface);
+  color: var(--foreground);
+}
+
+.s-side-filter[data-active] {
+  background-color: var(--surface-raised);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+.s-side-saved {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 28px;
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-side-saved:hover {
+  background-color: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.s-side-saved[data-active] {
+  background-color: var(--border);
+  color: var(--foreground);
+  font-weight: 500;
+}
+
+/* 四个快捷入口对应 Arc 侧栏的图标行，保持同样的密度。 */
+/* Tabs 根节点只承担状态，不参与布局，让顶部、滚动区和底栏保持原结构。 */
+.s-side-tabs {
+  display: contents;
+}
+
+.s-side-kind-tabs {
+  display: flex;
+  width: 100%;
+}
+
+.s-side-kind-tabs > div {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-muted);
+}
+
+.s-side-kind-tabs > div > div {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.s-side-kind-tabs [role="tablist"] {
+  width: 100%;
+}
+
+.s-side-kind-tabs [role="tab"] {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0;
+  border-radius: calc(var(--radius-sm) - 2px);
+}
+
+/* Arc 的图标切换没有边框和投影，只保留白色选中底。 */
+.s-side-kind-tabs [role="tab"] > span[aria-hidden="true"] {
+  border: 0;
+  box-shadow: none;
+}
+
+.s-side-kind-tabs [role="tab"][data-state="active"] {
+  color: var(--foreground);
+}
+
+[role="tabpanel"].s-side-kind-panel {
+  margin-top: 0;
+}
+
+.s-side-whats-new {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  margin-top: var(--space-1);
+  padding: var(--space-2) var(--space-2);
+  border-top: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-side-whats-new:hover {
+  background-color: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.s-side-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--success);
+}
+
+.s-side-new {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
 .s-side-toggle {
   display: none;
   align-items: center;
@@ -436,10 +531,85 @@
   margin-left: auto;
 }
 
-.s-side-body {
+.s-side-top {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  flex: none;
+}
+
+.s-side-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--space-1));
+  padding-inline: var(--space-1);
+}
+
+.s-side-body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* 侧栏分区：文档入口在上，组件与区块目录在下，层级和 Arc 一致。 */
+.s-side-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.s-side-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-body);
+  color: var(--text-muted);
+}
+
+.s-side-section-title svg {
+  flex: none;
+}
+
+.s-side-section-title .s-side-count {
+  margin-left: auto;
+}
+
+.s-side-doc-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-side-doc-links a {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding-block: 0;
+  padding-inline-start: calc(var(--space-3) + var(--space-2));
+}
+
+.s-side-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.s-side-empty {
+  padding: 4px var(--space-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
+  color: var(--text-muted);
 }
 
 .s-side-group {
@@ -481,12 +651,13 @@
 }
 
 .s-side-count {
-  padding: 0 6px;
-  border-radius: var(--radius-pill);
-  background-color: var(--surface-muted);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 18px;
+  padding: 0;
+  border-radius: 0;
+  background-color: transparent;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  line-height: inherit;
   color: var(--text-muted);
 }
 

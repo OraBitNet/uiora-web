@@ -5,18 +5,18 @@
    ========================================================================== */
 
 :root {
-  /* Site display scale, 72 / 52 / 36 / 22 / 18 / 16 / 14. */
-  --site-text-display: 4.5rem;
-  --site-text-h1: 3.25rem;
-  --site-text-h2: 2.25rem;
+  /* Site display scale, 64 / 40 / 32 / 22 / 15 / 15 / 13. Arc 的正文更紧凑。 */
+  --site-text-display: 4rem;
+  --site-text-h1: 2.5rem;
+  --site-text-h2: 2rem;
   --site-text-h3: 1.375rem;
-  --site-text-lede: 1.125rem;
-  --site-text-body: 1rem;
-  --site-text-small: 0.875rem;
+  --site-text-lede: 0.9375rem;
+  --site-text-body: 0.9375rem;
+  --site-text-small: 0.8125rem;
 
   /* 吸顶栏高度与它下方留白。粘性侧栏与锚点偏移都从这里派生，
      这样跳转锚点、侧栏 top 与侧栏高度预算永远是同一套数值。 */
-  --site-header-height: 60px;
+  --site-header-height: 64px;
   --site-anchor-offset: calc(var(--site-header-height) + var(--space-8));
 }
 
@@ -66,16 +66,16 @@ button {
 .s-header-inner,
 .s-wrap {
   width: 100%;
-  max-width: 1160px;
+  max-width: 1600px;
   margin-inline: auto;
-  padding-inline: var(--space-5);
+  padding-inline: var(--space-8);
 }
 
 .s-header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
+  justify-content: flex-start;
+  gap: var(--space-8);
   height: var(--site-header-height);
 }
 
@@ -144,6 +144,7 @@ button {
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
+  margin-left: auto;
 }
 
 .s-icon-button {
@@ -215,11 +216,23 @@ button {
   padding-block: var(--space-2);
 }
 
+/* 容器本身不留下边距：粘性侧栏的限制范围要一直延伸到页面底部，
+   否则滚到底部时侧栏会被下方留白顶起。页面尾部留白交给内容列。 */
 .s-docs {
   display: grid;
-  grid-template-columns: 208px minmax(0, 1fr);
+  grid-template-columns: 242px minmax(0, 1fr);
+  gap: 0;
+}
+
+/* 文档内容区承担 Arc 的正文与目录两列，左右内边距与顶栏对齐，
+   让正文尽量宽，而不是靠大内边距把内容挤到中间。 */
+.s-docs-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
-  padding-block: var(--space-8) var(--space-16);
+  min-width: 0;
+  padding: calc(var(--space-10) + var(--space-1)) var(--space-8)
+    var(--space-16);
 }
 
 /* 侧栏是唯一的“局部滚动”区域：整页由文档流滚动，侧栏只在超出可视高度时
@@ -230,14 +243,14 @@ button {
   align-self: start;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
+  height: calc(100dvh - var(--site-anchor-offset) - var(--space-8));
   max-height: calc(100dvh - var(--site-anchor-offset) - var(--space-8));
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  /* 滚动容器会裁切横向溢出，这里留出余量，让焦点环完整可见。 */
-  padding-inline: var(--space-1);
-  padding-bottom: var(--space-4);
+  overflow: hidden;
+  /* Arc 的侧栏不使用整块底色，只有控件和交互行着色。 */
+  margin-right: var(--space-4);
+  padding: var(--space-3) var(--space-2) 0;
+  background-color: transparent;
 }
 
 .s-side::-webkit-scrollbar {
@@ -260,22 +273,24 @@ button {
 }
 
 .s-side a {
-  padding: 6px var(--space-3);
+  padding: 4px var(--space-3);
   border-radius: var(--radius-sm);
   font-size: var(--text-sm);
+  line-height: 20px;
   color: var(--text-secondary);
   transition:
     background-color var(--duration-fast) var(--ease-out),
     color var(--duration-fast) var(--ease-out);
 }
 
+/* Arc 的悬停是浅白浮层，选中是更深的灰色实底，两者不共享同一种背景。 */
 .s-side a:hover {
   background-color: var(--surface-muted);
   color: var(--foreground);
 }
 
 .s-side a[data-active] {
-  background-color: var(--surface-muted);
+  background-color: var(--border);
   color: var(--foreground);
   font-weight: 500;
 }
@@ -287,6 +302,5 @@ button {
 
 .s-main {
   min-width: 0;
-  max-width: 775px;
 }
 

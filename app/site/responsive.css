@@ -2,16 +2,28 @@
 
 /* 1024–1200px：三栏保留但收窄，目录不消失。 */
 @media (min-width: 1024px) and (max-width: 1200px) {
-  .s-docs[data-toc="true"] {
-    grid-template-columns: 200px minmax(0, 1fr) 176px;
+  .s-docs {
+    grid-template-columns: 200px minmax(0, 1fr);
+  }
+
+  .s-docs-content {
+    padding-inline: var(--space-5);
+  }
+
+  .s-docs[data-toc="true"] .s-docs-content {
+    grid-template-columns: minmax(0, 1fr) 200px;
     gap: var(--space-5);
   }
 }
 
 /* 右栏「本页目录」先退场，左导航保留到 900px。 */
 @media (max-width: 1023px) {
-  .s-docs[data-toc="true"] {
+  .s-docs {
     grid-template-columns: 208px minmax(0, 1fr);
+  }
+
+  .s-docs[data-toc="true"] .s-docs-content {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .s-toc {
@@ -27,7 +39,11 @@
     padding-block: var(--space-5) var(--space-10);
   }
 
-  .s-docs[data-toc="true"] .s-main {
+  .s-docs-content {
+    padding: 0;
+  }
+
+  .s-docs .s-main {
     max-width: none;
   }
 
@@ -35,11 +51,15 @@
     position: static;
     flex-direction: column;
     gap: var(--space-3);
+    height: auto;
     max-height: none;
     overflow: visible;
-    padding-inline: 0;
-    padding-bottom: var(--space-3);
+    margin-right: 0;
+    padding: 0 0 var(--space-3);
+    border: 0;
     border-bottom: 1px solid var(--border-subtle);
+    border-radius: 0;
+    background-color: transparent;
   }
 
   .s-side-group {
@@ -52,7 +72,10 @@
     display: flex;
   }
 
-  .s-side-search {
+  .s-side-search,
+  .s-side-filters,
+  .s-side-saved,
+  .s-side-whats-new {
     display: none;
   }
 
@@ -66,6 +89,7 @@
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+    margin-inline: 0;
     padding-inline: var(--space-1);
   }
 
@@ -137,25 +161,6 @@
   /* 标题区改为纵向后，主列按容器宽度收缩，避免安装命令的 nowrap 内容反向撑宽。 */
   .s-page-head-main {
     width: 100%;
-  }
-
-  /* 窄屏放不下并排的两块翻页卡片，改为上下两条，方向按阅读顺序对齐。 */
-  .s-page-pager {
-    flex-direction: column;
-  }
-
-  .s-pager-link {
-    max-width: none;
-  }
-
-  .s-pager-prev,
-  .s-pager-next {
-    margin-inline: 0;
-  }
-
-  .s-pager-next {
-    align-items: flex-start;
-    text-align: start;
   }
 
   .s-catalog-grid,

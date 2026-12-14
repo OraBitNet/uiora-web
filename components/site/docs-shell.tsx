@@ -19,10 +19,12 @@ export function DocsShell({
   return (
     <div className="s-wrap s-docs" data-toc={hasToc ? "true" : "false"}>
       <SideNav />
-      <main className="s-main" id="content">
-        {children}
-      </main>
-      {hasToc ? <TableOfContents items={toc ?? []} /> : null}
+      <div className="s-docs-content">
+        <main className="s-main" id="content">
+          {children}
+        </main>
+        {hasToc ? <TableOfContents items={toc ?? []} /> : null}
+      </div>
     </div>
   );
 }
