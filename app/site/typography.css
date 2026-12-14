@@ -49,6 +49,13 @@
   color: var(--text-secondary);
 }
 
+/* 文档主栏最宽约 1000px，68ch 会在正文右侧留下大块空白；
+   在文档区把正文与导语的阅读宽度放到与主栏一致，页面之间也不再忽宽忽窄。 */
+.s-main .s-lede,
+.s-main .s-body {
+  max-width: var(--site-prose-width);
+}
+
 .s-small {
   font-size: var(--site-text-small);
   color: var(--text-muted);

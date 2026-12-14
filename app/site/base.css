@@ -13,6 +13,8 @@
   --site-text-lede: 0.9375rem;
   --site-text-body: 0.9375rem;
   --site-text-small: 0.8125rem;
+  /* 文档正文的阅读宽度：跟随主栏，宽屏下不再在右侧留下大块空白。 */
+  --site-prose-width: 54rem;
 
   /* 吸顶栏高度与它下方留白。粘性侧栏与锚点偏移都从这里派生，
      这样跳转锚点、侧栏 top 与侧栏高度预算永远是同一套数值。 */
@@ -30,6 +32,11 @@ html,
 body {
   margin: 0;
   padding: 0;
+}
+
+html {
+  /* 始终为滚动条预留空间，短页与长页切换时侧栏和正文列不会横向跳动。 */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -241,6 +248,9 @@ button {
   position: sticky;
   top: var(--site-anchor-offset);
   align-self: start;
+  /* 短页没有滚动时侧栏从网格顶部（标题栏下 1px）起步，长页吸顶后却在
+     --site-anchor-offset 处，切换页面会上下跳 23px。这里把静态位置补齐到吸顶基线。 */
+  margin-top: calc(var(--site-anchor-offset) - var(--site-header-height) - 1px);
   display: flex;
   flex-direction: column;
   gap: var(--space-4);

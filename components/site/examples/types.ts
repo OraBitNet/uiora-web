@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 
 export interface Example {
   title: string;
-  node: ReactNode;
+  /** 站点内直接渲染的演示；与 demo 二选一。 */
+  node?: ReactNode;
+  /** 预编译预览包里的演示名；源码在 uiaro 的 preview/demos。 */
+  demo?: string;
   code: string;
   block?: boolean;
   /** 图表演示使用独立画布：外层留白、锁定最小高度，与代码块分离。 */

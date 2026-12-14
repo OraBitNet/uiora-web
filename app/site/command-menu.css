@@ -1,5 +1,12 @@
 /* 站点搜索（⌘K 命令面板）。只服务站点，不进 registry。 */
 
+/* 页面滚动条已由 html 的 scrollbar-gutter 常驻留位，Radix 打开模态层时
+   会再次给 body 加 padding/margin 补偿；这里禁掉，避免打开搜索时整页横向抖动。 */
+html body[data-scroll-locked] {
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+}
+
 .s-search-trigger {
   display: inline-flex;
   align-items: center;

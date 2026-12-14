@@ -1,50 +1,5 @@
 "use client";
 
-import * as React from "react";
-import {
-  Archive,
-  Check,
-  Copy,
-  CreditCard,
-  FileText,
-  Forward,
-  Heart,
-  Link2,
-  MailOpen,
-  PartyPopper,
-  Pencil,
-  Play,
-  Redo2,
-  Reply,
-  ReplyAll,
-  Settings,
-  Share2,
-  ThumbsUp,
-  Trash2,
-  Undo2,
-  UserRound,
-} from "lucide-react";
-
-import { Button } from "@/components/uiora/button/button";
-import { ActionButton } from "@/components/uiora/action-button/action-button";
-import { SplitButton } from "@/components/uiora/split-button/split-button";
-import { ButtonGroup } from "@/components/uiora/button-group/button-group";
-import { FloatingButtonGroup } from "@/components/uiora/floating-button-group/floating-button-group";
-import { ExpandingButtonGroup } from "@/components/uiora/expanding-button-group/expanding-button-group";
-import { CopyButton } from "@/components/uiora/copy-button/copy-button";
-import { ConfirmMorph } from "@/components/uiora/confirm-morph/confirm-morph";
-import { HoldToConfirm } from "@/components/uiora/hold-to-confirm/hold-to-confirm";
-import { ActionSwap } from "@/components/uiora/action-swap/action-swap";
-import { IconMorph } from "@/components/uiora/icon-morph/icon-morph";
-import {
-  SwipeActions,
-  SwipeActionsRow,
-} from "@/components/uiora/swipe-actions/swipe-actions";
-import { Reactions } from "@/components/uiora/reactions/reactions";
-import { DropdownMenu } from "@/components/uiora/dropdown-menu/dropdown-menu";
-import { ContextMenu } from "@/components/uiora/context-menu/context-menu";
-import { UserMenu } from "@/components/uiora/user-menu/user-menu";
-
 import type { Example } from "./types";
 
 const buttonVariantsCode = `<div className="s-row">
@@ -201,333 +156,27 @@ const userMenuCode = `<UserMenu
   onSignOut={signOut}
 />`;
 
-const splitActions = [
-  { label: "压缩合并", onSelect: () => {} },
-  { label: "变基合并", onSelect: () => {} },
-  { label: "创建合并提交", onSelect: () => {} },
-];
-
-const groupItems = [
-  { id: "reply", label: "回复", icon: <Reply size={15} />, onSelect: () => {} },
-  {
-    id: "reply-all",
-    label: "全部回复",
-    icon: <ReplyAll size={15} />,
-    onSelect: () => {},
-  },
-  {
-    id: "forward",
-    label: "转发",
-    icon: <Forward size={15} />,
-    onSelect: () => {},
-  },
-];
-
-const groupMenu = {
-  label: "更多操作",
-  items: [
-    { id: "archive", label: "归档" },
-    { id: "delete", label: "删除", destructive: true },
-  ],
-};
-
-const floatingItems = [
-  { id: "undo", label: "撤销", icon: <Undo2 size={16} />, iconOnly: true },
-  { id: "redo", label: "重做", icon: <Redo2 size={16} />, iconOnly: true },
-  { type: "separator" as const, id: "cluster" },
-  { id: "share", label: "分享", icon: <Share2 size={16} />, iconOnly: true },
-  {
-    id: "present",
-    label: "演示",
-    icon: <Play size={16} />,
-    iconOnly: true,
-    pressed: true,
-  },
-];
-
-const expandingItems = [
-  {
-    id: "archive",
-    label: "归档",
-    icon: <Archive size={15} />,
-    doneLabel: "已归档",
-    onSelect: async () => {
-      await new Promise((resolve) => setTimeout(resolve, 700));
-    },
-  },
-  {
-    id: "copy",
-    label: "复制链接",
-    icon: <Link2 size={15} />,
-    doneLabel: "已复制",
-    onSelect: () => true,
-  },
-  {
-    id: "delete",
-    label: "删除",
-    icon: <Trash2 size={15} />,
-    tone: "danger" as const,
-  },
-];
-
-const swapStates = [
-  { id: "idle", label: "关注", icon: <Heart size={14} /> },
-  {
-    id: "following",
-    label: "已关注",
-    icon: <Check size={14} />,
-    tone: "accent" as const,
-  },
-];
-
-const morphIcons = [
-  { name: "menu", label: "菜单" },
-  { name: "play", label: "播放" },
-  { name: "plus", label: "添加" },
-  { name: "copy", label: "复制" },
-  { name: "theme", label: "主题" },
-  { name: "chevron", label: "展开" },
-  { name: "bell", label: "通知" },
-  { name: "heart", label: "喜欢" },
-] as const;
-
-function MorphButtonDemo() {
-  const [saved, setSaved] = React.useState(false);
-
-  return (
-    <Button
-      variant="secondary"
-      onClick={() => {
-        setSaved(true);
-        window.setTimeout(() => setSaved(false), 1800);
-      }}
-    >
-      {saved ? "已保存" : "保存草稿"}
-    </Button>
-  );
-}
-
-function IconMorphDemo() {
-  const [states, setStates] = React.useState<Record<string, boolean>>({});
-
-  return (
-    <div className="s-row">
-      {morphIcons.map((item) => (
-        <button
-          key={item.name}
-          type="button"
-          className="s-icon-button"
-          aria-label={item.label}
-          aria-pressed={states[item.name] ?? false}
-          onClick={() =>
-            setStates((current) => ({
-              ...current,
-              [item.name]: !current[item.name],
-            }))
-          }
-        >
-          <IconMorph name={item.name} state={states[item.name] ?? false} />
-        </button>
-      ))}
-    </div>
-  );
-}
-
-const inboxMessages = [
-  {
-    id: "review",
-    subject: "设计评审改到下周二",
-    preview: "两处间距需要再对齐，其余部分可以直接进入实现。",
-  },
-  {
-    id: "registry",
-    subject: "registry 校验通过",
-    preview: "typecheck、lint 与安装冒烟全部通过。",
-  },
-  {
-    id: "motion",
-    subject: "动效 token 已合入",
-    preview: "duration 与 ease 现在覆盖全部按钮族组件。",
-  },
-];
-
-function SwipeActionsDemo() {
-  const [messages, setMessages] = React.useState(inboxMessages);
-
-  return (
-    <div style={{ width: "100%", maxWidth: 480 }}>
-      <SwipeActions label="收件箱">
-        {messages.map((message) => (
-          <SwipeActionsRow
-            key={message.id}
-            label={message.subject}
-            leading={[
-              {
-                label: "未读",
-                icon: <MailOpen size={18} strokeWidth={1.75} />,
-                tone: "accent",
-                keepRow: true,
-                onSelect: () => {},
-              },
-            ]}
-            trailing={[
-              {
-                label: "归档",
-                icon: <Archive size={18} strokeWidth={1.75} />,
-                tone: "danger",
-                onSelect: () =>
-                  setMessages((all) =>
-                    all.filter((item) => item.id !== message.id),
-                  ),
-              },
-            ]}
-          >
-            <div className="s-swipe-row">
-              <span className="s-swipe-title">{message.subject}</span>
-              <span className="s-swipe-preview">{message.preview}</span>
-            </div>
-          </SwipeActionsRow>
-        ))}
-      </SwipeActions>
-    </div>
-  );
-}
-
-const reactionOptions = [
-  { id: "helpful", label: "有帮助", icon: ThumbsUp },
-  { id: "love", label: "喜欢", icon: Heart },
-  { id: "celebrate", label: "庆祝", icon: PartyPopper },
-];
-
-const initialReactions = [
-  { id: "helpful", count: 4, reacted: false },
-  { id: "love", count: 2, reacted: true },
-];
-
-function ReactionsDemo() {
-  const [value, setValue] = React.useState(initialReactions);
-
-  return (
-    <Reactions options={reactionOptions} value={value} onValueChange={setValue} />
-  );
-}
-
-const dropdownActions = [
-  {
-    label: "重命名",
-    icon: <Pencil size={15} strokeWidth={1.75} />,
-    onSelect: () => {},
-  },
-  {
-    label: "复制",
-    icon: <Copy size={15} strokeWidth={1.75} />,
-    onSelect: () => {},
-  },
-  {
-    label: "删除",
-    icon: <Trash2 size={15} strokeWidth={1.75} />,
-    destructive: true,
-    separatorBefore: true,
-    onSelect: () => {},
-  },
-];
-
-const contextItems = [
-  {
-    id: "copy",
-    label: "复制链接",
-    icon: <Link2 size={15} strokeWidth={1.75} />,
-    onSelect: () => {},
-  },
-  {
-    id: "delete",
-    label: "删除文件",
-    icon: <Trash2 size={15} strokeWidth={1.75} />,
-    destructive: true,
-    onSelect: () => {},
-  },
-];
-
-const accountItems = [
-  {
-    label: "个人资料",
-    icon: <UserRound size={16} strokeWidth={1.75} />,
-    onSelect: () => {},
-  },
-  {
-    label: "设置",
-    icon: <Settings size={16} strokeWidth={1.75} />,
-    keys: ["⌘", ","],
-    onSelect: () => {},
-  },
-  {
-    label: "账单",
-    icon: <CreditCard size={16} strokeWidth={1.75} />,
-    onSelect: () => {},
-  },
-];
-
-function UserMenuDemo() {
-  const [theme, setTheme] = React.useState<"light" | "dark" | "system">("system");
-
-  return (
-    <UserMenu
-      user={{ name: "林清", email: "linqing@orabit.net", plan: "Pro" }}
-      showName
-      theme={theme}
-      onThemeChange={setTheme}
-      items={accountItems}
-      onSignOut={async () => {
-        await new Promise((resolve) => setTimeout(resolve, 800));
-      }}
-    />
-  );
-}
-
 export const buttonsExamples: Record<string, Example[]> = {
   button: [
     {
       title: "变体",
       code: buttonVariantsCode,
-      node: (
-        <div className="s-row">
-          <Button>保存更改</Button>
-          <Button variant="secondary">预览</Button>
-          <Button variant="ghost">取消</Button>
-          <Button variant="danger">删除</Button>
-        </div>
-      ),
+      demo: "Variants",
     },
     {
       title: "尺寸与状态",
       code: buttonStatesCode,
-      node: (
-        <div className="s-row">
-          <Button size="sm" variant="secondary">
-            小
-          </Button>
-          <Button variant="secondary">中</Button>
-          <Button size="lg" variant="secondary">
-            大
-          </Button>
-          <Button loading>保存中</Button>
-          <Button disabled>不可用</Button>
-        </div>
-      ),
+      demo: "States",
     },
     {
       title: "标签形变",
       code: buttonMorphCode,
-      node: <MorphButtonDemo />,
+      demo: "Morph",
     },
     {
       title: "作为链接",
       code: buttonLinkCode,
-      node: (
-        <Button asChild>
-          <a href="#button">查看组件</a>
-        </Button>
-      ),
+      demo: "Link",
     },
   ],
 
@@ -535,16 +184,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "异步动作",
       code: actionButtonCode,
-      node: (
-        <ActionButton
-          label="发布版本"
-          pendingLabel="发布中"
-          successLabel="已发布"
-          onAction={async () => {
-            await new Promise((resolve) => setTimeout(resolve, 900));
-          }}
-        />
-      ),
+      demo: "AsyncAction",
     },
   ],
 
@@ -552,13 +192,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "主操作与变体",
       code: splitButtonCode,
-      node: (
-        <SplitButton
-          label="合并"
-          actions={splitActions}
-          onClick={() => {}}
-        />
-      ),
+      demo: "Merge",
     },
   ],
 
@@ -566,13 +200,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "相关动作",
       code: buttonGroupCode,
-      node: (
-        <ButtonGroup
-          label="邮件操作"
-          items={groupItems}
-          menu={groupMenu}
-        />
-      ),
+      demo: "MailActions",
     },
   ],
 
@@ -580,13 +208,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "浮动工具条",
       code: floatingButtonGroupCode,
-      node: (
-        <FloatingButtonGroup
-          label="画布操作"
-          items={floatingItems}
-          variant="floating"
-        />
-      ),
+      demo: "FloatingToolbar",
     },
   ],
 
@@ -594,9 +216,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "紧凑操作条",
       code: expandingButtonGroupCode,
-      node: (
-        <ExpandingButtonGroup label="消息操作" items={expandingItems} />
-      ),
+      demo: "CompactActions",
     },
   ],
 
@@ -604,12 +224,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "复制并在原位确认",
       code: copyButtonCode,
-      node: (
-        <div className="s-row">
-          <CopyButton value="npm i uiora" />
-          <CopyButton value="https://ui.orabit.net" label="复制链接" iconOnly />
-        </div>
-      ),
+      demo: "CopyInline",
     },
   ],
 
@@ -617,18 +232,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "删除并提供撤销",
       code: confirmMorphCode,
-      node: (
-        <ConfirmMorph
-          label="删除项目"
-          prompt="删除这个项目？"
-          onConfirm={async () => {
-            await new Promise((resolve) => setTimeout(resolve, 800));
-          }}
-          onUndo={async () => {
-            await new Promise((resolve) => setTimeout(resolve, 600));
-          }}
-        />
-      ),
+      demo: "DeleteProject",
     },
   ],
 
@@ -636,9 +240,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "按住确认",
       code: holdToConfirmCode,
-      node: (
-        <HoldToConfirm label="按住撤销访问" confirmedLabel="已撤销" onConfirm={() => {}} />
-      ),
+      demo: "HoldRevoke",
     },
   ],
 
@@ -646,7 +248,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "长期状态切换",
       code: actionSwapCode,
-      node: <ActionSwap states={swapStates} />,
+      demo: "Follow",
     },
   ],
 
@@ -654,7 +256,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "八个双状态图标",
       code: iconMorphCode,
-      node: <IconMorphDemo />,
+      demo: "IconSet",
     },
   ],
 
@@ -662,7 +264,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "滑动露出操作",
       code: swipeActionsCode,
-      node: <SwipeActionsDemo />,
+      demo: "Inbox",
     },
   ],
 
@@ -670,7 +272,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "带计数的回应",
       code: reactionsCode,
-      node: <ReactionsDemo />,
+      demo: "Counts",
     },
   ],
 
@@ -678,7 +280,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "触发器上的动作列表",
       code: dropdownMenuCode,
-      node: <DropdownMenu label="操作" items={dropdownActions} />,
+      demo: "Actions",
     },
   ],
 
@@ -686,19 +288,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "右键与键盘打开",
       code: contextMenuCode,
-      node: (
-        <ContextMenu label="文件操作" items={contextItems}>
-          <div className="s-menu-target">
-            <FileText size={18} strokeWidth={1.75} aria-hidden="true" />
-            <span className="s-menu-target-text">
-              <span className="s-swipe-title">季度报告.pdf</span>
-              <span className="s-swipe-preview">
-                右键、轻点或按 Shift+F10 打开
-              </span>
-            </span>
-          </div>
-        </ContextMenu>
-      ),
+      demo: "FileActions",
     },
   ],
 
@@ -706,8 +296,7 @@ export const buttonsExamples: Record<string, Example[]> = {
     {
       title: "头像后的账户入口",
       code: userMenuCode,
-      node: <UserMenuDemo />,
+      demo: "Account",
     },
   ],
-
 };

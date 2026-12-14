@@ -300,7 +300,7 @@
   min-height: 520px;
   place-items: center;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
   padding: clamp(18px, 3.5vw, 44px);
