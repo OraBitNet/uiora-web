@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Kbd } from "@/components/uiora/kbd/kbd";
-import { componentItems } from "@/content/generated/registry";
+import { libraryItems } from "@/content/generated/registry";
 
 const CATEGORY_ORDER = [
   "基础",
@@ -33,9 +33,15 @@ const CATEGORY_ORDER = [
   "文本效果",
 ] as const;
 
-const options = componentItems
+const options = libraryItems
   .map((item) => ({
     name: item.name,
+    href:
+      item.kind === "block"
+        ? `/blocks/${item.name}`
+        : item.kind === "screen"
+          ? `/screens/${item.name}`
+          : `/components/${item.name}`,
     title: item.title,
     category: item.category,
     description: item.descriptionZh ?? item.description,
@@ -118,7 +124,7 @@ export function CommandMenu({
     const option = matches[index];
     if (!option) return;
     close();
-    router.push(`/components/${option.name}`);
+    router.push(option.href);
   }
 
   function onInputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {

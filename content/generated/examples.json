@@ -150,6 +150,9 @@
     "expanding-search": {
       "HeaderSearch": "<div\n  style={{\n    display: \"flex\",\n    width: \"100%\",\n    maxWidth: 640,\n    minHeight: 120,\n    alignItems: \"flex-start\",\n    justifyContent: \"flex-end\",\n  }}\n>\n  <ExpandingSearch\n    label=\"搜索项目与文档\"\n    items={searchItems}\n    suggestions={recentItems}\n    onSelect={() => {}}\n  />\n</div>"
     },
+    "feature-grid": {
+      "Default": "<FeatureGrid />"
+    },
     "file-dropzone": {
       "AttachmentUpload": "<div className=\"s-drop-demo\">\n  <FileDropzone\n    accept=\".pdf,image/*\"\n    maxFiles={3}\n    maxSize={10 * 1024 * 1024}\n    label=\"添加附件\"\n    description=\"拖入合同或截图，也可以从设备中选择\"\n    defaultItems={uploadHistoryItems}\n    onUpload={simulateFileUpload}\n  />\n</div>"
     },

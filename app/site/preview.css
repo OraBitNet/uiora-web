@@ -390,6 +390,27 @@
   background: var(--background);
 }
 
+/* 区块/整屏预览：iframe 自带文档与样式，外层只负责视口尺寸。 */
+.s-preview-iframe {
+  display: block;
+  width: 100%;
+  height: 760px;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: var(--background);
+}
+
+.s-preview-phone-screen .s-preview-iframe {
+  height: 100%;
+  border-radius: 36px;
+}
+
+@media (max-width: 640px) {
+  .s-preview-iframe {
+    height: 640px;
+  }
+}
+
 /* Code 标签页：与画布同高，避免切换时跳动。 */
 .s-preview-code .s-code {
   min-height: 520px;

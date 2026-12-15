@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { readReleases } from "@/content/changelog";
-import { componentItems } from "@/content/generated/registry";
+import { libraryItems } from "@/content/generated/registry";
 import { siteUrl } from "@/lib/config";
 
 const SITE = siteUrl();
@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "/",
     "/components",
+    "/blocks",
+    "/screens",
     "/design",
     "/docs",
     "/docs/introduction",
@@ -20,15 +22,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/changelog",
   ];
   const releases = readReleases();
+  const items = libraryItems.map((item) => {
+    const base = item.kind === "block" ? "/blocks" : item.kind === "screen" ? "/screens" : "/components";
+    return `${base}/${item.name}`;
+  });
 
   return [
     ...pages,
     ...releases.map((release) => `/changelog/${release.version}`),
-    ...componentItems.map((item) => `/components/${item.name}`),
+    ...items,
   ].map((path) => ({
     url: `${SITE}${path}`,
     lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
-    priority: path === "/" ? 1 : path.startsWith("/components/") ? 0.6 : 0.8,
+    priority: path === "/" ? 1 : path.startsWith("/components/") || path.startsWith("/blocks/") || path.startsWith("/screens/") ? 0.6 : 0.8,
   }));
 }

@@ -4315,6 +4315,43 @@ export const registry: RegistryItem[] = [
     "whenToUse": "Section titles, hero lines, and wordmarks that should feel alive on hover, plus celebration moments where `play()` fires after a success. Use `text-shimmer` for ongoing work; avoid it on body copy or long headings.",
     "whenToUseZh": "悬停时应该显得有活力的区块标题、首屏标题与字标，以及成功后调用 play() 的庆祝时刻。进行中的工作用 text-shimmer；正文与长标题不要用。",
     "sampleData": []
+  },
+  {
+    "name": "feature-grid",
+    "title": "Feature Grid",
+    "description": "A responsive three-column feature section with an eyebrow, headline, feature cards, and a primary action.",
+    "descriptionZh": "响应式三栏特性区，包含眉题、标题、特性卡片与主操作按钮。",
+    "type": "registry:block",
+    "kind": "block",
+    "tier": "free",
+    "category": "卡片",
+    "dependencies": [],
+    "registryDependencies": [
+      "@uiora/badge",
+      "@uiora/button"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/blocks/feature-grid/feature-grid.tsx",
+        "target": "components/uiora/blocks/feature-grid/feature-grid.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/blocks/feature-grid/feature-grid.module.css",
+        "target": "components/uiora/blocks/feature-grid/feature-grid.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/blocks/feature-grid/feature-grid.data.ts",
+        "target": "components/uiora/blocks/feature-grid/feature-grid.data.ts",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Marketing or product landing pages that need a complete feature section. Use `card` for a single item; use `feature-grid` when the section already has its own headline and action.",
+    "whenToUseZh": "营销页或产品落地页需要完整特性区时使用。单个条目用 card；当区块自带标题与操作时用 feature-grid。",
+    "sampleData": [
+      "components/uiora/blocks/feature-grid/feature-grid.data.ts"
+    ]
   }
 ];
 
@@ -4324,4 +4361,9 @@ export function getRegistryItem(name: string): RegistryItem | undefined {
 
 export const componentItems = registry.filter(
   (item) => item.type === "registry:ui",
+);
+
+/** 侧栏与目录使用的全部可浏览条目，包含组件、区块与整屏。 */
+export const libraryItems = registry.filter(
+  (item) => item.type === "registry:ui" || item.type === "registry:block",
 );

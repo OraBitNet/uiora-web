@@ -52,7 +52,10 @@ const items = index.items.map((item) => {
     })),
     whenToUse: meta.whenToUse,
     whenToUseZh: meta.whenToUseZh,
-    sampleData: meta.sampleData ?? [],
+    // sampleData 在产物里是仓库路径，站点展示与消费端统一使用 components/ 落点。
+    sampleData: (meta.sampleData ?? []).map((file) =>
+      file.replace(/^registry\//, "components/"),
+    ),
   };
 });
 
@@ -104,6 +107,11 @@ export function getRegistryItem(name: string): RegistryItem | undefined {
 
 export const componentItems = registry.filter(
   (item) => item.type === "registry:ui",
+);
+
+/** 侧栏与目录使用的全部可浏览条目，包含组件、区块与整屏。 */
+export const libraryItems = registry.filter(
+  (item) => item.type === "registry:ui" || item.type === "registry:block",
 );
 `;
 
