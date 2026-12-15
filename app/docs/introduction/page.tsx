@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "介绍",
   description:
     "uiora 是什么、组件如何组织，以及一个组件页面该按什么顺序阅读。",
+  alternates: { canonical: "/docs/introduction" },
 };
 
 const TOC = [

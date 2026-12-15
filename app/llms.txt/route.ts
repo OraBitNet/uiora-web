@@ -1,4 +1,5 @@
 import { registry } from "@/content/generated/registry";
+import { buildLlmsIndexLine } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
@@ -25,10 +26,7 @@ export function GET() {
     "",
     "## 组件",
     "",
-    ...registry.map(
-      (item) =>
-        `- [${item.title}](${SITE}/components/${item.name}): ${item.descriptionZh ?? item.description} 安装: npx shadcn@latest add ${REGISTRY}/r/${item.name}.json · [markdown](${SITE}/components/${item.name}/markdown)`,
-    ),
+    ...registry.map((item) => buildLlmsIndexLine(item, SITE, REGISTRY)),
     "",
   ];
 

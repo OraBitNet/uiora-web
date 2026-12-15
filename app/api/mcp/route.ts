@@ -3,28 +3,20 @@ import path from "node:path";
 import { and, desc, eq } from "drizzle-orm";
 import { buildComponentMarkdown } from "@/content/markdown";
 import { getRegistryItem, registry } from "@/content/generated/registry";
+import { isSkillFile, readSkillFile } from "@/content/skill";
 import { getDb } from "@/lib/db";
 import { deliveryLog, item as itemTable, itemFile, itemVersion } from "@/lib/db/schema";
 import { hasProAccess } from "@/lib/entitlements/access";
 import { resolveMcpIdentity, SITE_URL, type McpIdentity } from "@/lib/mcp/oauth";
+import { searchFreeItems } from "@/lib/search/free";
+import { searchProItems } from "@/lib/search/index";
+import { rankByKeyword, type RankedItem, type SearchableItem } from "@/lib/search/rank";
 
 export const dynamic = "force-dynamic";
 
 const SERVER_INFO = { name: "uiora", version: "1.0.0" };
 const PROTOCOL_VERSION = "2025-06-18";
 const REGISTRY_URL = "https://registry.orabit.net";
-const SKILL_DIR = path.join(process.cwd(), "content", "skills", "uiora");
-const SKILL_FILES = [
-  "SKILL.md",
-  "INSTRUCTIONS.md",
-  "checklist.md",
-  "design.md",
-  "motion.md",
-  "accessibility.md",
-  "responsive.md",
-  "components.md",
-  "copy.md",
-];
 
 const CORS_HEADERS: Record<string, string> = {
   "access-control-allow-origin": "*",
@@ -138,46 +130,45 @@ const TOOLS = [
   },
 ];
 
-function searchComponents(args: Record<string, unknown>) {
-  const query = String(args.query ?? "").toLowerCase().trim();
+async function searchComponents(args: Record<string, unknown>, identity: McpIdentity | null) {
+  const query = String(args.query ?? "").trim();
   const limit = Math.max(1, Math.min(Number(args.limit ?? 8) || 8, 50));
-  const tokens = query.split(/\s+/).filter(Boolean);
 
-  const scored = registry.map((item) => {
-    const haystack = [
-      item.name,
-      item.title,
-      item.description,
-      item.descriptionZh ?? "",
-      item.whenToUse ?? "",
-      item.category,
-    ]
-      .join(" ")
-      .toLowerCase();
-    let score = 0;
-    for (const token of tokens) {
-      if (!haystack.includes(token)) continue;
-      score += 1;
-      if (item.name.includes(token)) score += 3;
-      if (item.title.toLowerCase().includes(token)) score += 2;
+  let free: RankedItem<SearchableItem>[];
+  try {
+    free = await searchFreeItems(registry, query, limit);
+  } catch {
+    // 远程 embedding 不可用时退回关键词，搜索本身不能把 MCP 工具打挂。
+    free = rankByKeyword(registry, query, limit);
+  }
+
+  let pro: RankedItem<SearchableItem>[] = [];
+  if (identity) {
+    const allowed = await hasProAccess(identity.userId).catch(() => false);
+    if (allowed) {
+      pro = await searchProItems(query, limit).catch(() => []);
     }
-    return { item, score };
-  });
+  }
 
-  const filtered = tokens.length ? scored.filter((entry) => entry.score > 0) : scored;
-  filtered.sort((a, b) => b.score - a.score);
-  const top = filtered.slice(0, limit);
+  const seen = new Set<string>();
+  const top = [...free, ...pro]
+    .sort((left, right) => right.score - left.score)
+    .filter((entry) => {
+      if (seen.has(entry.item.name)) return false;
+      seen.add(entry.item.name);
+      return true;
+    })
+    .slice(0, limit);
 
   if (top.length === 0) {
     return textResult(`No components matched "${query}". Try a broader intent or list_components.`);
   }
 
-  const lines = top.map(
-    ({ item }) =>
-      `- ${item.name} — ${item.description}${
-        item.dependencies?.length ? ` (deps: ${item.dependencies.join(", ")})` : ""
-      }`,
-  );
+  const lines = top.map(({ item }) => {
+    const tier = item.tier === "pro" ? " [Pro]" : "";
+    const deps = item.dependencies?.length ? ` (deps: ${item.dependencies.join(", ")})` : "";
+    return `- ${item.name}${tier} — ${item.description}${deps}`;
+  });
   return textResult(
     [
       `# ${top.length} match${top.length === 1 ? "" : "es"} for "${query}"`,
@@ -185,6 +176,9 @@ function searchComponents(args: Record<string, unknown>) {
       ...lines,
       "",
       "Call get_component for full details, then npx shadcn@latest add @uiora/<name>.",
+      ...(top.some(({ item }) => item.tier === "pro")
+        ? ["Pro items install from the @uiora-pro registry and require a Pro plan."]
+        : []),
     ].join("\n"),
   );
 }
@@ -360,8 +354,7 @@ async function getInstallCommand(
 
 async function getSkill(args: Record<string, unknown>) {
   const requested = String(args.file ?? "SKILL.md");
-  const file = SKILL_FILES.includes(requested) ? requested : "SKILL.md";
-  const content = await readFile(path.join(SKILL_DIR, file), "utf8");
+  const content = await readSkillFile(isSkillFile(requested) ? requested : "SKILL.md");
   return textResult(content);
 }
 
@@ -426,7 +419,7 @@ async function callTool(
 ) {
   switch (name) {
     case "search_components":
-      return searchComponents(args);
+      return searchComponents(args, identity);
     case "list_components":
       return listComponents(args);
     case "get_component":

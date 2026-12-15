@@ -5,6 +5,7 @@ import { AccentPicker } from "@/components/site/accent-picker";
 export const metadata: Metadata = {
   title: "设计",
   description: "uiora 的 token：颜色、字体、间距、圆角、控件高度与动效。",
+  alternates: { canonical: "/design" },
 };
 
 const COLORS = [
@@ -55,9 +56,10 @@ const METRICS = [
   { label: "控件高度 · sm", value: "--control-height-sm 32px" },
   { label: "控件高度 · md", value: "--control-height-md 40px" },
   { label: "控件高度 · lg", value: "--control-height-lg 44px" },
-  { label: "动效 · 快", value: "--duration-fast 150ms" },
+  { label: "动效 · 快", value: "--duration-fast 160ms" },
   { label: "动效 · 常规", value: "--duration-base 200ms" },
-  { label: "动效 · 标准", value: "--duration-standard 200ms" },
+  { label: "动效 · 标准", value: "--duration-standard 240ms" },
+  { label: "动效 · 强调", value: "--duration-considered 480ms" },
   { label: "动效 · 弹簧", value: "--duration-spring 440ms" },
   { label: "缓动", value: "--ease-out" },
   { label: "缓动 · 弹簧", value: "--ease-spring" },

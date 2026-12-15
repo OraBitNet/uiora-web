@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AccountShell } from "@/components/site/account-shell";
+import { UpgradeButton } from "@/components/site/upgrade-button";
 import { getAuth } from "@/lib/auth";
 import { proEntitlementsFor } from "@/lib/entitlements/access";
 import { isActive } from "@/lib/entitlements";
+import { paymentProvider, priceLabel } from "@/lib/payments";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "账户",
   description: "查看套餐状态、Pro 访问与团队席位。",
+  alternates: { canonical: "/account" },
 };
 
 export default async function AccountPage() {
@@ -20,6 +23,7 @@ export default async function AccountPage() {
   const entitlements = await proEntitlementsFor(session.user.id);
   const active = entitlements.find((state) => isActive(state));
   const lifetime = active && active.expiresAt === null;
+  const purchaseEnabled = paymentProvider() !== null;
 
   return (
     <AccountShell>
@@ -46,6 +50,17 @@ export default async function AccountPage() {
           买断版不显示到期日。退款后 Pro 访问与全部令牌会立即失效。
         </p>
       </section>
+
+      {!active && purchaseEnabled ? (
+        <section className="s-section">
+          <h2 className="s-h3">升级 Pro</h2>
+          <p className="s-body">
+            一次性买断，永久可用。支付成功后 Pro 访问权限会自动开通，无需等待人工处理。
+          </p>
+          <p className="s-small">{priceLabel()}</p>
+          <UpgradeButton />
+        </section>
+      ) : null}
 
       <section className="s-section">
         <h2 className="s-h3">下一步</h2>

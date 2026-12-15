@@ -2,7 +2,7 @@
   "name": "uiora-web",
   "version": "0.1.0",
   "private": true,
-  "description": "uiora 文档站：组件展示、Props、示例与安装指南，并提供 /r/[name] 的 shadcn registry 分发接口。",
+  "description": "uiora 文档站：组件展示、Props、示例与安装指南；free registry 由 Nginx 分发，站点只保留 /r/uiora-skill.json。",
   "license": "MIT",
   "homepage": "https://ui.orabit.net",
   "repository": {
@@ -14,6 +14,7 @@
   },
   "scripts": {
     "generate:registry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-registry.mjs",
+    "generate:docs": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-docs.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -24,10 +25,11 @@
     "deploy:pro": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/deploy-pro.mjs",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs",
+    "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-docs.mjs --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs",
     "check:consumer": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-consumer.mjs",
+    "check:search": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-search.mjs",
     "check:build-output": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-build-output.mjs",
-    "check": "npm run typecheck && npm run lint && npm run check:content && npm run check:consumer"
+    "check": "npm run typecheck && npm run lint && npm run check:content && npm run check:consumer && npm run check:search"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.3.4",

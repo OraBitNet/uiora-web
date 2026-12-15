@@ -1,5 +1,5 @@
-import { buildComponentMarkdown } from "@/content/markdown";
 import { componentItems } from "@/content/generated/registry";
+import { buildPublicComponentMarkdown } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
@@ -25,8 +25,9 @@ export function GET() {
     "",
   ];
 
+  // free 项输出完整文档；Pro 项只输出元数据，源码永远不会进入公开全文。
   for (const item of componentItems) {
-    parts.push(buildComponentMarkdown(item, "en"), "", "---", "");
+    parts.push(buildPublicComponentMarkdown(item, "en"), "", "---", "");
   }
 
   return new Response(parts.join("\n"), {

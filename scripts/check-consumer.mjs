@@ -30,6 +30,12 @@ if (await exists(path.join(ROOT, "scripts", "fetch-registry.mjs"))) {
 if (!(await exists(path.join(ROOT, "content", "generated", "registry.ts")))) {
   problems.push("content/generated/registry.ts 缺失，请运行 npm run generate:registry。");
 }
+if (await exists(path.join(ROOT, "app", "r", "[name]", "route.ts"))) {
+  problems.push("app/r/[name]/route.ts 仍然存在：free 分发已交给 registry.orabit.net，只保留 /r/uiora-skill.json。");
+}
+if (!(await exists(path.join(ROOT, "app", "r", "uiora-skill.json", "route.ts")))) {
+  problems.push("app/r/uiora-skill.json/route.ts 缺失：Skill 安装入口必须保留。");
+}
 
 async function walk(dir, base = dir) {
   const entries = await readdir(dir, { withFileTypes: true });

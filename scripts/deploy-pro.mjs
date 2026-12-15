@@ -52,3 +52,9 @@ const result = JSON.parse(text);
 console.log(
   `部署完成：版本 ${result.version}，${result.items} 个条目，${result.files} 个文件。`,
 );
+if (result.embedding) {
+  console.log(`向量索引：${result.embedding.indexed} 个条目（${result.embedding.model}）。`);
+}
+if (result.embeddingWarning) {
+  console.warn(result.embeddingWarning);
+}

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { count, desc, eq, isNull } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import {
@@ -10,6 +11,12 @@ import {
 import { registry } from "@/content/generated/registry";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "概览",
+  description: "管理端概览：用户、授权、Pro 条目与发布任务。",
+  alternates: { canonical: "/admin" },
+};
 
 export default async function AdminOverviewPage() {
   const db = getDb();

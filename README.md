@@ -1,12 +1,12 @@
 # uiora-web
 
-uiora 文档站：组件展示、Props 表、示例与安装指南，同时对外提供 `@uiora/*` 的 shadcn registry 接口（`/r/[name].json`）。
+uiora 文档站：组件展示、Props 表、示例与安装指南；`@uiora/*` 的 free registry 由 Nginx 从 `registry.orabit.net` 分发，站点只保留 Skill 安装包入口。
 
 组件源码、CSS Modules 与设计 token 在另一个仓库：[uiora](https://github.com/OraBitNet/uiora)。本仓库是**消费端**：组件通过 shadcn CLI 安装到 `components/uiora/`，组件清单由发布产物生成，仓库内不保存 `registry/` 源码副本。
 
 - **站点**：Next.js 16 App Router + React 19，服务端组件优先
 - **样式**：复用 `foundation.css` 的语义 token，站点自有样式集中在 `app/site.css`（`s-` 前缀）
-- **分发**：`/r/registry.json` 与 `/r/catalog.json` 由本地元数据生成，`/r/<name>.json` 代理 `UIORA_REGISTRY_URL`
+- **分发**：Nginx 把 `/r/*`（free）代理到 `registry.orabit.net`；`/r/uiora-skill.json` 由站点按 tier 生成
 - **数据**：Drizzle + Postgres，模型在 `lib/db/schema.ts`
 
 ## 前置条件
@@ -101,6 +101,26 @@ deploy/nginx/                 TLS、缓存与限流
 ## 部署
 
 `Dockerfile` 使用 Next standalone 产物，`docker-compose.yml` 的 web 只绑定 `127.0.0.1:3000`，公网流量由宿主机 Nginx 终止 TLS 并做缓存与限流。Nginx 配置见 `deploy/nginx/`。
+
+## 支付
+
+账户页的购买按钮由支付服务商配置驱动，未配置时不显示：
+
+```bash
+# Stripe Checkout
+PAYMENT_PROVIDER=stripe
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+# 可选；不填时用 PAYMENT_PRICE_CENTS 动态创建价格
+STRIPE_PRICE_ID=price_...
+
+# 或 Merchant of Record 托管结账
+PAYMENT_PROVIDER=merchant_of_record
+PAYMENT_CHECKOUT_URL=https://checkout.example.com/uiora
+PAYMENT_WEBHOOK_SECRET=...
+```
+
+Stripe webhook 地址配置为 `https://<站点域名>/api/webhooks/payment`；MoR 或自建转发服务需要用 `x-webhook-signature: HMAC-SHA256(rawBody, PAYMENT_WEBHOOK_SECRET)` 发送归一化事件。
 
 ## 许可证
 

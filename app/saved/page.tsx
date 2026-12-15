@@ -5,6 +5,7 @@ import { SavedList } from "@/components/site/saved-list";
 export const metadata: Metadata = {
   title: "收藏",
   description: "你在 uiora 文档站收藏的组件。",
+  alternates: { canonical: "/saved" },
 };
 
 export default function SavedPage() {

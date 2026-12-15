@@ -6,6 +6,7 @@
  * 组件清单仍以 registry.ts 为唯一事实来源，这里只做派生，不另建平行清单。
  */
 import { registry, type RegistryItem } from "@/content/generated/registry";
+import { installCommandFor } from "@/content/public-context";
 
 const CATEGORY_EN: Record<string, string> = {
   基础: "foundation",
@@ -36,11 +37,15 @@ export interface CatalogEntry {
   name: string;
   title: string;
   type: RegistryItem["type"];
+  kind: RegistryItem["kind"];
+  tier: RegistryItem["tier"];
   description: string;
   category: string;
   keywords: string[];
   useCases: string[];
   dependencies: string[];
+  /** 只保留文件落点元数据，永远不包含 files[].content。 */
+  files: Array<Pick<RegistryItem["files"][number], "path" | "target" | "type">>;
   install: string;
 }
 
@@ -73,12 +78,15 @@ export function buildCatalog() {
     name: item.name,
     title: item.title,
     type: item.type,
+    kind: item.kind,
+    tier: item.tier,
     description: item.description,
     category: CATEGORY_EN[item.category] ?? item.category,
     keywords: keywordsFor(item),
     useCases: useCasesFor(item),
     dependencies: item.dependencies ?? [],
-    install: `npx shadcn@latest add @uiora/${item.name}`,
+    files: item.files.map(({ path, target, type }) => ({ path, target, type })),
+    install: installCommandFor(item),
   }));
 
   return {

@@ -3,6 +3,8 @@
 import * as React from "react";
 import { Button } from "@/components/uiora/button/button";
 import { Input } from "@/components/uiora/input/input";
+import { Stepper } from "@/components/uiora/stepper/stepper";
+import type { StepperStep } from "@/components/uiora/stepper/stepper";
 
 interface Probe {
   version: string;
@@ -15,7 +17,13 @@ interface InitResult extends Probe {
   missing: string[];
 }
 
-const STEPS = ["数据库", "初始化", "管理员"] as const;
+// 安装步骤使用 registry 的 Stepper（通过 shadcn 安装到 components/uiora），
+// 与站点其他组件保持同一套动效、焦点与响应式行为。
+const STEPS: StepperStep[] = [
+  { id: "database", label: "数据库", description: "连接 PostgreSQL" },
+  { id: "initialize", label: "初始化", description: "建表与扩展" },
+  { id: "admin", label: "管理员", description: "创建 owner 账号" },
+];
 
 function errorOf(payload: unknown, fallback: string) {
   if (payload && typeof payload === "object" && "error" in payload) {
@@ -126,22 +134,7 @@ export function SetupWizard() {
 
   return (
     <div className="s-setup">
-      <ol className="s-setup-steps" aria-label="安装步骤">
-        {STEPS.map((label, index) => {
-          const index1 = index + 1;
-          return (
-            <li
-              key={label}
-              className="s-setup-step"
-              data-active={index1 === step ? "" : undefined}
-              data-done={index1 < step ? "" : undefined}
-            >
-              <span className="s-setup-step-index">{index1}</span>
-              {label}
-            </li>
-          );
-        })}
-      </ol>
+      <Stepper steps={STEPS} current={step - 1} label="安装步骤" />
 
       {error ? (
         <p className="s-setup-error" role="alert">

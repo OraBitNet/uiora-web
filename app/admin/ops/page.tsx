@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "观测",
   description: "事件、未命中搜索与发放异常。",
+  alternates: { canonical: "/admin/ops" },
 };
 
 export default async function AdminOpsPage() {

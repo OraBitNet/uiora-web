@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "审计",
   description: "管理端操作流水，只追加不修改。",
+  alternates: { canonical: "/admin/audit" },
 };
 
 function summarizeDiff(diff: unknown) {

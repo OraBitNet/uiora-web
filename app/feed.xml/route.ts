@@ -1,15 +1,7 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import { ACTION_LABEL, TYPE_LABEL, readReleases } from "@/content/changelog";
 import { siteUrl } from "@/lib/config";
 
 const SITE = siteUrl();
-
-interface Release {
-  version: string;
-  date: string;
-  summary?: string;
-  changes: Array<{ item: string; title: string; body?: string }>;
-}
 
 function escapeXml(value: string) {
   return value
@@ -19,32 +11,23 @@ function escapeXml(value: string) {
     .replaceAll('"', "&quot;");
 }
 
-function readReleases(): Release[] {
-  try {
-    const raw = readFileSync(
-      path.join(process.cwd(), "content", "generated", "changelog.json"),
-      "utf8",
-    );
-    return (JSON.parse(raw) as { releases?: Release[] }).releases ?? [];
-  } catch {
-    return [];
-  }
-}
-
 export function GET() {
   const releases = readReleases();
   const items = releases
     .map((release) => {
       const description = [
         release.summary ?? "",
-        ...release.changes.map((change) => `${change.item}: ${change.title}`),
+        ...release.changes.map(
+          (change) =>
+            `${TYPE_LABEL[change.type] ?? change.type} ${change.item}: ${change.title}（${ACTION_LABEL[change.action] ?? change.action}）`,
+        ),
       ]
         .filter(Boolean)
         .join("\n");
       return `    <item>
       <title>${escapeXml(`uiora ${release.version}`)}</title>
-      <link>${SITE}/changelog#v${escapeXml(release.version)}</link>
-      <guid>${SITE}/changelog#v${escapeXml(release.version)}</guid>
+      <link>${SITE}/changelog/${escapeXml(release.version)}</link>
+      <guid>${SITE}/changelog/${escapeXml(release.version)}</guid>
       <pubDate>${new Date(release.date).toUTCString()}</pubDate>
       <description>${escapeXml(description)}</description>
     </item>`;

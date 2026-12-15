@@ -1,0 +1,7543 @@
+export interface PropRow {
+  name: string;
+  type: string;
+  defaultValue?: string;
+  description: string;
+}
+
+export const props: Record<string, PropRow[]> = {
+  button: [
+    {
+      name: "variant",
+      type: '"primary" | "secondary" | "ghost" | "danger"',
+      defaultValue: '"primary"',
+      description:
+        "视觉权重。primary 使用前景色填充，secondary 与 danger 使用表面与描边，ghost 完全透明。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "控件高度：32 / 40 / 44。触屏主操作优先用 lg。",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "显示转圈并用 aria-busy / aria-disabled 标记，保留键盘焦点并阻止重复提交。",
+    },
+    {
+      name: "asChild",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "把样式与按压缩放交给唯一的子元素，用于链接或 Radix 触发器；此模式不渲染 loading 指示。",
+    },
+    {
+      name: "...props",
+      type: "ButtonHTMLAttributes",
+      description: "其余属性透传给底层元素，包括 disabled 与 onClick。",
+    },
+  ],
+  "action-button": [
+    {
+      name: "label",
+      type: "string",
+      description: "空闲状态的标签，同时作为可访问名称。",
+    },
+    {
+      name: "onAction",
+      type: "() => void | Promise<void>",
+      description: "按下时执行。返回 Promise 时，pending 状态持续到 settle。",
+    },
+    {
+      name: "pendingLabel",
+      type: "string",
+      defaultValue: '"Saving"',
+      description: "执行中的标签。",
+    },
+    {
+      name: "successLabel",
+      type: "string",
+      defaultValue: '"Saved"',
+      description: "执行成功后的标签。",
+    },
+    {
+      name: "resetAfterMs",
+      type: "number",
+      defaultValue: "2400",
+      description: "成功后回到空闲的延迟。设为 0 时保留成功状态。",
+    },
+    {
+      name: "onActionError",
+      type: "(error: unknown) => void",
+      description: "执行失败时调用，按钮回到空闲状态。",
+    },
+    {
+      name: "...props",
+      type: "ButtonHTMLAttributes",
+      description: "其余属性透传给按钮，onClick 除外。",
+    },
+  ],
+  "split-button": [
+    {
+      name: "label",
+      type: "string",
+      description: "主操作标签。标签变化时逐字形变。",
+    },
+    {
+      name: "actions",
+      type: "SplitButtonAction[]",
+      description:
+        "菜单项：{ label, onSelect?, disabled?, destructive?, icon? }。",
+    },
+    {
+      name: "onClick",
+      type: "() => void",
+      description: "点击主操作时执行。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "主操作左侧图标。不同图标之间会交叉淡入。",
+    },
+    {
+      name: "variant",
+      type: '"primary" | "secondary"',
+      defaultValue: '"primary"',
+      description: "两半的视觉权重。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "同时禁用主操作与菜单触发器。",
+    },
+  ],
+  "button-group": [
+    {
+      name: "items",
+      type: "ButtonGroupItem[]",
+      description:
+        "按顺序排列的分段：{ id, label, reserve?, icon?, iconOnly?, content?, onSelect?, href?, disabled? }。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整组的可访问名称，例如“文档操作”。",
+    },
+    {
+      name: "menu",
+      type: "{ label: string; items: ...[] }",
+      description:
+        "在末尾追加一个下拉分段。label 是触发器的可访问名称，菜单项包含 id、label、icon、onSelect、href、disabled、destructive。",
+    },
+    {
+      name: "variant",
+      type: '"outline" | "solid"',
+      defaultValue: '"outline"',
+      description: "outline 使用表面与细边框；solid 使用前景色填充。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "对应小号与中号按钮高度。",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "垂直排列时，上下方向键在分段之间移动。",
+    },
+    {
+      name: "collapseLabels",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "水平空间不足时，带图标的分段收起文字，只保留图标与可访问名称。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用所有分段与菜单。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "作用在整组外层的类名与内联样式。",
+    },
+  ],
+  "floating-button-group": [
+    {
+      name: "items",
+      type: "(FloatingButtonGroupItem | { type: \"separator\"; id?: string })[]",
+      description:
+        "按顺序排列的按钮：{ id, label, icon?, iconOnly?, onSelect?, disabled?, pressed?, shortcut?, reserveLabels? }，或一条分隔线。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "工具条的可访问名称，例如“画布操作”。",
+    },
+    {
+      name: "variant",
+      type: '"muted" | "floating"',
+      defaultValue: '"muted"',
+      description:
+        "muted 安静地落在页面上；floating 抬起托盘，适合选区或画布工具条。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "按钮高度 30 或 36px，托盘内边距与圆角随之匹配。",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "水平或垂直排列，方向键跟随方向。",
+    },
+    {
+      name: "iconOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "所有带图标的项目只显示图标，标签进入 Tooltip。",
+    },
+    {
+      name: "tooltipSide",
+      type: '"top" | "bottom" | "left" | "right"',
+      description: "Tooltip 的打开方向。默认行用 top，列用 right。",
+    },
+    {
+      name: "onAction",
+      type: "(id: string) => void",
+      description: "在项目自身的 onSelect 之后调用，统一处理所有动作。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "作用在托盘外层的类名与内联样式。",
+    },
+  ],
+  "expanding-button-group": [
+    {
+      name: "items",
+      type: "ExpandingButtonGroupItem[]",
+      description:
+        "动作列表：{ id, label, icon, onSelect?, doneLabel?, tone?, disabled? }。onSelect 可返回 false 或 Promise。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "工具条的可访问名称，例如“消息操作”。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "按钮高度 28 或 36px，图标 14 或 16px。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "string | null",
+      description:
+        "静止时显示标签的动作 id。指针与焦点离开后回到这个动作。",
+    },
+    {
+      name: "onAction",
+      type: "(id: string) => void",
+      description: "动作执行时调用，早于项目自身的 onSelect。",
+    },
+    {
+      name: "confirmDuration",
+      type: "number",
+      defaultValue: "1400",
+      description: "成功确认停留的毫秒数。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "作用在工具条外层的类名与内联样式。",
+    },
+  ],
+  "copy-button": [
+    {
+      name: "value",
+      type: "string",
+      description: "要复制的文本。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Copy"',
+      description: "空闲标签，同时作为可访问名称。",
+    },
+    {
+      name: "iconOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "隐藏文字，只显示图标。",
+    },
+    {
+      name: "variant",
+      type: '"outline" | "plain"',
+      defaultValue: '"outline"',
+      description: "带边框或不带边框。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁用按钮。",
+    },
+    {
+      name: "onCopied",
+      type: "() => void",
+      description: "复制成功后调用。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "附加在按钮上的类名。",
+    },
+  ],
+  "confirm-morph": [
+    {
+      name: "label",
+      type: "ReactNode",
+      description: "静止状态的标签，例如“删除项目”。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "静止标签前的普通图标。",
+    },
+    {
+      name: "prompt",
+      type: "ReactNode",
+      description: "确认时的问题，默认在标签后加问号。",
+    },
+    {
+      name: "confirmLabel / cancelLabel",
+      type: "string",
+      defaultValue: '"Delete" / "Cancel"',
+      description: "确认与取消按钮的文字。",
+    },
+    {
+      name: "pendingLabel / doneLabel / errorLabel / retryLabel",
+      type: "string",
+      description: "执行中、成功、失败与重试时显示的文字。",
+    },
+    {
+      name: "undoLabel / undoingLabel",
+      type: "string",
+      defaultValue: '"Undo" / "Restoring"',
+      description: "Undo 与撤销执行中的文字。",
+    },
+    {
+      name: "tone",
+      type: '"danger" | "neutral"',
+      defaultValue: '"danger"',
+      description:
+        "danger 用于破坏性动作；neutral 用于重要但可逆的动作。静止按钮始终中性。",
+    },
+    {
+      name: "confirmMode",
+      type: '"press" | "hold" | "countdown"',
+      defaultValue: '"press"',
+      description: "确认方式：直接按下、按住或倒计时。",
+    },
+    {
+      name: "holdDuration / countdown",
+      type: "number",
+      defaultValue: "1000 / 3",
+      description: "按住时长（毫秒）与倒计时秒数。",
+    },
+    {
+      name: "onConfirm / onUndo / onCancel",
+      type: "() => void | Promise<unknown>",
+      description:
+        "确认、撤销与取消回调。返回 Promise 时显示 pending 面；reject 显示错误与重试。",
+    },
+    {
+      name: "state / defaultState / onStateChange",
+      type: "ConfirmMorphState",
+      description:
+        "受控或非受控状态：idle、confirming、pending、done、error。",
+    },
+    {
+      name: "confirmTimeout / resultTimeout",
+      type: "number",
+      defaultValue: "6000 / 5000",
+      description:
+        "未回答的确认与结果停留时间。悬停会暂停，设为 0 关闭。",
+    },
+    {
+      name: "cancelOnOutsidePress / disabled",
+      type: "boolean",
+      defaultValue: "true / false",
+      description: "点击外部是否取消确认，以及是否禁用静止按钮。",
+    },
+  ],
+  "hold-to-confirm": [
+    {
+      name: "label",
+      type: "string",
+      description: "指令与动作，例如“按住删除项目”。",
+    },
+    {
+      name: "onConfirm",
+      type: "() => void",
+      description: "按住完成时调用一次。",
+    },
+    {
+      name: "confirmedLabel",
+      type: "string",
+      defaultValue: '"Done"',
+      description: "完成后的标签。",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "1200",
+      description: "按住时长（毫秒）。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      defaultValue: "<Trash2 />",
+      description: "前置图标，完成后换成绘制的勾。",
+    },
+    {
+      name: "tone",
+      type: '"danger" | "neutral"',
+      defaultValue: '"danger"',
+      description: "填充颜色。",
+    },
+    {
+      name: "confirmed",
+      type: "boolean",
+      description:
+        "受控的完成状态。设回 false 可重置；不传时由组件自己维护。",
+    },
+    {
+      name: "onHoldChange",
+      type: "(holding: boolean) => void",
+      description: "按住开始与结束时调用，可用于提示“继续按住”。",
+    },
+    {
+      name: "...props",
+      type: "ButtonHTMLAttributes",
+      description: "其余属性透传给按钮，children 与 onClick 除外。",
+    },
+  ],
+  "action-swap": [
+    {
+      name: "states",
+      type: "ActionSwapState[]",
+      description:
+        "按顺序排列的状态：{ id, label, icon?, tone?, pendingLabel?, holdFor? }。至少两个。",
+    },
+    {
+      name: "value / defaultValue",
+      type: "string",
+      description: "受控或非受控的当前状态 id，默认第一个。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, state: ActionSwapState) => void",
+      description: "提交到新状态时调用。",
+    },
+    {
+      name: "onAction",
+      type: "(next, current) => void | PromiseLike<unknown>",
+      description:
+        "按下时执行。返回 Promise 时显示 working；reject 显示 failureLabel 并保持原状态。",
+    },
+    {
+      name: "failureLabel",
+      type: "string",
+      defaultValue: '"Try again"',
+      description: "失败后 1.8 秒内显示的标签。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "高度与内边距。",
+    },
+    {
+      name: "...props",
+      type: "ButtonHTMLAttributes",
+      description: "其余属性透传给按钮，children、onClick、onChange 与 value 除外。",
+    },
+  ],
+  "icon-morph": [
+    {
+      name: "name",
+      type: '"menu" | "play" | "plus" | "copy" | "theme" | "chevron" | "bell" | "heart"',
+      description: "选择要渲染的双状态图标。",
+    },
+    {
+      name: "state",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "第二个状态：菜单到关闭、播放到暂停、加号或复制到勾、太阳到月亮、箭头转向、铃铛开启、爱心点亮。",
+    },
+    {
+      name: "size",
+      type: "number",
+      defaultValue: "24",
+      description: "渲染尺寸（px）。",
+    },
+    {
+      name: "strokeWidth",
+      type: "number",
+      defaultValue: "1.75",
+      description: "24 单位网格上的描边宽度。",
+    },
+    {
+      name: "...props",
+      type: "SVGProps<SVGSVGElement>",
+      description: "其余属性透传给 svg。",
+    },
+  ],
+  "swipe-actions": [
+    {
+      name: "SwipeActions label",
+      type: "string",
+      description: "必填，列表的可访问名称。",
+    },
+    {
+      name: "SwipeActions children",
+      type: "ReactNode",
+      description:
+        "必填，直接子元素是 SwipeActionsRow，按条目 id 设 key；移除一项时高度收拢。",
+    },
+    {
+      name: "SwipeActions className",
+      type: "string",
+      description: "追加在外层表面上的类名。",
+    },
+    {
+      name: "SwipeActionsRow label",
+      type: "string",
+      description: "必填，这一行「更多操作」按钮的名称，通常用条目标题。",
+    },
+    {
+      name: "SwipeActionsRow leading",
+      type: "SwipeAction[]",
+      defaultValue: "[]",
+      description: "左侧操作，右滑露出；整行滑动时第一个提交。",
+    },
+    {
+      name: "SwipeActionsRow trailing",
+      type: "SwipeAction[]",
+      defaultValue: "[]",
+      description: "右侧操作，左滑露出；整行滑动时最后一个提交。",
+    },
+    {
+      name: "SwipeActionsRow fullSwipe",
+      type: "boolean",
+      defaultValue: "true",
+      description: "允许长滑或快滑直接提交最外侧的操作。",
+    },
+    {
+      name: "SwipeActionsRow children",
+      type: "ReactNode",
+      description: "必填，行内容，高度不小于 64。",
+    },
+    {
+      name: "SwipeActionsRow className",
+      type: "string",
+      description: "追加在这一行上的类名。",
+    },
+    {
+      name: "SwipeAction label / icon / onSelect",
+      type: "string / ReactNode / () => void",
+      description:
+        "必填。露出操作与菜单共用同一份动作；移除条目就在 onSelect 里做，不要另建菜单。",
+    },
+    {
+      name: "SwipeAction tone",
+      type: '"neutral" | "accent" | "danger"',
+      defaultValue: '"neutral"',
+      description: "露出操作的填充。危险动作配一个说明结果的标签。",
+    },
+    {
+      name: "SwipeAction keepRow",
+      type: "boolean",
+      description:
+        "操作后弹回原位而不是滑走，用于「标记未读」这类不删除条目的动作。",
+    },
+  ],
+  reactions: [
+    {
+      name: "options",
+      type: "ReactionOption[]",
+      description:
+        "必填，面板提供的全部回应，例如 { id, label, icon }。icon 传 Lucide 组件而不是元素。",
+    },
+    {
+      name: "value",
+      type: "Reaction[]",
+      description:
+        "受控值，胶囊顺序与它一致；计数归零的回应会离开回应条。",
+    },
+    {
+      name: "defaultValue",
+      type: "Reaction[]",
+      defaultValue: "[]",
+      description: "非受控初值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(next: Reaction[], change: { id: string; reacted: boolean }) => void",
+      description: "返回下一份回应列表，以及产生这次变化的那一项。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Reactions"',
+      description: "回应条的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "dropdown-menu": [
+    {
+      name: "label",
+      type: "string",
+      description:
+        "必填，触发器文字，同时作为可访问名称。标签变化时逐字形变，触发器宽度随之弹到新宽度。",
+    },
+    {
+      name: "items",
+      type: "DropdownItem[]",
+      description:
+        "必填，按顺序排列的菜单项：{ label, onSelect?, disabled?, icon?, destructive?, separatorBefore? }。label 同时作为 key，保持唯一。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "触发器左侧的图标，对读屏器隐藏。",
+    },
+  ],
+  "context-menu": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "必填，被包裹的目标内容；目标本身会成为一个 Tab 停点。",
+    },
+    {
+      name: "items",
+      type: "ContextMenuItem[]",
+      description:
+        "必填，菜单项：{ id, label, icon?, onSelect?, disabled?, destructive?, checked? }。没有图标且 checked 为 true 时显示勾。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Context menu"',
+      description: "目标与菜单共用的可访问名称，例如「文件操作」。",
+    },
+  ],
+  "user-menu": [
+    {
+      name: "user",
+      type: "UserMenuUser",
+      description:
+        "必填，{ name, email, plan?, avatarSrc?, avatarSrcSet? }。没有头像时回退到首字母；plan 显示为小号强调标记。",
+    },
+    {
+      name: "items",
+      type: "UserMenuItem[]",
+      defaultValue: "[]",
+      description:
+        "账户入口：{ label, icon?, keys?, onSelect? }，保持三到四项。keys 显示快捷键提示。",
+    },
+    {
+      name: "showName",
+      type: "boolean",
+      defaultValue: "false",
+      description: "640px 以上在头像旁显示姓名与箭头；手机上只显示头像。",
+    },
+    {
+      name: "theme / defaultTheme",
+      type: '"light" | "dark" | "system"',
+      defaultValue: '"system"',
+      description: "受控或非受控的主题偏好。",
+    },
+    {
+      name: "onThemeChange",
+      type: "(theme: ThemePreference) => void",
+      description:
+        "只报告选择，应用到页面由业务决定；菜单保持打开。",
+    },
+    {
+      name: "showTheme",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示浅色、深色与跟随系统三选一的内联开关。",
+    },
+    {
+      name: "status / defaultStatus",
+      type: '"available" | "busy" | "away"',
+      defaultValue: '"available"',
+      description:
+        "在线状态。传入 status 或 onStatusChange 时显示状态点与内联状态开关。",
+    },
+    {
+      name: "onStatusChange",
+      type: "(status: UserStatus) => void",
+      description: "选择状态时调用，菜单保持打开。",
+    },
+    {
+      name: "onSignOut",
+      type: "() => void | Promise<unknown>",
+      description:
+        "退出登录。返回 Promise 时菜单保持打开，条目显示转圈，settle 后关闭。",
+    },
+    {
+      name: "signOutKeys",
+      type: "string[]",
+      description: "退出登录条目上的快捷键提示。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "受控或非受控的打开状态；初始打开时不会抢焦点。",
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      defaultValue: '"end"',
+      description: "桌面面板相对触发器的对齐方式。",
+    },
+    {
+      name: "portal",
+      type: "boolean",
+      defaultValue: "true",
+      description:
+        "桌面面板渲染到 body。传 false 时留在触发器包裹层内，适合受限预览；移动端抽屉始终使用 body。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLButtonElement>",
+      description: "转发到触发器按钮，用于关闭后把焦点交还。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在触发器上的类名。",
+    },
+    {
+      name: "PresenceDot status",
+      type: '"available" | "busy" | "away" | "offline"',
+      description:
+        "独立导出的状态点，可用于其他位置的头像。每个状态同时有形状与颜色。",
+    },
+  ],
+  input: [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，通过 htmlFor 与输入框关联。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description:
+        "字段下方的说明，通过 aria-describedby 关联；文案里的数字会按增减方向滚动。",
+    },
+    {
+      name: "error",
+      type: "string",
+      description:
+        "错误文案，设置 aria-invalid 并以 role=\"alert\" 的行展示；为空时不占高度。",
+    },
+    {
+      name: "...props",
+      type: "InputHTMLAttributes<HTMLInputElement>",
+      description:
+        "其余属性透传给原生 input，包括 ref、type、value、onChange、placeholder 与 disabled。",
+    },
+  ],
+  "form-field": [
+    {
+      name: "label",
+      type: "ReactNode",
+      description:
+        "必填，可见标签，通过 htmlFor 指向控件；子元素自带 id 时以该 id 为准。",
+    },
+    {
+      name: "children",
+      type: "ReactElement | ((control: FormFieldControlProps) => ReactNode)",
+      description:
+        "单个控件元素，可以是原生 input、textarea、select 或库内 Select；也可以传渲染函数，把组件给出的 id 与 aria 属性展开到自定义控件上。",
+    },
+    {
+      name: "hint",
+      type: "ReactNode",
+      description:
+        "控件下方的辅助说明，与 error、success 共用同一行，出现消息时就地替换。",
+    },
+    {
+      name: "error",
+      type: "ReactNode",
+      description:
+        "校验文案，任何真值都会设置 aria-invalid 并把控件边框转为危险色；清除后 success 或 hint 回到该行。",
+    },
+    {
+      name: "success",
+      type: "ReactNode",
+      description:
+        "正向确认，例如“用户名可用”；存在 error 时忽略，error 清除后再显示。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "给控件设置 aria-required，并在标签右侧显示 Required 标记；标记对读屏器隐藏，不加原生 required 以避免浏览器气泡。",
+    },
+    {
+      name: "optional",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "改为在标签右侧显示 Optional 标记，标记会被读作标签的一部分；与 required 同时传入时 required 优先。",
+    },
+    {
+      name: "maxLength",
+      type: "number",
+      description:
+        "显示“当前/上限”字数；上限是软性的，超出不清空输入，而是把计数与控件标记为超限。",
+    },
+    {
+      name: "count",
+      type: "number",
+      description:
+        "无法从控件读取长度时提供的当前字数；默认由组件从冒泡的输入事件或子元素的 value 自行统计。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "控件 id，省略时自动生成；子元素自带 id 时以子元素的为准。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用控件，并把标签转为弱化色。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传到外层 div，包括 className 与 style。",
+    },
+  ],
+  textarea: [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，通过 htmlFor 与多行输入框关联。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description:
+        "字段下方的说明，通过 aria-describedby 关联，适合放实时字数；其中的数字会滚动更新。",
+    },
+    {
+      name: "error",
+      type: "string",
+      description:
+        "错误文案，设置 aria-invalid 并以 role=\"alert\" 的行展示。",
+    },
+    {
+      name: "...props",
+      type: "TextareaHTMLAttributes<HTMLTextAreaElement>",
+      description:
+        "其余属性透传给原生 textarea，包括 ref、rows、value、onChange 与 maxLength。",
+    },
+  ],
+  "password-field": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，通过 htmlFor 与输入框关联。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明，通过 aria-describedby 关联。",
+    },
+    {
+      name: "messages",
+      type: "Partial<{ showPassword: string; hidePassword: string }>",
+      defaultValue: '{ showPassword: "Show password", hidePassword: "Hide password" }',
+      description:
+        "显示与隐藏切换按钮的名称，用于翻译或改写；只传需要覆盖的字段。",
+    },
+    {
+      name: "...props",
+      type: 'Omit<InputHTMLAttributes<HTMLInputElement>, "type">',
+      description:
+        "其余属性透传给输入框，包括 ref、value、onChange、name 与 autoComplete。密码框的 type 由组件自己维护。",
+    },
+  ],
+  "password-strength": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，通过 htmlFor 与输入框关联。",
+    },
+    {
+      name: "value / defaultValue",
+      type: "string",
+      description: "受控值或非受控初值，默认空字符串。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, strength: PasswordStrengthResult) => void",
+      description:
+        "每次变化时调用，同时给出 { level, label, met } 评分，可用 level 控制提交按钮是否可用。",
+    },
+    {
+      name: "rules",
+      type: "PasswordRule[]",
+      defaultValue: "defaultPasswordRules",
+      description:
+        "规则清单：{ id, label, test, remaining? }。强度是已满足规则在四段上的比例。",
+    },
+    {
+      name: "error",
+      type: "string",
+      description:
+        "错误文案，设置 aria-invalid，并在每次出现新错误时让字段抖动一次。",
+    },
+    {
+      name: "revealed / onRevealedChange",
+      type: "boolean / (revealed: boolean) => void",
+      description: "受控的显示状态与变更回调。",
+    },
+    {
+      name: "messages",
+      type: "PasswordStrengthMessagesInput",
+      defaultValue: "defaultPasswordStrengthMessages",
+      description:
+        "全部内置文案：levels 的五个强度词、showPassword、meterLabel、noPassword、rulesLabel、ruleMet、ruleNotMet、remainingPrefix / remainingSuffix 与 summary。只传需要修改的部分。",
+    },
+    {
+      name: "shortLength",
+      type: "number",
+      defaultValue: "8",
+      description: "少于此长度时强度计停在第一段并显示“太短”。",
+    },
+    {
+      name: "countCharacters",
+      type: "(password: string) => number",
+      defaultValue: "countCodePoints",
+      description:
+        "shortLength 的计数方式，默认按码点计数，让一个 emoji 只算一个字符。",
+    },
+    {
+      name: "...props",
+      type: 'Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "value" | "defaultValue" | "children">',
+      description:
+        "其余属性透传给输入框，包括 ref、name、autoComplete 与 disabled。",
+    },
+    {
+      name: "具名导出",
+      type: "estimateStrength / defaultPasswordRules / createPasswordRules",
+      description:
+        "另提供在服务端或表单外复用的评分函数、默认规则与自定义长度规则的工厂函数。",
+    },
+  ],
+  "search-field": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，通过 htmlFor 与搜索框关联。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "必填，当前搜索词。组件始终受控。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description:
+        "每次输入与清空时调用；清空会传入空字符串并把焦点交还输入框。",
+    },
+    {
+      name: "...props",
+      type: 'Omit<InputHTMLAttributes<HTMLInputElement>, "type">',
+      description:
+        "其余属性透传给输入框，包括 ref、placeholder、name 与 disabled。",
+    },
+  ],
+  "expanding-search": [
+    {
+      name: "label",
+      type: "string",
+      description:
+        "必填，同时命名图标按钮、输入框与结果列表，例如“搜索项目与文档”。",
+    },
+    {
+      name: "items",
+      type: "ExpandingSearchItem[]",
+      description:
+        "必填，可搜索条目：{ id, title, meta?, group?, icon?, keywords? }。按标题与关键词在本地过滤。",
+    },
+    {
+      name: "suggestions",
+      type: "ExpandingSearchItem[]",
+      defaultValue: "[]",
+      description: "尚未输入时展示的建议，例如最近访问。",
+    },
+    {
+      name: "suggestionsLabel",
+      type: "string",
+      defaultValue: '"Recent"',
+      description: "建议分组的标题。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      description: "输入框占位文案，默认使用 label。",
+    },
+    {
+      name: "onSelect",
+      type: "(item: ExpandingSearchItem) => void",
+      description: "选中结果时调用，随后搜索框收回图标。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(expanded: boolean) => void",
+      description: "展开与收回时调用。",
+    },
+    {
+      name: "expandedWidth",
+      type: "number",
+      defaultValue: "360",
+      description: "展开后的最大宽度，不会超过容器。",
+    },
+    {
+      name: "maxResults",
+      type: "number",
+      defaultValue: "6",
+      description: "最多展示的结果数量。",
+    },
+    {
+      name: "anchor",
+      type: '"start" | "center" | "end"',
+      defaultValue: '"end"',
+      description:
+        "图标停靠的位置，输入框向另一侧生长；居中时两侧同时展开。",
+    },
+    {
+      name: "emptyHint",
+      type: "string",
+      defaultValue: '"Try a shorter word or check the spelling."',
+      description: "无结果时的提示文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "inline-edit": [
+    {
+      name: "value",
+      type: "string",
+      description: "必填，已保存的值；非编辑状态下外部传入的新值会替换当前文本。",
+    },
+    {
+      name: "onSave",
+      type: "(next: string) => void | Promise<unknown>",
+      description:
+        "必填，保存新值。返回 Promise 时展示保存中，reject 时回滚并允许重试。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可访问名称，例如“项目名称”。",
+    },
+    {
+      name: "validate",
+      type: "(next: string) => string | null | undefined",
+      description: "返回错误文案时阻止保存，并把错误挂在字段上。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '""',
+      description: "值为空时显示的占位文案。",
+    },
+    {
+      name: "multiline",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "换行并随内容增高；Enter 仍然保存，Shift+Enter 插入换行。",
+    },
+    {
+      name: "variant",
+      type: '"title" | "body"',
+      defaultValue: '"title"',
+      description: "字号风格：title 用于名称与标题，body 用于描述。",
+    },
+    {
+      name: "as",
+      type: '"span" | "p" | "h1" | "h2" | "h3"',
+      defaultValue: '"span"',
+      description: "承载文本的元素，让标题在页面结构里仍然是标题。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "number-field": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，同时作为两个步进按钮的可访问名称。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number) => void",
+      description: "每次提交步进、拖动或合法输入时调用。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "下界。设为负数后输入框接受负号。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "Number.MAX_SAFE_INTEGER",
+      description: "上界。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "步进值，其精度同时决定默认小数位。",
+    },
+    {
+      name: "largeStep",
+      type: "number",
+      defaultValue: "step * 10",
+      description: "PageUp、PageDown 与 Shift 加方向键的步长。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁用输入与步进按钮。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "输入框 id，省略时自动生成。",
+    },
+    {
+      name: "prefix",
+      type: "string | ((value: number) => string)",
+      description: "数字前的文案，例如货币符号。",
+    },
+    {
+      name: "suffix",
+      type: "string | ((value: number) => string)",
+      description: "数字后的文案，函数形式可按值变化，例如单复数单位。",
+    },
+    {
+      name: "scrub",
+      type: "boolean",
+      defaultValue: "false",
+      description: "横向拖动标签连续调整数值。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "格式化区域，默认固定，保证服务端与客户端渲染一致。",
+    },
+    {
+      name: "formatOptions",
+      type: "{ minimumFractionDigits?: number; maximumFractionDigits?: number; useGrouping?: boolean }",
+      description: "小数位与千分位设置，默认跟随 step 的精度。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "控件高度、字号与默认宽度。",
+    },
+    {
+      name: "limitHint",
+      type: 'boolean | ((edge: "min" | "max", limit: number) => string)',
+      defaultValue: "true",
+      description:
+        "触及上下限时在标签旁给出提示；false 关闭，函数形式可自定义文案。",
+    },
+  ],
+  "money-input": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，字段标签。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只保留给读屏器。",
+    },
+    {
+      name: "value",
+      type: "number | null",
+      description: "受控金额，以最小货币单位计（USD 为分、JPY 为元）；null 表示空。",
+    },
+    {
+      name: "defaultValue",
+      type: "number | null",
+      defaultValue: "null",
+      description: "非受控时的初始金额。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number | null, details: MoneyInputDetails) => void",
+      description: "返回最小单位金额，并附带当前币种、主要单位与格式化文本。",
+    },
+    {
+      name: "currency",
+      type: "string",
+      description: "受控的 ISO 4217 币种代码，例如 USD。",
+    },
+    {
+      name: "defaultCurrency",
+      type: "string",
+      defaultValue: '"USD"',
+      description: "非受控时的初始币种。",
+    },
+    {
+      name: "onCurrencyChange",
+      type: "(currency: string) => void",
+      description: "切换币种时调用，金额按主要单位换算后保留。",
+    },
+    {
+      name: "currencies",
+      type: "string[]",
+      defaultValue:
+        '["USD", "EUR", "GBP", "JPY", "CAD", "AUD", "CHF", "INR"]',
+      description: "币种菜单里的代码。只传一个代码时不显示菜单。",
+    },
+    {
+      name: "min",
+      type: "number",
+      description: "最小金额，以最小货币单位计，失焦时校验。",
+    },
+    {
+      name: "max",
+      type: "number",
+      description: "最大金额，超出时输入被拒绝并给出轻微提示。",
+    },
+    {
+      name: "quickAdd",
+      type: "number[]",
+      defaultValue: "[10, 50, 100]",
+      description: "以主要单位为单位的快捷加数按钮。传空数组隐藏。",
+    },
+    {
+      name: "step",
+      type: "number",
+      description:
+        "方向键每次移动的最小单位数，默认一个主要单位，Shift 时十倍。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "格式化区域，默认固定，保证服务端与客户端渲染一致。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "error",
+      type: "string",
+      description: "替换内置的范围提示。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用输入、币种菜单与快捷加数。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "为原生表单追加一个携带最小单位金额的隐藏输入。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "输入框 id，省略时自动生成。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "onBlur",
+      type: "(event: FocusEvent<HTMLInputElement>) => void",
+      description: "输入框失焦时调用，此时小数位已归位。",
+    },
+  ],
+  "phone-input": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，字段标签。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只保留给读屏器。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控号码，E.164 形式；空字符串清空字段。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "非受控时的初始号码。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, details: PhoneInputDetails) => void",
+      description:
+        "每次编辑返回 E.164 号码（没有数字时为空）与国家、格式化文本、状态与是否有效。",
+    },
+    {
+      name: "country",
+      type: "string",
+      description: "受控的国家 ISO 代码。",
+    },
+    {
+      name: "defaultCountry",
+      type: "string",
+      defaultValue: '"US"',
+      description: "在选择国家或输入国际号码之前使用的 ISO 代码。",
+    },
+    {
+      name: "onCountryChange",
+      type: "(iso: string) => void",
+      description: "国家变化时调用，粘贴国际号码导致的切换也会触发。",
+    },
+    {
+      name: "countries",
+      type: "string[]",
+      description: "把选择器限制在这些 ISO 代码内。",
+    },
+    {
+      name: "preferredCountries",
+      type: "string[]",
+      defaultValue: '["US", "CA", "GB"]',
+      description: "在选择器顶部「建议」分组中优先出现的国家。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "error",
+      type: "string",
+      description: "替换内置的校验提示。",
+    },
+    {
+      name: "validate",
+      type: "boolean",
+      defaultValue: "true",
+      description: "失焦后号码长度不符时给出提示。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用号码输入与国家选择。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      description: "把号码输入标记为必填。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "为原生表单追加一个携带 E.164 号码的隐藏输入。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "号码输入框 id，省略时自动生成。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "onBlur",
+      type: "(event: FocusEvent<HTMLInputElement>) => void",
+      description: "号码输入框失焦时调用。",
+    },
+  ],
+  "scrub-input": [
+    {
+      name: "label",
+      type: "ReactNode",
+      description:
+        "必填，文本或 16px 图标，同时是拖动手柄；图标标签需要 aria-label。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number, details: ScrubInputChangeDetails) => void",
+      description: "每次变化都调用，包含拖动过程中的每一步。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: number, details: ScrubInputChangeDetails) => void",
+      description: "变化落定时调用一次：拖动结束、回车或失焦提交、按键步进。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "-Infinity",
+      description: "下界。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "Infinity",
+      description: "上界。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "方向键与拖动的单步距离。",
+    },
+    {
+      name: "fineStep",
+      type: "number",
+      defaultValue: "step / 10",
+      description: "按住 Alt 时的步长。",
+    },
+    {
+      name: "coarseStep",
+      type: "number",
+      defaultValue: "step * 10",
+      description: "按住 Shift 时的步长，并对齐到粗调网格。",
+    },
+    {
+      name: "precision",
+      type: "number",
+      description: "保留的小数位，默认取 step 或 fineStep 的精度。",
+    },
+    {
+      name: "pixelsPerStep",
+      type: "number",
+      defaultValue: "2",
+      description: "拖动多少像素算一步。",
+    },
+    {
+      name: "wrap",
+      type: "boolean",
+      defaultValue: "false",
+      description: "到上界后回到下界，适合旋转角度；需要同时设置上下界。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      description: "数字后的单位；配合多个 units 时变成可点击切换的按钮。",
+    },
+    {
+      name: "defaultUnit",
+      type: "string",
+      description: "非受控时的初始单位，默认取 unit 或 units 的第一项。",
+    },
+    {
+      name: "units",
+      type: "readonly string[]",
+      description: "输入值允许携带的单位，例如 px、%；默认只有当前单位。",
+    },
+    {
+      name: "onUnitChange",
+      type: "(unit: string) => void",
+      description: "输入单位或点击单位按钮切换时调用。",
+    },
+    {
+      name: "resetValue",
+      type: "number",
+      description: "双击标签回到这个值。",
+    },
+    {
+      name: "track",
+      type: "boolean",
+      defaultValue: "设置上下界时开启",
+      description: "用一条安静的填充显示当前值在区间中的位置。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "字段高度。",
+    },
+    {
+      name: "pointerLock",
+      type: "boolean",
+      defaultValue: "true",
+      description: "浏览器允许时在拖动期间锁定指针。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "...props",
+      type: "InputHTMLAttributes",
+      description:
+        "其余属性透传给输入框，value、type、size、min、max、step 等除外。",
+    },
+  ],
+  "tag-input": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，可见标签，与内部的文本输入关联。",
+    },
+    {
+      name: "value",
+      type: "string[]",
+      description: "受控标签列表。",
+    },
+    {
+      name: "defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始标签。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[]) => void",
+      description: "每次增删后返回完整列表。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Add a tag"',
+      description: "没有标签时的占位文案。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "输入框 id，省略时自动生成。",
+    },
+  ],
+  "mention-input": [
+    {
+      name: "value",
+      type: "MentionValue",
+      description: "受控值，包含纯文本与带偏移量的提及数组。",
+    },
+    {
+      name: "defaultValue",
+      type: "MentionValue",
+      description: "非受控时的初始值，默认空文本且没有提及。",
+    },
+    {
+      name: "onChange",
+      type: "(value: MentionValue) => void",
+      description: "每次编辑都返回新文本，以及随之移动或失效的提及。",
+    },
+    {
+      name: "people",
+      type: "MentionPerson[]",
+      description: "在 @ 之后提供的人选，包含 id、name 与可选 role、avatar。",
+    },
+    {
+      name: "channels",
+      type: "MentionChannel[]",
+      description: "在 # 之后提供的频道，包含 id、name 与可选描述、成员数。",
+    },
+    {
+      name: "onMentionAdd",
+      type: "(mention: Mention) => void",
+      description: "选择某条建议并成为提及后调用。",
+    },
+    {
+      name: "onSubmit",
+      type: "(value: MentionValue) => void",
+      description: "开启 submitOnEnter 且文本非空时，回车调用。",
+    },
+    {
+      name: "submitOnEnter",
+      type: "boolean",
+      defaultValue: "false",
+      description: "回车提交、Shift+回车换行；输入法组词期间的回车不会提交。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      description: "空字段的占位文案。",
+    },
+    {
+      name: "minRows",
+      type: "number",
+      defaultValue: "1",
+      description: "起始行数。",
+    },
+    {
+      name: "maxRows",
+      type: "number",
+      defaultValue: "8",
+      description: "增高到这个行数后开始滚动。",
+    },
+    {
+      name: "placement",
+      type: '"auto" | "top" | "bottom"',
+      defaultValue: '"auto"',
+      description: "建议面板的展开方向，auto 会在下方空间不足时翻到光标上方。",
+    },
+    {
+      name: "maxSuggestions",
+      type: "number",
+      defaultValue: "6",
+      description: "一次展示的建议数量，匹配度高的排在前面。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      description: "禁用输入并淡化字段。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "透传给 textarea；表单值只有纯文本，保留 id 用 serializeMentions。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给 textarea，供外部标签关联。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      description: "没有可见标签时使用的可访问名称。",
+    },
+    {
+      name: "aria-describedby",
+      type: "string",
+      description: "帮助或错误文案的 id。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "shortcut-recorder": [
+    {
+      name: "label",
+      type: "string",
+      description: "必填，字段标签。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只保留给读屏器。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description:
+        "受控快捷键，例如 mod+shift+k；mod 在 Apple 平台读作 Command，其余平台读作 Ctrl。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始快捷键。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | null, details: { replaced?: ShortcutBinding }) => void",
+      description: "返回新快捷键；选择「仍然使用」后，replaced 是它原先占用的绑定。",
+    },
+    {
+      name: "resetValue",
+      type: "string | null",
+      description: "重置按钮恢复的快捷键，默认为 defaultValue。",
+    },
+    {
+      name: "bindings",
+      type: "ShortcutBinding[]",
+      defaultValue: "[]",
+      description: "已被占用的快捷键，录制到它时会先征求确认。",
+    },
+    {
+      name: "warnReserved",
+      type: "boolean",
+      defaultValue: "true",
+      description: "同时提示浏览器或系统保留的组合键。",
+    },
+    {
+      name: "requireModifier",
+      type: "boolean",
+      defaultValue: "true",
+      description: "要求组合中包含 ⌘、Ctrl 或 ⌥；功能键始终允许。",
+    },
+    {
+      name: "platform",
+      type: '"mac" | "other"',
+      description: "覆盖自动识别的平台。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Record shortcut"',
+      description: "还没有快捷键时显示的文案。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的说明文案。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止录制。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "录制按钮的 id。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "ShortcutList.groups",
+      type: "ShortcutListGroup[]",
+      description:
+        "必填，速查表内容：{ label, items: { label, shortcut, keywords? }[] }。",
+    },
+    {
+      name: "ShortcutList.label",
+      type: "string",
+      defaultValue: '"Keyboard shortcuts"',
+      description: "列表的可访问名称。",
+    },
+    {
+      name: "ShortcutList.searchable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "显示搜索框。",
+    },
+    {
+      name: "ShortcutList.searchPlaceholder",
+      type: "string",
+      defaultValue: '"Search shortcuts"',
+      description: "搜索框的占位文案，同时作为其可访问名称。",
+    },
+    {
+      name: "ShortcutList.highlightPressed",
+      type: "boolean",
+      defaultValue: "true",
+      description: "按住修饰键时点亮对应的键帽，并淡出用不到它的行。",
+    },
+    {
+      name: "ShortcutList.className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "ShortcutKeys.shortcut",
+      type: "string",
+      description: "必填，例如 mod+k。",
+    },
+    {
+      name: "ShortcutKeys.pressed",
+      type: "ReadonlySet<string>",
+      description: "来自 usePressedKeys 的按住键集合，匹配的键帽会点亮。",
+    },
+    {
+      name: "ShortcutKeys.size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "键帽尺寸。",
+    },
+    {
+      name: "ShortcutKeys.platform",
+      type: '"mac" | "other"',
+      description: "覆盖自动识别的平台。",
+    },
+    {
+      name: "ShortcutKeys.className",
+      type: "string",
+      description: "追加在外层节点上的类名。",
+    },
+    {
+      name: "ShortcutKbd.children",
+      type: "ReactNode",
+      description: "必填，键帽上的文字。",
+    },
+    {
+      name: "ShortcutKbd.pressed",
+      type: "boolean",
+      defaultValue: "false",
+      description: "把键帽画成按下并点亮的状态。",
+    },
+    {
+      name: "ShortcutKbd.size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "键帽尺寸。",
+    },
+    {
+      name: "ShortcutKbd...props",
+      type: "HTMLAttributes",
+      description: "其余属性透传给 kbd 元素。",
+    },
+  ],
+
+  select: [
+    {
+      name: "label",
+      type: "string",
+      description: "触发器的可见标签，同时作为控件的可访问名称。",
+    },
+    {
+      name: "options",
+      type: "{ value: string; label: string; disabled?: boolean }[]",
+      description: "按列表顺序排列的选项。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select an option"',
+      description: "没有选中值时显示的文字。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "触发器下方的说明，通过 aria-describedby 关联。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "触发器 id，省略时自动生成。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在触发器上的类名。",
+    },
+    {
+      name: "...props",
+      type: "Omit<SelectPrimitive.SelectProps, \"children\">",
+      description:
+        "透传给下拉根节点，包括 value、defaultValue、onValueChange、open、onOpenChange、name、required 与 disabled；ref 指向触发器按钮。",
+    },
+  ],
+  combobox: [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时用作列表的名称。",
+    },
+    {
+      name: "options",
+      type: "ComboboxOption[]",
+      description:
+        "选项列表，每项为 { value, label, disabled?, keywords? }；keywords 也参与匹配。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控的选中值，空字符串表示未选中。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: '""',
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选中或清空时调用，清空传空字符串。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "输入框下方的说明，通过 aria-describedby 关联。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Search or select…"',
+      description: "没有选中值时的占位文字；输入筛选期间占位仍是它。",
+    },
+    {
+      name: "emptyMessage",
+      type: "string",
+      defaultValue: '"No matches found"',
+      description: "筛选无结果时状态行的文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在控件外层容器上的类名。",
+    },
+    {
+      name: "...props",
+      type: 'Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "defaultValue" | "onChange" | "placeholder">',
+      description:
+        "透传给输入框，包括 ref、id、name、disabled 与 onFocus。",
+    },
+  ],
+  "multi-select": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时用作列表的名称。",
+    },
+    {
+      name: "options",
+      type: "MultiSelectOption[]",
+      description: "按列表顺序排列的选项，每项为 { value, label, disabled? }。",
+    },
+    {
+      name: "value",
+      type: "string[]",
+      description: "受控的已选值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[]) => void",
+      description: "选择变化时调用，传入完整的选中数组。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select options"',
+      description: "没有选中项时的文字。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "触发器下方的说明文案。",
+    },
+    {
+      name: "maxVisible",
+      type: "number",
+      defaultValue: "2",
+      description: "触发器里最多显示几个 chip，其余收进 +N 计数。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器并隐藏清空按钮。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "morph-select": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时是触发器与列表的可访问名称。",
+    },
+    {
+      name: "hideLabel",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标签只留给读屏器，不显示在界面上。",
+    },
+    {
+      name: "items",
+      type: "MorphSelectItem[]",
+      description:
+        "按显示顺序排列的选项 { value, label, icon?, meta?, keywords?, disabled? }，或分组 { label, options }。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description: "受控的选中值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string, option: MorphSelectOption) => void",
+      description: "选中时同时给出值与完整选项。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select"',
+      description: "没有选中值时触发器显示的文字。",
+    },
+    {
+      name: "searchable",
+      type: 'boolean | "auto"',
+      defaultValue: '"auto"',
+      description:
+        "展开时用搜索框替代触发器；auto 在选项超过八个时自动开启。",
+    },
+    {
+      name: "searchPlaceholder",
+      type: "string",
+      description: "搜索框占位文字，默认先取当前选中标签，再退回「Search」。",
+    },
+    {
+      name: "panelWidth",
+      type: "number",
+      defaultValue: "272",
+      description: "展开面板的宽度，像素；不会窄于触发器。",
+    },
+    {
+      name: "maxListHeight",
+      type: "number",
+      defaultValue: "296",
+      description: "选项列表滚动前的高度上限，像素。",
+    },
+    {
+      name: "align",
+      type: '"start" | "end"',
+      defaultValue: '"start"',
+      description: "展开时保持不动的一侧。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "提供隐藏 input，用于原生表单提交。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "chip-group": [
+    {
+      name: "options",
+      type: "{ value: string; label: string }[]",
+      description: "按顺序排列的 chip 选项。",
+    },
+    {
+      name: "value",
+      type: "string[]",
+      description: "受控的已选值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string[]) => void",
+      description: "选择变化时调用，结果按选项顺序排列。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "分组的可访问名称，例如「主题」。",
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "true",
+      description: "允许同时选中多个；单选模式下仍可取消当前选中。",
+    },
+    {
+      name: "maxVisible",
+      type: "number",
+      defaultValue: "Infinity",
+      description: "折叠前显示的 chip 数量；已选中的 chip 始终保留在可见区。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在分组上的类名。",
+    },
+  ],
+  switch: [
+    {
+      name: "label",
+      type: "string",
+      description: "显示在轨道右侧的文字，同时作为可访问名称。",
+    },
+    {
+      name: "checked",
+      type: "boolean",
+      description: "受控的开关状态。",
+    },
+    {
+      name: "defaultChecked",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控时的初始状态。",
+    },
+    {
+      name: "onCheckedChange",
+      type: "(checked: boolean) => void",
+      description: "状态变化时调用。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用开关，仍保留可读的当前状态。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在按钮上的类名。",
+    },
+  ],
+  checkbox: [
+    {
+      name: "label",
+      type: "string",
+      description: "方框右侧的标签，点击标签等同于点击方框。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标签下方的说明，通过 aria-describedby 关联。",
+    },
+    {
+      name: "checked",
+      type: 'boolean | "indeterminate"',
+      description: "受控状态，支持半选。",
+    },
+    {
+      name: "defaultChecked",
+      type: 'boolean | "indeterminate"',
+      defaultValue: "false",
+      description: "非受控时的初始状态。",
+    },
+    {
+      name: "onCheckedChange",
+      type: '(checked: boolean | "indeterminate") => void',
+      description: "状态变化时调用。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用勾选，标签与说明仍然可读。",
+    },
+  ],
+  "radio-group": [
+    {
+      name: "label",
+      type: "string",
+      description: "分组名称，渲染为 fieldset 的 legend。",
+    },
+    {
+      name: "options",
+      type: "{ value: string; label: string; description?: string }[]",
+      description: "按顺序排列的可见选项，说明显示在标签下方。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控的选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选择变化时调用。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "表单字段名，默认使用组件实例的 id。",
+    },
+  ],
+  "radio-cards": [
+    {
+      name: "options",
+      type: "RadioCardOption[]",
+      description:
+        "选项卡片 { value, label, description?, meta?, icon?, disabled?, disabledReason? }。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description: "受控的选中值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选择变化时调用。",
+    },
+    {
+      name: "layout",
+      type: '"grid" | "list"',
+      defaultValue: '"grid"',
+      description: "网格排列或整行列表。",
+    },
+    {
+      name: "minColumnWidth",
+      type: "number",
+      defaultValue: "180",
+      description: "网格列的最小宽度，低于它就减少一列。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "表单字段名，写入隐藏 input。",
+    },
+    {
+      name: "required",
+      type: "boolean",
+      defaultValue: "false",
+      description: "标记隐藏 input 为必填。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整组卡片。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "segmented-control": [
+    {
+      name: "options",
+      type: "Segment[]",
+      description: "分段 { value, label, accessory? }，accessory 显示在标签之后。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控的选中值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "选择变化时调用。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "分组的可访问名称。",
+    },
+    {
+      name: "onOptionIntent",
+      type: "(value: string) => void",
+      description: "指针或焦点到达某个分段时调用，可在选中前预加载内容。",
+    },
+    {
+      name: "fullWidth",
+      type: "boolean",
+      defaultValue: "false",
+      description: "填满容器宽度并等分给每个分段。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  rating: [
+    {
+      name: "label",
+      type: "string",
+      description: "评分项的名称，同时用于星级的可访问描述。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控的评分值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onChange",
+      type: "(value: number) => void",
+      description: "提交评分时调用，0 表示已清除。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "5",
+      description: "星星数量。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "只读展示，不接收指针与键盘输入。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用评分。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "星星下方的说明文字。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "星星尺寸。",
+    },
+    {
+      name: "allowHalf",
+      type: "boolean",
+      defaultValue: "false",
+      description: "允许半星，指针与方向键都按半星移动。",
+    },
+    {
+      name: "allowClear",
+      type: "boolean",
+      defaultValue: "true",
+      description: "再次点击当前值或按 Backspace、Delete 清除评分。",
+    },
+    {
+      name: "showValue",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在星星旁显示当前值的文字说明。",
+    },
+    {
+      name: "valueLabels",
+      type: "readonly string[]",
+      description: "每个整星对应的词，默认从 Poor 到 Excellent。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"Not rated"',
+      description: "没有评分时显示在星星旁的文字。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "表单字段名，写入隐藏 input。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "toggle-group": [
+    {
+      name: "type",
+      type: '"single" | "multiple"',
+      defaultValue: '"single"',
+      description: "单选时按压态独占，多选时各项独立开关。",
+    },
+    {
+      name: "value",
+      type: "string | null | readonly string[]",
+      description: "受控的按下列表，单选时是字符串。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null | readonly string[]",
+      description: "非受控时的初始按下列表。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | string[]) => void",
+      description: "按下状态变化时调用，类型跟随 type。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "分组的可访问名称。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md"',
+      defaultValue: '"md"',
+      description: "选项高度。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整组开关。",
+    },
+    {
+      name: "ToggleGroupItem",
+      type: "ToggleGroupItemProps",
+      description:
+        "单个开关：value、label、children 与 disabled。只显示图标时必须提供 label。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "billing-toggle": [
+    {
+      name: "value",
+      type: "string",
+      description: "受控的计费周期。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "周期变化时调用。",
+    },
+    {
+      name: "options",
+      type: "BillingToggleOption[]",
+      description:
+        "周期选项 { value, label, badge?, activeBadge? }，默认按月与按年。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Billing period"',
+      description: "分组的可访问名称。",
+    },
+    {
+      name: "size",
+      type: '"md" | "lg"',
+      defaultValue: '"md"',
+      description: "轨道高度。",
+    },
+    {
+      name: "BillingPrice",
+      type: "BillingPriceProps",
+      description:
+        "价格展示：amount、currency、period、was 与 decimals，切换周期时数字滚动到新金额。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  slider: [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时作为滑钮与区间的可访问名称。",
+    },
+    {
+      name: "value",
+      type: "number | [number, number]",
+      description: "受控值。传数组即为双滑钮区间，与 onValueChange 配对使用。",
+    },
+    {
+      name: "defaultValue",
+      type: "number | [number, number]",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number | [number, number]) => void",
+      description: "拖动或按键改变数值时调用，每一步都会触发。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: number | [number, number]) => void",
+      description: "松手或按键结束后调用一次，适合放置请求等重活。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "最小值。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "最大值。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "步长。小数步长会自动保留对应位数。",
+    },
+    {
+      name: "largeStep",
+      type: "number",
+      description: "PageUp、PageDown 与 Shift 加方向键的步长，默认是十分之一量程。",
+    },
+    {
+      name: "marks",
+      type: "(number | SliderMark)[]",
+      description:
+        "轨道上的刻度；带 label 的刻度同时打印在下方，点击可跳到该值。",
+    },
+    {
+      name: "minStepsBetweenThumbs",
+      type: "number",
+      defaultValue: "0",
+      description: "双滑钮之间至少间隔多少个步长。",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      description: "格式化读数、气泡与读屏播报的数值。",
+    },
+    {
+      name: "showValue",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在标签右侧显示数值；拖动与聚焦时气泡仍会出现。",
+    },
+    {
+      name: "thumbLabels",
+      type: "[string, string]",
+      description: "区间两个滑钮的可访问名称，默认由 label 派生。",
+    },
+    {
+      name: "start",
+      type: "ReactNode",
+      description: "轨道左侧的内容，例如音量图标或静音按钮。",
+    },
+    {
+      name: "end",
+      type: "ReactNode",
+      description: "轨道右侧的内容。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "随表单提交时使用的字段名，每个滑钮一个隐藏 input。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整个控件。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "elastic-slider": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时作为滑钮的可访问名称。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number) => void",
+      description: "拖动或按键改变数值时调用。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: number) => void",
+      description: "松手或按键后调用一次。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "最小值。越界时轨道会被拉长，松手回弹。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "最大值。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "步长。",
+    },
+    {
+      name: "largeStep",
+      type: "number",
+      description: "PageUp、PageDown 与 Shift 加方向键的步长。",
+    },
+    {
+      name: "marks",
+      type: "(number | ElasticSliderMark)[]",
+      description: "卡点：拖过时会吸附并短暂停留，带 label 的卡点打印在下方。",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      description: "格式化读数、气泡与读屏播报。",
+    },
+    {
+      name: "showValue",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在标签右侧显示数值。",
+    },
+    {
+      name: "startIcon",
+      type: "ReactNode",
+      description: "左端图标，被拉过左端时会随轨道一起外移。",
+    },
+    {
+      name: "endIcon",
+      type: "ReactNode",
+      description: "右端图标。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "随表单提交的字段名。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整个控件。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "range-histogram-slider": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，并作为两个滑钮名称的前缀。",
+    },
+    {
+      name: "data",
+      type: "number[]",
+      description: "参与统计的原始数据，例如所有房源的价格。",
+    },
+    {
+      name: "value",
+      type: "[number, number]",
+      description: "受控区间，与 onValueChange 配对使用。",
+    },
+    {
+      name: "defaultValue",
+      type: "[number, number]",
+      description: "非受控时的初始区间。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: [number, number]) => void",
+      description: "拖动或按键改变区间时调用。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: [number, number]) => void",
+      description: "松手或按键后调用一次。",
+    },
+    {
+      name: "min",
+      type: "number",
+      description: "区间下限，默认取数据中的最小值。",
+    },
+    {
+      name: "max",
+      type: "number",
+      description: "区间上限，默认取数据中的最大值。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "步长。",
+    },
+    {
+      name: "bins",
+      type: "number",
+      defaultValue: "32",
+      description: "直方图的柱子数量。",
+    },
+    {
+      name: "snapToBins",
+      type: "boolean",
+      defaultValue: "true",
+      description: "松手时吸附到最近的柱体边缘，区间不会切在柱子中间。",
+    },
+    {
+      name: "minStepsBetweenThumbs",
+      type: "number",
+      defaultValue: "1",
+      description: "两个滑钮之间至少间隔多少个步长。",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      description: "格式化读数与读屏播报。",
+    },
+    {
+      name: "thumbLabels",
+      type: "[string, string]",
+      description: "两个滑钮的可访问名称。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "随表单提交的字段名，每个滑钮一个隐藏 input。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整个控件。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "ruler-slider": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时是控件的可访问名称。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "受控值。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      description: "非受控时的初始值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number) => void",
+      description: "拖动、甩动或按键改变数值时调用。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: number) => void",
+      description: "刻度尺停稳后调用一次。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "最小值。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "最大值。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "一个小刻度的值，刻度尺始终停在刻度上。",
+    },
+    {
+      name: "largeStep",
+      type: "number",
+      description: "PageUp、PageDown 与 Shift 加方向键的步长，默认一个大刻度。",
+    },
+    {
+      name: "majorEvery",
+      type: "number",
+      defaultValue: "10",
+      description: "两个带标签的大刻度之间有几个小刻度。",
+    },
+    {
+      name: "spacing",
+      type: "number",
+      defaultValue: "10",
+      description: "小刻度之间的像素间距，越大越好控制。",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      description: "格式化读数、刻度标签与读屏播报。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      description: "读数后的单位，例如 cm，会一起被读屏播报。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "随表单提交的字段名。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整个控件。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "window-range": [
+    {
+      name: "data",
+      type: "readonly number[]",
+      description: "窗口背后的序列，从 min 到 max 均匀铺开，传新数组即可换一条曲线。",
+    },
+    {
+      name: "value",
+      type: "[number, number]",
+      description: "受控窗口 [开始, 结束]，与 onValueChange 配对使用。",
+    },
+    {
+      name: "defaultValue",
+      type: "[number, number]",
+      description: "非受控时的初始窗口，默认取最后四分之一。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: [number, number]) => void",
+      description: "拖动、滑行或按键改变窗口时调用。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: [number, number]) => void",
+      description: "窗口停稳后调用一次，适合拉取报表数据。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "定义域起点。",
+    },
+    {
+      name: "max",
+      type: "number",
+      description: "定义域终点，默认取最后一个数据下标。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "两端吸附的步长，从 min 算起。",
+    },
+    {
+      name: "largeStep",
+      type: "number",
+      description: "PageUp、PageDown 与 Shift 加方向键的步长。",
+    },
+    {
+      name: "minSpan",
+      type: "number",
+      description: "窗口最窄宽度（结束减开始）。",
+    },
+    {
+      name: "maxSpan",
+      type: "number",
+      description: "窗口最宽宽度。",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      description: "格式化起止读数与读屏播报，例如把日期下标格式化为 Aug 31。",
+    },
+    {
+      name: "formatSpan",
+      type: "((span: number) => string) | null",
+      description: "格式化中间的跨度读数，传 null 隐藏。",
+    },
+    {
+      name: "ticks",
+      type: "{ value: number; label: string }[]",
+      description: "图表下方的刻度标签，例如每月一号。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Date range"',
+      description: "分组名称，并作为三个滑钮名称的前缀。",
+    },
+    {
+      name: "live",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在最新数据点上显示呼吸圆点，表示数据仍在写入。",
+    },
+    {
+      name: "accent",
+      type: "string",
+      description: "窗口边框的颜色；曲线与端点仍使用第一组序列色。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "112",
+      description: "图表高度，取值 64 到 240。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整个控件。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  "lens-range": [
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Range"',
+      description: "刻度上方的可见标签，并作为分组与两个滑钮的名称。",
+    },
+    {
+      name: "value",
+      type: "[number, number]",
+      description: "受控区间，与 onValueChange 配对使用。",
+    },
+    {
+      name: "defaultValue",
+      type: "[number, number]",
+      description: "非受控时的初始区间，默认取中间一半。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: [number, number]) => void",
+      description: "拖动、按键或选择预设时调用。",
+    },
+    {
+      name: "onValueCommit",
+      type: "(value: [number, number]) => void",
+      description: "松手、按键或选择预设后调用一次。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "最小值。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "最大值。",
+    },
+    {
+      name: "step",
+      type: "number",
+      defaultValue: "1",
+      description: "吸附步长；预设值可以不在步长上，会被精确采用。",
+    },
+    {
+      name: "largeStep",
+      type: "number",
+      description: "PageUp、PageDown 与 Shift 加方向键的步长。",
+    },
+    {
+      name: "minStepsBetweenThumbs",
+      type: "number",
+      defaultValue: "0",
+      description: "两个滑钮之间至少间隔多少个步长。",
+    },
+    {
+      name: "presets",
+      type: "{ value: number; label: string }[]",
+      description: "带磁吸卡点的参考值，刻度上显示为停止点，下方显示为可点击的标签。",
+    },
+    {
+      name: "magnet",
+      type: "number",
+      defaultValue: "16",
+      description: "预设的吸附半径，单位为像素；设为 0 关闭吸附。",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      description: "格式化气泡、预设名称与读屏播报。",
+    },
+    {
+      name: "thumbLabels",
+      type: "[string, string]",
+      description: "两个滑钮的可访问名称。",
+    },
+    {
+      name: "accent",
+      type: "string",
+      description: "区间内刻度与吸附中的停止点的颜色。",
+    },
+    {
+      name: "name",
+      type: "string",
+      description: "随表单提交的字段名，最小值在前。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用整个控件。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  calendar: [
+    {
+      name: "value",
+      type: "Date",
+      description: "当前选中的日期。",
+    },
+    {
+      name: "onChange",
+      type: "(date: Date) => void",
+      description: "选择某一天时调用。",
+    },
+    {
+      name: "month",
+      type: "Date",
+      description: "受控的可见月份。",
+    },
+    {
+      name: "onMonthChange",
+      type: "(month: Date) => void",
+      description: "切换月份时返回新月份的第一天。",
+    },
+    {
+      name: "minDate",
+      type: "Date",
+      description: "可选的最早日期。",
+    },
+    {
+      name: "maxDate",
+      type: "Date",
+      description: "可选的最晚日期。",
+    },
+    {
+      name: "disabledDates",
+      type: "(date: Date) => boolean",
+      description: "返回 true 即禁用该日期，例如周末。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "月份、星期与日期的本地化名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "showToday",
+      type: "boolean",
+      defaultValue: "false",
+      description: "显示「今天」按钮，回到当月并在允许时选中今天。",
+    },
+  ],
+  "date-picker": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签，同时关联触发器。",
+    },
+    {
+      name: "value",
+      type: "Date",
+      description: "当前选中的日期。",
+    },
+    {
+      name: "onChange",
+      type: "(date: Date | undefined) => void",
+      description: "选择日期时调用；清空按钮返回 undefined。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的帮助文案。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select a date"',
+      description: "没有值时显示的占位文本。",
+    },
+    {
+      name: "minDate",
+      type: "Date",
+      description: "可选的最早日期。",
+    },
+    {
+      name: "maxDate",
+      type: "Date",
+      description: "可选的最晚日期。",
+    },
+    {
+      name: "disabledDates",
+      type: "(date: Date) => boolean",
+      description: "返回 true 即禁用该日期。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "日期格式与月历的本地化设置。",
+    },
+    {
+      name: "format",
+      type: "Intl.DateTimeFormatOptions",
+      defaultValue: '{ month: "short", day: "numeric", year: "numeric" }',
+      description: "触发器上日期的显示格式。",
+    },
+    {
+      name: "showToday",
+      type: "boolean",
+      description: "在月历头部加入「今天」按钮。",
+    },
+    {
+      name: "...props",
+      type: 'Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "onChange">',
+      description: "其余属性透传给触发器，包括 id、disabled 与 className。",
+    },
+  ],
+  "date-range-picker": [
+    {
+      name: "value",
+      type: "DateRange | null",
+      description: "受控区间，{ start, end } 为包含首尾的整天；null 表示未选。",
+    },
+    {
+      name: "defaultValue",
+      type: "DateRange | null",
+      defaultValue: "null",
+      description: "非受控时的初始区间。",
+    },
+    {
+      name: "onChange",
+      type: "(range: DateRange) => void",
+      description: "点击应用时返回新区间。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Date range"',
+      description: "触发器与面板的可访问名称。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select dates"',
+      description: "没有选择时的触发器文案。",
+    },
+    {
+      name: "presets",
+      type: "DateRangePreset[]",
+      defaultValue: "defaultDateRangePresets",
+      description: "快捷项：{ label, range: (today) => DateRange }。",
+    },
+    {
+      name: "minDate",
+      type: "Date",
+      description: "可选的最早日期。",
+    },
+    {
+      name: "maxDate",
+      type: "Date",
+      description: "可选的最晚日期。",
+    },
+    {
+      name: "weekStartsOn",
+      type: "0 | 1",
+      defaultValue: "0",
+      description: "0 为周日，1 为周一。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "月份标题与日期标签的本地化设置。",
+    },
+    {
+      name: "months",
+      type: '"auto" | 1 | 2',
+      defaultValue: '"auto"',
+      description: "强制单月或双月；auto 在容器宽度足够时显示两个月。",
+    },
+    {
+      name: "boundary",
+      type: "() => HTMLElement | null",
+      description: "面板需要停留其内的元素，默认使用视口。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "time-picker": [
+    {
+      name: "label",
+      type: "string",
+      description: "可见标签。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控时间，24 小时制的 \"HH:mm\"。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: '"09:00"',
+      description: "非受控时的初始时间。",
+    },
+    {
+      name: "onChange",
+      type: "(value: string) => void",
+      description: "返回新的 \"HH:mm\" 值。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "字段下方的帮助文案。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Select a time"',
+      description: "没有值时显示的占位文本。",
+    },
+    {
+      name: "minuteStep",
+      type: "1 | 5 | 10 | 15 | 30",
+      defaultValue: "15",
+      description: "相邻选项之间的分钟间隔。",
+    },
+    {
+      name: "format",
+      type: '"12h" | "24h"',
+      defaultValue: '"12h"',
+      description: "显示格式；存储值始终是 24 小时制。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "color-picker": [
+    {
+      name: "value",
+      type: "string",
+      description: "受控颜色，支持 hex、rgb()、hsl() 与 oklch()。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: '"#2F6BFF"',
+      description: "非受控时的初始颜色。",
+    },
+    {
+      name: "onValueChange",
+      type: "(hex: string) => void",
+      description: "以大写 hex 返回颜色，非不透明时附带两位 alpha。",
+    },
+    {
+      name: "background",
+      type: "string",
+      defaultValue: '"#FFFFFF"',
+      description: "对比度读数所依据的背景色。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Color"',
+      description: "色块上的名称，例如「强调色」。",
+    },
+    {
+      name: "swatches",
+      type: "ColorSwatch[]",
+      description: "受控的收藏色：{ id, color }。",
+    },
+    {
+      name: "defaultSwatches",
+      type: "ColorSwatch[]",
+      description: "非受控时的初始收藏色，默认没有。",
+    },
+    {
+      name: "onSwatchesChange",
+      type: "(swatches: ColorSwatch[]) => void",
+      description: "收藏色新增、重排或删除时调用。",
+    },
+    {
+      name: "maxSwatches",
+      type: "number",
+      defaultValue: "7",
+      description: "最多保存的颜色数量，超出时移除最早的一个。",
+    },
+    {
+      name: "defaultFormat",
+      type: '"hex" | "rgb" | "hsl" | "oklch"',
+      defaultValue: '"hex"',
+      description: "文本字段首先展示的格式。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "emoji-picker": [
+    {
+      name: "onSelect",
+      type: "(selection: EmojiSelection, event: MouseEvent | KeyboardEvent) => void",
+      description:
+        "点击、Enter 或 Space 选择时调用；selection 含 emoji、base、name 与 skinTone，可用 event.shiftKey 保持弹层打开。",
+    },
+    {
+      name: "skinTone",
+      type: "0 | 1 | 2 | 3 | 4 | 5",
+      description: "受控肤色：0 为默认黄色，1 到 5 由浅到深。",
+    },
+    {
+      name: "defaultSkinTone",
+      type: "0 | 1 | 2 | 3 | 4 | 5",
+      description: "尚未存储任何选择时的肤色。",
+    },
+    {
+      name: "onSkinToneChange",
+      type: "(tone: SkinTone) => void",
+      description: "在肤色菜单中选择时调用。",
+    },
+    {
+      name: "storageKey",
+      type: "string | null",
+      defaultValue: '"arc-emoji-picker"',
+      description: "最近使用与肤色的 localStorage 键；传 null 仅保留在内存中。",
+    },
+    {
+      name: "recentLimit",
+      type: "number",
+      defaultValue: "27",
+      description: "保留的最近使用表情数量。",
+    },
+    {
+      name: "defaultRecent",
+      type: "string[]",
+      defaultValue: "18 个常用表情",
+      description: "尚未选择过时显示在 Popular 下的默认项。",
+    },
+    {
+      name: "columns",
+      type: "number",
+      description: "每行表情数量，默认按宽度铺满 36px 单元格且不少于 6 列。",
+    },
+    {
+      name: "autoFocus",
+      type: "boolean",
+      defaultValue: "false",
+      description: "挂载时聚焦搜索框。",
+    },
+    {
+      name: "searchPlaceholder",
+      type: "string",
+      defaultValue: '"Search emoji"',
+      description: "搜索框占位文本。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Emoji picker"',
+      description: "选择器分组的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名，可通过 --emoji-picker-width / --emoji-picker-height 改变尺寸。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  "rich-text-editor": [
+    {
+      name: "value",
+      type: "string",
+      description:
+        "受控 HTML。只在与编辑器上一次输出的值不同时才重写内容，因此把 onChange 的 html 回填是安全的。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "非受控时的初始 HTML，载入时会先净化。",
+    },
+    {
+      name: "defaultMarkdown",
+      type: "string",
+      description: "没有 HTML 初始值时使用的 Markdown 初始内容。",
+    },
+    {
+      name: "onChange",
+      type: "(value: RichTextValue) => void",
+      description:
+        "每次编辑后调用，返回干净的 html、markdown、纯文本与是否为空。",
+    },
+    {
+      name: "onHistoryChange",
+      type: "(state: { canUndo: boolean; canRedo: boolean }) => void",
+      description: "上报自有撤销栈是否还能后退或前进，便于自建工具栏。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"开始输入"',
+      description: "内容为空时显示的占位文本。",
+    },
+    {
+      name: "blockHint",
+      type: "string",
+      defaultValue: '"输入 / 唤起插入菜单"',
+      description: "光标所在空行上显示的提示。",
+    },
+    {
+      name: "readOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "关闭编辑、浮层与快捷键，同时把编辑面标记为只读。",
+    },
+    {
+      name: "autoFocus",
+      type: "boolean",
+      defaultValue: "false",
+      description: "挂载后聚焦编辑器，并把光标放到末尾。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"编辑器"',
+      description: "编辑面的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  "signature-pad": [
+    {
+      name: "signer",
+      type: "string",
+      description: "印在基线下方、基线之外的签名人姓名。",
+    },
+    {
+      name: "hint",
+      type: "string",
+      defaultValue: '"在此签名"',
+      description: "落笔前显示在基线上的提示。",
+    },
+    {
+      name: "defaultColor",
+      type: '"black" | "blue" | "violet"',
+      defaultValue: '"black"',
+      description: "初始墨水颜色，颜色本身取自主题 token。",
+    },
+    {
+      name: "defaultWidth",
+      type: '"fine" | "medium" | "bold"',
+      defaultValue: '"medium"',
+      description: "初始笔触粗细。",
+    },
+    {
+      name: "onChange",
+      type: "(strokes: InkStroke[]) => void",
+      description: "每次变化后回传笔画，包括撤销、重做与清除。",
+    },
+    {
+      name: "fileName",
+      type: "string",
+      defaultValue: '"signature"',
+      description: "导出文件名的前缀，不含扩展名。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"签名板"',
+      description: "绘制区域的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+  ],
+  "file-dropzone": [
+    {
+      name: "accept",
+      type: "string",
+      description:
+        '与原生 accept 写法一致的类型限制，例如 ".pdf,image/*"，不符合的文件会被拒绝并给出原因。',
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否允许一次添加多个文件。",
+    },
+    {
+      name: "maxFiles",
+      type: "number",
+      defaultValue: "5",
+      description: "列表最多容纳的文件数。",
+    },
+    {
+      name: "onFilesChange",
+      type: "(files: File[]) => void",
+      description: "列表变化时回传当前的 File 对象。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"添加文件"',
+      description: "投放区的主提示。",
+    },
+    {
+      name: "description",
+      type: "string",
+      defaultValue: '"拖入文件，或从设备中选择"',
+      description: "投放区的次提示。",
+    },
+    {
+      name: "defaultItems",
+      type: "FileDropzoneItem[]",
+      description: "挂载时已存在的行，例如之前的上传记录，不播放入场动画。",
+    },
+    {
+      name: "onUpload",
+      type: "(item, options: { onProgress: (percent: number) => void; signal: AbortSignal }) => Promise<void>",
+      description:
+        "逐个上传新文件。用 onProgress 汇报进度，成功时 resolve，失败时 reject 一个 Error，其 message 会成为该行的失败原因；移除行会 abort signal。",
+    },
+    {
+      name: "maxSize",
+      type: "number",
+      description: "字节数上限。超过的文件直接失败并给出大小原因，不会上传。",
+    },
+    {
+      name: "listPlacement",
+      type: '"below" | "inside"',
+      defaultValue: '"below"',
+      description: "文件列表渲染在投放区下方还是嵌入其边缘。",
+    },
+    {
+      name: "note",
+      type: "string",
+      description: "替换描述下方的小字，默认根据类型与大小上限生成。",
+    },
+    {
+      name: "dropLabel",
+      type: "string",
+      description: "文件悬停在投放区时替换主提示的文案。",
+    },
+    {
+      name: "compactAt",
+      type: "number",
+      description: "列表达到该数量后，投放区折叠成一条细栏。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+  ],
+  "avatar-upload": [
+    {
+      name: "name",
+      type: "string",
+      description: "姓名，用于没有照片时的首字母回退。",
+    },
+    {
+      name: "src",
+      type: "string",
+      description: "当前照片地址，变化时替换展示的照片。",
+    },
+    {
+      name: "onUpload",
+      type: "(image: Blob, context: { report; signal; original }) => Promise<string | void>",
+      description:
+        "接收裁剪后的方形图片。用 report 汇报 0 到 1 的进度填充进度环，在首次 report 之前进度环保持旋转；resolve 存储后的地址，或什么都不返回以继续使用本地裁剪结果；reject 会显示错误与重试。",
+    },
+    {
+      name: "onRemove",
+      type: "() => void",
+      description: "点击移除后调用；不传时隐藏移除按钮。",
+    },
+    {
+      name: "onError",
+      type: '(error: { code: "type" | "size" | "decode" | "upload"; message: string }) => void',
+      description: "每次展示错误文案时调用，便于记录或埋点。",
+    },
+    {
+      name: "accept",
+      type: "string[]",
+      defaultValue: '["image/png", "image/jpeg", "image/webp"]',
+      description: "允许的 MIME 类型，默认提示会据此生成。",
+    },
+    {
+      name: "maxSize",
+      type: "number",
+      defaultValue: "5242880",
+      description: "文件大小上限，默认 5 MB，在解码图片之前检查。",
+    },
+    {
+      name: "size",
+      type: "number",
+      defaultValue: "88",
+      description: "非裁剪状态下头像的直径，裁剪圆固定为 184。",
+    },
+    {
+      name: "outputSize",
+      type: "number",
+      defaultValue: "512",
+      description:
+        "传给 onUpload 的方形图片边长。PNG 保持 PNG 以保留透明，其余转为 JPEG 92%。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"头像"',
+      description: "头像旁的标题，同时是整组的可访问名称。",
+    },
+    {
+      name: "hint",
+      type: "ReactNode",
+      description: "辅助说明，默认由允许的类型与大小上限生成。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁止选择、拖入与移除。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  tabs: [
+    {
+      name: "value",
+      type: "string",
+      description: "受控的当前标签值。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      description: "非受控时的初始标签值。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string) => void",
+      description: "标签变化时回调；同时更新内部方向，决定面板滑入的方向。",
+    },
+    {
+      name: "...props",
+      type: "TabsProps",
+      description: "其余属性透传给底层 Root，例如 activationMode 与 className。",
+    },
+    {
+      name: "TabsList · ...props",
+      type: "TabsListProps",
+      description: "标签条属性，包含 aria-label 与 loop；溢出时自动出现左右滚动按钮。",
+    },
+    {
+      name: "TabsTrigger · value",
+      type: "string",
+      description: "必填，与对应 TabsContent 的 value 一致。",
+    },
+    {
+      name: "TabsContent · value",
+      type: "string",
+      description: "必填，与对应 TabsTrigger 的 value 一致。",
+    },
+    {
+      name: "TabsContent · forceMount",
+      type: "boolean",
+      description: "保持面板挂载并跳过进出场动画。",
+    },
+  ],
+  breadcrumb: [
+    {
+      name: "items",
+      type: "{ label: string; href?: string; onClick?: (event: MouseEvent) => void }[]",
+      description: "从根到当前页的路径；有 href 渲染链接，只有 onClick 渲染按钮。",
+    },
+    {
+      name: "ariaLabel",
+      type: "string",
+      defaultValue: '"Breadcrumb"',
+      description: "导航地标的可访问名称。",
+    },
+  ],
+  pagination: [
+    {
+      name: "page",
+      type: "number",
+      description: "当前页，从 1 开始；越界时按范围钳制。",
+    },
+    {
+      name: "pageCount",
+      type: "number",
+      description: "总页数；为 0 时渲染空的 nav。",
+    },
+    {
+      name: "onPageChange",
+      type: "(page: number) => void",
+      description: "请求跳转到的页码。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Pagination"',
+      description: "导航地标的可访问名称。",
+    },
+  ],
+  "mega-menu-morph": [
+    {
+      name: "items",
+      type: "MegaMenuItem[]",
+      description: "页头分区，按顺序排列；带 groups 或 feature 的分区打开菜单，否则是普通链接。",
+    },
+    {
+      name: "brand",
+      type: "{ name: string; mark?: ReactNode; href?: string }",
+      description: "页头起始的标记与名称。",
+    },
+    {
+      name: "actions",
+      type: "MegaMenuAction[]",
+      description: "末端动作，variant 为 primary 或 quiet；折叠时 primary 留在栏内。",
+    },
+    {
+      name: "value",
+      type: "string | null",
+      description: "受控的展开项，null 表示全部收起。",
+    },
+    {
+      name: "defaultValue",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始展开项。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: string | null) => void",
+      description: "悬停、点击、键盘、Escape、焦点离开或外部按下导致展开与关闭时回调。",
+    },
+    {
+      name: "current",
+      type: "string",
+      description: "当前页所在分区；触发项显示短强调线，普通链接带 aria-current=\"page\"。",
+    },
+    {
+      name: "openDelay",
+      type: "number",
+      defaultValue: "90",
+      description: "指针在触发项上停留多久后首次展开，单位毫秒。",
+    },
+    {
+      name: "closeDelay",
+      type: "number",
+      defaultValue: "240",
+      description: "指针离开页头与菜单后的宽限时间，单位毫秒。",
+    },
+    {
+      name: "collapseBelow",
+      type: 'number | "auto"',
+      defaultValue: '"auto"',
+      description: "折叠阈值；auto 按整行自然宽度测量，放不下时折叠为手风琴面板。",
+    },
+    {
+      name: "showSafeArea",
+      type: "boolean",
+      defaultValue: "false",
+      description: "绘制从指针到菜单顶部两角的安全三角，便于调试悬停行为。",
+    },
+    {
+      name: "onNavigate",
+      type: "(destination: MegaMenuDestination) => void",
+      description: "每个目的地统一回调；设置后阻止默认跳转，菜单与面板仍会关闭。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Main"',
+      description: "导航地标的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式；可用 --mm-bar-h 改栏高、--mm-sheet-max 限制折叠面板高度。",
+    },
+  ],
+  "toc-progress": [
+    {
+      name: "items",
+      type: "TocProgressItem[]",
+      description: "按文档顺序的标题，level 决定折线车道与标签缩进。",
+    },
+    {
+      name: "scrollContainer",
+      type: "RefObject<HTMLElement | null> | HTMLElement | null",
+      description: "滚动文章的元素；缺省取首个标题最近的滚动祖先，再退回页面。",
+    },
+    {
+      name: "offset",
+      type: "number",
+      defaultValue: "96",
+      description: "标题算作已到达的顶部判定线，通常是吸顶高度加余量。",
+    },
+    {
+      name: "activeId",
+      type: "string",
+      description: "受控的当前标题；缺省跟随阅读位置。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(id: string) => void",
+      description: "标记到达新标题时回调。",
+    },
+    {
+      name: "onNavigate",
+      type: "(id: string) => void",
+      description: "选择标题时、文章滚动前回调，可用于更新 URL 哈希。",
+    },
+    {
+      name: "readingTime",
+      type: "number",
+      description: "全文阅读分钟数；缺省按容器词数估算。",
+    },
+    {
+      name: "title",
+      type: "string",
+      defaultValue: '"On this page"',
+      description: "列表上方的标题，同时是导航名称；传空字符串隐藏。",
+    },
+    {
+      name: "showTimeLeft",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在标题旁显示剩余分钟，读完显示完成文案与勾选图标。",
+    },
+    {
+      name: "formatTimeLeft",
+      type: "(minutes: number) => string",
+      description: "剩余时间的文案格式，默认英文，可按界面语言覆盖。",
+    },
+    {
+      name: "doneLabel",
+      type: "string",
+      defaultValue: '"Finished"',
+      description: "全文读完后的文案。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"On this page"',
+      description: "title 为空时导航的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点上的类名；可用 --toc-accent 改描边与标记颜色。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  accordion: [
+    {
+      name: "items",
+      type: "{ title: string; content: ReactNode }[]",
+      description: "分区列表，每项含标题与内容。",
+    },
+    {
+      name: "defaultOpen",
+      type: "number",
+      defaultValue: "0",
+      description: "初始展开的分区索引；传 -1 表示全部收起。",
+    },
+    {
+      name: "size",
+      type: '"md" | "lg"',
+      defaultValue: '"md"',
+      description: "字号尺度。lg 适合页面级常见问题：问题用大字号、答案用正文。",
+    },
+  ],
+  "expandable-card": [
+    {
+      name: "title",
+      type: "string",
+      description: "卡片标题，也是展开按钮与卡片的可访问名称。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标题下方的一句话摘要，展开时随字数变化滚动切换。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "展开后显示的详细内容。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "boolean",
+      defaultValue: "false",
+      description: "初始是否展开。",
+    },
+    {
+      name: "width",
+      type: "number",
+      description: "收起时的最大宽度（px），居中且不超过容器；省略时填满容器。",
+    },
+    {
+      name: "expandedWidth",
+      type: "number",
+      description: "展开时的最大宽度（px），让卡片向外扩展更多空间；默认等于 width。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点（article）类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+    {
+      name: "...props",
+      type: 'ComponentPropsWithoutRef<"article">',
+      description: "其余 article 属性透传。",
+    },
+  ],
+  "expandable-text": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "要展示的文本；纯文本、段落或内联链接都可以。",
+    },
+    {
+      name: "lines",
+      type: "number",
+      defaultValue: "3",
+      description: "收起时显示的行数。",
+    },
+    {
+      name: "expanded",
+      type: "boolean",
+      description: "受控展开状态。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控时的初始展开状态。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(expanded: boolean) => void",
+      description: "展开状态变化时回调。",
+    },
+    {
+      name: "moreLabel",
+      type: "string",
+      defaultValue: '"Read more"',
+      description: "收起时的展开按钮文案。",
+    },
+    {
+      name: "lessLabel",
+      type: "string",
+      defaultValue: '"Show less"',
+      description: "展开后的收起按钮文案。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "resizable-panels": [
+    {
+      name: "label",
+      type: "string",
+      description: "组的可访问名称。",
+    },
+    {
+      name: "children",
+      type: "ResizablePanel[]",
+      description: "按顺序排列的面板；每个面板用下面的 ResizablePanel 属性配置。",
+    },
+    {
+      name: "onLayoutChange",
+      type: "(sizes: number[]) => void",
+      description: "拖动、折叠与重置时实时回调各面板的百分比份额。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点类名。",
+    },
+    {
+      name: "ResizablePanel.id",
+      type: "string",
+      description: "面板的稳定 id，同时用于分隔条的 aria-controls。",
+    },
+    {
+      name: "ResizablePanel.label",
+      type: "string",
+      description: "面板名称，用于分隔条的可访问名称。",
+    },
+    {
+      name: "ResizablePanel.defaultSize",
+      type: "number",
+      description: "初始份额，按相对比例分配，无需合计为 100。",
+    },
+    {
+      name: "ResizablePanel.minSize",
+      type: "number",
+      description: "开始阻力的宽度（px），低于它内容改为裁剪并淡出而不是重排。",
+    },
+    {
+      name: "ResizablePanel.maxSize",
+      type: "number",
+      description: "面板的最大宽度（px）。",
+    },
+    {
+      name: "ResizablePanel.collapsible",
+      type: "boolean",
+      description: "允许拖过最小值或快速甩动时收起，分隔条随即显示恢复标签。",
+    },
+    {
+      name: "ResizablePanel.defaultCollapsed",
+      type: "boolean",
+      description: "初始是否收起。",
+    },
+    {
+      name: "ResizablePanel.className",
+      type: "string",
+      description: "面板节点类名。",
+    },
+  ],
+  "scroll-area": [
+    {
+      name: "orientation",
+      type: '"vertical" | "horizontal" | "both"',
+      defaultValue: '"vertical"',
+      description: "可滚动的轴。",
+    },
+    {
+      name: "fade",
+      type: "number",
+      defaultValue: "28",
+      description: "边缘渐隐长度（px）；0 关闭渐隐。",
+    },
+    {
+      name: "scrollbars",
+      type: '"auto" | "always"',
+      defaultValue: '"auto"',
+      description: "auto 在滚动或悬停时显示滚动条；always 在溢出时常驻。",
+    },
+    {
+      name: "hideDelay",
+      type: "number",
+      defaultValue: "900",
+      description: "停止滚动后滚动条停留的时长（ms）。",
+    },
+    {
+      name: "maxHeight",
+      type: 'CSSProperties["maxHeight"]',
+      description: "视口最大高度，适合随内容增长的纵向区域。",
+    },
+    {
+      name: "snap",
+      type: 'CSSProperties["scrollSnapType"]',
+      description: '传给视口的 scroll-snap-type，例如 "x mandatory"；子项自行设置 scroll-snap-align。',
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "可访问名称；提供后视口成为可聚焦、可按键滚动的 region。",
+    },
+    {
+      name: "wheelToHorizontal",
+      type: "boolean",
+      defaultValue: "true",
+      description: "把纵向滚轮转为横向滚动，用于横向区域。",
+    },
+    {
+      name: "viewportClassName",
+      type: "string",
+      description: "视口节点的类名。",
+    },
+    {
+      name: "viewportStyle",
+      type: "CSSProperties",
+      description: "视口节点的内联样式。",
+    },
+    {
+      name: "onScroll",
+      type: "(event: UIEvent<HTMLDivElement>) => void",
+      description: "滚动事件回调。",
+    },
+    {
+      name: "onEdgeChange",
+      type: "(edges: ScrollAreaEdges) => void",
+      description: "内容开始或停止超出某条边时回调。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  dialog: [
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "受控或非受控的开合状态；关闭动画期间内容保持挂载。",
+    },
+    {
+      name: "DialogTrigger / DialogClose",
+      type: "Radix 原语",
+      description:
+        "打开与关闭对话框的触发器，asChild 时把样式与按压缩放交给子元素。",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "对话框标题，同时用作可访问名称。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标题下方的一句说明。",
+    },
+    {
+      name: "...props",
+      type: "DialogContentProps",
+      description:
+        "其余属性透传给 Radix 内容节点，包括 className 与 onPointerDownOutside。",
+    },
+  ],
+  drawer: [
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "受控或非受控的开合状态。",
+    },
+    {
+      name: "DrawerTrigger / DrawerClose",
+      type: "Radix 原语",
+      description: "打开与关闭抽屉的触发器，可交给子元素承担。",
+    },
+    {
+      name: "title / description",
+      type: "string / string",
+      description: "抽屉标题与副文案；标题同时作为可访问名称。",
+    },
+    {
+      name: "side",
+      type: '"left" | "right" | "top" | "bottom"',
+      defaultValue: '"right"',
+      description: "面板贴附的边；拖动超出阈值或按 Escape 关闭。",
+    },
+    {
+      name: "container",
+      type: "HTMLElement | null",
+      description:
+        "把抽屉渲染在指定元素内并贴合其边缘；该元素需 position: relative 与 overflow: hidden。",
+    },
+    {
+      name: "...props",
+      type: "DrawerContentProps",
+      description: "其余属性透传给 Radix 内容节点。",
+    },
+  ],
+  "bottom-sheet": [
+    {
+      name: "trigger",
+      type: "ReactNode",
+      description: "打开面板的控件；关闭后焦点返回它。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "受控或非受控的开合状态。",
+    },
+    {
+      name: "title / description",
+      type: "string / string",
+      description: "面板标题与副文案；标题同时作为可访问名称。",
+    },
+    {
+      name: "detents",
+      type: "number[]",
+      defaultValue: "[0.45, 0.92]",
+      description: "静止高度，按视口高度的比例给出；面板不会超过其中最高的档位。",
+    },
+    {
+      name: "initialDetent",
+      type: "number",
+      defaultValue: "0",
+      description: "打开时停靠的档位索引，默认最小档。",
+    },
+    {
+      name: "onDetentChange",
+      type: "(index: number) => void",
+      description: "档位变化时回调。",
+    },
+    {
+      name: "closeLabel",
+      type: "string",
+      defaultValue: '"Close"',
+      description: "关闭按钮的可访问名称。",
+    },
+    {
+      name: "...props",
+      type: "className / children",
+      description: "面板类名与内容。",
+    },
+  ],
+  popover: [
+    {
+      name: "Popover / PopoverTrigger / PopoverClose",
+      type: "Radix 原语",
+      description:
+        "根、触发器与关闭按钮；触发器不做按压缩放，避免打开时测量的位置漂移。",
+    },
+    {
+      name: "align",
+      type: '"start" | "center" | "end"',
+      defaultValue: '"start"',
+      description: "面板相对触发器的对齐方式。",
+    },
+    {
+      name: "sideOffset",
+      type: "number",
+      defaultValue: "6",
+      description: "面板与触发器之间的间距（px）。",
+    },
+    {
+      name: "collisionPadding",
+      type: "number",
+      defaultValue: "10",
+      description: "面板与视口边缘保持的距离（px）。",
+    },
+    {
+      name: "...props",
+      type: "PopoverContentProps",
+      description: "其余属性透传给 Radix 内容节点，包括 className。",
+    },
+  ],
+  "hover-card": [
+    {
+      name: "children",
+      type: "ReactElement",
+      description: "触发元素，例如提及按钮或链接；必须可聚焦并接受 ref。",
+    },
+    {
+      name: "content",
+      type: "ReactNode",
+      description: "预览内容；HoverCardProfile 面向人物，其他只读内容同样可用。",
+    },
+    {
+      name: "side / align",
+      type: '"top" | "bottom" | "left" | "right" / "start" | "center" | "end"',
+      defaultValue: '"bottom" / "start"',
+      description: "预览卡相对触发器的方向与对齐。",
+    },
+    {
+      name: "openDelay / closeDelay",
+      type: "number",
+      defaultValue: "500 / 140",
+      description: "首次悬停的延迟与离开后的宽限，便于指针移入卡片。",
+    },
+    {
+      name: "HoverCardProfile",
+      type: "组件",
+      description:
+        "人物预览：{ name, role, avatar?, bio, stats?, meta }，stats 为 { label, value } 列表。",
+    },
+  ],
+  tooltip: [
+    {
+      name: "content",
+      type: "ReactNode",
+      description: "气泡内容；文本变化时交叉淡入并弹性调整尺寸。",
+    },
+    {
+      name: "children",
+      type: "ReactElement",
+      description: "触发元素，必须可聚焦并接受 ref。",
+    },
+    {
+      name: "side",
+      type: '"top" | "bottom" | "left" | "right"',
+      defaultValue: '"top"',
+      description: "气泡相对触发器的方向。",
+    },
+  ],
+  "confirm-popover": [
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "静止状态的触发内容；卡片打开时原位隐藏。",
+    },
+    {
+      name: "title / description",
+      type: "ReactNode / ReactNode",
+      description: "卡片标题与说明。",
+    },
+    {
+      name: "confirmText",
+      type: "string",
+      description: "要求输入的确认词；大小写与首尾空格不敏感。",
+    },
+    {
+      name: "confirmLabel / cancelLabel",
+      type: "string",
+      defaultValue: '"Delete" / "Cancel"',
+      description: "确认与取消按钮的文字。",
+    },
+    {
+      name: "pendingLabel / successLabel",
+      type: "string",
+      defaultValue: '"Deleting" / "Deleted"',
+      description: "执行中与成功后的文字。",
+    },
+    {
+      name: "errorTitle / retryLabel",
+      type: "string",
+      defaultValue: '"That didn\'t work" / "Try again"',
+      description: "失败标题与重试按钮文字。",
+    },
+    {
+      name: "tone",
+      type: '"danger" | "neutral"',
+      defaultValue: '"danger"',
+      description: "确认按钮的填充色。",
+    },
+    {
+      name: "onConfirm",
+      type: "(ctx: ConfirmPopoverContext) => void | Promise<unknown>",
+      description:
+        "确认后执行；ctx.setProgress(0..1) 推进进度条，ctx.signal 用于中断。返回 Promise 时进入执行中。",
+    },
+    {
+      name: "onCancel / onDone / onError",
+      type: "() => void",
+      description: "取消、完成与失败回调。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange / onPhaseChange",
+      type: "boolean / boolean / (open: boolean) => void / (phase: ConfirmPopoverPhase) => void",
+      description: "受控或非受控的开合与阶段回调：idle、confirming、working、success、error。",
+    },
+    {
+      name: "align / side / width",
+      type: '"start" | "center" | "end" / "bottom" | "top" | "auto" / number',
+      defaultValue: '"start" / "auto" / 320',
+      description: "卡片对齐、优先方向与宽度；空间不足时自动翻转。",
+    },
+    {
+      name: "resultDuration / disabled",
+      type: "number / boolean",
+      defaultValue: "1600 / false",
+      description: "成功后停留的毫秒数与禁用状态。",
+    },
+  ],
+  "share-access": [
+    {
+      name: "title",
+      type: "string",
+      defaultValue: '"Q3 launch plan"',
+      description: "共享对象的名称；标题显示为 Share “title”，并作为面板的可访问名称。",
+    },
+    {
+      name: "members / defaultMembers / onMembersChange",
+      type: "ShareAccessMember[] / ShareAccessMember[] / (members: ShareAccessMember[]) => void",
+      description:
+        "成员：{ id, email, name?, src?, role, pending? }。受控或非受控。",
+    },
+    {
+      name: "access / defaultAccess / onAccessChange",
+      type: '"restricted" | "link"',
+      defaultValue: '"restricted"',
+      description: "通用访问范围：仅拥有访问权限的人，或任何持链接的人。",
+    },
+    {
+      name: "linkRole / defaultLinkRole / onLinkRoleChange",
+      type: "ShareRole",
+      defaultValue: '"viewer"',
+      description: "持链接者的角色：editor、commenter 或 viewer。",
+    },
+    {
+      name: "directory",
+      type: "ShareAccessContact[]",
+      description: "邀请建议：{ email, name?, src? }，输入时按邮箱过滤。",
+    },
+    {
+      name: "link",
+      type: "string",
+      description: "分享链接文本。",
+    },
+    {
+      name: "selfId",
+      type: "string",
+      description: "当前用户的成员 id；该行标记「you」且不可移除。",
+    },
+    {
+      name: "defaultInviteRole",
+      type: "ShareRole",
+      defaultValue: '"editor"',
+      description: "新邀请成员的默认角色。",
+    },
+    {
+      name: "onInvite / onCopyLink / onDone",
+      type: "(contacts, role) => void | Promise<unknown> / () => void | Promise<unknown> / () => void",
+      description: "邀请、复制链接与完成回调；返回 Promise 时显示进行中。",
+    },
+  ],
+  alert: [
+    {
+      name: "tone",
+      type: '"info" | "success" | "warning" | "danger"',
+      defaultValue: '"info"',
+      description:
+        "语气决定图标与强调色；danger 会把根节点切换为 alert，其余语气保持 status。",
+    },
+    {
+      name: "title",
+      type: "string",
+      description: "标题行，同时用于推断关闭按钮的可访问名称。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description:
+        "说明内容；文本变化时旧文案淡出、新文案淡入并弹性调整高度，不会跳变。",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "true",
+      description: "受控显隐；隐藏时折叠高度并淡出，内容在动画结束后才移出。",
+    },
+    {
+      name: "onDismiss",
+      type: "() => void",
+      description:
+        "显示关闭按钮。非受控时先播放折叠动画，再调用回调；传入 open 后由调用方决定何时隐藏。",
+    },
+    {
+      name: "…rest",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传到根节点，可挂 role、id 或测试属性。",
+    },
+  ],
+  toast: [
+    {
+      name: "title",
+      type: "string",
+      description: "主文案；变化时旧标题淡出、新标题淡入并弹性调整卡片高度。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "可选的补充说明，位于标题下方，同样参与高度过渡。",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      defaultValue: "true",
+      description: "受控显隐；关闭时向下淡出，也可向左或向右拖甩关闭。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description:
+        "关闭回调。只有在传入此回调时才启动 duration 自动关闭计时；用户拖甩或点关闭时立即调用。",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "4500",
+      description: "自动关闭前的毫秒数；小于等于 0 时关闭自动计时，只能手动关闭。",
+    },
+  ],
+  "toast-stack": [
+    {
+      name: "toast / update / dismiss",
+      type: "(options: ToastOptions) => string / (id, patch) => void / (id?: string) => void",
+      description:
+        "来自 useToastStack。toast 显示一条并返回 id；update 原位移形为新的类型与文案并重启计时；dismiss 关闭一条或全部。",
+    },
+    {
+      name: "ToastOptions",
+      type: '{ id?, type?, title, description?, action?, duration? }',
+      description:
+        "type 为 success、info、warning、error 或 loading；传 action 时在卡片内显示操作按钮。loading 默认等待 update；duration 传 Infinity 可常驻。",
+    },
+    {
+      name: "duration / limit",
+      type: "number / number",
+      description:
+        "ToastStackProvider 的基础存活时长与队列上限；警告与错误停留时间更长，超出上限的最旧一条被丢弃。",
+    },
+    {
+      name: "label / position",
+      type: "string / \"bottom-left\" | \"bottom-right\" | \"bottom-center\"",
+      defaultValue: '"Notifications" / "bottom-right"',
+      description: "区域的访问名称与停靠角；触屏上居中显示。",
+    },
+    {
+      name: "contained / visibleToasts",
+      type: "boolean / number",
+      defaultValue: "false / 3",
+      description:
+        "contained 时贴最近的定位祖先而不是视口，适合预览；visibleToasts 控制折叠时最多露出几条。",
+    },
+    {
+      name: "hotkey",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Alt+T 把焦点送到最前面的一条并展开堆叠，名称里会标注该快捷键。",
+    },
+  ],
+  "announcement-bar": [
+    {
+      name: "messages",
+      type: "Announcement[]",
+      description:
+        "公告数组：{ id, message, action?, countdown? }。action 渲染为链接或按钮；countdown 为 { to, label? }，到点触发 onCountdownEnd。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description:
+        "记住关闭状态所用的键，写入 localStorage；换 id 即可向所有人重新展示。可用 clearAnnouncementDismissal 清除。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "true",
+      description: "受控或非受控显隐；关闭时高度平滑折叠，下方页面随之上移。",
+    },
+    {
+      name: "index / defaultIndex / onIndexChange",
+      type: "number / number / (index: number) => void",
+      defaultValue: "0",
+      description: "当前消息下标；上一条从上方进入，下一条从下方进入，方向与切换方向一致。",
+    },
+    {
+      name: "interval / autoPlay",
+      type: "number / boolean",
+      defaultValue: "6000 / true",
+      description:
+        "每条停留的毫秒数与是否自动轮播；悬停、聚焦、标签页隐藏时暂停，减弱动效时默认停止轮播。",
+    },
+    {
+      name: "controls / dismissible",
+      type: "boolean / boolean",
+      defaultValue: "false / true",
+      description: "多条消息时显示上一条、下一条与暂停环；dismissible 控制关闭按钮。",
+    },
+    {
+      name: "tone",
+      type: '"neutral" | "inverted"',
+      defaultValue: '"neutral"',
+      description: "中性表面或反色表面；反色适合压在图片或深色页头上。",
+    },
+    {
+      name: "onAction / onCountdownEnd",
+      type: "(announcement: Announcement) => void / (announcement: Announcement) => void",
+      description: "点击行动号召与倒计时归零时回调。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Announcements"',
+      description: "区域的可访问名称。",
+    },
+  ],
+  "cookie-consent": [
+    {
+      name: "categories",
+      type: "CookieCategory[]",
+      description:
+        "分类：{ id, label, description?, required?, defaultEnabled? }。required 恒为开且不能切换；非必需分类默认关闭。",
+    },
+    {
+      name: "value / defaultValue / onChange",
+      type: "Record<string, boolean> | null / same / (value, { action, updatedAt }) => void",
+      defaultValue: "null",
+      description:
+        "受控或非受控选择；null 表示尚未决定。action 为 accept-all、reject-all、save 或 reset。",
+    },
+    {
+      name: "storageKey / version",
+      type: "string / string",
+      defaultValue: '"1"',
+      description:
+        "把选择写入 localStorage 的键；version 变化时重新征询。可用 readCookieConsent 在服务端安全读取。",
+    },
+    {
+      name: "preferencesOpen / defaultPreferencesOpen / onPreferencesOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      defaultValue: "false",
+      description: "偏好面板的开合；同一表面在条、面板与悬浮按钮之间弹性变形。",
+    },
+    {
+      name: "policy / labels",
+      type: "{ label, href?, onClick? } / Partial<CookieConsentLabels>",
+      description:
+        "政策链接与九处文案覆盖：message、customize、acceptAll、rejectAll、save、preferencesTitle、preferencesDescription、reopen、alwaysOn、close。",
+    },
+    {
+      name: "position / strategy / reopenSide",
+      type: '"bottom" | "bottom-left" | "bottom-right" / "fixed" | "absolute" / "left" | "right"',
+      defaultValue: '"bottom" / "fixed"',
+      description:
+        "停靠位置与定位方式；absolute 贴最近的定位祖先，适合预览。reopenSide 决定折叠后小按钮所在的角。",
+    },
+    {
+      name: "showReopenButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "保存选择后保留一个小按钮，方便随时改主意。",
+    },
+    {
+      name: "ref",
+      type: "Ref<CookieConsentHandle>",
+      description:
+        "暴露 openPreferences、closePreferences 与 reset，可从页脚的「Cookie 设置」打开或重新征询。",
+    },
+  ],
+  "undo-toast": [
+    {
+      name: "items / defaultItems / onItemsChange",
+      type: "T[] / T[] / (items: T[]) => void",
+      description: "受控或非受控的行数据；移除后保留原下标，撤销时回到原位。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "列表的可访问名称，也是公告中提到的区域。",
+    },
+    {
+      name: "getKey / renderItem",
+      type: "(item: T) => string / (item: T, context: UndoRowContext) => ReactNode",
+      description:
+        "行键与行渲染。context 提供 removed、restoring、restoredAt、index 与 remove(kind)。",
+    },
+    {
+      name: "actions / noun",
+      type: "UndoAction[] / [string, string]",
+      defaultValue: "归档与删除 / 按动作推断",
+      description:
+        "行操作 { id, label, done, icon? } 与单复数名词，如 [\"message\", \"messages\"]，用于汇总提示。",
+    },
+    {
+      name: "duration / pauseOnHover",
+      type: "number / boolean",
+      defaultValue: "6000 / true",
+      description: "撤销窗口的毫秒数与悬停、聚焦、标签页隐藏时暂停倒计时。",
+    },
+    {
+      name: "onRemove / onUndo / onCommit",
+      type: "(item, kind) => void / (entries) => void | Promise<void>",
+      description:
+        "移除即时回调，以及撤销或超时保留后的回调；返回 Promise 时显示提交中，失败则回滚。",
+    },
+    {
+      name: "undoShortcut",
+      type: "boolean",
+      defaultValue: "true",
+      description: "支持 Cmd/Ctrl+Z 全局撤销；在输入框内不接管，Escape 直接把当前批次保留。",
+    },
+    {
+      name: "toastPlacement / empty / ref",
+      type: '"container" | "viewport" / ReactNode / Ref<UndoToastHandle>',
+      defaultValue: '"container"',
+      description:
+        "提示贴容器底部还是视口；empty 为空列表占位。ref 暴露 remove、undo 与 commit。",
+    },
+    {
+      name: "UndoToastRow",
+      type: "{ title, leading?, description?, snippet?, meta?, actions?, shortcuts?, onShortcut?, label?, unread? }",
+      description:
+        "列表行：可聚焦的 group，title 与 description 同行，snippet 作第三行；悬停或聚焦时用操作替换 meta 行；shortcuts 映射动作 id 到单键。",
+    },
+    {
+      name: "UndoToastRowAction",
+      type: "{ label, icon, onClick?, shortcut? }",
+      description: "行内图标按钮，带可访问名称，shortcut 会显示在 tooltip 中。",
+    },
+  ],
+  progress: [
+    {
+      name: "value",
+      type: "number",
+      defaultValue: "0",
+      description: "已完成量，按 max 折算为百分比；越界自动钳制在 0 到 max 之间。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "总量；非正数按 100 处理，确保进度比例始终可计算。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "进度条上方的标签，同时作为可访问名称；不传时读屏器读到「Progress」。",
+    },
+    {
+      name: "showValue",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在右侧显示百分比计数，完成时并列出现勾选图标，计数宽度预留以免跳动。",
+    },
+    {
+      name: "…div props",
+      type: "React.HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传到根元素，可用于挂 aria-label、id 或样式类。",
+    },
+  ],
+  skeleton: [
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Loading content"',
+      description: "占位区的可访问名称，以 role=\"status\" 与 aria-busy 播报加载中。",
+    },
+    {
+      name: "lines",
+      type: "number",
+      defaultValue: "3",
+      description: "文本行数，范围 1–6；首行更宽更粗，末行略短以贴近真实排版。",
+    },
+    {
+      name: "avatar",
+      type: "boolean",
+      defaultValue: "false",
+      description: "是否在左侧显示圆形头像占位。",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      defaultValue: "true",
+      description: "与 children 搭配：true 显示占位，false 交叉淡出到真实内容。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "加载完成后展示的真实内容；不传时只渲染静态占位。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "外部类名，与内部样式合并，常用于控制宽度。",
+    },
+  ],
+  stepper: [
+    {
+      name: "steps",
+      type: "StepperStep[]",
+      description: "步骤数组 { id, label, description?, error? }；error 会把该步的标记变成警示并替换说明。",
+    },
+    {
+      name: "current",
+      type: "number",
+      description: "进行中的步骤下标；设置为 steps.length 表示整个流程已完成。",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "横向排在内容上方，纵向排在内容侧边。",
+    },
+    {
+      name: "onStepSelect",
+      type: "(index: number) => void",
+      description: "点击或键盘选择已完成步骤时回调；不传则退化为只读指示器。",
+    },
+    {
+      name: "details",
+      type: '"all" | "current"',
+      defaultValue: '"all"',
+      description: "只显示当前步骤的说明以适配紧凑空间；错误始终显示。",
+    },
+    {
+      name: "compact",
+      type: "boolean",
+      defaultValue: "false",
+      description: "只显示标记，标签保留给读屏器；横向在窄于 30rem 时自动切换并显示当前步骤标签。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Progress"',
+      description: "步骤指示器的可访问名称。",
+    },
+    {
+      name: "completeLabel",
+      type: "string",
+      defaultValue: '"All steps complete"',
+      description: "全部完成后播报，并在紧凑说明中显示的文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "外部类名，与内部样式合并。",
+    },
+  ],
+  countdown: [
+    {
+      name: "target",
+      type: "Date | number | string",
+      description:
+        "目标时刻。数字为 epoch 毫秒；带 Z 或偏移的 ISO 字符串精确；无偏移的字符串按 timeZone 解释，结果不依赖访客本地时区。",
+    },
+    {
+      name: "timeZone",
+      type: "string",
+      description: "无偏移目标字符串的 IANA 时区，如「America/Los_Angeles」，跨夏令时按目标日期换算。",
+    },
+    {
+      name: "units",
+      type: "CountdownUnit[]",
+      defaultValue: '["days", "hours", "minutes", "seconds"]',
+      description: "显示的单元，从大到小；最大单元吸收余量，因此省略 days 时小时可超过 24。",
+    },
+    {
+      name: "variant",
+      type: '"large" | "compact"',
+      defaultValue: '"large"',
+      description: "大号数字带单位标签，或用于横幅与表格的单行紧凑形态。",
+    },
+    {
+      name: "completeLabel",
+      type: "ReactNode",
+      defaultValue: '"Live now"',
+      description: "倒计时归零后数字变形为的内容。",
+    },
+    {
+      name: "onComplete",
+      type: "() => void",
+      description: "挂载期间到达零点时触发一次，标签页隐藏时也准时。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Time remaining"',
+      description: "可访问名称，例如「Keynote starts in」。",
+    },
+    {
+      name: "clock",
+      type: "() => number",
+      defaultValue: "Date.now",
+      description: "时钟源（epoch 毫秒），可传入服务端同步时间以校正设备时间。",
+    },
+    {
+      name: "className / ref",
+      type: "string / Ref<HTMLDivElement>",
+      description: "外部类名与根元素 ref。",
+    },
+  ],
+  "usage-meter": [
+    {
+      name: "label",
+      type: "string",
+      description: "被度量的对象，如「Workspace storage」，同时作为区域的可见标题。",
+    },
+    {
+      name: "segments",
+      type: "UsageMeterSegment[]",
+      description: "按顺序显示的用量段 { id, label, value }；id 变化才替换，值变化则平滑重排。最多四段最清晰。",
+    },
+    {
+      name: "limit",
+      type: "number",
+      description: "套餐上限，与 segments 使用同一单位。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "显示单位，如 GB。",
+    },
+    {
+      name: "decimals",
+      type: "number",
+      defaultValue: "1",
+      description: "小数位数。",
+    },
+    {
+      name: "freeLabel",
+      type: "string",
+      defaultValue: '"Free"',
+      description: "剩余额度的名称。",
+    },
+    {
+      name: "overLabel",
+      type: "string",
+      defaultValue: '"Over limit"',
+      description: "超出上限时的状态文案。",
+    },
+    {
+      name: "warnAt",
+      type: "number",
+      defaultValue: "0.9",
+      description: "达到上限的多少比例时切换为临近满额警示。",
+    },
+  ],
+  "onboarding-checklist": [
+    {
+      name: "title",
+      type: "string",
+      description: "清单标题。",
+    },
+    {
+      name: "doneTitle",
+      type: "string",
+      defaultValue: '"You’re all set"',
+      description: "全部完成后的标题。",
+    },
+    {
+      name: "steps",
+      type: "OnboardingStep[]",
+      description:
+        "步骤数组 { id, title, description?, actionLabel?, onAction? }；有 actionLabel 时按钮执行，否则手动勾选。",
+    },
+    {
+      name: "defaultCompleted",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "初始已完成的步骤 id。",
+    },
+    {
+      name: "onCompletedChange",
+      type: "(completed: string[]) => void",
+      description: "已完成集合变化时回调。",
+    },
+    {
+      name: "defaultHidden",
+      type: "boolean",
+      defaultValue: "false",
+      description: "初始是否折叠为一条进度行。",
+    },
+    {
+      name: "onHiddenChange",
+      type: "(hidden: boolean) => void",
+      description: "折叠状态变化时回调。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "外部类名，与内部样式合并。",
+    },
+  ],
+  avatar: [
+    {
+      name: "name",
+      type: "string",
+      description: "全名。作为可访问名称，并在没有照片时取前两个词的首字母。",
+    },
+    {
+      name: "src",
+      type: "string",
+      description: "照片地址。加载完成前保持隐藏，解码后淡入；加载失败时回退到首字母。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg" | "xl"',
+      defaultValue: '"md"',
+      description: "头像直径：28 / 36 / 48 / 88px，状态点随之缩放。",
+    },
+    {
+      name: "status",
+      type: '"online" | "offline"',
+      description: "右下角状态点。在线使用成功色，离线使用弱化色。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLSpanElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "avatar-group": [
+    {
+      name: "members",
+      type: "AvatarGroupMember[]",
+      description:
+        "按展示顺序排列的成员 { name, src?, status? }；name 同时作为 key，请保持唯一。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "4",
+      description: "折叠进溢出计数之前展示的头像数量。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "头像直径：28 / 36 / 48px。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"团队成员"',
+      description: "整组的可访问名称，也用于溢出计数「还有 N 位…」的描述。",
+    },
+  ],
+  badge: [
+    {
+      name: "tone",
+      type: '"neutral" | "success" | "info" | "warning" | "danger"',
+      defaultValue: '"neutral"',
+      description: "状态角色。每种色调都是语义 token 的柔和着色，文字使用同色。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "高度 20 / 24 / 28px，文字 11 / 12 / 14px。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description:
+        "前置图标，按尺寸缩放到 12 / 14 / 16px 并绘制为色调颜色；图标组件变化时交叉淡入。",
+    },
+    {
+      name: "dot",
+      type: "boolean",
+      defaultValue: "false",
+      description: "前置状态圆点，使用色调颜色。设置 icon 时忽略。",
+    },
+    {
+      name: "color",
+      type: '"teal" | "sky" | "orchid" | "violet" | "rose" | "amber"',
+      description: "来自共享 --tone-* 调色板的分类颜色，用于方法标签等，会覆盖 tone。",
+    },
+    {
+      name: "outline",
+      type: "boolean",
+      defaultValue: "false",
+      description: "在色调颜色上绘制发丝边框，默认关闭。",
+    },
+    {
+      name: "pill",
+      type: "boolean",
+      defaultValue: "false",
+      description: "完全圆角两端，替代默认的 5 / 6 / 7px 圆角。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLSpanElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  kbd: [
+    {
+      name: "keys",
+      type: 'string | readonly string[]',
+      description:
+        '快捷键，写作 "mod+shift+p" 或 ["mod", "enter"]。mod 在 Apple 平台读作 ⌘，其余平台读作 Ctrl。',
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "keys 未设置时的单个自定义键帽，例如 <Kbd>Esc</Kbd>；纯字符串也能配合 listen 使用。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "键帽高度 18 / 22 / 28px。正文中用 sm，菜单和列表用 md，醒目提示用 lg。",
+    },
+    {
+      name: "platform",
+      type: '"auto" | "mac" | "pc"',
+      defaultValue: '"auto"',
+      description: "绘制哪种平台的符号。auto 在注水后按访客平台校正，避免闪烁。",
+    },
+    {
+      name: "listen",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "页面上任意位置按住对应键时按下每个键帽；输入框、可编辑区域与组合输入中不接管。",
+    },
+    {
+      name: "pressed",
+      type: "boolean",
+      defaultValue: "false",
+      description: "按下全部键帽，例如点击触发同一动作后保持 150ms。",
+    },
+    {
+      name: "onTrigger",
+      type: "(event: KeyboardEvent) => void",
+      description:
+        "listen 开启时完整快捷键匹配即调用；浏览器默认行为被阻止，按键重复会被忽略。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "presence-stack": [
+    {
+      name: "people",
+      type: "PresencePerson[]",
+      description:
+        "当前在这里的所有人 { id, name, src?, status?, detail? }，按展示顺序排列；增删、排序或状态变化都会驱动动画。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "4",
+      description: "折叠进 +N 计数之前展示的头像数量。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "头像直径：28 / 36 / 44px。重叠量、状态点与姓名标签随之缩放。",
+    },
+    {
+      name: "align",
+      type: '"start" | "end"',
+      defaultValue: '"start"',
+      description: "整组的锚定方向。end 时头像贴右边缘向左生长，适合页头右侧。",
+    },
+    {
+      name: "selfId",
+      type: "string",
+      description: "当前用户的 id，在姓名标签与名单中标记「你」。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"People here now"',
+      description: "整组按钮的可访问名称，人数会附加在后面。",
+    },
+    {
+      name: "heading",
+      type: "string",
+      defaultValue: '"Here now"',
+      description: "名单弹层的标题，与滚动的人数一起展示。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      description: "名单弹层的受控与非受控开关，形态与 Radix Popover 一致。",
+    },
+    {
+      name: "onPersonSelect",
+      type: "(person: PresencePerson) => void",
+      description: "让名单每一行成为按钮，选择后自动关闭，例如跟随对方光标。",
+    },
+    {
+      name: "announce",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在礼貌的实时区域播报加入与离开。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "根节点类名与内联样式；--presence-ring 可覆盖头像描边色。",
+    },
+  ],
+  card: [
+    {
+      name: "title",
+      type: "string",
+      description: "必填，卡片标题，同时是快速查看的触发按钮文案。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "标题下方的一句话说明。",
+    },
+    {
+      name: "media",
+      type: "ReactNode",
+      description: "顶部视觉，例如图片或图形；指针悬停时轻微放大。",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "页脚末尾的控件，例如按钮；点击它不会打开快速查看。",
+    },
+    {
+      name: "avatar",
+      type: "ReactNode",
+      description: "页脚前导的小视觉，例如归属人的头像。",
+    },
+    {
+      name: "meta",
+      type: "ReactNode",
+      description: "卡片归属，例如归属人姓名。",
+    },
+    {
+      name: "status",
+      type: "string",
+      description:
+        "归属行下方的短状态，例如「2 小时前更新」；变化时逐词上浮，并由礼貌区域播报。",
+    },
+    {
+      name: "details",
+      type: "ReactNode",
+      description:
+        "快速查看内容。设置后整张卡片都能展开成更大的视图，Escape 或关闭控件把它收回原位。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open: boolean) => void",
+      description: "快速查看的受控与非受控开关，形态与 Radix Dialog 一致。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "说明与页脚之间的补充内容。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLElement>",
+      description: "其余属性透传给根节点。",
+    },
+  ],
+  "metric-card": [
+    {
+      name: "label",
+      type: "string",
+      description: "指标名，位于数值上方；变化时逐词上浮。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "当前读数；变化时数字逐位滚动，增位与减位都会补间。",
+    },
+    {
+      name: "suffix",
+      type: "string",
+      description: "紧跟在数值后的单位，例如 %。",
+    },
+    {
+      name: "change",
+      type: "string",
+      description:
+        "变化量文案，例如 +18.4%；以 + 开头显示为正向，以 - 开头显示为负向；省略时不显示。",
+    },
+    {
+      name: "context",
+      type: "string",
+      description: "变化量的对照说明，位于卡片底部；变化时逐词上浮。",
+    },
+  ],
+  "empty-state": [
+    {
+      name: "title",
+      type: "string",
+      description: "必填，主文案，说明当前为什么是空的。",
+    },
+    {
+      name: "description",
+      type: "string",
+      description: "必填，补充说明，告诉用户下一步能做什么。",
+    },
+    {
+      name: "action",
+      type: "ReactNode",
+      description: "引导动作，例如新建按钮。",
+    },
+    {
+      name: "icon",
+      type: "ReactNode",
+      description: "自定义图标，默认是一个文件夹。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "区域的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "metric-ticker": [
+    {
+      name: "metrics",
+      type: "readonly TickerMetric[]",
+      description:
+        "指标列表 { id, label, value, format?, delta?, positive?, history?, caption? }；id 用于跨更新匹配同一个指标。",
+    },
+    {
+      name: "overflow",
+      type: '"marquee" | "scroll"',
+      defaultValue: '"marquee"',
+      description:
+        "放不下时的行为：缓慢跑马灯，或可横向滚动的吸附列表；减少动态效果时始终使用滚动。",
+    },
+    {
+      name: "speed",
+      type: "number",
+      defaultValue: "32",
+      description: "跑马灯速度，像素每秒。",
+    },
+    {
+      name: "flashDuration",
+      type: "number",
+      defaultValue: "1600",
+      description: "变化量保持强调的时长，毫秒。",
+    },
+    {
+      name: "historyLength",
+      type: "number",
+      defaultValue: "24",
+      description: "未传 history 时自行保留的折线点数。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "数字格式化的 locale，默认固定，保证服务端与客户端一致。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Live metrics"',
+      description: "整条指标带的区域名称。",
+    },
+    {
+      name: "className / style",
+      type: "string / CSSProperties",
+      description: "根节点类名与内联样式。",
+    },
+  ],
+  "line-chart": [
+    {
+      name: "data",
+      type: "readonly LineChartDatum[]",
+      description:
+        "数据点 { key, label, axisLabel?, values }；values 以序列 key 对应数值，缺失值在折线上留空。",
+    },
+    {
+      name: "series",
+      type: "readonly LineChartSeries[]",
+      description:
+        "序列 { key, label, color?, dashed?, area? }；key 与每个数据点 values 的字段同名。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在每个数值后的单位，例如 人。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "220",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化读数栏、提示与表格中的数值。",
+    },
+    {
+      name: "formatTick",
+      type: "(value: number) => string",
+      description: "格式化 y 轴刻度；缺省为紧凑数字。",
+    },
+    {
+      name: "hiddenSeries",
+      type: "readonly string[]",
+      description: "受控的隐藏序列 key 列表。",
+    },
+    {
+      name: "defaultHiddenSeries",
+      type: "readonly string[]",
+      description: "非受控时的初始隐藏序列。",
+    },
+    {
+      name: "onHiddenSeriesChange",
+      type: "(hidden: string[]) => void",
+      description: "图例切换隐藏状态时回调。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(index: number | null, datum: LineChartDatum | null) => void",
+      description: "键盘或指针移动读数点时回调；清除时两个参数都为 null。",
+    },
+    {
+      name: "loading",
+      type: "boolean",
+      defaultValue: "false",
+      description: "变暗并显示占位网格，同时播报加载状态。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无该区间的数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      description: "是否显示可点击图例；缺省在两组及以上序列时显示。",
+    },
+    {
+      name: "categoryLabel",
+      type: "string",
+      defaultValue: '"日期"',
+      description: "分类轴名称，用于数值文本与表格表头。",
+    },
+    {
+      name: "curve",
+      type: '"smooth" | "linear"',
+      defaultValue: '"smooth"',
+      description: "折线插值方式：平滑或直线。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  "bar-chart": [
+    {
+      name: "data",
+      type: "readonly BarChartDatum[]",
+      description:
+        "柱数据 { key, label, axisLabel?, value }；key 用于跨更新匹配同一根柱。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "period",
+      type: "string",
+      description: "标题下方的说明，例如日期范围。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "averageLabel",
+      type: "string",
+      defaultValue: '"日均"',
+      description: "均值线的文字标签。",
+    },
+    {
+      name: "valueLabel",
+      type: "string",
+      defaultValue: '"合计"',
+      description: "汇总数值的名称，也是表格表头。",
+    },
+    {
+      name: "categoryLabel",
+      type: "string",
+      defaultValue: '"日期"',
+      description: "分类轴名称，用于读数文本与表格表头。",
+    },
+    {
+      name: "showAverage",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否绘制均值的虚线。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "176",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化汇总、读数与表格中的数值。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  sparkline: [
+    {
+      name: "data",
+      type: "readonly number[]",
+      description: "折线数值，按时间从旧到新。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "序列的可访问名称。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description: "头部展示的当前值；缺省取最后一个点。",
+    },
+    {
+      name: "change",
+      type: "number",
+      description:
+        "相对上一周期的变化，按小数传入（0.12 读作 12%）；正负决定变化标签的方向与颜色。",
+    },
+    {
+      name: "tone",
+      type: '"accent" | "success" | "warning" | "danger"',
+      defaultValue: '"accent"',
+      description: "线条颜色；状态色同时作用于变化标签。",
+    },
+    {
+      name: "width",
+      type: "number",
+      defaultValue: "160",
+      description: "未测量前首次渲染使用的备用宽度，像素。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "52",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "labels",
+      type: "readonly string[]",
+      description: "每个点的标签，显示在提示中并被读数器朗读。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化所有数值；缺省保留最多两位小数。",
+    },
+    {
+      name: "area",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否填充折线下方的面积。",
+    },
+    {
+      name: "interactive",
+      type: "boolean",
+      defaultValue: "true",
+      description: "启用悬停、拖拽与键盘读数；关闭后只作为静态缩略图。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "donut-chart": [
+    {
+      name: "data",
+      type: "readonly DonutChartDatum[]",
+      description:
+        "扇区数据 { key, label, value, color? }；value 必须为正数，零与负数会被丢弃。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化中心、图例与表格中的数值。",
+    },
+    {
+      name: "totalLabel",
+      type: "string",
+      defaultValue: '"合计"',
+      description: "无激活扇区时中心的汇总名称。",
+    },
+    {
+      name: "size",
+      type: "number",
+      defaultValue: "208",
+      description: "圆环直径，像素。",
+    },
+    {
+      name: "thickness",
+      type: "number",
+      defaultValue: "24",
+      description: "圆环带宽，像素。",
+    },
+    {
+      name: "groupBelow",
+      type: "number",
+      defaultValue: "0.04",
+      description: "占比低于该值的分类并入「其他」扇区。",
+    },
+    {
+      name: "maxSegments",
+      type: "number",
+      defaultValue: "6",
+      description: "最多绘制的扇区数，包含「其他」。",
+    },
+    {
+      name: "otherLabel",
+      type: "string",
+      defaultValue: '"其他"',
+      description: "汇总小占比的分类名称。",
+    },
+    {
+      name: "activeKey",
+      type: "string | null",
+      description: "受控的激活扇区 key。",
+    },
+    {
+      name: "defaultActiveKey",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始激活扇区。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(key: string | null) => void",
+      description: "激活扇区变化时回调。",
+    },
+    {
+      name: "hiddenKeys",
+      type: "readonly string[]",
+      description: "受控的隐藏分类 key 列表。",
+    },
+    {
+      name: "defaultHiddenKeys",
+      type: "readonly string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始隐藏分类。",
+    },
+    {
+      name: "onHiddenKeysChange",
+      type: "(keys: string[]) => void",
+      description: "隐藏分类变化时回调。",
+    },
+    {
+      name: "legendAction",
+      type: '"toggle" | "select"',
+      defaultValue: '"toggle"',
+      description: "点击图例行时隐藏该扇区，或将其固定为激活状态。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示图例；关闭后圆环本身承担键盘浏览。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "没有可绘制扇区时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  streamgraph: [
+    {
+      name: "data",
+      type: "readonly StreamgraphDatum[]",
+      description:
+        "时间轴数据点 { key, label, axisLabel?, values }；values 以序列 key 对应数值。",
+    },
+    {
+      name: "series",
+      type: "readonly StreamgraphSeriesInput[]",
+      description:
+        "序列 { key, label, color? }；堆叠顺序中第一个可见序列居中。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在读数后的单位。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "260",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "offset",
+      type: '"wiggle" | "silhouette" | "zero"',
+      defaultValue: '"wiggle"',
+      description: "堆叠基线：漂移居中、对称轮廓或贴轴。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化读数与表格中的数值。",
+    },
+    {
+      name: "hiddenSeries",
+      type: "readonly string[]",
+      description: "受控的隐藏序列 key 列表。",
+    },
+    {
+      name: "defaultHiddenSeries",
+      type: "readonly string[]",
+      description: "非受控时的初始隐藏序列。",
+    },
+    {
+      name: "onHiddenSeriesChange",
+      type: "(hidden: string[]) => void",
+      description: "序列开关变化时回调。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(index: number | null, seriesKey: string | null) => void",
+      description: "激活数据点或序列变化时回调。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示序列开关行。",
+    },
+    {
+      name: "directLabels",
+      type: "boolean",
+      defaultValue: "true",
+      description: "空间足够时是否在图层内直接绘制序列名称。",
+    },
+    {
+      name: "categoryLabel",
+      type: "string",
+      defaultValue: '"日期"',
+      description: "分类轴名称，用于说明与隐藏表格。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无该区间的数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "brush-chart": [
+    {
+      name: "data",
+      type: "readonly BrushChartDatum[]",
+      description: "按日期升序排列的点 { date, value }；至少两个点才能绘制。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图名称，也是四个键盘滑块的名称前缀。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在提示、朗读与隐藏表格数值后的单位。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化数值。",
+    },
+    {
+      name: "formatTick",
+      type: "(value: number) => string",
+      description: "格式化纵轴刻度。",
+    },
+    {
+      name: "formatDate",
+      type: "(date: Date) => string",
+      description: "格式化坐标轴、手柄与朗读中的日期；缺省为中文月日。",
+    },
+    {
+      name: "annotations",
+      type: "readonly BrushChartAnnotation[]",
+      description: "在主图上用第二序列色和文字标注的注释点。",
+    },
+    {
+      name: "range",
+      type: "readonly [number, number]",
+      description: "受控窗口，[起点, 终点] 的 epoch 毫秒。",
+    },
+    {
+      name: "defaultRange",
+      type: "readonly [number, number]",
+      description: "非受控时的初始窗口；缺省为完整区间。",
+    },
+    {
+      name: "onRangeChange",
+      type: "(range: [number, number]) => void",
+      description: "窗口变化时回调，单位为 epoch 毫秒。",
+    },
+    {
+      name: "minSpan",
+      type: "number",
+      defaultValue: "604800000",
+      description: "窗口最小跨度（终点减起点），毫秒；默认七天。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "240",
+      description: "主图高度，像素。",
+    },
+    {
+      name: "overviewHeight",
+      type: "number",
+      defaultValue: "52",
+      description: "概览条高度，像素。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "数据不足时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  "waffle-chart": [
+    {
+      name: "data",
+      type: "readonly WaffleCategory[]",
+      description: "分类 { key, label, value, color? }；每格代表总体的等分份额。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化图例与表格中的数值。",
+    },
+    {
+      name: "rows",
+      type: "number",
+      defaultValue: "10",
+      description: "网格行数。",
+    },
+    {
+      name: "columns",
+      type: "number",
+      defaultValue: "10",
+      description: "网格列数。",
+    },
+    {
+      name: "accentKey",
+      type: "string",
+      description: "使用强调色的分类 key；缺省为第一个分类。",
+    },
+    {
+      name: "activeKey",
+      type: "string | null",
+      description: "受控的激活分类 key。",
+    },
+    {
+      name: "defaultActiveKey",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始激活分类。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(key: string | null) => void",
+      description: "激活分类变化时回调。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示分类图例。",
+    },
+    {
+      name: "decimals",
+      type: "number",
+      defaultValue: "0",
+      description: "占比文字保留的小数位。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  "slope-chart": [
+    {
+      name: "data",
+      type: "readonly SlopeChartDatum[]",
+      description: "对比项 { key, label, start, end, color? }；key 跨更新保持不变。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "startLabel",
+      type: "string",
+      description: "起点一列的标题。",
+    },
+    {
+      name: "endLabel",
+      type: "string",
+      description: "终点一列的标题。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化标签、提示与表格中的数值。",
+    },
+    {
+      name: "formatChange",
+      type: "(change: number, item: SlopeChartDatum) => string",
+      description: "格式化带符号的变化量；缺省为带正负号的数字。",
+    },
+    {
+      name: "height",
+      type: "number",
+      description: "绘图区高度，像素；缺省每行 44。",
+    },
+    {
+      name: "highlightKey",
+      type: "string | null",
+      defaultValue: "null",
+      description: "无激活项时保持强调的项 key。",
+    },
+    {
+      name: "activeKey",
+      type: "string | null",
+      description: "受控的激活项 key。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(key: string | null) => void",
+      description: "激活项变化时回调。",
+    },
+    {
+      name: "ranks",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示名次箭头与数字。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLElement>",
+      description: "转发到根 figure 元素。",
+    },
+  ],
+  gauge: [
+    {
+      name: "value",
+      type: "number",
+      description: "当前读数，位于 min 与 max 之间。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "0",
+      description: "刻度下限。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "100",
+      description: "刻度上限。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "可访问名称，同时显示在表盘中心。",
+    },
+    {
+      name: "detail",
+      type: "string",
+      description: "表盘下方的次要说明，例如目标值。",
+    },
+    {
+      name: "tone",
+      type: '"accent" | "success" | "warning" | "danger"',
+      defaultValue: '"accent"',
+      description: "未命中任何阈值区间时使用的颜色。",
+    },
+    {
+      name: "thresholds",
+      type: "readonly GaugeThreshold[]",
+      description: "阈值区间 { from, tone, label }；按 from 排序后绘制在轨道上并用于匹配读数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "activity-heatmap": [
+    {
+      name: "days",
+      type: "readonly ActivityHeatmapDay[]",
+      description: "按日期从旧到新的记录 { date: 'YYYY-MM-DD', count }；缺失的日期按零处理。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "网格的可访问名称，例如「贡献」。",
+    },
+    {
+      name: "period",
+      type: "string",
+      description: "显示在总量上方的时间范围，例如 2025 或近 12 个月。",
+    },
+    {
+      name: "unit",
+      type: "{ one: string; other: string }",
+      defaultValue: '{ one: "次贡献", other: "次贡献" }',
+      description: "单次与多次计数的名词。",
+    },
+    {
+      name: "thresholds",
+      type: "[number, number, number]",
+      description: "1 至 3 级的计数上界；缺省取最繁忙日期的四分位。",
+    },
+    {
+      name: "weekStartsOn",
+      type: "0 | 1",
+      defaultValue: "0",
+      description: "每周起始日：0 为周日，1 为周一。",
+    },
+    {
+      name: "selectedDate",
+      type: "string",
+      description: "受控的选中日期。",
+    },
+    {
+      name: "onSelectDate",
+      type: "(date: string) => void",
+      description: "选中日期变化时回调。",
+    },
+    {
+      name: "actions",
+      type: "ReactNode",
+      description: "标题行右侧的附加操作。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "日期与数字格式化的 locale；默认固定，保证服务端与客户端一致。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "animated-counter": [
+    {
+      name: "value",
+      type: "number",
+      description: "要展示的数值。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "数字上方的小标题。",
+    },
+    {
+      name: "prefix",
+      type: "string",
+      defaultValue: '""',
+      description: "数字前的文本，例如货币符号。",
+    },
+    {
+      name: "suffix",
+      type: "string",
+      defaultValue: '""',
+      description: "数字后的文本，例如单位。",
+    },
+    {
+      name: "decimals",
+      type: "number",
+      defaultValue: "0",
+      description: "固定的小数位数，限制在 0 到 8 之间。",
+    },
+    {
+      name: "animateOnView",
+      type: "boolean",
+      defaultValue: "false",
+      description: "首次进入约 60% 可视区时是否从零滚动到目标值。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "分组与小数点的 locale。",
+    },
+  ],
+  ridgeline: [
+    {
+      name: "series",
+      type: "readonly RidgelineSeriesInput[]",
+      description: "分布序列 { id, label, values }，自上而下绘制，values 为原始观测值。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加到每个读数后的单位，例如 ms。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "覆盖默认的数值加单位格式化。",
+    },
+    {
+      name: "domain",
+      type: "readonly [number, number]",
+      description: "共享的横轴范围；缺省为所有观测值的合并范围。",
+    },
+    {
+      name: "overlap",
+      type: "number",
+      defaultValue: "2.4",
+      description: "山脊峰高，以行高为单位。",
+    },
+    {
+      name: "rowHeight",
+      type: "number",
+      defaultValue: "30",
+      description: "两条山脊基线之间的垂直距离，像素。",
+    },
+    {
+      name: "bandwidth",
+      type: "number",
+      description: "高斯核带宽；缺省按每条序列的 Silverman 规则计算。",
+    },
+    {
+      name: "tint",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否按中位数着色，由浅到深对应序列色。",
+    },
+    {
+      name: "active",
+      type: "string | null",
+      description: "受控的抬升序列 id。",
+    },
+    {
+      name: "defaultActive",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始抬升序列。",
+    },
+    {
+      name: "onActiveChange",
+      type: "(id: string | null) => void",
+      description: "抬升序列变化时回调。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无有效观测值时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  treemap: [
+    {
+      name: "data",
+      type: "readonly TreemapNode[]",
+      description: "树节点 { id, label, value?, color?, children? }；叶子节点使用 value。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整图的可访问名称，也是隐藏表格的标题。",
+    },
+    {
+      name: "formatValue",
+      type: "(value: number) => string",
+      description: "格式化瓦片与表格中的数值。",
+    },
+    {
+      name: "colorLabel",
+      type: "string",
+      description: "瓦片填充所编码的指标名；省略时按分支与层级着色。",
+    },
+    {
+      name: "formatColor",
+      type: "(value: number) => string",
+      description: "格式化颜色图例中的指标值。",
+    },
+    {
+      name: "colorDomain",
+      type: "readonly [number, number]",
+      description: "指标颜色的取值范围；缺省为叶子节点数值范围。",
+    },
+    {
+      name: "focus",
+      type: "string | null",
+      description: "受控的聚焦节点 id；null 或省略表示根层级。",
+    },
+    {
+      name: "defaultFocus",
+      type: "string | null",
+      defaultValue: "null",
+      description: "非受控时的初始聚焦节点。",
+    },
+    {
+      name: "onFocusChange",
+      type: "(id: string | null) => void",
+      description: "钻取或返回时回调。",
+    },
+    {
+      name: "height",
+      type: "number",
+      defaultValue: "420",
+      description: "绘图区高度，像素。",
+    },
+    {
+      name: "emptyLabel",
+      type: "string",
+      defaultValue: '"暂无数据"',
+      description: "无数据时的占位文案。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根 figure 上的类名。",
+    },
+  ],
+  "split-bar": [
+    {
+      name: "segments",
+      type: "readonly SplitSegment[]",
+      description: "分段 { id, label, value, color? }；按 value 计算占比与宽度。",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      description: "标题内容。",
+    },
+    {
+      name: "description",
+      type: "ReactNode",
+      description: "标题下方的补充说明。",
+    },
+    {
+      name: "format",
+      type: "Intl.NumberFormatOptions",
+      description: "数值格式化选项。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '""',
+      description: "追加在数值后的单位。",
+    },
+    {
+      name: "totalLabel",
+      type: "string",
+      defaultValue: '"合计"',
+      description: "汇总数值的名称。",
+    },
+    {
+      name: "hidden",
+      type: "readonly string[]",
+      description: "受控的隐藏分段 id 列表。",
+    },
+    {
+      name: "defaultHidden",
+      type: "readonly string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始隐藏分段。",
+    },
+    {
+      name: "onHiddenChange",
+      type: "(hidden: string[]) => void",
+      description: "分段显隐变化时回调。",
+    },
+    {
+      name: "legend",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示分段图例。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "数字格式化的 locale。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "根 figure 与条形组的可访问名称；缺省由标题推导。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根节点的内联样式。",
+    },
+  ],
+  "sortable-data-table": [
+    {
+      name: "rows",
+      type: "T[]",
+      description: "表格的数据行，泛型 T 是行对象的形状；排序与选择都基于这份数组计算。",
+    },
+    {
+      name: "columns",
+      type: "DataColumn<T>[]",
+      description:
+        "列定义，泛型 T 与 rows 一致；每项含 key、label 与可选的 render、numeric、width，sortable 默认为 true，设为 false 可关闭该列排序。",
+    },
+    {
+      name: "rowKey",
+      type: "keyof T | ((row: T) => string)",
+      description: "行的唯一键来源，用于排序动画、选择集合与行定位。",
+    },
+    {
+      name: "caption",
+      type: "string",
+      defaultValue: '"Data table"',
+      description: "表格标题，同时作为表格的可访问名称。",
+    },
+    {
+      name: "emptyMessage",
+      type: "string",
+      defaultValue: '"No rows to show"',
+      description: "没有数据时横跨整行显示的文案。",
+    },
+    {
+      name: "defaultSort",
+      type: "SortState",
+      description: "首次渲染时使用的排序，形如 { key, direction }。",
+    },
+    {
+      name: "onSortChange",
+      type: "(sort: SortState) => void",
+      description: "点击可排序表头后回传当前排序键与方向。",
+    },
+    {
+      name: "selectable",
+      type: "boolean",
+      defaultValue: "false",
+      description: "增加复选框列、点击行选择，以及带清除操作的计数行。",
+    },
+    {
+      name: "selectedKeys",
+      type: "string[]",
+      description: "受控的已选行键；传入后选择状态完全跟随外部。",
+    },
+    {
+      name: "defaultSelectedKeys",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时的初始已选行键。",
+    },
+    {
+      name: "onSelectionChange",
+      type: "(keys: string[]) => void",
+      description: "选择变化时回传已选行键，顺序与当前排序后的行序一致。",
+    },
+    {
+      name: "itemName",
+      type: "{ one: string; other: string }",
+      defaultValue: '{ one: "row", other: "rows" }',
+      description: "计数行里的名词，按数量分单数与复数。",
+    },
+  ],
+  "tree-table": [
+    {
+      name: "rows",
+      type: "TreeTableRow<T>[]",
+      description:
+        "树形数据行，泛型 T 是行数据的形状；每行含 id、data 与可选的 children、hasChildren。",
+    },
+    {
+      name: "columns",
+      type: "TreeTableColumn<T>[]",
+      description:
+        "列定义，泛型 T 与 rows 一致；每项含 id、header、cell，以及可选的 sortValue、width、align、hideBelow。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "树形表格的无障碍名称。",
+    },
+    {
+      name: "expanded",
+      type: "string[]",
+      description: "受控的展开行 id 集合。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时初始展开的行 id。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(ids: string[]) => void",
+      description: "展开集合变化时回调。",
+    },
+    {
+      name: "selectable",
+      type: "boolean",
+      defaultValue: "false",
+      description: "增加复选框列，勾选父行会同时勾选其下所有行。",
+    },
+    {
+      name: "selected",
+      type: "string[]",
+      description: "受控的已选行 id。",
+    },
+    {
+      name: "defaultSelected",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "非受控时初始已选的行 id。",
+    },
+    {
+      name: "onSelectedChange",
+      type: "(ids: string[]) => void",
+      description: "选择集合变化时回调。",
+    },
+    {
+      name: "sort",
+      type: "TreeTableSort | null",
+      description:
+        "受控排序 { columnId, direction }；只在同一父级内重排兄弟行，层级结构保持不变。",
+    },
+    {
+      name: "defaultSort",
+      type: "TreeTableSort | null",
+      defaultValue: "null",
+      description: "非受控时的初始排序。",
+    },
+    {
+      name: "onSortChange",
+      type: "(sort: TreeTableSort | null) => void",
+      description: "排序变化时回调，第三次点击同一列回到 null 表示取消排序。",
+    },
+    {
+      name: "loadChildren",
+      type: "(row: TreeTableRow<T>) => Promise<TreeTableRow<T>[]>",
+      description: "带 hasChildren 的行首次展开时按需加载子行，失败时显示重试行。",
+    },
+    {
+      name: "rowLabel",
+      type: "(data: T) => string",
+      description: "为复选框命名，例如文件或团队名称。",
+    },
+    {
+      name: "onRowActivate",
+      type: "(row: TreeTableRow<T>) => void",
+      description: "点击无子行的行，或在其上按 Enter 时触发；父行则切换展开。",
+    },
+    {
+      name: "maxHeight",
+      type: "number | string",
+      description: "限制高度，标题行固定而表体滚动。",
+    },
+    {
+      name: "emptyState",
+      type: "ReactNode",
+      description: "没有可见行时显示的内容。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "ref",
+      type: "Ref<HTMLDivElement>",
+      description: "根节点的引用。",
+    },
+    {
+      name: "collectExpandableIds(rows, loaded?)",
+      type: "(rows: TreeTableRow<T>[], loaded?: Record<string, TreeTableRow<T>[]>) => string[]",
+      description:
+        "一并导出的函数：返回所有可展开且子行已知的行 id；把按需加载得到的子行传进 loaded 也会被计入，用于全部展开。",
+    },
+  ],
+  "tree-view": [
+    {
+      name: "nodes",
+      type: "TreeNode[]",
+      description: "树的节点，每项含 id、label 与可选的 children、icon。",
+    },
+    {
+      name: "defaultExpandedIds",
+      type: "string[]",
+      defaultValue: "[]",
+      description: "初始展开的分支 id，仅在非受控时生效。",
+    },
+    {
+      name: "expandedIds",
+      type: "string[]",
+      description: "受控的展开集合；传入后必须同时处理 onExpandedChange。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(expandedIds: string[]) => void",
+      description: "展开集合变化时回调。",
+    },
+    {
+      name: "onSelect",
+      type: "(node: TreeNode) => void",
+      description: "节点被选中时回调，点击、回车或空格都会触发。",
+    },
+    {
+      name: "aria-label",
+      type: "string",
+      defaultValue: '"File tree"',
+      description: "树的可见名称，读屏进入树时播报。",
+    },
+  ],
+  "reorderable-list": [
+    {
+      name: "items",
+      type: "ReorderableItem[]",
+      description: "可拖动的项，每项含 id、title 与可选的 detail 副标题；顺序由这份数组决定。",
+    },
+    {
+      name: "onReorder",
+      type: "(items: ReorderableItem[]) => void",
+      description: "重排结果，用来把新顺序写回自己的状态。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Reorder items"',
+      description: "列表组的可访问名称。",
+    },
+  ],
+  "filter-toolbar": [
+    {
+      name: "filters",
+      type: "FilterChip[]",
+      description: "已生效的筛选，每项含 id、label 与可选的 value。",
+    },
+    {
+      name: "onRemove",
+      type: "(id: string) => void",
+      description: "点击 chip 上的移除按钮时按 id 回调。",
+    },
+    {
+      name: "onClearAll",
+      type: "() => void",
+      description: "点击 Clear all 时回调；不传时按钮仍会渲染，但不会移除筛选。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "追加在操作区、Clear all 之前的自定义控件。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Active filters"',
+      description: "工具条分组的可访问名称。",
+    },
+    {
+      name: "addFilter",
+      type: '{ fields: FilterField[]; onAdd: (filter: FilterChip, field: FilterField) => void; label?: string; align?: "start" | "end" }',
+      description: "加入 Add filter 触发器：点开后先选字段再选取值。",
+    },
+  ],
+  "code-block": [
+    {
+      name: "code",
+      type: "string",
+      description: "展示与复制的源码。",
+    },
+    {
+      name: "filename",
+      type: "string",
+      description: "头部显示的文件名，同时进入区块的可访问名称。",
+    },
+    {
+      name: "language",
+      type: "string",
+      defaultValue: '"tsx"',
+      description: "头部语言标签与轻量语法高亮使用的语言标识，大小写与前导点会被归一化。",
+    },
+    {
+      name: "maxLines",
+      type: "number",
+      description: "超过该行数时折叠，并在原位提供展开其余行的开关。",
+    },
+  ],
+  "json-viewer": [
+    {
+      name: "data",
+      type: "unknown",
+      description: "要展示的数据，可以是对象、数组或原始值。",
+    },
+    {
+      name: "rootName",
+      type: "string",
+      defaultValue: '"root"',
+      description: "路径里根节点的名字，例如 root.users[0].name。",
+    },
+    {
+      name: "defaultExpandDepth",
+      type: "number",
+      defaultValue: "1",
+      description: "未传 defaultExpanded 时首次渲染展开到第几层。",
+    },
+    {
+      name: "expanded",
+      type: "string[]",
+      description: "受控的展开分支路径。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "string[]",
+      description: "非受控时的初始展开路径，传入后覆盖 defaultExpandDepth。",
+    },
+    {
+      name: "onExpandedChange",
+      type: "(paths: string[]) => void",
+      description: "展开集合变化时回调。",
+    },
+    {
+      name: "searchable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示搜索框与匹配计数。",
+    },
+    {
+      name: "query",
+      type: "string",
+      description: "受控的搜索词。",
+    },
+    {
+      name: "defaultQuery",
+      type: "string",
+      defaultValue: '""',
+      description: "非受控时的初始搜索词。",
+    },
+    {
+      name: "onQueryChange",
+      type: "(query: string) => void",
+      description: "搜索词变化时回调。",
+    },
+    {
+      name: "pageSize",
+      type: "number",
+      defaultValue: "50",
+      description: "长数组或长对象每页显示的子项数量。",
+    },
+    {
+      name: "copyable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示复制值与复制路径按钮。",
+    },
+    {
+      name: "onCopy",
+      type: "(detail: JsonViewerCopyDetail) => void",
+      description: "复制成功后回传 { kind, path, text }，kind 为 value 或 path。",
+    },
+    {
+      name: "onSelect",
+      type: "(detail: { path: string; value: unknown; type: JsonValueType }) => void",
+      description: "某一行成为当前行时触发。",
+    },
+    {
+      name: "showPath",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否在树下方显示当前行的路径。",
+    },
+    {
+      name: "maxHeight",
+      type: "number | string",
+      defaultValue: "420",
+      description: "树滚动区域的高度。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"JSON"',
+      description: "树的可见名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  timeline: [
+    {
+      name: "events",
+      type: "TimelineEvent[]",
+      description:
+        "活动条目，可乱序传入，最新一条排在最前。每项含 id、at（ISO 字符串或毫秒）、title，可选的 actor、meta、detail、avatar、icon 与 tone。",
+    },
+    {
+      name: "now",
+      type: "number",
+      description: "计算相对时间与「今天」分组的参考时刻，单位毫秒；传入走动的时钟即可让标签保持新鲜。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "整个活动流的可访问名称。",
+    },
+    {
+      name: "timeZone",
+      type: "string",
+      defaultValue: '"UTC"',
+      description: "分组与时钟时间使用的时区；默认固定，保证服务端与客户端一致。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      defaultValue: '"en-US"',
+      description: "日期与时间标签使用的语言区域。",
+    },
+    {
+      name: "maxHeight",
+      type: "number | string",
+      description: "滚动区高度；不传时整条流随页面展开，并按页面滚动逐行揭示。",
+    },
+    {
+      name: "scrollToNew",
+      type: "boolean",
+      defaultValue: "true",
+      description: "新条目到达且列表已向下滚动时，滚回顶部并播报这条更新。",
+    },
+    {
+      name: "defaultExpanded",
+      type: "string[]",
+      description: "初始展开的条目 id；带 detail 的行才可展开。",
+    },
+    {
+      name: "headingLevel",
+      type: "2 | 3 | 4 | 5 | 6",
+      defaultValue: "3",
+      description: "日期标签使用的标题层级，按页面大纲选择。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "comment-thread": [
+    {
+      name: "comments",
+      type: "ThreadComment[]",
+      description: "受控的评论树，可含 replies 嵌套；父评论的回复数由子树自动统计。",
+    },
+    {
+      name: "defaultComments",
+      type: "ThreadComment[]",
+      description: "非受控初始评论树；留空时从这份数据开始，由组件自己维护。",
+    },
+    {
+      name: "onCommentsChange",
+      type: "(comments: ThreadComment[], event: CommentThreadEvent) => void",
+      description: "评论树变化时回调，第一个参数始终是完整的新树，第二个参数说明变化类型（reply、edit、delete、react）。",
+    },
+    {
+      name: "currentUser",
+      type: "CommentAuthor",
+      description: "当前读者，决定哪些评论可以就地编辑与删除，以及 composer 的头像。",
+    },
+    {
+      name: "people",
+      type: "CommentAuthor[]",
+      defaultValue: "评论树里出现的人",
+      description: "可以 @提及 的候选人；默认取整条线程里出现过的人。",
+    },
+    {
+      name: "resolved",
+      type: "boolean",
+      description: "受控的已解决状态；为真时整帖折叠为带计数的 chip。",
+    },
+    {
+      name: "defaultResolved",
+      type: "boolean",
+      description: "非受控的初始已解决状态。",
+    },
+    {
+      name: "onResolvedChange",
+      type: "(resolved: boolean) => void",
+      description: "Resolve 或 Reopen 时回调，状态变化同时写入状态区域。",
+    },
+    {
+      name: "title",
+      type: "ReactNode",
+      description: "卡片头展示的对象名称，例如「Hero headline」。",
+    },
+    {
+      name: "reactions",
+      type: "string[]",
+      defaultValue: "👍、❤️、🎉、👀、🚀、✅",
+      description: "反应选择器提供的表情。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      description: "composer 输入框的占位文案。",
+    },
+    {
+      name: "maxDepth",
+      type: "number",
+      defaultValue: "2",
+      description: "回复的最大层级；更深的回复会挂到允许的最深父评论下。",
+    },
+    {
+      name: "nowLabel",
+      type: "string",
+      description: "新写评论显示的时间标签。",
+    },
+    {
+      name: "labels",
+      type: "CommentThreadLabels",
+      description: "全部可见与播报文案；计数与名称是函数，方便按语言处理复数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "chat-thread": [
+    {
+      name: "participants",
+      type: "ChatParticipant[]",
+      description: "会话参与者，每项含 id、name 与可选头像；消息通过 authorId 关联。",
+    },
+    {
+      name: "currentUserId",
+      type: "string",
+      description: "当前用户的参与者 id，决定消息靠哪一侧、哪些回执与状态需要展示。",
+    },
+    {
+      name: "messages",
+      type: "ChatMessage[]",
+      description: "受控消息列表，从旧到新；每项可含 text、attachments、reactions 与 status。",
+    },
+    {
+      name: "defaultMessages",
+      type: "ChatMessage[]",
+      description: "非受控初始消息；发送后组件自行追加。",
+    },
+    {
+      name: "typing",
+      type: "string[]",
+      description: "正在输入中的参与者 id，显示为「正在输入」指示。",
+    },
+    {
+      name: "readBy",
+      type: "Record<string, string>",
+      description: "每位参与者已读到的最后一条消息 id；其头像停在该消息下并随回执滑动。",
+    },
+    {
+      name: "onSend",
+      type: "(draft: ChatDraft) => void | Promise<void>",
+      description: "发送回调，收到文本与待发文件；非受控线程也会自行追加这条消息。",
+    },
+    {
+      name: "onReact",
+      type: "(messageId: string, emoji: string) => void",
+      description: "选择或取消表情时回调。",
+    },
+    {
+      name: "onRetry",
+      type: "(messageId: string) => void",
+      description: "失败消息的 Retry 回调。",
+    },
+    {
+      name: "reactions",
+      type: "string[]",
+      defaultValue: "👍、❤️、😂、🎉、👀、🙏",
+      description: "消息反应选择器提供的表情。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      description: "composer 输入框的占位文案。",
+    },
+    {
+      name: "composer",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示 composer。",
+    },
+    {
+      name: "allowAttachments",
+      type: "boolean",
+      description: "是否显示附件按钮并接受粘贴与拖放。",
+    },
+    {
+      name: "accept",
+      type: "string",
+      description: "附件按钮允许的文件类型，与 input 的 accept 相同。",
+    },
+    {
+      name: "groupWindow",
+      type: "number",
+      defaultValue: "300000",
+      description: "同一人的消息间隔小于这个毫秒数时合并为一组。",
+    },
+    {
+      name: "locale",
+      type: "string",
+      description: "日期分隔与时间标签使用的语言区域。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "消息记录的可访问名称。",
+    },
+    {
+      name: "labels",
+      type: "ChatThreadLabels",
+      description: "全部可见与播报文案，含 composer 的发送、附件与移除文件名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "image-compare": [
+    {
+      name: "before",
+      type: "ReactNode",
+      description: "原始画面，显示在左（或上）；传入自带 alt 的图片，会被裁切铺满整块。",
+    },
+    {
+      name: "after",
+      type: "ReactNode",
+      description: "结果画面，显示在右（或下）。",
+    },
+    {
+      name: "position",
+      type: "number",
+      description: "受控的分隔条位置，按从左（或上）起的百分比计算。",
+    },
+    {
+      name: "defaultPosition",
+      type: "number",
+      defaultValue: "50",
+      description: "非受控初始位置，单位百分比。",
+    },
+    {
+      name: "onPositionChange",
+      type: "(position: number) => void",
+      description: "拖拽、键盘或双击改变位置时回调。",
+    },
+    {
+      name: "orientation",
+      type: '"horizontal" | "vertical"',
+      defaultValue: '"horizontal"',
+      description: "vertical 把两张画面上下叠放，并让分隔条动画摆成竖线，当前比例保持不变。",
+    },
+    {
+      name: "labels",
+      type: '[string, string] | false',
+      defaultValue: '["Before", "After"]',
+      description: "两侧角标文案，靠近分隔条时淡出；传 false 隐藏。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Before and after"',
+      description: "分隔条的可访问名称。",
+    },
+    {
+      name: "aspectRatio",
+      type: "string",
+      defaultValue: '"3 / 2"',
+      description: "画框比例，写成 CSS aspect-ratio。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  carousel: [
+    {
+      name: "label",
+      type: "string",
+      description: "轮播的可访问名称，例如「From the studio」。",
+    },
+    {
+      name: "children",
+      type: "ReactNode",
+      description: "每个子节点就是一页。",
+    },
+    {
+      name: "index",
+      type: "number",
+      description: "受控的当前页，与 onIndexChange 配对使用。",
+    },
+    {
+      name: "defaultIndex",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控初始页。",
+    },
+    {
+      name: "onIndexChange",
+      type: "(index: number) => void",
+      description: "当前页变化时回调。",
+    },
+    {
+      name: "slideSize",
+      type: "string",
+      defaultValue: '"min(80cqw, 340px)"',
+      description: "单页宽度，写成 CSS 长度；用 cqw 表示占轮播宽度的比例。",
+    },
+    {
+      name: "slideLabel",
+      type: "(index: number, count: number) => string",
+      defaultValue: '"2 of 5"',
+      description: "每页与其指示点的可读名称。",
+    },
+    {
+      name: "interval",
+      type: "number",
+      description:
+        "每页停留的毫秒数；提供后出现播放控件，悬停、聚焦与拖动时暂停，reduced motion 下不可用。",
+    },
+    {
+      name: "autoplay",
+      type: "boolean",
+      defaultValue: "false",
+      description: "挂载后立即开始轮播；默认关闭，让动效从阅读者开始。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "card-stack": [
+    {
+      name: "items",
+      type: "T[]",
+      description: "卡堆里的条目，泛型 T 是条目形状；按传入顺序从顶层开始决策。",
+    },
+    {
+      name: "getKey",
+      type: "(item: T) => string",
+      description: "条目的唯一键，用于卡片定位与动画。",
+    },
+    {
+      name: "getLabel",
+      type: "(item: T) => string",
+      description: "条目的短名称，用在卡片的可访问名称与播报里，例如「Lisbon」。",
+    },
+    {
+      name: "renderCard",
+      type: "(item: T) => ReactNode",
+      description: "渲染一张卡片的内容。",
+    },
+    {
+      name: "onDecide",
+      type: "(item: T, decision: CardDecision) => void",
+      description: "卡片被甩出或按钮决策后回调，decision 为 left 或 right。",
+    },
+    {
+      name: "onUndo",
+      type: "(item: T, decision: CardDecision) => void",
+      description: "撤销上一张决策时回调。",
+    },
+    {
+      name: "onReset",
+      type: "() => void",
+      description: "整堆重置时回调。",
+    },
+    {
+      name: "labels",
+      type: "{ left: string; right: string }",
+      defaultValue: '{ left: "Pass", right: "Keep" }',
+      description: "两侧动作名称，同时用于按钮与拖动时出现的印章。",
+    },
+    {
+      name: "outcomes",
+      type: "{ left: string; right: string }",
+      defaultValue: '{ left: "passed", right: "kept" }',
+      description: "播报时使用的过去式，例如「skipped」与「shortlisted」。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Cards"',
+      description: "整堆卡片的可访问名称。",
+    },
+    {
+      name: "renderEmpty",
+      type: "(reset: () => void) => ReactNode",
+      description: "全部决策完后的空态；参数是能把所有卡片放回来的函数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+  ],
+  "in-view-title": [
+    {
+      name: "text",
+      type: "string",
+      description: "标题文案。逐词类变体按空格拆词，逐字类变体保留原文。",
+    },
+    {
+      name: "variant",
+      type: '"word" | "line" | "blur" | "tracking" | "wipe"',
+      defaultValue: '"blur"',
+      description:
+        "揭示样式：word 逐词从裁剪区升起，line 整行上移，blur 由模糊变清晰，tracking 字距由收紧展开，wipe 以柔边遮罩从左擦除。",
+    },
+    {
+      name: "as",
+      type: '"h1" | "h2" | "h3"',
+      defaultValue: '"h2"',
+      description: "渲染的标题层级，保持页面大纲正确。",
+    },
+    {
+      name: "lines",
+      type: "string[]",
+      description: "line 变体的显式断行；不传时整段文字作为一行揭示。",
+    },
+    {
+      name: "once",
+      type: "boolean",
+      defaultValue: "true",
+      description: "只在首次进入视口时播放；设为 false 则每次进入都重播。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在包裹节点上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给标题元素，供锚点与 aria-labelledby 引用。",
+    },
+  ],
+  "text-reveal": [
+    {
+      name: "text",
+      type: "string",
+      description: "要揭示的句子，用 \\n 指定强制断行；换行处单独成行揭示。",
+    },
+    {
+      name: "as",
+      type: '"h1" | "h2" | "h3" | "p"',
+      defaultValue: '"h2"',
+      description: "渲染的元素；p 从更宽的模糊起步，读起来更接近正文。",
+    },
+    {
+      name: "delay",
+      type: "number",
+      defaultValue: "0",
+      description: "第一个词升起前的等待秒数。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给标题或段落元素，供锚点引用。",
+    },
+  ],
+  "text-morph": [
+    {
+      name: "children",
+      type: "string",
+      description: "当前标签，保持一到两个词、单行显示，形变只在传入的值之间发生。",
+    },
+    {
+      name: "as",
+      type: '"span" | "div" | "p" | "strong" | "h1" | "h2" | "h3"',
+      defaultValue: '"span"',
+      description: "外层包裹元素；内层字符与宽度由组件自己管理。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在外层元素上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给外层元素。",
+    },
+  ],
+  "text-shimmer": [
+    {
+      name: "children",
+      type: "string",
+      description: "状态文案，保持一行短句；文案变化时新文字在原位升起。",
+    },
+    {
+      name: "active",
+      type: "boolean",
+      defaultValue: "true",
+      description: "为 true 时高光持续扫过，为 false 时高光移出、文字回到实色。",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "1.8",
+      description: "单次扫过所需的秒数，数值越大越平缓。",
+    },
+    {
+      name: "as",
+      type: '"span" | "p" | "div" | "h2" | "h3" | "h4"',
+      defaultValue: '"span"',
+      description: "渲染的元素。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给根节点元素。",
+    },
+  ],
+  "wave-text": [
+    {
+      name: "children",
+      type: "string",
+      description: "要播放的文案，建议是标题或一行短句。",
+    },
+    {
+      name: "variant",
+      type: '"wave" | "bounce" | "scatter"',
+      defaultValue: '"wave"',
+      description: "字母的运动形状：wave 沿行滚过、bounce 原地弹跳、scatter 从随机位置散落；切换时只让字母归位，不重播。",
+    },
+    {
+      name: "hover",
+      type: "boolean",
+      defaultValue: "true",
+      description: "指针掠过字母时，从该字母向外扩散一圈涟漪；沿行移动会带起一小段跟随的涌动。触摸设备不触发。",
+    },
+    {
+      name: "playOnView",
+      type: "boolean",
+      defaultValue: "true",
+      description: "首次进入视口时自动播放一次。",
+    },
+    {
+      name: "as",
+      type: '"span" | "p" | "h1" | "h2" | "h3"',
+      defaultValue: '"span"',
+      description: "渲染的外层元素，按页面大纲选择标题层级。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "追加在根节点上的类名，字号与字体在这里设置。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "透传给根节点的内联样式。",
+    },
+    {
+      name: "id",
+      type: "string",
+      description: "透传给根节点元素。",
+    },
+  ],
+};

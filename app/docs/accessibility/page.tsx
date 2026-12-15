@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "可访问性",
   description:
     "uiora 的键盘焦点、屏幕阅读器、加载态与 reduced motion 约定。",
+  alternates: { canonical: "/docs/accessibility" },
 };
 
 const TOC = [

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import Link from "next/link";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import { CodeBlock } from "@/components/site/code-block";
@@ -7,6 +9,7 @@ export const metadata: Metadata = {
   title: "主题与 token",
   description:
     "uiora 的颜色、字体、间距、圆角与动效都由 foundation.css 的语义 token 决定。",
+  alternates: { canonical: "/docs/theming" },
 };
 
 const TOC = [
@@ -26,9 +29,6 @@ const overrideSnippet = `:root {
   --accent-strong: #5528ce;
   --accent-subtle: rgb(119 71 255 / 0.13);
   --accent-foreground: var(--background);
-
-  /* 换控件圆角 */
-  --radius-control: 12px;
 }`;
 
 const importSnippet = `/* 先加载你自己的 theme，再加载 foundation，语义角色才会生效 */
@@ -63,6 +63,26 @@ const COLORS = [
   { name: "--success", note: "成功" },
   { name: "--warning", note: "需要关注" },
   { name: "--danger", note: "失败与破坏性操作" },
+];
+
+const foundationCss = readFileSync(
+  path.join(process.cwd(), "components", "uiora", "foundation.css"),
+  "utf8",
+);
+
+function tokenValue(name: string) {
+  const match = foundationCss.match(new RegExp(`--${name}:\\s*([^;]+);`));
+  return match?.[1].trim() ?? "—";
+}
+
+const SCALE_TOKENS = [
+  { name: "radius-sm", note: "小标签与紧凑控件" },
+  { name: "radius-control", note: "输入框与控件" },
+  { name: "radius-panel", note: "浮层与面板" },
+  { name: "radius-surface", note: "卡片与大容器" },
+  { name: "duration-fast", note: "hover、颜色与小状态变化" },
+  { name: "duration-standard", note: "面板与菜单" },
+  { name: "duration-considered", note: "少见的入场揭示" },
 ];
 
 export default function ThemingPage() {
@@ -161,12 +181,37 @@ export default function ThemingPage() {
           </p>
           <p className="s-body">
             圆角按同心关系分四档：--radius-sm、--radius-control、--radius-panel、
-            --radius-surface。
+            --radius-surface。下表数值直接读取 foundation.css，不在文档里重复维护。
           </p>
+          <div className="s-table-wrap">
+            <table className="s-table">
+              <thead>
+                <tr>
+                  <th scope="col">Token</th>
+                  <th scope="col">当前值</th>
+                  <th scope="col">用途</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SCALE_TOKENS.map((token) => (
+                  <tr key={token.name}>
+                    <td>
+                      <code>--{token.name}</code>
+                    </td>
+                    <td>
+                      <code>{tokenValue(token.name)}</code>
+                    </td>
+                    <td>{token.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="s-body">
-            动效只用 --duration-fast / base / slow 与 --ease-out / ease-in-out；
-            按钮族另外使用 --duration-standard、--duration-spring 与 --ease-spring。
-            所有动画都必须有 prefers-reduced-motion 分支。
+            动效过渡以 --duration-fast、--duration-standard、--duration-considered
+            为主，缓动用 --ease-standard / --ease-enter / --ease-exit；按钮族另外使用
+            --duration-spring 与 --ease-spring。所有动画都必须有
+            prefers-reduced-motion 分支。
           </p>
         </div>
       </DocSection>

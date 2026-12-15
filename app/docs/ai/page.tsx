@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "AI 与 MCP",
   description:
     "让编码 agent 用上 uiora：远端 MCP 服务器、Agent Skill、以及面向 AI 的可读上下文。",
+  alternates: { canonical: "/docs/ai" },
 };
 
 const TOC = [
