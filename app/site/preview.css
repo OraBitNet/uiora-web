@@ -112,6 +112,7 @@
   color: var(--text-muted);
   font-family: var(--font-body);
   font-size: var(--text-xs);
+  white-space: nowrap;
   cursor: pointer;
   opacity: 0;
   transition:
@@ -129,14 +130,40 @@
 }
 
 .s-install {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
+  position: relative;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+/* 命令自己横向滚动；右侧留出复制按钮的位置，按钮不随内容滚动。 */
+.s-install-scroll {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) calc(var(--space-2) + 72px) var(--space-3) var(--space-4);
   overflow-x: auto;
+}
+
+.s-install-copy {
+  position: absolute;
+  top: var(--space-2);
+  inset-inline-end: var(--space-2);
+  opacity: 1;
+  /* 补上按钮与框体右缘之间的底色，命令文字滚过时不会从缝隙里露出来。 */
+  box-shadow: var(--space-2) 0 0 var(--surface);
+}
+
+@media (max-width: 640px) {
+  .s-install-scroll {
+    padding-inline-end: calc(var(--space-2) + 32px);
+  }
+
+  /* 窄屏只留图标，按钮保持单行，不挤压命令区域。 */
+  .s-install .s-code-copy-text {
+    display: none;
+  }
 }
 
 .s-install code {
