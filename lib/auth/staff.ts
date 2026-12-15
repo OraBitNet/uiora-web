@@ -10,7 +10,7 @@ export interface StaffSession {
 }
 
 /** 员工会话的绝对上限，不能靠滑动续期绕过。 */
-const STAFF_SESSION_MAX_MS = 30 * 60 * 1000;
+export const STAFF_SESSION_MAX_MS = 30 * 60 * 1000;
 
 export async function staffRoleFor(userId: string): Promise<Role | null> {
   const db = getDb();

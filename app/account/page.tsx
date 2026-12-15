@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { Alert } from "@/components/uiora/alert/alert";
 import { AccountShell } from "@/components/site/account-shell";
 import { UpgradeButton } from "@/components/site/upgrade-button";
 import { getAuth } from "@/lib/auth";
@@ -16,10 +17,15 @@ export const metadata: Metadata = {
   alternates: { canonical: "/account" },
 };
 
-export default async function AccountPage() {
+export default async function AccountPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ forbidden?: string }>;
+}) {
   const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session?.user) redirect("/login");
 
+  const params = await searchParams;
   const entitlements = await proEntitlementsFor(session.user.id);
   const active = entitlements.find((state) => isActive(state));
   const lifetime = active && active.expiresAt === null;
@@ -31,6 +37,12 @@ export default async function AccountPage() {
         <h1 className="s-h1">账户</h1>
         <p className="s-lede">管理套餐、Pro 访问令牌与团队席位。</p>
       </div>
+
+      {params.forbidden === "admin" ? (
+        <Alert tone="warning" title="无管理端权限">
+          当前账户不是员工账户，无法进入管理端。请使用 owner、admin 或 support 账户登录。
+        </Alert>
+      ) : null}
 
       <section className="s-section">
         <h2 className="s-h3">当前套餐</h2>

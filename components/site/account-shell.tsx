@@ -3,6 +3,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getAuth } from "@/lib/auth";
+import { staffRoleFor } from "@/lib/auth/staff";
 
 const NAV = [
   { href: "/account", label: "套餐" },
@@ -17,6 +18,8 @@ export async function AccountShell({ children }: { children: ReactNode }) {
   const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session?.user) redirect("/login");
 
+  const staff = await staffRoleFor(session.user.id);
+
   return (
     <div className="s-wrap s-account">
       <aside className="s-account-nav" aria-label="账户导航">
@@ -26,6 +29,11 @@ export async function AccountShell({ children }: { children: ReactNode }) {
             {item.label}
           </Link>
         ))}
+        {staff ? (
+          <Link href="/admin" className="s-account-link">
+            管理端
+          </Link>
+        ) : null}
       </aside>
       <main id="content" className="s-account-main">
         {children}

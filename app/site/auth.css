@@ -1,0 +1,80 @@
+/* 登录与注册：在页头下方把表单水平、垂直居中；窄屏改从顶部排布，避免软键盘顶起整块面板。 */
+.s-auth {
+  display: flex;
+  /* 页头 64px 之外还有 1px 下边框，减掉它才不会在多出 1px 时出现整页滚动条。 */
+  min-height: calc(100dvh - var(--site-header-height) - 1px);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10) var(--space-8);
+}
+
+.s-auth-panel {
+  display: grid;
+  width: 100%;
+  max-width: 27rem;
+  gap: var(--space-6);
+  padding: var(--space-10);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.s-auth-head {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.s-auth-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.s-auth-head .s-lede {
+  max-width: none;
+}
+
+.s-auth-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.s-auth-submit {
+  width: 100%;
+}
+
+.s-auth-code {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+}
+
+.s-auth-foot {
+  display: flex;
+  justify-content: center;
+  font-size: var(--site-text-small);
+  color: var(--text-muted);
+}
+
+.s-auth-foot a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.s-auth-foot a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+@media (max-width: 640px) {
+  .s-auth {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .s-auth-panel {
+    padding: var(--space-6);
+  }
+}

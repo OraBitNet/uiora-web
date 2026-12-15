@@ -10,6 +10,8 @@ import { authClient } from "@/lib/auth/client";
 interface SecurityPanelProps {
   enabled: boolean;
   required: boolean;
+  /** 完成绑定后的站内回跳目标，例如员工从 /admin 被引导过来时的 /admin。 */
+  next?: string | null;
 }
 
 interface Enrollment {
@@ -22,7 +24,7 @@ function secretFrom(uri: string) {
   return match?.[1] ?? "";
 }
 
-export function SecurityPanel({ enabled, required }: SecurityPanelProps) {
+export function SecurityPanel({ enabled, required, next }: SecurityPanelProps) {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
@@ -64,6 +66,9 @@ export function SecurityPanel({ enabled, required }: SecurityPanelProps) {
     setDone(true);
     setEnrollment(null);
     setCode("");
+    if (next) {
+      router.replace(next);
+    }
     router.refresh();
   }
 
@@ -139,6 +144,7 @@ export function SecurityPanel({ enabled, required }: SecurityPanelProps) {
       {required ? (
         <p className="s-body">
           管理端要求先绑定 TOTP。输入当前账户密码后开始绑定认证器。
+          {next ? "完成绑定后会返回管理端。" : ""}
         </p>
       ) : (
         <p className="s-body">
