@@ -16,12 +16,14 @@ export const metadata: Metadata = {
 export default async function AccountSecurityPage({
   searchParams,
 }: {
-  searchParams: Promise<{ required?: string }>;
+  searchParams: Promise<{ required?: string; next?: string }>;
 }) {
   const session = await getAuth().api.getSession({ headers: await headers() });
   if (!session?.user) redirect("/login?redirect=/account/security");
 
   const params = await searchParams;
+  // next 只接受站内绝对路径，拒绝协议相对地址。
+  const next = params.next?.startsWith("/") && !params.next.startsWith("//") ? params.next : null;
 
   return (
     <AccountShell>
@@ -32,6 +34,7 @@ export default async function AccountSecurityPage({
       <SecurityPanel
         enabled={Boolean(session.user.twoFactorEnabled)}
         required={params.required === "1"}
+        next={next}
       />
     </AccountShell>
   );

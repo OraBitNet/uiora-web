@@ -8,6 +8,7 @@
 @import "./site/tables.css";
 @import "./site/tokens.css";
 @import "./site/setup.css";
+@import "./site/auth.css";
 @import "./site/responsive.css";
 @import "./site/demos.css";
 @import "./site/demos-expand.css";
