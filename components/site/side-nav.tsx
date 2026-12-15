@@ -15,7 +15,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import changelog from "@/content/generated/changelog.json";
-import { componentItems } from "@/content/generated/registry";
+import { libraryItems } from "@/content/generated/registry";
 import { CommandMenu } from "./command-menu";
 
 const LATEST_CHANGES = changelog.releases[0]?.changes.length ?? 0;
@@ -62,6 +62,13 @@ const KIND_META = {
   special: { label: "Special 组件", icon: Sparkles },
 } as const;
 
+/** 详情页按 kind 落在不同目录：组件 /components，区块 /blocks，整屏 /screens。 */
+function itemHref(item: (typeof libraryItems)[number]) {
+  if (item.kind === "block") return `/blocks/${item.name}`;
+  if (item.kind === "screen") return `/screens/${item.name}`;
+  return `/components/${item.name}`;
+}
+
 /** Arc 的侧栏先给文档入口，再进组件目录；这里保持同样的阅读顺序。 */
 const DOC_LINKS: DocLink[] = [
   {
@@ -106,8 +113,12 @@ export function SideNav() {
   const sideRef = useRef<HTMLElement>(null);
   const current = pathname.startsWith("/components/")
     ? pathname.slice("/components/".length)
-    : null;
-  const activeCategory = componentItems.find(
+    : pathname.startsWith("/blocks/")
+      ? pathname.slice("/blocks/".length)
+      : pathname.startsWith("/screens/")
+        ? pathname.slice("/screens/".length)
+        : null;
+  const activeCategory = libraryItems.find(
     (item) => item.name === current,
   )?.category;
 
@@ -116,9 +127,11 @@ export function SideNav() {
   );
   const [expanded, setExpanded] = useState(false);
   const [tier, setTier] = useState<"all" | "free" | "pro">("all");
-  const [kind, setKind] = useState<LibraryKind>("component");
+  const [kind, setKind] = useState<LibraryKind>(
+    pathname.startsWith("/blocks/") ? "block" : pathname.startsWith("/screens/") ? "screen" : "component",
+  );
 
-  const visibleItems = componentItems.filter(
+  const visibleItems = libraryItems.filter(
     (item) => tier === "all" || item.tier === tier,
   );
 
@@ -132,6 +145,12 @@ export function SideNav() {
       return next;
     });
   }, [activeCategory]);
+
+  useEffect(() => {
+    if (pathname.startsWith("/blocks")) setKind("block");
+    else if (pathname.startsWith("/screens")) setKind("screen");
+    else if (pathname.startsWith("/components")) setKind("component");
+  }, [pathname]);
 
   useEffect(() => {
     if (!pathname) return;
@@ -199,7 +218,7 @@ export function SideNav() {
                     {group.items.map((item) => (
                       <li key={item.name}>
                         <Link
-                          href={`/components/${item.name}`}
+                          href={itemHref(item)}
                           data-active={current === item.name ? "" : undefined}
                           aria-current={current === item.name ? "page" : undefined}
                         >
@@ -290,7 +309,7 @@ export function SideNav() {
           onClick={() => setExpanded((value) => !value)}
         >
           <span>站点导航</span>
-          <span className="s-side-count">{componentItems.length}</span>
+          <span className="s-side-count">{libraryItems.length}</span>
           <ChevronDown
             className="s-side-chevron"
             aria-hidden="true"

@@ -14,7 +14,7 @@ import * as React from "react";
  * 两套 React 副本之间只有「无 hook 的组件」是安全的。
  */
 
-type PreviewEntry = {
+export type PreviewEntry = {
   entry: string;
   css: string[];
   exportName: string;
@@ -68,15 +68,22 @@ function loadIndex(): Promise<PreviewIndex> {
 
 const bundles = new Map<string, Promise<{ bundle: PreviewBundle; entry: PreviewEntry }>>();
 
+/** 供 iframe 预览读取同一份索引，避免两套加载逻辑。 */
+export async function getPreviewEntry(item: string): Promise<PreviewEntry> {
+  const index = await loadIndex();
+  const entry = index.items[item];
+  if (!entry) throw new Error(`预览产物缺少 ${item}`);
+  return entry;
+}
+
 function loadBundle(item: string) {
   const cached = bundles.get(item);
   if (cached) return cached;
 
-  const next = loadIndex().then(async (index) => {
-    const entry = index.items[item];
-    if (!entry) throw new Error(`预览产物缺少 ${item}`);
-    return { bundle: await runImport(`${BASE}/${entry.entry}`), entry };
-  });
+  const next = getPreviewEntry(item).then(async (entry) => ({
+    bundle: await runImport(`${BASE}/${entry.entry}`),
+    entry,
+  }));
   bundles.set(item, next);
   return next;
 }
