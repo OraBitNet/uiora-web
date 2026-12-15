@@ -1,9 +1,13 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { twoFactor } from "better-auth/plugins";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "@/lib/db/schema";
 import { authSecret, databaseUrl, siteUrl } from "@/lib/config";
+
+/** 会话有效期 30 分钟；updateAge 让活跃会话滑动续期，管理端另有绝对 30 分钟上限。 */
+const SESSION_TTL_SECONDS = 30 * 60;
 
 /**
  * 配置来自环境变量或安装向导写入的 config/setup.json。
@@ -23,6 +27,7 @@ function build() {
     .filter(Boolean);
 
   return betterAuth({
+    appName: "uiora",
     database: drizzleAdapter(db, { provider: "pg", schema }),
     secret: authSecret(),
     baseURL: siteUrl(),
@@ -30,6 +35,17 @@ function build() {
     emailAndPassword: {
       enabled: true,
     },
+    session: {
+      expiresIn: SESSION_TTL_SECONDS,
+      updateAge: 60,
+    },
+    plugins: [
+      // 管理员强制 TOTP；普通用户也可以在账户安全页自行开启。
+      twoFactor({
+        issuer: "uiora",
+        allowPasswordless: true,
+      }),
+    ],
     // schema 的主键都是 uuid；Better Auth 默认生成 base62 字符串，必须覆盖。
     advanced: {
       database: {

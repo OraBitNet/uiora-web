@@ -56,7 +56,10 @@ export const user = pgTable(
     emailVerified: boolean("email_verified").notNull().default(false),
     name: text("name"),
     image: text("image"),
+    // 旧版预留字段，TOTP 密钥实际存于 two_factor 表。
     totpSecret: text("totp_secret"),
+    // Better Auth two-factor 插件的开关；开启后登录需要 TOTP。
+    twoFactorEnabled: boolean("two_factor_enabled").notNull().default(false),
     // 内部员工角色；普通用户为空。与组织成员角色分开，避免权限混用。
     staffRole: roleEnum("staff_role"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -105,6 +108,23 @@ export const account = pgTable(
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("account_user_idx").on(table.userId)],
+);
+
+// Better Auth two-factor 插件的 TOTP 记录；密钥加密后只存这里，不写回 user。
+export const twoFactor = pgTable(
+  "two_factor",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    secret: text("secret").notNull(),
+    backupCodes: text("backup_codes").notNull(),
+    verified: boolean("verified").notNull().default(true),
+    failedVerificationCount: integer("failed_verification_count").notNull().default(0),
+    lockedUntil: timestamp("locked_until", { withTimezone: true }),
+  },
+  (table) => [index("two_factor_user_idx").on(table.userId)],
 );
 
 export const verification = pgTable("verification", {

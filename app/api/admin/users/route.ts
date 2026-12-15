@@ -10,6 +10,9 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const staff = await sessionStaff(request.headers);
   if (!staff) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!staff.user.twoFactorEnabled) {
+    return Response.json({ error: "需要先绑定两步验证。" }, { status: 403 });
+  }
 
   const db = getDb();
   const [users, entitlements, memberships] = await Promise.all([
@@ -57,6 +60,9 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   const staff = await sessionStaff(request.headers);
   if (!staff) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  if (!staff.user.twoFactorEnabled) {
+    return Response.json({ error: "需要先绑定两步验证。" }, { status: 403 });
+  }
   if (!can(staff.role, "grant")) {
     await recordAdminAudit({
       actorId: staff.user.id,
