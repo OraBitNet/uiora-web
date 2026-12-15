@@ -62,26 +62,23 @@ export function InstallCommand({
 
   return (
     <div className="s-install">
-      <span className="s-install-lang">{language}</span>
-      <span aria-hidden="true">$</span>
-      <code>{command}</code>
+      <div className="s-install-scroll">
+        <span className="s-install-lang">{language}</span>
+        <span aria-hidden="true">$</span>
+        <code>{command}</code>
+      </div>
       <button
         type="button"
-        className="s-code-copy"
-        style={{ position: "static", opacity: 1 }}
+        className="s-code-copy s-install-copy"
+        aria-label={copied ? "已复制" : "复制"}
         onClick={copy}
       >
         {copied ? (
-          <>
-            <Check aria-hidden="true" size={12} strokeWidth={2} />
-            已复制
-          </>
+          <Check aria-hidden="true" size={12} strokeWidth={2} />
         ) : (
-          <>
-            <Copy aria-hidden="true" size={12} strokeWidth={1.75} />
-            复制
-          </>
+          <Copy aria-hidden="true" size={12} strokeWidth={1.75} />
         )}
+        <span className="s-code-copy-text">{copied ? "已复制" : "复制"}</span>
       </button>
     </div>
   );
