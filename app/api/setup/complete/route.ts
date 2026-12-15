@@ -1,4 +1,4 @@
-import { assertConfigWritable, storedConfig } from "@/lib/config";
+import { assertConfigWritable, envDatabaseUrl, storedConfig } from "@/lib/config";
 import {
   completeInstallation,
   createOwner,
@@ -32,7 +32,8 @@ export async function POST(request: Request) {
   }
 
   const rawSiteUrl = String(body.siteUrl ?? "").trim().replace(/\/+$/, "");
-  const connectionString = String(body.databaseUrl ?? "").trim();
+  const fromEnv = envDatabaseUrl();
+  const connectionString = fromEnv || String(body.databaseUrl ?? "").trim();
   const email = String(body.email ?? "").trim().toLowerCase();
   const password = String(body.password ?? "");
   const name = String(body.name ?? "").trim() || "Owner";
@@ -47,7 +48,11 @@ export async function POST(request: Request) {
     return fail("站点地址必须以 http:// 或 https:// 开头。");
   }
   if (!isPostgresUrl(connectionString)) {
-    return fail("数据库连接串必须以 postgres:// 开头。");
+    return fail(
+      fromEnv
+        ? "环境变量 DATABASE_URL 不是合法的 PostgreSQL 连接串。"
+        : "数据库连接串必须以 postgres:// 开头。",
+    );
   }
   if (!EMAIL.test(email)) {
     return fail("请输入合法的邮箱地址。");

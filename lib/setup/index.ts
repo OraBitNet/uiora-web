@@ -105,6 +105,19 @@ export function generateSecret() {
   return randomBytes(32).toString("base64");
 }
 
+/**
+ * 安装向导展示用：只暴露主机、端口与库名，绝不把用户名或密码下发到浏览器。
+ */
+export function describeDatabaseUrl(connectionString: string): string {
+  try {
+    const url = new URL(connectionString);
+    const database = url.pathname.replace(/^\//, "");
+    return `${url.hostname}${url.port ? `:${url.port}` : ""}${database ? `/${database}` : ""}`;
+  } catch {
+    return "已通过环境变量配置";
+  }
+}
+
 export interface OwnerInput {
   connectionString: string;
   siteUrl: string;

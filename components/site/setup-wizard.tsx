@@ -33,10 +33,22 @@ function errorOf(payload: unknown, fallback: string) {
   return fallback;
 }
 
-export function SetupWizard() {
+export interface SetupWizardProps {
+  databaseFromEnv: boolean;
+  databaseSummary: string | null;
+  defaultSiteUrl: string;
+  secretFromEnv: boolean;
+}
+
+export function SetupWizard({
+  databaseFromEnv,
+  databaseSummary,
+  defaultSiteUrl,
+  secretFromEnv,
+}: SetupWizardProps) {
   const [step, setStep] = React.useState(1);
   const [databaseUrl, setDatabaseUrl] = React.useState("");
-  const [siteUrl, setSiteUrl] = React.useState("https://ui.orabit.net");
+  const [siteUrl, setSiteUrl] = React.useState(defaultSiteUrl);
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [name, setName] = React.useState("Owner");
@@ -48,8 +60,10 @@ export function SetupWizard() {
   const [restarting, setRestarting] = React.useState(false);
 
   React.useEffect(() => {
-    if (typeof window !== "undefined") setSiteUrl(window.location.origin);
-  }, []);
+    if (!defaultSiteUrl && typeof window !== "undefined") {
+      setSiteUrl(window.location.origin);
+    }
+  }, [defaultSiteUrl]);
 
   React.useEffect(() => {
     if (!restarting) return;
@@ -88,7 +102,8 @@ export function SetupWizard() {
     setProbe(null);
     setBusy("test");
     try {
-      const result = await request<Probe>("/api/setup/test-db", { url: databaseUrl });
+      const payload = databaseFromEnv ? {} : { url: databaseUrl };
+      const result = await request<Probe>("/api/setup/test-db", payload);
       if (!result) return;
       setProbe(result);
       setStep(2);
@@ -101,7 +116,8 @@ export function SetupWizard() {
     setError("");
     setBusy("init");
     try {
-      const result = await request<InitResult>("/api/setup/init-db", { url: databaseUrl });
+      const payload = databaseFromEnv ? {} : { url: databaseUrl };
+      const result = await request<InitResult>("/api/setup/init-db", payload);
       if (!result) return;
       setInit(result);
       setProbe(result);
@@ -116,7 +132,13 @@ export function SetupWizard() {
     try {
       const result = await request<{ restarting: boolean; loginUrl: string }>(
         "/api/setup/complete",
-        { siteUrl, databaseUrl, email, password, name },
+        {
+          siteUrl,
+          ...(databaseFromEnv ? {} : { databaseUrl }),
+          email,
+          password,
+          name,
+        },
       );
       if (!result) return;
       if (result.restarting) {
@@ -144,33 +166,56 @@ export function SetupWizard() {
 
       {step === 1 ? (
         <section className="s-setup-panel">
-          <h2 className="s-h3">连接数据库</h2>
-          <p className="s-body">
-            填写 PostgreSQL 连接串，通常是云厂商提供的外网或内网地址，并开启 SSL，例如
-            <code> postgres://user:pass@host:5432/uiora?sslmode=require </code>。
-            想用 compose 自带数据库时，先执行 <code>docker compose --profile local-db up -d db</code>，
-            再填 <code>postgres://uiora:uiora@db:5432/uiora</code>。
-          </p>
-          <Input
-            label="数据库连接串"
-            value={databaseUrl}
-            onChange={(event) => setDatabaseUrl(event.target.value)}
-            placeholder="postgres://uiora:uiora@db:5432/uiora"
-            autoComplete="off"
-            spellCheck={false}
-          />
+          <h2 className="s-h3">{databaseFromEnv ? "检测数据库连接" : "连接数据库"}</h2>
+          {databaseFromEnv ? (
+            <>
+              <p className="s-body">
+                已从环境变量 <code>DATABASE_URL</code> 读取数据库配置。网页端只检测能否连通，
+                不展示也不保存用户名与密码。
+              </p>
+              <dl className="s-setup-result">
+                <div>
+                  <dt>数据库</dt>
+                  <dd>{databaseSummary ?? "已通过环境变量配置"}</dd>
+                </div>
+                <div>
+                  <dt>来源</dt>
+                  <dd>环境变量</dd>
+                </div>
+              </dl>
+            </>
+          ) : (
+            <>
+              <p className="s-body">
+                未检测到环境变量 <code>DATABASE_URL</code>。可以填写 PostgreSQL 连接串完成一次性安装，
+                通常是云厂商提供的外网或内网地址，并开启 SSL。
+                想用 compose 自带数据库时，先执行{" "}
+                <code>docker compose --profile local-db up -d db</code>，再填{" "}
+                <code>postgres://uiora:uiora@db:5432/uiora</code>。
+              </p>
+              <Input
+                label="数据库连接串"
+                value={databaseUrl}
+                onChange={(event) => setDatabaseUrl(event.target.value)}
+                placeholder="postgres://uiora:uiora@db:5432/uiora"
+                autoComplete="off"
+                spellCheck={false}
+              />
+            </>
+          )}
           <div className="s-setup-actions">
             <Button
               variant="primary"
               onClick={testConnection}
-              disabled={busy !== null || !databaseUrl.trim()}
+              disabled={busy !== null || (!databaseFromEnv && !databaseUrl.trim())}
             >
               {busy === "test" ? "正在连接…" : "测试连接"}
             </Button>
           </div>
           <p className="s-small">
-            测试只做只读查询，不会写入任何数据。连接信息仅在下一步初始化时使用，完成安装后会写入服务器上的
-            config 卷。
+            {databaseFromEnv
+              ? "连接串来自容器环境变量；修改后重启服务即可，不需要在网页中重新填写。"
+              : "测试只做只读查询，不会写入任何数据。连接信息仅在下一步初始化时使用，完成安装后会写入服务器上的 config 卷。"}
           </p>
         </section>
       ) : null}
@@ -233,6 +278,9 @@ export function SetupWizard() {
           <p className="s-body">
             这个账号会获得 owner 角色，可以进入管理端、发放授权与查看审计。安装完成后安装入口会立即关闭。
           </p>
+          {secretFromEnv ? (
+            <p className="s-small">会话签名密钥来自环境变量 BETTER_AUTH_SECRET。</p>
+          ) : null}
           <Input
             label="站点地址"
             value={siteUrl}

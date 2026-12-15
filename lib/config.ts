@@ -61,6 +61,14 @@ export function databaseUrl(): string {
   return storedConfig()?.databaseUrl ?? "";
 }
 
+/**
+ * 安装向导用来判断数据库连接是否已由环境变量提供。
+ * 只返回连接串本身，不下发到浏览器；页面侧只展示脱敏后的主机与库名。
+ */
+export function envDatabaseUrl(): string {
+  return process.env.DATABASE_URL?.trim() ?? "";
+}
+
 export function authSecret(): string {
   const env = process.env.BETTER_AUTH_SECRET?.trim();
   if (env) return env;
