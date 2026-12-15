@@ -6,6 +6,8 @@ import {
   markPublishFailed,
   type ProBundle,
 } from "@/lib/pro/import";
+import { embeddingModel } from "@/lib/search/embedding";
+import { indexProItems } from "@/lib/search/index";
 
 export const dynamic = "force-dynamic";
 
@@ -49,13 +51,37 @@ export async function POST(request: Request) {
 
   try {
     const result = await importProBundle(bundle);
+
+    // 向量索引是发布后的增强步骤：失败不回滚已入库的源码，但要在审计里留痕。
+    let indexed = 0;
+    let embeddingError: string | null = null;
+    try {
+      const embedding = await indexProItems(bundle.items.map((entry) => entry.name));
+      indexed = embedding.indexed;
+    } catch (error) {
+      embeddingError = error instanceof Error ? error.message : String(error);
+      console.error("Pro embedding 索引失败：", embeddingError);
+    }
+
     await recordAdminAudit({
       actorId: null,
       action: "publish_pro",
       target: `release:${result.version}`,
-      diff: { items: result.items, files: result.files, gitSha },
+      diff: {
+        items: result.items,
+        files: result.files,
+        gitSha,
+        embeddingModel: embeddingModel(),
+        indexed,
+        ...(embeddingError ? { embeddingError: embeddingError.slice(0, 300) } : {}),
+      },
     });
-    return Response.json({ ok: true, ...result });
+    return Response.json({
+      ok: true,
+      ...result,
+      embedding: { model: embeddingModel(), indexed },
+      ...(embeddingError ? { embeddingWarning: "向量索引失败，详见审计日志。" } : {}),
+    });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (error instanceof BundleError) {

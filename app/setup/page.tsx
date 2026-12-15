@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "安装",
   description: "首次安装向导：连接数据库、初始化表结构、创建管理员。",
+  alternates: { canonical: "/setup" },
   robots: { index: false, follow: false },
 };
 
@@ -15,7 +16,7 @@ export default function SetupPage() {
   if (isInstalled()) notFound();
 
   return (
-    <div className="s-wrap">
+    <div className="s-wrap s-setup-page">
       <div className="s-page-head">
         <h1 className="s-h1">安装 uiora</h1>
         <p className="s-lede">

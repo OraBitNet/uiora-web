@@ -1,5 +1,6 @@
 "use client";
 
+import generatedExamples from "@/content/generated/examples.json";
 import { CodeBlock } from "./code-block";
 import { Preview } from "./preview";
 import { RemotePreview } from "./remote-preview";
@@ -44,8 +45,22 @@ const EXAMPLES: Record<string, Example[]> = {
   ...textEffectsExamples,
 };
 
+const EXAMPLE_CODE = (generatedExamples as {
+  items: Record<string, Record<string, string>>;
+}).items;
+
+/**
+ * 示例代码以预览包的渲染树为准：`content/generated/examples.json` 由
+ * scripts/generate-docs.mjs 从 `uiaro/preview/demos/<name>.tsx` 序列化生成，
+ * 这里只按 demo 名取用，避免代码块与真实渲染节点漂移。
+ */
 export function getExamples(slug: string): Example[] | undefined {
-  return EXAMPLES[slug];
+  const examples = EXAMPLES[slug];
+  if (!examples) return undefined;
+  return examples.map((example) => {
+    const code = example.demo ? EXAMPLE_CODE[slug]?.[example.demo] : undefined;
+    return code ? { ...example, code } : example;
+  });
 }
 
 /** 演示要么来自预编译包，要么是站点内联节点；两种形态共用同一套画布。 */
@@ -63,7 +78,7 @@ export function ExampleBody({
 }
 
 export function Examples({ slug }: { slug: string }) {
-  const examples = EXAMPLES[slug];
+  const examples = getExamples(slug);
 
   if (!examples) {
     return null;

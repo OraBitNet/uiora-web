@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { readReleases } from "@/content/changelog";
 import { componentItems } from "@/content/generated/registry";
 import { siteUrl } from "@/lib/config";
 
@@ -16,14 +17,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs/theming",
     "/docs/accessibility",
     "/docs/ai",
+    "/changelog",
   ];
+  const releases = readReleases();
 
-  return [...pages, ...componentItems.map((item) => `/components/${item.name}`)].map(
-    (path) => ({
-      url: `${SITE}${path}`,
-      lastModified: LAST_MODIFIED,
-      changeFrequency: "monthly",
-      priority: path === "/" ? 1 : path.startsWith("/components/") ? 0.6 : 0.8,
-    }),
-  );
+  return [
+    ...pages,
+    ...releases.map((release) => `/changelog/${release.version}`),
+    ...componentItems.map((item) => `/components/${item.name}`),
+  ].map((path) => ({
+    url: `${SITE}${path}`,
+    lastModified: LAST_MODIFIED,
+    changeFrequency: "monthly",
+    priority: path === "/" ? 1 : path.startsWith("/components/") ? 0.6 : 0.8,
+  }));
 }

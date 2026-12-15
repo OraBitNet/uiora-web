@@ -1,0 +1,7273 @@
+{
+  "version": "0.1.0",
+  "items": {
+    "accordion": {
+      "typeName": "AccordionProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "AccordionItem[]",
+          "required": true
+        },
+        {
+          "name": "defaultOpen",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"lg\"",
+          "required": false
+        }
+      ]
+    },
+    "action-button": {
+      "typeName": "ActionButtonProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "() => void | Promise<void>",
+          "required": true
+        },
+        {
+          "name": "resetAfterMs",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onActionError",
+          "type": "(error: unknown) => void",
+          "required": false
+        }
+      ]
+    },
+    "action-swap": {
+      "typeName": "ActionSwapProps",
+      "props": [
+        {
+          "name": "states",
+          "type": "ActionSwapState[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, state: ActionSwapState) => void",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "(next: ActionSwapState, current: ActionSwapState) => void | PromiseLike<unknown>",
+          "required": false
+        },
+        {
+          "name": "failureLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        }
+      ]
+    },
+    "activity-heatmap": {
+      "typeName": "ActivityHeatmapProps",
+      "props": [
+        {
+          "name": "days",
+          "type": "ActivityDay[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "{ one: string; other: string }",
+          "required": false
+        },
+        {
+          "name": "thresholds",
+          "type": "[number, number, number]",
+          "required": false
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "required": false
+        },
+        {
+          "name": "selectedDate",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onSelectDate",
+          "type": "(date: string) => void",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "alert": {
+      "typeName": "AlertProps",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    },
+    "animated-counter": {
+      "typeName": "AnimatedCounterProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "animateOnView",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "announcement-bar": {
+      "typeName": "AnnouncementBarProps",
+      "props": [
+        {
+          "name": "messages",
+          "type": "Announcement[]",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "controls",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"inverted\"",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "(announcement: Announcement) => void",
+          "required": false
+        },
+        {
+          "name": "onCountdownEnd",
+          "type": "(announcement: Announcement) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "avatar": {
+      "typeName": "AvatarProps",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"online\" | \"offline\"",
+          "required": false
+        }
+      ]
+    },
+    "avatar-group": {
+      "typeName": "AvatarGroupProps",
+      "props": [
+        {
+          "name": "members",
+          "type": "AvatarGroupMember[]",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "avatar-upload": {
+      "typeName": "AvatarUploadProps",
+      "props": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onUpload",
+          "type": "(image: Blob, context: AvatarUploadUploadContext) => Promise<string | void>",
+          "required": true
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onError",
+          "type": "(error: AvatarUploadError) => void",
+          "required": false
+        },
+        {
+          "name": "accept",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "outputSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "badge": {
+      "typeName": "BadgeProps",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"info\" | \"warning\" | \"danger\"",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "color",
+          "type": "\"teal\" | \"sky\" | \"orchid\" | \"violet\" | \"rose\" | \"amber\"",
+          "required": false
+        },
+        {
+          "name": "outline",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "pill",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "bar-chart": {
+      "typeName": "BarChartProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "BarChartDatum[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "averageLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "valueLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "categoryLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "showAverage",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        }
+      ]
+    },
+    "billing-toggle": {
+      "typeName": "BillingToggleProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "BillingToggleOption[]",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "bottom-sheet": {
+      "typeName": "BottomSheetProps",
+      "props": [
+        {
+          "name": "trigger",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "detents",
+          "type": "number[]",
+          "required": false
+        },
+        {
+          "name": "initialDetent",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onDetentChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    "breadcrumb": {
+      "typeName": "BreadcrumbProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "required": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "brush-chart": {
+      "typeName": "BrushChartProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "BrushChartDatum[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "formatTick",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "formatDate",
+          "type": "(date: Date) => string",
+          "required": false
+        },
+        {
+          "name": "annotations",
+          "type": "BrushChartAnnotation[]",
+          "required": false
+        },
+        {
+          "name": "range",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "defaultRange",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "onRangeChange",
+          "type": "(range: [number, number]) => void",
+          "required": false
+        },
+        {
+          "name": "minSpan",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "overviewHeight",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "button": {
+      "typeName": "ButtonProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\"",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "button-group": {
+      "typeName": "ButtonGroupProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "ButtonGroupItem[]",
+          "required": true
+        },
+        {
+          "name": "menu",
+          "type": "ButtonGroupMenu",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"outline\" | \"solid\"",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false
+        },
+        {
+          "name": "collapseLabels",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "calendar": {
+      "typeName": "CalendarProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date) => void",
+          "required": false
+        },
+        {
+          "name": "month",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "onMonthChange",
+          "type": "(month: Date) => void",
+          "required": false
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "disabledDates",
+          "type": "(date: Date) => boolean",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "showToday",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "card": {
+      "typeName": "CardProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "avatar",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "details",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        }
+      ]
+    },
+    "card-stack": {
+      "typeName": "CardStackProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "T[]",
+          "required": true
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "required": true
+        },
+        {
+          "name": "getLabel",
+          "type": "(item: T) => string",
+          "required": true
+        },
+        {
+          "name": "renderCard",
+          "type": "(item: T) => ReactNode",
+          "required": true
+        },
+        {
+          "name": "onDecide",
+          "type": "(item: T, decision: CardDecision) => void",
+          "required": false
+        },
+        {
+          "name": "onUndo",
+          "type": "(item: T, decision: CardDecision) => void",
+          "required": false
+        },
+        {
+          "name": "onReset",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "{ left: string; right: string }",
+          "required": false
+        },
+        {
+          "name": "outcomes",
+          "type": "{ left: string; right: string }",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "renderEmpty",
+          "type": "(reset: () => void) => ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "carousel": {
+      "typeName": "CarouselProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "slideSize",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "slideLabel",
+          "type": "(index: number, count: number) => string",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "autoplay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "chat-thread": {
+      "typeName": "ChatThreadProps",
+      "props": [
+        {
+          "name": "participants",
+          "type": "ChatParticipant[]",
+          "required": true
+        },
+        {
+          "name": "currentUserId",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "messages",
+          "type": "ChatMessage[]",
+          "required": false
+        },
+        {
+          "name": "defaultMessages",
+          "type": "ChatMessage[]",
+          "required": false
+        },
+        {
+          "name": "typing",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "readBy",
+          "type": "Record<string, string>",
+          "required": false
+        },
+        {
+          "name": "onSend",
+          "type": "(draft: ChatDraft) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onReact",
+          "type": "(messageId: string, emoji: string) => void",
+          "required": false
+        },
+        {
+          "name": "onRetry",
+          "type": "(messageId: string) => void",
+          "required": false
+        },
+        {
+          "name": "reactions",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "composer",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "allowAttachments",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "groupWindow",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "ChatThreadLabels",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "checkbox": {
+      "typeName": "CheckboxProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "chip-group": {
+      "typeName": "ChipGroupProps",
+      "props": [
+        {
+          "name": "options",
+          "type": "ChipOption[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "code-block": {
+      "typeName": "CodeBlockProps",
+      "props": [
+        {
+          "name": "code",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maxLines",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    "color-picker": {
+      "typeName": "ColorPickerProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(hex: string) => void",
+          "required": false
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "swatches",
+          "type": "ColorSwatch[]",
+          "required": false
+        },
+        {
+          "name": "defaultSwatches",
+          "type": "ColorSwatch[]",
+          "required": false
+        },
+        {
+          "name": "onSwatchesChange",
+          "type": "(swatches: ColorSwatch[]) => void",
+          "required": false
+        },
+        {
+          "name": "maxSwatches",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultFormat",
+          "type": "\"hex\" | \"rgb\" | \"hsl\" | \"oklch\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "combobox": {
+      "typeName": "ComboboxProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "comment-thread": {
+      "typeName": "CommentThreadProps",
+      "props": [
+        {
+          "name": "comments",
+          "type": "ThreadComment[]",
+          "required": false
+        },
+        {
+          "name": "defaultComments",
+          "type": "ThreadComment[]",
+          "required": false
+        },
+        {
+          "name": "onCommentsChange",
+          "type": "(comments: ThreadComment[], event: CommentThreadEvent) => void",
+          "required": false
+        },
+        {
+          "name": "currentUser",
+          "type": "CommentAuthor",
+          "required": true
+        },
+        {
+          "name": "people",
+          "type": "CommentAuthor[]",
+          "required": false
+        },
+        {
+          "name": "resolved",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultResolved",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onResolvedChange",
+          "type": "(resolved: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "reactions",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "nowLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "CommentThreadLabels",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "confirm-morph": {
+      "typeName": "ConfirmMorphProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "prompt",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "undoLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "undoingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\" | \"neutral\"",
+          "required": false
+        },
+        {
+          "name": "confirmMode",
+          "type": "\"press\" | \"hold\" | \"countdown\"",
+          "required": false
+        },
+        {
+          "name": "holdDuration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "countdown",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "countdownLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "state",
+          "type": "\"idle\" | \"confirming\" | \"pending\" | \"done\" | \"error\"",
+          "required": false
+        },
+        {
+          "name": "defaultState",
+          "type": "\"idle\" | \"confirming\" | \"pending\" | \"done\" | \"error\"",
+          "required": false
+        },
+        {
+          "name": "onStateChange",
+          "type": "(state: ConfirmMorphState) => void",
+          "required": false
+        },
+        {
+          "name": "confirmTimeout",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "resultTimeout",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "cancelOnOutsidePress",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false
+        }
+      ]
+    },
+    "confirm-popover": {
+      "typeName": "ConfirmPopoverProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "confirmText",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "errorTitle",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\" | \"neutral\"",
+          "required": false
+        },
+        {
+          "name": "onConfirm",
+          "type": "(ctx: ConfirmPopoverContext) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onError",
+          "type": "(error: unknown) => void",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "onPhaseChange",
+          "type": "(phase: ConfirmPopoverPhase) => void",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"top\" | \"auto\"",
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "resultDuration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "context-menu": {
+      "typeName": "ContextMenuProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "ContextMenuItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "cookie-consent": {
+      "typeName": "CookieConsentProps",
+      "props": [
+        {
+          "name": "categories",
+          "type": "CookieCategory[]",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "CookieConsentValue | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "CookieConsentValue | null",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: CookieConsentValue | null, detail: { action: CookieConsentAction; updatedAt: Date }) => void",
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "preferencesOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultPreferencesOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onPreferencesOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "policy",
+          "type": "{ label: string; href?: string; onClick?: () => void }",
+          "required": false
+        },
+        {
+          "name": "position",
+          "type": "\"bottom\" | \"bottom-left\" | \"bottom-right\"",
+          "required": false
+        },
+        {
+          "name": "strategy",
+          "type": "\"fixed\" | \"absolute\"",
+          "required": false
+        },
+        {
+          "name": "showReopenButton",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "reopenSide",
+          "type": "\"left\" | \"right\"",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<CookieConsentLabels>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "copy-button": {
+      "typeName": "CopyButtonProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"outline\" | \"plain\"",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onCopied",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    },
+    "countdown": {
+      "typeName": "CountdownProps",
+      "props": [
+        {
+          "name": "target",
+          "type": "Date | number | string",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "units",
+          "type": "CountdownUnit[]",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"large\" | \"compact\"",
+          "required": false
+        },
+        {
+          "name": "completeLabel",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "clock",
+          "type": "() => number",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "date-picker": {
+      "typeName": "DatePickerProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date | undefined) => void",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "disabledDates",
+          "type": "CalendarDateMatcher",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "Intl.DateTimeFormatOptions",
+          "required": false
+        },
+        {
+          "name": "showToday",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "date-range-picker": {
+      "typeName": "DateRangePickerProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "DateRange | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "DateRange | null",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(range: DateRange) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "presets",
+          "type": "DateRangePreset[]",
+          "required": false
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "months",
+          "type": "\"auto\" | 1 | 2",
+          "required": false
+        },
+        {
+          "name": "boundary",
+          "type": "() => HTMLElement | null",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "dialog": {
+      "typeName": null,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        }
+      ]
+    },
+    "donut-chart": {
+      "typeName": "DonutChartProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "DonutChartDatum[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "groupBelow",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxSegments",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "otherLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "activeKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultActiveKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(key: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "hiddenKeys",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultHiddenKeys",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onHiddenKeysChange",
+          "type": "(keys: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "legendAction",
+          "type": "\"toggle\" | \"select\"",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "drawer": {
+      "typeName": null,
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+          "required": false
+        },
+        {
+          "name": "container",
+          "type": "HTMLElement | null",
+          "required": false
+        }
+      ]
+    },
+    "dropdown-menu": {
+      "typeName": "DropdownMenuProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "DropdownItem[]",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        }
+      ]
+    },
+    "elastic-slider": {
+      "typeName": "ElasticSliderProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "marks",
+          "type": "(number | ElasticSliderMark)[]",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "startIcon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "endIcon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "emoji-picker": {
+      "typeName": "EmojiPickerProps",
+      "props": [
+        {
+          "name": "onSelect",
+          "type": "( selection: EmojiSelection, event: globalThis.MouseEvent | globalThis.KeyboardEvent, ) => void",
+          "required": false
+        },
+        {
+          "name": "skinTone",
+          "type": "0 | 1 | 2 | 3 | 4 | 5",
+          "required": false
+        },
+        {
+          "name": "defaultSkinTone",
+          "type": "0 | 1 | 2 | 3 | 4 | 5",
+          "required": false
+        },
+        {
+          "name": "onSkinToneChange",
+          "type": "(tone: SkinTone) => void",
+          "required": false
+        },
+        {
+          "name": "storageKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "recentLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultRecent",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "empty-state": {
+      "typeName": "EmptyStateProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "expandable-card": {
+      "typeName": "ExpandableCardProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "expandedWidth",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    "expandable-text": {
+      "typeName": "ExpandableTextProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expanded: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "lessLabel",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "expanding-button-group": {
+      "typeName": "ExpandingButtonGroupProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly ExpandingButtonGroupItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "confirmDuration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "expanding-search": {
+      "typeName": "ExpandingSearchProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "ExpandingSearchItem[]",
+          "required": true
+        },
+        {
+          "name": "suggestions",
+          "type": "ExpandingSearchItem[]",
+          "required": false
+        },
+        {
+          "name": "suggestionsLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: ExpandingSearchItem) => void",
+          "required": false
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expanded: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "expandedWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxResults",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "anchor",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "emptyHint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "file-dropzone": {
+      "typeName": "FileDropzoneProps",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onFilesChange",
+          "type": "(files: File[]) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultItems",
+          "type": "FileDropzoneItem[]",
+          "required": false
+        },
+        {
+          "name": "onUpload",
+          "type": "(item: FileDropzoneItem, options: FileDropzoneUploadOptions) => Promise<void>",
+          "required": false
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "listPlacement",
+          "type": "\"below\" | \"inside\"",
+          "required": false
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "dropLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "compactAt",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "filter-toolbar": {
+      "typeName": "FilterToolbarProps",
+      "props": [
+        {
+          "name": "filters",
+          "type": "FilterChip[]",
+          "required": true
+        },
+        {
+          "name": "onRemove",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "onClearAll",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "addFilter",
+          "type": "{ fields: FilterField[]; onAdd: (filter: FilterChip, field: FilterField) => void; label?: string; align?: \"start\" | \"end\"; }",
+          "required": false
+        }
+      ]
+    },
+    "floating-button-group": {
+      "typeName": "FloatingButtonGroupProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "readonly FloatingButtonGroupItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"muted\" | \"floating\"",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "tooltipSide",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "form-field": {
+      "typeName": "FormFieldProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactElement | ((control: FormFieldControlProps) => ReactNode)",
+          "required": true
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "success",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "gauge": {
+      "typeName": "GaugeProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false
+        },
+        {
+          "name": "thresholds",
+          "type": "GaugeThreshold[]",
+          "required": false
+        }
+      ]
+    },
+    "hold-to-confirm": {
+      "typeName": "HoldToConfirmProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "confirmedLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"danger\" | \"neutral\"",
+          "required": false
+        },
+        {
+          "name": "confirmed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onHoldChange",
+          "type": "(holding: boolean) => void",
+          "required": false
+        }
+      ]
+    },
+    "hover-card": {
+      "typeName": "HoverCardProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactElement",
+          "required": true
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "icon-morph": {
+      "typeName": "IconMorphProps",
+      "props": [
+        {
+          "name": "name",
+          "type": "\"menu\" | \"play\" | \"plus\" | \"copy\" | \"theme\" | \"chevron\" | \"bell\" | \"heart\"",
+          "required": true
+        },
+        {
+          "name": "state",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    "image-compare": {
+      "typeName": "ImageCompareProps",
+      "props": [
+        {
+          "name": "before",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "after",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "position",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultPosition",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onPositionChange",
+          "type": "(position: number) => void",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "[string, string] | false",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aspectRatio",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "in-view-title": {
+      "typeName": "InViewTitleProps",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"word\" | \"line\" | \"blur\" | \"tracking\" | \"wipe\"",
+          "required": false
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\"",
+          "required": false
+        },
+        {
+          "name": "lines",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "once",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "inline-edit": {
+      "typeName": "InlineEditProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onSave",
+          "type": "(next: string) => void | Promise<unknown>",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "validate",
+          "type": "(next: string) => string | null | undefined",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"title\" | \"body\"",
+          "required": false
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "input": {
+      "typeName": "InputProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "json-viewer": {
+      "typeName": "JsonViewerProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "unknown",
+          "required": true
+        },
+        {
+          "name": "rootName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultExpandDepth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "expanded",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(paths: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "copyable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onCopy",
+          "type": "(detail: JsonViewerCopyDetail) => void",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(detail: { path: string; value: unknown; type: JsonValueType }) => void",
+          "required": false
+        },
+        {
+          "name": "showPath",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "kbd": {
+      "typeName": "KbdProps",
+      "props": [
+        {
+          "name": "keys",
+          "type": "string | readonly string[]",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "platform",
+          "type": "\"auto\" | \"mac\" | \"pc\"",
+          "required": false
+        },
+        {
+          "name": "listen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onTrigger",
+          "type": "(event: KeyboardEvent) => void",
+          "required": false
+        }
+      ]
+    },
+    "lens-range": {
+      "typeName": "LensRangeProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: [number, number]) => void",
+          "required": false
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: [number, number]) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "minStepsBetweenThumbs",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "presets",
+          "type": "readonly LensPreset[]",
+          "required": false
+        },
+        {
+          "name": "magnet",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "thumbLabels",
+          "type": "[string, string]",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "line-chart": {
+      "typeName": "LineChartProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "LineChartDatum[]",
+          "required": true
+        },
+        {
+          "name": "series",
+          "type": "LineChartSeries[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, series: LineChartSeries) => string",
+          "required": false
+        },
+        {
+          "name": "formatTick",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "hiddenSeries",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultHiddenSeries",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onHiddenSeriesChange",
+          "type": "(hidden: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(index: number | null, datum: LineChartDatum | null) => void",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "categoryLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "curve",
+          "type": "\"smooth\" | \"linear\"",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "mega-menu-morph": {
+      "typeName": "MegaMenuMorphProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "MegaMenuItem[]",
+          "required": false
+        },
+        {
+          "name": "brand",
+          "type": "{ name: string; mark?: ReactNode; href?: string }",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "MegaMenuAction[]",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "collapseBelow",
+          "type": "number | \"auto\"",
+          "required": false
+        },
+        {
+          "name": "showSafeArea",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onNavigate",
+          "type": "(destination: MegaMenuDestination) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "mention-input": {
+      "typeName": "MentionInputProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "MentionValue",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "MentionValue",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: MentionValue) => void",
+          "required": false
+        },
+        {
+          "name": "people",
+          "type": "MentionPerson[]",
+          "required": false
+        },
+        {
+          "name": "channels",
+          "type": "MentionChannel[]",
+          "required": false
+        },
+        {
+          "name": "onMentionAdd",
+          "type": "(mention: Mention) => void",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "(value: MentionValue) => void",
+          "required": false
+        },
+        {
+          "name": "submitOnEnter",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "minRows",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxRows",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "placement",
+          "type": "\"auto\" | \"top\" | \"bottom\"",
+          "required": false
+        },
+        {
+          "name": "maxSuggestions",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "metric-card": {
+      "typeName": "MetricCardProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "change",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "metric-ticker": {
+      "typeName": "MetricTickerProps",
+      "props": [
+        {
+          "name": "metrics",
+          "type": "readonly TickerMetric[]",
+          "required": true
+        },
+        {
+          "name": "overflow",
+          "type": "\"marquee\" | \"scroll\"",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "flashDuration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "historyLength",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "money-input": {
+      "typeName": "MoneyInputProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "number | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number | null, details: MoneyInputDetails) => void",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultCurrency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onCurrencyChange",
+          "type": "(currency: string) => void",
+          "required": false
+        },
+        {
+          "name": "currencies",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "quickAdd",
+          "type": "number[]",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onBlur",
+          "type": "(event: ReactFocusEvent<HTMLInputElement>) => void",
+          "required": false
+        }
+      ]
+    },
+    "morph-select": {
+      "typeName": "MorphSelectProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "MorphSelectItem[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, option: MorphSelectOption) => void",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "searchable",
+          "type": "boolean | \"auto\"",
+          "required": false
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "panelWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxListHeight",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "multi-select": {
+      "typeName": "MultiSelectProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "MultiSelectOption[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "number-field": {
+      "typeName": "NumberFieldProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "prefix",
+          "type": "string | ((value: number) => string)",
+          "required": false
+        },
+        {
+          "name": "suffix",
+          "type": "string | ((value: number) => string)",
+          "required": false
+        },
+        {
+          "name": "scrub",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "formatOptions",
+          "type": "{ minimumFractionDigits?: number; maximumFractionDigits?: number; useGrouping?: boolean }",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "limitHint",
+          "type": "boolean | ((edge: \"min\" | \"max\", limit: number) => string)",
+          "required": false
+        }
+      ]
+    },
+    "onboarding-checklist": {
+      "typeName": "OnboardingChecklistProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "doneTitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "steps",
+          "type": "OnboardingStep[]",
+          "required": true
+        },
+        {
+          "name": "defaultCompleted",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onCompletedChange",
+          "type": "(completed: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "defaultHidden",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onHiddenChange",
+          "type": "(hidden: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "pagination": {
+      "typeName": "PaginationProps",
+      "props": [
+        {
+          "name": "page",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "pageCount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "password-field": {
+      "typeName": "PasswordFieldProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "messages",
+          "type": "Partial<PasswordFieldMessages>",
+          "required": false
+        }
+      ]
+    },
+    "password-strength": {
+      "typeName": "PasswordStrengthProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, strength: PasswordStrengthResult) => void",
+          "required": false
+        },
+        {
+          "name": "rules",
+          "type": "PasswordRule[]",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "revealed",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onRevealedChange",
+          "type": "(revealed: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "messages",
+          "type": "PasswordStrengthMessagesInput",
+          "required": false
+        },
+        {
+          "name": "shortLength",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "countCharacters",
+          "type": "(password: string) => number",
+          "required": false
+        }
+      ]
+    },
+    "phone-input": {
+      "typeName": "PhoneInputProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, details: PhoneInputDetails) => void",
+          "required": false
+        },
+        {
+          "name": "country",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultCountry",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onCountryChange",
+          "type": "(iso: string) => void",
+          "required": false
+        },
+        {
+          "name": "countries",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "preferredCountries",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "validate",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onBlur",
+          "type": "(event: ReactFocusEvent<HTMLInputElement>) => void",
+          "required": false
+        }
+      ]
+    },
+    "popover": {
+      "typeName": "PopoverTriggerProps",
+      "props": []
+    },
+    "presence-stack": {
+      "typeName": "PresenceStackProps",
+      "props": [
+        {
+          "name": "people",
+          "type": "PresencePerson[]",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "selfId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "onPersonSelect",
+          "type": "(person: PresencePerson) => void",
+          "required": false
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "progress": {
+      "typeName": "ProgressProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "radio-cards": {
+      "typeName": "RadioCardsProps",
+      "props": [
+        {
+          "name": "options",
+          "type": "RadioCardOption[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "\"grid\" | \"list\"",
+          "required": false
+        },
+        {
+          "name": "minColumnWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "radio-group": {
+      "typeName": "RadioGroupProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "{ value: string; label: string; description?: string }[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "range-histogram-slider": {
+      "typeName": "RangeHistogramSliderProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "number[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: [number, number]) => void",
+          "required": false
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: [number, number]) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "bins",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "snapToBins",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "minStepsBetweenThumbs",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "thumbLabels",
+          "type": "[string, string]",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "rating": {
+      "typeName": "RatingProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "allowHalf",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "allowClear",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "valueLabels",
+          "type": "readonly string[]",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "reactions": {
+      "typeName": "ReactionsProps",
+      "props": [
+        {
+          "name": "options",
+          "type": "ReactionOption[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "Reaction[]",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "Reaction[]",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(next: Reaction[], change: { id: string; reacted: boolean }) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "reorderable-list": {
+      "typeName": "ReorderableListProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "ReorderableItem[]",
+          "required": true
+        },
+        {
+          "name": "onReorder",
+          "type": "(items: ReorderableItem[]) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "resizable-panels": {
+      "typeName": "ResizablePanelsProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "onLayoutChange",
+          "type": "(sizes: number[]) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "rich-text-editor": {
+      "typeName": "RichTextEditorProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultMarkdown",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: RichTextValue) => void",
+          "required": false
+        },
+        {
+          "name": "onHistoryChange",
+          "type": "(state: RichTextHistory) => void",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "blockHint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "ridgeline": {
+      "typeName": "RidgelineProps",
+      "props": [
+        {
+          "name": "series",
+          "type": "RidgelineSeries[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "domain",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "overlap",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "bandwidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "tint",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "active",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultActive",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(id: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "ruler-slider": {
+      "typeName": "RulerSliderProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "majorEvery",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "scroll-area": {
+      "typeName": "ScrollAreaProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\" | \"both\"",
+          "required": false
+        },
+        {
+          "name": "fade",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "scrollbars",
+          "type": "\"auto\" | \"always\"",
+          "required": false
+        },
+        {
+          "name": "hideDelay",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "CSSProperties[\"maxHeight\"]",
+          "required": false
+        },
+        {
+          "name": "snap",
+          "type": "CSSProperties[\"scrollSnapType\"]",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "wheelToHorizontal",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "viewportClassName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "viewportStyle",
+          "type": "CSSProperties",
+          "required": false
+        },
+        {
+          "name": "viewportRef",
+          "type": "Ref<HTMLDivElement>",
+          "required": false
+        },
+        {
+          "name": "onScroll",
+          "type": "(event: UIEvent<HTMLDivElement>) => void",
+          "required": false
+        },
+        {
+          "name": "onEdgeChange",
+          "type": "(edges: ScrollAreaEdges) => void",
+          "required": false
+        }
+      ]
+    },
+    "scrub-input": {
+      "typeName": "ScrubInputProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number, details: ScrubInputChangeDetails) => void",
+          "required": false
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: number, details: ScrubInputChangeDetails) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "fineStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "coarseStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "pixelsPerStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultUnit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "units",
+          "type": "readonly string[]",
+          "required": false
+        },
+        {
+          "name": "onUnitChange",
+          "type": "(unit: string) => void",
+          "required": false
+        },
+        {
+          "name": "resetValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "track",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false
+        },
+        {
+          "name": "pointerLock",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "search-field": {
+      "typeName": "SearchFieldProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": true
+        }
+      ]
+    },
+    "segmented-control": {
+      "typeName": "SegmentedControlProps",
+      "props": [
+        {
+          "name": "options",
+          "type": "Segment[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onOptionIntent",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "select": {
+      "typeName": "SelectProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "{ value: string; label: string; disabled?: boolean }[]",
+          "required": true
+        }
+      ]
+    },
+    "share-access": {
+      "typeName": "ShareAccessProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "members",
+          "type": "ShareAccessMember[]",
+          "required": false
+        },
+        {
+          "name": "defaultMembers",
+          "type": "ShareAccessMember[]",
+          "required": false
+        },
+        {
+          "name": "onMembersChange",
+          "type": "(members: ShareAccessMember[]) => void",
+          "required": false
+        },
+        {
+          "name": "access",
+          "type": "\"restricted\" | \"link\"",
+          "required": false
+        },
+        {
+          "name": "defaultAccess",
+          "type": "\"restricted\" | \"link\"",
+          "required": false
+        },
+        {
+          "name": "onAccessChange",
+          "type": "(access: ShareGeneralAccess) => void",
+          "required": false
+        },
+        {
+          "name": "linkRole",
+          "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+          "required": false
+        },
+        {
+          "name": "defaultLinkRole",
+          "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+          "required": false
+        },
+        {
+          "name": "onLinkRoleChange",
+          "type": "(role: ShareRole) => void",
+          "required": false
+        },
+        {
+          "name": "directory",
+          "type": "ShareAccessContact[]",
+          "required": false
+        },
+        {
+          "name": "link",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "selfId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultInviteRole",
+          "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+          "required": false
+        },
+        {
+          "name": "onInvite",
+          "type": "(contacts: ShareAccessContact[], role: ShareRole) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onCopyLink",
+          "type": "() => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "shortcut-recorder": {
+      "typeName": "ShortcutRecorderProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | null, details: { replaced?: ShortcutBinding }) => void",
+          "required": false
+        },
+        {
+          "name": "resetValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "bindings",
+          "type": "ShortcutBinding[]",
+          "required": false
+        },
+        {
+          "name": "warnReserved",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "requireModifier",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "platform",
+          "type": "\"mac\" | \"other\"",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "signature-pad": {
+      "typeName": "SignaturePadProps",
+      "props": [
+        {
+          "name": "signer",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultColor",
+          "type": "\"black\" | \"blue\" | \"violet\"",
+          "required": false
+        },
+        {
+          "name": "defaultWidth",
+          "type": "\"fine\" | \"medium\" | \"bold\"",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(strokes: InkStroke[]) => void",
+          "required": false
+        },
+        {
+          "name": "fileName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "skeleton": {
+      "typeName": "SkeletonProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "avatar",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "slider": {
+      "typeName": "SliderProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "T",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: T) => void",
+          "required": false
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: T) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "marks",
+          "type": "(number | SliderMark)[]",
+          "required": false
+        },
+        {
+          "name": "minStepsBetweenThumbs",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "thumbLabels",
+          "type": "[string, string]",
+          "required": false
+        },
+        {
+          "name": "start",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "end",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "slope-chart": {
+      "typeName": "SlopeChartProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "SlopeItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "startLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "endLabel",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "formatChange",
+          "type": "(change: number, item: SlopeItem) => string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "highlightKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "activeKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(key: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "ranks",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "sortable-data-table": {
+      "typeName": "SortableDataTableProps",
+      "props": [
+        {
+          "name": "rows",
+          "type": "T[]",
+          "required": true
+        },
+        {
+          "name": "columns",
+          "type": "DataColumn<T>[]",
+          "required": true
+        },
+        {
+          "name": "rowKey",
+          "type": "keyof T | ((row: T) => string)",
+          "required": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultSort",
+          "type": "SortState",
+          "required": false
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: SortState) => void",
+          "required": false
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "selectedKeys",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultSelectedKeys",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(keys: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "itemName",
+          "type": "{ one: string; other: string }",
+          "required": false
+        }
+      ]
+    },
+    "sparkline": {
+      "typeName": "SparklineProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "number[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "change",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+          "required": false
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, index: number) => string",
+          "required": false
+        },
+        {
+          "name": "area",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "split-bar": {
+      "typeName": "SplitBarProps",
+      "props": [
+        {
+          "name": "segments",
+          "type": "readonly SplitSegment[]",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "Intl.NumberFormatOptions",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "type": "readonly string[]",
+          "required": false
+        },
+        {
+          "name": "defaultHidden",
+          "type": "readonly string[]",
+          "required": false
+        },
+        {
+          "name": "onHiddenChange",
+          "type": "(hidden: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "split-button": {
+      "typeName": "SplitButtonProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "SplitButtonAction[]",
+          "required": true
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\"",
+          "required": false
+        }
+      ]
+    },
+    "stepper": {
+      "typeName": "StepperProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "StepperStep[]",
+          "required": true
+        },
+        {
+          "name": "current",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "required": false
+        },
+        {
+          "name": "onStepSelect",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "details",
+          "type": "\"all\" | \"current\"",
+          "required": false
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "completeLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "streamgraph": {
+      "typeName": "StreamgraphProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "StreamgraphDatum[]",
+          "required": true
+        },
+        {
+          "name": "series",
+          "type": "StreamgraphSeries[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "offset",
+          "type": "\"wiggle\" | \"silhouette\" | \"zero\"",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, series: StreamgraphSeries) => string",
+          "required": false
+        },
+        {
+          "name": "hiddenSeries",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultHiddenSeries",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onHiddenSeriesChange",
+          "type": "(hidden: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(index: number | null, seriesKey: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "directLabels",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "categoryLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "swipe-actions": {
+      "typeName": "SwipeActionsProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "switch": {
+      "typeName": "SwitchProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "tabs": {
+      "typeName": "TabsProps",
+      "props": []
+    },
+    "tag-input": {
+      "typeName": "TagInputProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "text-morph": {
+      "typeName": "TextMorphProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"div\" | \"p\" | \"strong\" | \"h1\" | \"h2\" | \"h3\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "text-reveal": {
+      "typeName": "TextRevealProps",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    "text-shimmer": {
+      "typeName": "TextShimmerProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"p\" | \"div\" | \"h2\" | \"h3\" | \"h4\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "textarea": {
+      "typeName": "TextareaProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "time-picker": {
+      "typeName": "TimePickerProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "minuteStep",
+          "type": "1 | 5 | 10 | 15 | 30",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "\"12h\" | \"24h\"",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "timeline": {
+      "typeName": "TimelineProps",
+      "props": [
+        {
+          "name": "events",
+          "type": "TimelineEvent[]",
+          "required": true
+        },
+        {
+          "name": "now",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "required": false
+        },
+        {
+          "name": "scrollToNew",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "toast": {
+      "typeName": "ToastProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    "toast-stack": {
+      "typeName": "ToastStackProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "position",
+          "type": "\"bottom-right\" | \"bottom-center\" | \"bottom-left\"",
+          "required": false
+        },
+        {
+          "name": "contained",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "visibleToasts",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "hotkey",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "toc-progress": {
+      "typeName": "TocProgressProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "TocProgressItem[]",
+          "required": true
+        },
+        {
+          "name": "scrollContainer",
+          "type": "RefObject<HTMLElement | null> | HTMLElement | null",
+          "required": false
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "activeId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "onNavigate",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "readingTime",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "showTimeLeft",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "formatTimeLeft",
+          "type": "(minutes: number) => string",
+          "required": false
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "toggle-group": {
+      "typeName": "ToggleGroupProps",
+      "props": [
+        {
+          "name": "type",
+          "type": "\"single\"",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "tooltip": {
+      "typeName": "TooltipProps",
+      "props": [
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "ReactElement",
+          "required": true
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "required": false
+        }
+      ]
+    },
+    "tree-table": {
+      "typeName": "TreeTableProps",
+      "props": [
+        {
+          "name": "rows",
+          "type": "TreeTableRow<T>[]",
+          "required": true
+        },
+        {
+          "name": "columns",
+          "type": "TreeTableColumn<T>[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "expanded",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(ids: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "selected",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultSelected",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(ids: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "TreeTableSort | null",
+          "required": false
+        },
+        {
+          "name": "defaultSort",
+          "type": "TreeTableSort | null",
+          "required": false
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: TreeTableSort | null) => void",
+          "required": false
+        },
+        {
+          "name": "loadChildren",
+          "type": "(row: TreeTableRow<T>) => Promise<TreeTableRow<T>[]>",
+          "required": false
+        },
+        {
+          "name": "rowLabel",
+          "type": "(data: T) => string",
+          "required": false
+        },
+        {
+          "name": "onRowActivate",
+          "type": "(row: TreeTableRow<T>) => void",
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "required": false
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false
+        }
+      ]
+    },
+    "tree-view": {
+      "typeName": "TreeViewProps",
+      "props": [
+        {
+          "name": "nodes",
+          "type": "TreeNode[]",
+          "required": true
+        },
+        {
+          "name": "defaultExpandedIds",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "expandedIds",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expandedIds: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(node: TreeNode) => void",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "treemap": {
+      "typeName": "TreemapProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "TreemapNode",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "colorLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "formatColor",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "colorDomain",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "focus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultFocus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onFocusChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "undo-toast": {
+      "typeName": "UndoToastProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "required": true
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T, context: UndoRowContext) => ReactNode",
+          "required": true
+        },
+        {
+          "name": "items",
+          "type": "T[]",
+          "required": false
+        },
+        {
+          "name": "defaultItems",
+          "type": "T[]",
+          "required": false
+        },
+        {
+          "name": "onItemsChange",
+          "type": "(items: T[]) => void",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "UndoAction[]",
+          "required": false
+        },
+        {
+          "name": "noun",
+          "type": "[string, string]",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onRemove",
+          "type": "(item: T, kind: string) => void",
+          "required": false
+        },
+        {
+          "name": "onUndo",
+          "type": "(entries: UndoEntry<T>[]) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onCommit",
+          "type": "(entries: UndoEntry<T>[]) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "undoShortcut",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "toastPlacement",
+          "type": "\"container\" | \"viewport\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<UndoToastHandle>",
+          "required": false
+        }
+      ]
+    },
+    "usage-meter": {
+      "typeName": "UsageMeterProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "segments",
+          "type": "UsageMeterSegment[]",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "freeLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "overLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "warnAt",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    "user-menu": {
+      "typeName": "UserMenuProps",
+      "props": [
+        {
+          "name": "user",
+          "type": "UserMenuUser",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "\"available\" | \"busy\" | \"away\"",
+          "required": false
+        },
+        {
+          "name": "defaultStatus",
+          "type": "\"available\" | \"busy\" | \"away\"",
+          "required": false
+        },
+        {
+          "name": "onStatusChange",
+          "type": "(status: UserStatus) => void",
+          "required": false
+        },
+        {
+          "name": "theme",
+          "type": "\"light\" | \"dark\" | \"system\"",
+          "required": false
+        },
+        {
+          "name": "defaultTheme",
+          "type": "\"light\" | \"dark\" | \"system\"",
+          "required": false
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(theme: ThemePreference) => void",
+          "required": false
+        },
+        {
+          "name": "showTheme",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "UserMenuItem[]",
+          "required": false
+        },
+        {
+          "name": "onSignOut",
+          "type": "() => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "signOutKeys",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "showName",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "portal",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "waffle-chart": {
+      "typeName": "WaffleChartProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "WaffleCategory[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, category: WaffleCategory) => string",
+          "required": false
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "accentKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "activeKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultActiveKey",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(key: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "wave-text": {
+      "typeName": "WaveTextProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"wave\" | \"bounce\" | \"scatter\"",
+          "required": false
+        },
+        {
+          "name": "hover",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "playOnView",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "window-range": {
+      "typeName": "WindowRangeProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "readonly number[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: [number, number]) => void",
+          "required": false
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: [number, number]) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "minSpan",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxSpan",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "formatSpan",
+          "type": "((span: number) => string) | null",
+          "required": false
+        },
+        {
+          "name": "ticks",
+          "type": "readonly WindowRangeTick[]",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "live",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    }
+  }
+}

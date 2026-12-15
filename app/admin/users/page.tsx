@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "用户与授权",
   description: "查看用户、团队与手工发放 Pro 授权。",
+  alternates: { canonical: "/admin/users" },
 };
 
 export default function AdminUsersPage() {

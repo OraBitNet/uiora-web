@@ -1,24 +1,16 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { eq } from "drizzle-orm";
-import { getDb } from "@/lib/db";
-import { apiToken, entitlement, order, payment, refund, webhookEvent } from "@/lib/db/schema";
+import { paymentProvider } from "@/lib/payments";
+import { applyPaymentEvent, type PaymentEvent } from "@/lib/payments/apply-event";
+import {
+  mapStripeEvent,
+  parseStripeEvent,
+  StripeWebhookError,
+  verifyStripeSignature,
+} from "@/lib/payments/stripe";
 
 export const dynamic = "force-dynamic";
 
-interface WebhookPayload {
-  eventId: string;
-  type: "payment.succeeded" | "refund.succeeded";
-  provider: string;
-  userId: string;
-  providerOrderId: string;
-  providerPaymentId?: string;
-  providerRefundId?: string;
-  amountCents: number;
-  currency?: string;
-  seatLimit?: number;
-}
-
-function verifySignature(raw: string, signature: string | null, secret: string) {
+function verifyHmac(raw: string, signature: string | null, secret: string) {
   if (!signature) return false;
   const expected = createHmac("sha256", secret).update(raw).digest("hex");
   const left = Buffer.from(expected);
@@ -26,122 +18,69 @@ function verifySignature(raw: string, signature: string | null, secret: string) 
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
+function isPaymentEvent(payload: unknown): payload is PaymentEvent {
+  if (!payload || typeof payload !== "object") return false;
+  const value = payload as Partial<PaymentEvent>;
+  return (
+    typeof value.eventId === "string" &&
+    (value.type === "payment.succeeded" || value.type === "refund.succeeded") &&
+    typeof value.provider === "string" &&
+    typeof value.amountCents === "number"
+  );
+}
+
+/** Stripe 原生 webhook：用 Stripe-Signature 校验后映射为内部事件。 */
+async function handleStripe(request: Request, raw: string) {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
+  if (!secret) {
+    return Response.json({ error: "STRIPE_WEBHOOK_SECRET is not configured." }, { status: 503 });
+  }
+  const signature = request.headers.get("stripe-signature");
+  if (!signature || !verifyStripeSignature(raw, signature, secret)) {
+    return Response.json({ error: "Invalid Stripe signature." }, { status: 401 });
+  }
+
+  try {
+    const event = parseStripeEvent(raw);
+    const paymentEvent = mapStripeEvent(event);
+    if (!paymentEvent) return Response.json({ ok: true, ignored: true });
+    const result = await applyPaymentEvent(paymentEvent);
+    return Response.json({ ok: true, ...result });
+  } catch (error) {
+    if (error instanceof StripeWebhookError) {
+      return Response.json({ error: error.message }, { status: error.status });
+    }
+    throw error;
+  }
+}
+
 export async function POST(request: Request) {
+  const raw = await request.text();
+  const stripeSignature = request.headers.get("stripe-signature");
+
+  // 配了 Stripe 且请求来自 Stripe 时走原生签名校验；其余保持通用 HMAC 协议。
+  if (stripeSignature && paymentProvider() === "stripe") {
+    return handleStripe(request, raw);
+  }
+
   const secret = process.env.PAYMENT_WEBHOOK_SECRET;
   if (!secret) {
     return Response.json({ error: "PAYMENT_WEBHOOK_SECRET is not configured." }, { status: 503 });
   }
-
-  const raw = await request.text();
-  const signature = request.headers.get("x-webhook-signature");
-  if (!verifySignature(raw, signature, secret)) {
+  if (!verifyHmac(raw, request.headers.get("x-webhook-signature"), secret)) {
     return Response.json({ error: "Invalid signature." }, { status: 401 });
   }
 
-  let payload: WebhookPayload;
+  let payload: unknown;
   try {
-    payload = JSON.parse(raw) as WebhookPayload;
+    payload = JSON.parse(raw);
   } catch {
     return Response.json({ error: "Invalid JSON." }, { status: 400 });
   }
-
-  const db = getDb();
-
-  const inserted = await db
-    .insert(webhookEvent)
-    .values({
-      provider: payload.provider,
-      eventId: payload.eventId,
-      payload,
-    })
-    .onConflictDoNothing()
-    .returning({ id: webhookEvent.id });
-
-  // 幂等：同一个 eventId 只处理一次，重复投递直接返回成功。
-  if (inserted.length === 0) {
-    return Response.json({ ok: true, duplicate: true });
+  if (!isPaymentEvent(payload)) {
+    return Response.json({ error: "Invalid payment event payload." }, { status: 400 });
   }
 
-  await db.transaction(async (tx) => {
-    const orderRows = await tx
-      .insert(order)
-      .values({
-        userId: payload.userId,
-        provider: payload.provider,
-        providerOrderId: payload.providerOrderId,
-        amountCents: payload.amountCents,
-        currency: payload.currency ?? "usd",
-        seatLimit: payload.seatLimit ?? 1,
-        status: payload.type === "payment.succeeded" ? "paid" : "refunded",
-      })
-      .onConflictDoNothing()
-      .returning({ id: order.id });
-
-    const existingOrder = orderRows[0]
-      ? orderRows[0]
-      : (
-          await tx
-            .select({ id: order.id })
-            .from(order)
-            .where(eq(order.providerOrderId, payload.providerOrderId))
-            .limit(1)
-        )[0];
-
-    if (!existingOrder) return;
-
-    if (payload.type === "payment.succeeded") {
-      if (payload.providerPaymentId) {
-        await tx
-          .insert(payment)
-          .values({
-            orderId: existingOrder.id,
-            providerPaymentId: payload.providerPaymentId,
-            amountCents: payload.amountCents,
-            status: "succeeded",
-            paidAt: new Date(),
-          })
-          .onConflictDoNothing();
-      }
-      await tx.insert(entitlement).values({
-        userId: payload.userId,
-        scope: "pro",
-        source: payload.provider,
-        orderId: existingOrder.id,
-        expiresAt: null,
-      });
-      return;
-    }
-
-    await tx
-      .update(entitlement)
-      .set({ revokedAt: new Date() })
-      .where(eq(entitlement.orderId, existingOrder.id));
-    await tx
-      .update(apiToken)
-      .set({ revokedAt: new Date() })
-      .where(eq(apiToken.userId, payload.userId));
-
-    if (payload.providerPaymentId) {
-      const paymentRows = await tx
-        .select({ id: payment.id })
-        .from(payment)
-        .where(eq(payment.providerPaymentId, payload.providerPaymentId))
-        .limit(1);
-      if (paymentRows[0] && payload.providerRefundId) {
-        await tx.insert(refund).values({
-          paymentId: paymentRows[0].id,
-          providerRefundId: payload.providerRefundId,
-          amountCents: payload.amountCents,
-          reason: "provider refund",
-        });
-      }
-    }
-  });
-
-  await db
-    .update(webhookEvent)
-    .set({ processedAt: new Date() })
-    .where(eq(webhookEvent.eventId, payload.eventId));
-
-  return Response.json({ ok: true });
+  const result = await applyPaymentEvent(payload);
+  return Response.json({ ok: true, ...result });
 }

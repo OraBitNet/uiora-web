@@ -10,11 +10,15 @@ import {
   ComponentUsage,
   CopyPageButton,
 } from "@/components/site/component-sections";
+import { ItemHistory } from "@/components/site/changelog";
 import { SaveButton } from "@/components/site/save-button";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { a11y } from "@/content/a11y";
+import { getItemChangeCount } from "@/content/changelog";
 import { getDetail } from "@/content/details";
+import { docBlocksFor } from "@/content/doc-template";
+import type { DocBlockContext } from "@/content/doc-template";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
 import { componentItems, getRegistryItem } from "@/content/generated/registry";
@@ -86,12 +90,14 @@ export default async function ComponentPage({
   if (!item) {
     notFound();
   }
+  const component = item;
 
   const rows: PropRow[] = props[slug] ?? [];
   const notes = a11y[slug] ?? [];
   const detail = getDetail(slug);
   const importSnippet = importSnippetFor(item);
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
+  const changeCount = getItemChangeCount(slug);
 
   const related = componentItems
     .filter((entry) => entry.category === item.category && entry.name !== item.name)
@@ -99,19 +105,23 @@ export default async function ComponentPage({
 
   const jsonHref = `/r/${item.name}.json`;
 
-  const toc: TocItem[] = [{ id: "preview", label: "预览" }];
-  if (whenToUse) toc.push({ id: "when-to-use", label: "何时使用" });
-  if (detail?.whenNotToUse?.length) toc.push({ id: "when-not-to-use", label: "何时不要使用" });
-  toc.push({ id: "installation", label: "安装" });
-  if (importSnippet) toc.push({ id: "usage", label: "用法" });
-  toc.push({ id: "examples", label: "示例" });
-  if (rows.length > 0) toc.push({ id: "api", label: "API 参考" });
-  if (detail?.keyboard?.length) toc.push({ id: "keyboard", label: "键盘交互" });
-  if (notes.length > 0) toc.push({ id: "accessibility", label: "可访问性" });
-  if (detail?.motion) toc.push({ id: "motion", label: "动效" });
-  if (detail?.responsive) toc.push({ id: "responsive", label: "响应式" });
-  if (detail?.performance) toc.push({ id: "performance", label: "性能" });
-  if (detail?.notesForAi) toc.push({ id: "ai", label: "AI 说明" });
+  const context: DocBlockContext = {
+    hasWhenToUse: Boolean(whenToUse),
+    hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
+    hasUsage: Boolean(importSnippet),
+    hasExamples: true,
+    hasApi: rows.length > 0,
+    hasKeyboard: Boolean(detail?.keyboard?.length),
+    hasAccessibility: notes.length > 0,
+    hasMotion: Boolean(detail?.motion),
+    hasResponsive: Boolean(detail?.responsive),
+    hasPerformance: Boolean(detail?.performance),
+    hasAi: Boolean(detail?.notesForAi),
+  };
+  const blocks = docBlocksFor(context);
+
+  const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
+  if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
   if (related.length > 0) toc.push({ id: "related", label: "相关组件" });
 
   const SITE = siteUrl();
@@ -143,6 +153,126 @@ export default async function ComponentPage({
       ],
     },
   ];
+
+  function blockBody(id: string) {
+    switch (id) {
+      case "preview":
+        return <ComponentPreview slug={component.name} />;
+      case "when-to-use":
+        return <p className="s-body">{whenToUse}</p>;
+      case "when-not-to-use":
+        return (
+          <ul className="s-list">
+            {detail?.whenNotToUse?.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        );
+      case "installation":
+        return (
+          <>
+            <InstallCommand command={`npx shadcn@latest add @uiora/${component.name}`} />
+            <p className="s-small">
+              首次使用需要先登记 registry，并安装一次 foundation 提供 token，见
+              <Link href="/docs"> 安装指南</Link>。
+            </p>
+            <div className="s-table-wrap">
+              <table className="s-table">
+                <thead>
+                  <tr>
+                    <th scope="col">文件位置</th>
+                    <th scope="col">说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {component.files.map((file) => (
+                    <tr key={file.target}>
+                      <td>
+                        <code className="s-path">{file.target}</code>
+                      </td>
+                      <td>{fileLabel(file.type)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {component.dependencies?.length || component.registryDependencies?.length ? (
+              <p className="s-small">
+                依赖：
+                {[...(component.dependencies ?? []), ...(component.registryDependencies ?? [])].join("、")}
+              </p>
+            ) : null}
+          </>
+        );
+      case "usage":
+        return (
+          <>
+            <CodeBlock code={importSnippet ?? ""} language="tsx" />
+            <ComponentUsage slug={component.name} />
+          </>
+        );
+      case "examples":
+        return <ComponentExamples slug={component.name} />;
+      case "api":
+        return (
+          <div className="s-table-wrap">
+            <table className="s-table s-api-table">
+              <thead>
+                <tr>
+                  <th scope="col">属性</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">默认</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.name}>
+                    <td>
+                      <code>{row.name}</code>
+                    </td>
+                    <td>
+                      <code>{row.type}</code>
+                    </td>
+                    <td>{row.defaultValue ?? "无"}</td>
+                    <td>{row.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      case "keyboard":
+        return (
+          <ul className="s-keyboard">
+            {detail?.keyboard?.map((row) => (
+              <li key={`${row.keys}-${row.action}`} className="s-keyboard-row">
+                <Kbd size="sm" keys={row.keys} />
+                <span>{row.action}</span>
+              </li>
+            ))}
+          </ul>
+        );
+      case "accessibility":
+        return (
+          <ul className="s-list">
+            {notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        );
+      case "motion":
+        return <p className="s-body">{detail?.motion}</p>;
+      case "responsive":
+        return <p className="s-body">{detail?.responsive}</p>;
+      case "performance":
+        return <p className="s-body">{detail?.performance}</p>;
+      case "ai":
+        return <p className="s-body">{detail?.notesForAi}</p>;
+      default:
+        return null;
+    }
+  }
 
   return (
     <DocsShell toc={toc}>
@@ -191,146 +321,20 @@ export default async function ComponentPage({
         </div>
       </div>
 
-      <DocSection id="preview" title="预览">
-        <ComponentPreview slug={item.name} />
-      </DocSection>
-
-      {whenToUse ? (
-        <DocSection id="when-to-use" title="何时使用">
-          <p className="s-body">{whenToUse}</p>
+      {blocks.map((block) => (
+        <DocSection
+          key={block.id}
+          id={block.id}
+          title={block.label}
+          {...(block.description ? { description: block.description } : {})}
+        >
+          {blockBody(block.id)}
         </DocSection>
-      ) : null}
+      ))}
 
-      {detail?.whenNotToUse?.length ? (
-        <DocSection id="when-not-to-use" title="何时不要使用">
-          <ul className="s-list">
-            {detail.whenNotToUse.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </DocSection>
-      ) : null}
-
-      <DocSection id="installation" title="安装" description="一条命令把源码装进项目，文件落点与依赖列在下面。">
-        <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
-        <p className="s-small">
-          首次使用需要先登记 registry，并安装一次 foundation 提供 token，见
-          <Link href="/docs"> 安装指南</Link>。
-        </p>
-        <div className="s-table-wrap">
-          <table className="s-table">
-            <thead>
-              <tr>
-                <th scope="col">文件位置</th>
-                <th scope="col">说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              {item.files.map((file) => (
-                <tr key={file.target}>
-                  <td>
-                    <code className="s-path">{file.target}</code>
-                  </td>
-                  <td>{fileLabel(file.type)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {item.dependencies?.length || item.registryDependencies?.length ? (
-          <p className="s-small">
-            依赖：
-            {[...(item.dependencies ?? []), ...(item.registryDependencies ?? [])].join("、")}
-          </p>
-        ) : null}
-      </DocSection>
-
-      {importSnippet ? (
-        <DocSection id="usage" title="用法" description="从安装目录导入，直接放进页面；样式由组件自带的 CSS Modules 提供。">
-          <CodeBlock code={importSnippet} language="tsx" />
-          <ComponentUsage slug={item.name} />
-        </DocSection>
-      ) : null}
-
-      <DocSection id="examples" title="示例" description="更多变体与状态，每段代码都可以直接复制。">
-        <ComponentExamples slug={item.name} />
-      </DocSection>
-
-      {rows.length > 0 ? (
-        <DocSection id="api" title="API 参考" description="全部 props、类型与默认值；类型过长时在表格内横向滚动。">
-          <div className="s-table-wrap">
-            <table className="s-table s-api-table">
-              <thead>
-                <tr>
-                  <th scope="col">属性</th>
-                  <th scope="col">类型</th>
-                  <th scope="col">默认</th>
-                  <th scope="col">说明</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.name}>
-                    <td>
-                      <code>{row.name}</code>
-                    </td>
-                    <td>
-                      <code>{row.type}</code>
-                    </td>
-                    <td>{row.defaultValue ?? "无"}</td>
-                    <td>{row.description}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </DocSection>
-      ) : null}
-
-      {detail?.keyboard?.length ? (
-        <DocSection id="keyboard" title="键盘交互">
-          <ul className="s-keyboard">
-            {detail.keyboard.map((row) => (
-              <li key={`${row.keys}-${row.action}`} className="s-keyboard-row">
-                <Kbd size="sm" keys={row.keys} />
-                <span>{row.action}</span>
-              </li>
-            ))}
-          </ul>
-        </DocSection>
-      ) : null}
-
-      {notes.length > 0 ? (
-        <DocSection id="accessibility" title="可访问性">
-          <ul className="s-list">
-            {notes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </DocSection>
-      ) : null}
-
-      {detail?.motion ? (
-        <DocSection id="motion" title="动效">
-          <p className="s-body">{detail.motion}</p>
-        </DocSection>
-      ) : null}
-
-      {detail?.responsive ? (
-        <DocSection id="responsive" title="响应式">
-          <p className="s-body">{detail.responsive}</p>
-        </DocSection>
-      ) : null}
-
-      {detail?.performance ? (
-        <DocSection id="performance" title="性能">
-          <p className="s-body">{detail.performance}</p>
-        </DocSection>
-      ) : null}
-
-      {detail?.notesForAi ? (
-        <DocSection id="ai" title="AI 说明">
-          <p className="s-body">{detail.notesForAi}</p>
+      {changeCount > 0 ? (
+        <DocSection id="history" title="更新历史">
+          <ItemHistory name={item.name} />
         </DocSection>
       ) : null}
 
@@ -352,7 +356,6 @@ export default async function ComponentPage({
           </div>
         </DocSection>
       ) : null}
-
     </DocsShell>
   );
 }

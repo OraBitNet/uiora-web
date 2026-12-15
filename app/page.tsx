@@ -226,8 +226,8 @@ export default function HomePage() {
               <p className="s-small">
                 按账户或团队授权，令牌换取源码；退款后授权与令牌立即失效。
               </p>
-              <Link href="/account/pro-access" className="s-home-link">
-                查看 Pro 访问
+              <Link href="/account" className="s-home-link">
+                查看套餐与购买
                 <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
               </Link>
             </div>

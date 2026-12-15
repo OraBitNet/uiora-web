@@ -1,20 +1,6 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { isSkillFile, readSkillFile, SKILL_FILES } from "@/content/skill";
 
 export const dynamic = "force-static";
-
-const SKILL_DIR = path.join(process.cwd(), "content", "skills", "uiora");
-const SKILL_FILES = [
-  "SKILL.md",
-  "INSTRUCTIONS.md",
-  "checklist.md",
-  "design.md",
-  "motion.md",
-  "accessibility.md",
-  "responsive.md",
-  "components.md",
-  "copy.md",
-];
 
 export function generateStaticParams() {
   return SKILL_FILES.map((file) => ({ slug: ["uiora", file] }));
@@ -27,11 +13,11 @@ export async function GET(
 ) {
   const { slug } = await params;
 
-  if (slug.length !== 2 || slug[0] !== "uiora" || !SKILL_FILES.includes(slug[1])) {
+  if (slug.length !== 2 || slug[0] !== "uiora" || !isSkillFile(slug[1])) {
     return new Response("Not found", { status: 404 });
   }
 
-  const content = await readFile(path.join(SKILL_DIR, slug[1]), "utf8");
+  const content = await readSkillFile(slug[1]);
   return new Response(content, {
     headers: { "content-type": "text/markdown; charset=utf-8" },
   });

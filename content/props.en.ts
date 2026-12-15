@@ -2,7 +2,7 @@
  * Props 英文覆盖层
  * ---------------------------------------------------------------------------
  * 结构：{ 组件名: { prop 名: 英文说明 } }。
- * 只覆盖需要英文化的 description，未列出的 prop 逐条回退到 content/props.ts 的中文原文。
+ * 只覆盖需要英文化的 description，未列出的 prop 逐条回退到 content/props.data.ts 的中文原文。
  * 覆盖层为空时行为与迁移前完全一致；按组件逐步补充。
  */
 export const propsEn: Record<string, Record<string, string>> = {

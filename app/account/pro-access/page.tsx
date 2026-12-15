@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Pro 访问",
   description: "创建与撤销 uiora Pro 的 CLI、MCP 访问令牌。",
+  alternates: { canonical: "/account/pro-access" },
 };
 
 export default function ProAccessPage() {

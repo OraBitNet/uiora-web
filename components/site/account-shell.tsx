@@ -6,7 +6,9 @@ import { getAuth } from "@/lib/auth";
 
 const NAV = [
   { href: "/account", label: "套餐" },
+  { href: "/account/billing", label: "账单与收据" },
   { href: "/account/pro-access", label: "Pro 访问" },
+  { href: "/account/downloads", label: "下载中心" },
   { href: "/account/team", label: "团队" },
 ];
 

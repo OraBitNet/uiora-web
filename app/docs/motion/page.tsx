@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "动效",
   description:
     "uiora 的弹簧预设、CSS 时长与缓动，以及 prefers-reduced-motion 的处理约定。",
+  alternates: { canonical: "/docs/motion" },
 };
 
 const TOC = [

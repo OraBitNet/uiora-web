@@ -1,4 +1,5 @@
 import { componentItems } from "@/content/generated/registry";
+import { buildLlmsSmallLine } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
@@ -22,7 +23,7 @@ export function GET() {
   ];
 
   for (const item of componentItems) {
-    lines.push(`- ${item.name} (${item.category}) — ${item.description}`);
+    lines.push(buildLlmsSmallLine(item));
   }
   lines.push("");
 

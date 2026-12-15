@@ -1,5 +1,5 @@
-import { buildComponentMarkdown } from "@/content/markdown";
 import { componentItems, getRegistryItem } from "@/content/generated/registry";
+import { buildPublicComponentMarkdown } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
@@ -19,7 +19,7 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  return new Response(buildComponentMarkdown(item, "en"), {
+  return new Response(buildPublicComponentMarkdown(item, "en"), {
     headers: { "content-type": "text/markdown; charset=utf-8" },
   });
 }
