@@ -10,6 +10,7 @@ const NAV = [
   { href: "/account/pro-access", label: "Pro 访问" },
   { href: "/account/downloads", label: "下载中心" },
   { href: "/account/team", label: "团队" },
+  { href: "/account/security", label: "账户安全" },
 ];
 
 export async function AccountShell({ children }: { children: ReactNode }) {

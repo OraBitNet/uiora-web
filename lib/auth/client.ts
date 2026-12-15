@@ -1,4 +1,5 @@
 import { createAuthClient } from "better-auth/react";
+import { twoFactorClient } from "better-auth/client/plugins";
 
 /**
  * 浏览器里始终使用当前访问来源：同一份部署既可以用 IP:端口访问，
@@ -6,4 +7,5 @@ import { createAuthClient } from "better-auth/react";
  */
 export const authClient = createAuthClient({
   baseURL: typeof window === "undefined" ? undefined : window.location.origin,
+  plugins: [twoFactorClient()],
 });
