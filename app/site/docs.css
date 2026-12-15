@@ -828,6 +828,8 @@
 
 .s-changelog-command {
   justify-self: start;
+  max-width: 100%;
+  overflow-x: auto;
   padding: var(--space-1) var(--space-2);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
