@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { CodeBlock } from "@/components/site/code-block";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import { motionTokens } from "@/components/uiora/lib/motion-tokens";
 
