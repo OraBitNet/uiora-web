@@ -4,7 +4,6 @@ import {
   AppWindow,
   Blocks,
   BookOpen,
-  Bookmark,
   ChevronDown,
   ChevronRight,
   Component,
@@ -270,16 +269,6 @@ export function SideNav() {
               </button>
             ))}
           </fieldset>
-
-          <Link
-            href="/saved"
-            className="s-side-saved"
-            data-active={pathname === "/saved" ? "" : undefined}
-            aria-current={pathname === "/saved" ? "page" : undefined}
-          >
-            <Bookmark aria-hidden="true" size={15} strokeWidth={1.8} />
-            <span>收藏</span>
-          </Link>
 
           <div className="s-side-kind-tabs">
             <TabsList aria-label="内容类型">
