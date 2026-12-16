@@ -10,9 +10,11 @@ export interface TocItem {
 export function DocsShell({
   children,
   toc,
+  markdownHref,
 }: {
   children: ReactNode;
   toc?: TocItem[];
+  markdownHref?: string;
 }) {
   const hasToc = Boolean(toc && toc.length > 0);
 
@@ -23,7 +25,7 @@ export function DocsShell({
         <main className="s-main" id="content">
           {children}
         </main>
-        {hasToc ? <TableOfContents items={toc ?? []} /> : null}
+        {hasToc ? <TableOfContents items={toc ?? []} markdownHref={markdownHref} /> : null}
       </div>
     </div>
   );

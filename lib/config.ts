@@ -81,6 +81,12 @@ export function siteUrl(): string {
   return (storedConfig()?.siteUrl ?? "https://ui.orabit.net").replace(/\/+$/, "");
 }
 
+/** registry 产物地址：详情页“查看源码”直接指向分发源站，而不是站点自身的 /r 代理。 */
+export function registryUrl(): string {
+  const env = process.env.UIORA_REGISTRY_URL?.trim();
+  return (env || "https://registry.orabit.net").replace(/\/+$/, "");
+}
+
 /** 安装完成时落盘；目录不可写时抛错，由接口转成可读提示。 */
 export function writeStoredConfig(config: StoredConfig) {
   mkdirSync(CONFIG_DIR, { recursive: true });

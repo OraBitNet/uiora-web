@@ -11,6 +11,7 @@ import { Preview } from "@/components/site/preview";
 import { getItemChangeCount } from "@/content/changelog";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
+import { registryUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 
@@ -93,7 +94,7 @@ export function LibraryDetail({
         <div className="s-page-actions">
           <Link
             className="s-page-action"
-            href={`/r/${item.name}.json`}
+            href={`${registryUrl()}/r/${item.name}.json`}
             target="_blank"
             rel="noreferrer"
           >

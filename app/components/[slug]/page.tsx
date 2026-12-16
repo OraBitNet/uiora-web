@@ -22,7 +22,7 @@ import type { DocBlockContext } from "@/content/doc-template";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
 import { componentItems, getRegistryItem } from "@/content/generated/registry";
-import { siteUrl } from "@/lib/config";
+import { registryUrl, siteUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/components/uiora/kbd/kbd";
@@ -103,7 +103,7 @@ export default async function ComponentPage({
     .filter((entry) => entry.category === item.category && entry.name !== item.name)
     .slice(0, 6);
 
-  const jsonHref = `/r/${item.name}.json`;
+  const jsonHref = `${registryUrl()}/r/${item.name}.json`;
 
   const context: DocBlockContext = {
     hasWhenToUse: Boolean(whenToUse),
@@ -275,7 +275,7 @@ export default async function ComponentPage({
   }
 
   return (
-    <DocsShell toc={toc}>
+    <DocsShell toc={toc} markdownHref={`/components/${item.name}/markdown`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
