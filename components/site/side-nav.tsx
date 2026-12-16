@@ -42,6 +42,7 @@ const CATEGORIES = [
   "图表",
   "头像",
   "文本效果",
+  "认证",
 ] as const;
 
 type DocLink = {
