@@ -1,7 +1,7 @@
 "use client";
 
 import generatedExamples from "@/content/generated/examples.json";
-import { CodeBlock } from "./code-block";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { Preview } from "./preview";
 import { RemotePreview } from "./remote-preview";
 import { buttonsExamples } from "./examples/buttons";

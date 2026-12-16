@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
-import { CodeBlock, InstallCommand } from "@/components/site/code-block";
+import { InstallCommand } from "@/components/site/code-block";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
 
 export const metadata: Metadata = {
   title: "AI 与 MCP",

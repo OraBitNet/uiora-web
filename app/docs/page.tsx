@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
-import { CodeBlock, InstallCommand } from "@/components/site/code-block";
+import { InstallCommand } from "@/components/site/code-block";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 
 export const metadata: Metadata = {

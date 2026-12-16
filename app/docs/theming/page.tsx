@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
-import { CodeBlock } from "@/components/site/code-block";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
 
 export const metadata: Metadata = {
   title: "主题与 token",

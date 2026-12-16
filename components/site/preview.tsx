@@ -4,7 +4,7 @@ import * as React from "react";
 import { CodeXml, Eye, Maximize2, Scan, Smartphone, X } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { CodeBlock } from "./code-block";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
 
 type PreviewMode = "fit" | "mobile";
 type PreviewTab = "preview" | "code";
