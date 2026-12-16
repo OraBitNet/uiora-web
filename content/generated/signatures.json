@@ -3466,6 +3466,206 @@
         }
       ]
     },
+    "login-centered": {
+      "typeName": "LoginCenteredProps",
+      "props": [
+        {
+          "name": "demoCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "fullScreen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "demoEmail",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSignIn",
+          "type": "(email: string, method: LoginMethod, mode: Mode) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "login-immersive": {
+      "typeName": "LoginImmersiveProps",
+      "props": [
+        {
+          "name": "fullScreen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onSignIn",
+          "type": "(email: string, method: LoginImmersiveMethod) => void",
+          "required": false
+        },
+        {
+          "name": "resendSeconds",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "expiresInMinutes",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "photoSrc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "login-split": {
+      "typeName": "LoginSplitProps",
+      "props": [
+        {
+          "name": "fullScreen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onSignIn",
+          "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
+          "required": false
+        },
+        {
+          "name": "demoPassword",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "links",
+          "type": "Partial<Record<\"signUp\" | \"terms\" | \"privacy\", string>>",
+          "required": false
+        },
+        {
+          "name": "photoSrc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "magic-link": {
+      "typeName": "MagicLinkProps",
+      "props": [
+        {
+          "name": "appName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sender",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultEmail",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "emailLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "providers",
+          "type": "MagicLinkProvider[]",
+          "required": false
+        },
+        {
+          "name": "mailApps",
+          "type": "MagicLinkMailApp[]",
+          "required": false
+        },
+        {
+          "name": "resendAfter",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "expiresInMinutes",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onSendLink",
+          "type": "(email: string, signal: AbortSignal) => Promise<void> | void",
+          "required": false
+        },
+        {
+          "name": "onProviderSignIn",
+          "type": "(provider: MagicLinkProvider, signal: AbortSignal) => Promise<void> | void",
+          "required": false
+        },
+        {
+          "name": "onOpenMail",
+          "type": "(app: MagicLinkMailApp, email: string) => void",
+          "required": false
+        },
+        {
+          "name": "validateEmail",
+          "type": "(email: string) => string | null | undefined",
+          "required": false
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "mega-menu-morph": {
       "typeName": "MegaMenuMorphProps",
       "props": [
@@ -3971,6 +4171,41 @@
         }
       ]
     },
+    "multi-step-form": {
+      "typeName": "MultiStepFormProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "FormStep[]",
+          "required": true
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "completeLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "initialStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "number-field": {
       "typeName": "NumberFieldProps",
       "props": [
@@ -4102,6 +4337,81 @@
         {
           "name": "onHiddenChange",
           "type": "(hidden: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "onboarding-illustration": {
+      "typeName": "OnboardingIllustrationProps",
+      "props": [
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onSkip",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "otp-input": {
+      "typeName": "OtpInputProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "inputMode",
+          "type": "\"numeric\" | \"text\"",
+          "required": false
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
           "required": false
         },
         {
@@ -5450,6 +5760,21 @@
         }
       ]
     },
+    "sign-in": {
+      "typeName": "SignInProps",
+      "props": [
+        {
+          "name": "demoCode",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSignIn",
+          "type": "(account: SignInAccount, method: SignInMethod) => void",
+          "required": false
+        }
+      ]
+    },
     "signature-pad": {
       "typeName": "SignaturePadProps",
       "props": [
@@ -5491,6 +5816,26 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "signup-form": {
+      "typeName": "SignupFormProps",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(details: SignupDetails) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "serverError",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onProvider",
+          "type": "(provider: Provider) => void",
           "required": false
         }
       ]
@@ -6785,6 +7130,66 @@
         {
           "name": "ref",
           "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "two-factor-setup": {
+      "typeName": "TwoFactorSetupProps",
+      "props": [
+        {
+          "name": "issuer",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "account",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "secret",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "backupCodes",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "verifyCode",
+          "type": "(code: string, signal: AbortSignal) => Promise<boolean>",
+          "required": false
+        },
+        {
+          "name": "onEnable",
+          "type": "(signal: AbortSignal) => Promise<void> | void",
+          "required": false
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onStepChange",
+          "type": "(step: TwoFactorStep) => void",
+          "required": false
+        },
+        {
+          "name": "addedLabel",
+          "type": "string",
           "required": false
         },
         {

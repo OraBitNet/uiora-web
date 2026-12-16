@@ -9763,6 +9763,508 @@
         }
       }
     },
+    "login-centered": {
+      "typeName": "LoginCenteredProps",
+      "props": [
+        {
+          "name": "demoCode",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"482913\"",
+          "description": "The code the simulated email contains."
+        },
+        {
+          "name": "fullScreen",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Fill the viewport (100dvh, no frame) when the block is the whole page."
+        },
+        {
+          "name": "demoEmail",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"maya@northwind.studio\"",
+          "description": "The account a simulated passkey or single sign-on resolves to."
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"#terms\"",
+          "description": ""
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"#privacy\"",
+          "description": ""
+        },
+        {
+          "name": "onSignIn",
+          "type": "(email: string, method: LoginMethod, mode: Mode) => void",
+          "required": false,
+          "description": "Called once the simulated sign in or sign up succeeds."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "LoginCenteredProps": {
+          "members": [
+            {
+              "name": "demoCode",
+              "type": "string",
+              "optional": true,
+              "description": "The code the simulated email contains."
+            },
+            {
+              "name": "fullScreen",
+              "type": "boolean",
+              "optional": true,
+              "description": "Fill the viewport (100dvh, no frame) when the block is the whole page."
+            },
+            {
+              "name": "demoEmail",
+              "type": "string",
+              "optional": true,
+              "description": "The account a simulated passkey or single sign-on resolves to."
+            },
+            {
+              "name": "termsHref",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "privacyHref",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSignIn",
+              "type": "(email: string, method: LoginMethod, mode: Mode) => void",
+              "optional": true,
+              "description": "Called once the simulated sign in or sign up succeeds."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "login-immersive": {
+      "typeName": "LoginImmersiveProps",
+      "props": [
+        {
+          "name": "fullScreen",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Fill the viewport with square corners when the block is the whole page."
+        },
+        {
+          "name": "onSignIn",
+          "type": "(email: string, method: LoginImmersiveMethod) => void",
+          "required": false,
+          "description": "Called once the simulated sign in succeeds."
+        },
+        {
+          "name": "resendSeconds",
+          "type": "number",
+          "required": false,
+          "defaultValue": "30",
+          "description": "Seconds before another link can be sent."
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "required": false,
+          "description": "Terms link. Without it the preview explains where the link would go."
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "required": false,
+          "description": "Privacy link. Without it the preview explains where the link would go."
+        },
+        {
+          "name": "expiresInMinutes",
+          "type": "number",
+          "required": false,
+          "defaultValue": "15",
+          "description": "How long the link stays valid, in minutes. Display only."
+        },
+        {
+          "name": "photoSrc",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"/media/photos/sea-at-dusk.jpg\"",
+          "description": "Background photo for the screen."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "LoginImmersiveProps": {
+          "members": [
+            {
+              "name": "fullScreen",
+              "type": "boolean",
+              "optional": true,
+              "description": "Fill the viewport with square corners when the block is the whole page."
+            },
+            {
+              "name": "onSignIn",
+              "type": "(email: string, method: LoginImmersiveMethod) => void",
+              "optional": true,
+              "description": "Called once the simulated sign in succeeds."
+            },
+            {
+              "name": "resendSeconds",
+              "type": "number",
+              "optional": true,
+              "description": "Seconds before another link can be sent."
+            },
+            {
+              "name": "termsHref",
+              "type": "string",
+              "optional": true,
+              "description": "Terms link. Without it the preview explains where the link would go."
+            },
+            {
+              "name": "privacyHref",
+              "type": "string",
+              "optional": true,
+              "description": "Privacy link. Without it the preview explains where the link would go."
+            },
+            {
+              "name": "expiresInMinutes",
+              "type": "number",
+              "optional": true,
+              "description": "How long the link stays valid, in minutes. Display only."
+            },
+            {
+              "name": "photoSrc",
+              "type": "string",
+              "optional": true,
+              "description": "Background photo for the screen."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "login-split": {
+      "typeName": "LoginSplitProps",
+      "props": [
+        {
+          "name": "fullScreen",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Fill the viewport when the screen is used as a page."
+        },
+        {
+          "name": "onSignIn",
+          "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
+          "required": false,
+          "description": "Called once the simulated sign in finishes."
+        },
+        {
+          "name": "demoPassword",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"uiora-demo\"",
+          "description": "The password the simulated account accepts."
+        },
+        {
+          "name": "links",
+          "type": "Partial<Record<\"signUp\" | \"terms\" | \"privacy\", string>>",
+          "required": false,
+          "description": "Real destinations for the small links. Without them each link announces a simulated action."
+        },
+        {
+          "name": "photoSrc",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"/media/photos/terracotta-waves.jpg\"",
+          "description": "Background photo for the right column."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "LoginSplitProps": {
+          "members": [
+            {
+              "name": "fullScreen",
+              "type": "boolean",
+              "optional": true,
+              "description": "Fill the viewport when the screen is used as a page."
+            },
+            {
+              "name": "onSignIn",
+              "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
+              "optional": true,
+              "description": "Called once the simulated sign in finishes."
+            },
+            {
+              "name": "demoPassword",
+              "type": "string",
+              "optional": true,
+              "description": "The password the simulated account accepts."
+            },
+            {
+              "name": "links",
+              "type": "Partial<Record<\"signUp\" | \"terms\" | \"privacy\", string>>",
+              "optional": true,
+              "description": "Real destinations for the small links. Without them each link announces a simulated action."
+            },
+            {
+              "name": "photoSrc",
+              "type": "string",
+              "optional": true,
+              "description": "Background photo for the right column."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "magic-link": {
+      "typeName": "MagicLinkProps",
+      "props": [
+        {
+          "name": "appName",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Uiora\"",
+          "description": "Your product's name, used in the title and the card's accessible name."
+        },
+        {
+          "name": "sender",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"login@uiora.app\"",
+          "description": "The address the link comes from, shown on the inbox step."
+        },
+        {
+          "name": "defaultEmail",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"\"",
+          "description": "Prefills the email field."
+        },
+        {
+          "name": "emailLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Work email\"",
+          "description": "Label above the email field."
+        },
+        {
+          "name": "providers",
+          "type": "MagicLinkProvider[]",
+          "required": false,
+          "defaultValue": "[\"google\", \"github\"]",
+          "description": "Social sign in buttons, in order. Pass [] to hide them."
+        },
+        {
+          "name": "mailApps",
+          "type": "MagicLinkMailApp[]",
+          "required": false,
+          "defaultValue": "[\"gmail\", \"outlook\"]",
+          "description": "Inbox shortcuts on the Check your inbox step. Pass [] to hide them."
+        },
+        {
+          "name": "resendAfter",
+          "type": "number",
+          "required": false,
+          "defaultValue": "30",
+          "description": "Seconds before the link can be sent again."
+        },
+        {
+          "name": "expiresInMinutes",
+          "type": "number",
+          "required": false,
+          "defaultValue": "15",
+          "description": "How long the link stays valid, in minutes. Display only."
+        },
+        {
+          "name": "onSendLink",
+          "type": "(email: string, signal: AbortSignal) => Promise<void> | void",
+          "required": false,
+          "description": "Sends the magic link. Throw to show an error state."
+        },
+        {
+          "name": "onProviderSignIn",
+          "type": "(provider: MagicLinkProvider, signal: AbortSignal) => Promise<void> | void",
+          "required": false,
+          "description": "Starts a social sign in. Throw to show an inline error."
+        },
+        {
+          "name": "onOpenMail",
+          "type": "(app: MagicLinkMailApp, email: string) => void",
+          "required": false,
+          "description": "Handles the inbox shortcuts."
+        },
+        {
+          "name": "validateEmail",
+          "type": "(email: string) => string | null | undefined",
+          "required": false,
+          "description": "Extra validation after the format check. Return an error message to show."
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"#\"",
+          "description": ""
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"#\"",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "MagicLinkProps": {
+          "members": [
+            {
+              "name": "appName",
+              "type": "string",
+              "optional": true,
+              "description": "Your product's name, used in the title and the card's accessible name."
+            },
+            {
+              "name": "sender",
+              "type": "string",
+              "optional": true,
+              "description": "The address the link comes from, shown on the inbox step."
+            },
+            {
+              "name": "defaultEmail",
+              "type": "string",
+              "optional": true,
+              "description": "Prefills the email field."
+            },
+            {
+              "name": "emailLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Label above the email field."
+            },
+            {
+              "name": "providers",
+              "type": "MagicLinkProvider[]",
+              "optional": true,
+              "description": "Social sign in buttons, in order. Pass [] to hide them."
+            },
+            {
+              "name": "mailApps",
+              "type": "MagicLinkMailApp[]",
+              "optional": true,
+              "description": "Inbox shortcuts on the Check your inbox step. Pass [] to hide them."
+            },
+            {
+              "name": "resendAfter",
+              "type": "number",
+              "optional": true,
+              "description": "Seconds before the link can be sent again."
+            },
+            {
+              "name": "expiresInMinutes",
+              "type": "number",
+              "optional": true,
+              "description": "How long the link stays valid, in minutes. Display only."
+            },
+            {
+              "name": "onSendLink",
+              "type": "(email: string, signal: AbortSignal) => Promise<void> | void",
+              "optional": true,
+              "description": "Sends the magic link. Throw to show an error state."
+            },
+            {
+              "name": "onProviderSignIn",
+              "type": "(provider: MagicLinkProvider, signal: AbortSignal) => Promise<void> | void",
+              "optional": true,
+              "description": "Starts a social sign in. Throw to show an inline error."
+            },
+            {
+              "name": "onOpenMail",
+              "type": "(app: MagicLinkMailApp, email: string) => void",
+              "optional": true,
+              "description": "Handles the inbox shortcuts."
+            },
+            {
+              "name": "validateEmail",
+              "type": "(email: string) => string | null | undefined",
+              "optional": true,
+              "description": "Extra validation after the format check. Return an error message to show."
+            },
+            {
+              "name": "termsHref",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "privacyHref",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "mega-menu-morph": {
       "typeName": "MegaMenuMorphProps",
       "props": [
@@ -11014,6 +11516,93 @@
         }
       }
     },
+    "multi-step-form": {
+      "typeName": "MultiStepFormProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "FormStep[]",
+          "required": true,
+          "description": "Steps in order. Renders nothing when empty."
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when the last step is submitted."
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Continue\"",
+          "description": "Submit label on every step except the last."
+        },
+        {
+          "name": "completeLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Finish\"",
+          "description": "Submit label on the last step."
+        },
+        {
+          "name": "initialStep",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Zero-based starting step, clamped to the range."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "MultiStepFormProps": {
+          "members": [
+            {
+              "name": "steps",
+              "type": "FormStep[]",
+              "optional": false,
+              "description": "Steps in order. Renders nothing when empty."
+            },
+            {
+              "name": "onComplete",
+              "type": "() => void",
+              "optional": true,
+              "description": "Called when the last step is submitted."
+            },
+            {
+              "name": "nextLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Submit label on every step except the last."
+            },
+            {
+              "name": "completeLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Submit label on the last step."
+            },
+            {
+              "name": "initialStep",
+              "type": "number",
+              "optional": true,
+              "description": "Zero-based starting step, clamped to the range."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "number-field": {
       "typeName": "NumberFieldProps",
       "props": [
@@ -11418,6 +12007,191 @@
               "name": "onRun",
               "type": "() => void",
               "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "onboarding-illustration": {
+      "typeName": "OnboardingIllustrationProps",
+      "props": [
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when Get started is pressed on the final step."
+        },
+        {
+          "name": "onSkip",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when Skip is pressed."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "OnboardingIllustrationProps": {
+          "members": [
+            {
+              "name": "onDone",
+              "type": "() => void",
+              "optional": true,
+              "description": "Called when Get started is pressed on the final step."
+            },
+            {
+              "name": "onSkip",
+              "type": "() => void",
+              "optional": true,
+              "description": "Called when Skip is pressed."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "otp-input": {
+      "typeName": "OtpInputProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Visible label and group name; each slot is labelled with it plus its position."
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "defaultValue": "6",
+          "description": "Number of slots."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"\"",
+          "description": "Current code. Controlled: update it from onChange."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": "Called with the full code after every edit or paste."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": "Helper text below the slots."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "description": "Error text. Sets aria-invalid and nudges the row once when it changes."
+        },
+        {
+          "name": "inputMode",
+          "type": "\"numeric\" | \"text\"",
+          "required": false,
+          "defaultValue": "\"numeric\"",
+          "description": "numeric strips non-digits."
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Focuses the first slot on mount."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "OtpInputProps": {
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "Visible label and group name; each slot is labelled with it plus its position."
+            },
+            {
+              "name": "length",
+              "type": "number",
+              "optional": true,
+              "description": "Number of slots."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "description": "Current code. Controlled: update it from onChange."
+            },
+            {
+              "name": "onChange",
+              "type": "(value: string) => void",
+              "optional": true,
+              "description": "Called with the full code after every edit or paste."
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "optional": true,
+              "description": "Helper text below the slots."
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "optional": true,
+              "description": "Error text. Sets aria-invalid and nudges the row once when it changes."
+            },
+            {
+              "name": "inputMode",
+              "type": "\"numeric\" | \"text\"",
+              "optional": true,
+              "description": "numeric strips non-digits."
+            },
+            {
+              "name": "autoFocus",
+              "type": "boolean",
+              "optional": true,
+              "description": "Focuses the first slot on mount."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
               "description": ""
             }
           ],
@@ -15202,6 +15976,43 @@
         }
       }
     },
+    "sign-in": {
+      "typeName": "SignInProps",
+      "props": [
+        {
+          "name": "demoCode",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"123456\"",
+          "description": "The code the simulated email contains."
+        },
+        {
+          "name": "onSignIn",
+          "type": "(account: SignInAccount, method: SignInMethod) => void",
+          "required": false,
+          "description": "Called once the simulated sign in succeeds."
+        }
+      ],
+      "interfaces": {
+        "SignInProps": {
+          "members": [
+            {
+              "name": "demoCode",
+              "type": "string",
+              "optional": true,
+              "description": "The code the simulated email contains."
+            },
+            {
+              "name": "onSignIn",
+              "type": "(account: SignInAccount, method: SignInMethod) => void",
+              "optional": true,
+              "description": "Called once the simulated sign in succeeds."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "signature-pad": {
       "typeName": "SignaturePadProps",
       "props": [
@@ -15309,6 +16120,54 @@
               "type": "string",
               "optional": true,
               "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "signup-form": {
+      "typeName": "SignupFormProps",
+      "props": [
+        {
+          "name": "onSubmit",
+          "type": "(details: SignupDetails) => void | Promise<void>",
+          "required": false,
+          "description": "Receives the details once every field is valid. Throw to show a submit error."
+        },
+        {
+          "name": "serverError",
+          "type": "string | null",
+          "required": false,
+          "description": "An error from your API, shown above the submit button."
+        },
+        {
+          "name": "onProvider",
+          "type": "(provider: Provider) => void",
+          "required": false,
+          "description": "Called when someone picks a single sign-on provider. The preview simulates the redirect."
+        }
+      ],
+      "interfaces": {
+        "SignupFormProps": {
+          "members": [
+            {
+              "name": "onSubmit",
+              "type": "(details: SignupDetails) => void | Promise<void>",
+              "optional": true,
+              "description": "Receives the details once every field is valid. Throw to show a submit error."
+            },
+            {
+              "name": "serverError",
+              "type": "string | null",
+              "optional": true,
+              "description": "An error from your API, shown above the submit button."
+            },
+            {
+              "name": "onProvider",
+              "type": "(provider: Provider) => void",
+              "optional": true,
+              "description": "Called when someone picks a single sign-on provider. The preview simulates the redirect."
             }
           ],
           "heritage": []
@@ -19037,6 +19896,155 @@
               "type": "Ref<HTMLElement>",
               "optional": true,
               "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "two-factor-setup": {
+      "typeName": "TwoFactorSetupProps",
+      "props": [
+        {
+          "name": "issuer",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Northwind\"",
+          "description": "Product name written into the otpauth URI and shown in the authenticator entry."
+        },
+        {
+          "name": "account",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"maya@northwind.io\"",
+          "description": "Account label written into the otpauth URI, usually the email."
+        },
+        {
+          "name": "secret",
+          "type": "string",
+          "required": false,
+          "defaultValue": "defaultSecret",
+          "description": "Base32 TOTP secret from your server."
+        },
+        {
+          "name": "backupCodes",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "defaultCodes",
+          "description": "One-time recovery codes from your server."
+        },
+        {
+          "name": "verifyCode",
+          "type": "(code: string, signal: AbortSignal) => Promise<boolean>",
+          "required": false,
+          "description": "Checks the six digit code on your server."
+        },
+        {
+          "name": "onEnable",
+          "type": "(signal: AbortSignal) => Promise<void> | void",
+          "required": false,
+          "description": "Called from Turn on after the person confirms they saved the codes."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onStepChange",
+          "type": "(step: TwoFactorStep) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "addedLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Added Oct 27, 2026\"",
+          "description": "Date label for the authenticator row on the enabled state."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "TwoFactorSetupProps": {
+          "members": [
+            {
+              "name": "issuer",
+              "type": "string",
+              "optional": true,
+              "description": "Product name written into the otpauth URI and shown in the authenticator entry."
+            },
+            {
+              "name": "account",
+              "type": "string",
+              "optional": true,
+              "description": "Account label written into the otpauth URI, usually the email."
+            },
+            {
+              "name": "secret",
+              "type": "string",
+              "optional": true,
+              "description": "Base32 TOTP secret from your server."
+            },
+            {
+              "name": "backupCodes",
+              "type": "string[]",
+              "optional": true,
+              "description": "One-time recovery codes from your server."
+            },
+            {
+              "name": "verifyCode",
+              "type": "(code: string, signal: AbortSignal) => Promise<boolean>",
+              "optional": true,
+              "description": "Checks the six digit code on your server."
+            },
+            {
+              "name": "onEnable",
+              "type": "(signal: AbortSignal) => Promise<void> | void",
+              "optional": true,
+              "description": "Called from Turn on after the person confirms they saved the codes."
+            },
+            {
+              "name": "onCancel",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onDone",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onStepChange",
+              "type": "(step: TwoFactorStep) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "addedLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Date label for the authenticator row on the enabled state."
             },
             {
               "name": "className",

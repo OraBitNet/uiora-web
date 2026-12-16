@@ -56,7 +56,15 @@ const EXAMPLE_CODE = (generatedExamples as {
  */
 export function getExamples(slug: string): Example[] | undefined {
   const examples = EXAMPLES[slug];
-  if (!examples) return undefined;
+  if (!examples) {
+    const codes = EXAMPLE_CODE[slug];
+    if (!codes) return undefined;
+    return Object.entries(codes).map(([demo, code]) => ({
+      title: demo === "Default" ? "默认" : demo,
+      demo,
+      code,
+    }));
+  }
   return examples.map((example) => {
     const code = example.demo ? EXAMPLE_CODE[slug]?.[example.demo] : undefined;
     return code ? { ...example, code } : example;

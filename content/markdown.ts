@@ -20,7 +20,11 @@ function fileLabel(type: string) {
 export function importSnippetFor(item: RegistryItem) {
   const entry = item.files.find((file) => file.type === "registry:ui");
   if (!entry) return null;
-  const importName = item.title.replace(/\s+/g, "");
+  // 导出名按组件名转 PascalCase，标题可能为了展示加了空格或调整了词序。
+  const importName = item.name
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("");
   return `import { ${importName} } from "@/${entry.target.replace(/\.tsx$/, "")}";`;
 }
 
