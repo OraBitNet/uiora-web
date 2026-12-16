@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 
-import { CodeBlock, InstallCommand } from "@/components/site/code-block";
+import { InstallCommand } from "@/components/site/code-block";
 import {
   ComponentExamples,
   ComponentPreview,
@@ -205,12 +205,7 @@ export default async function ComponentPage({
           </>
         );
       case "usage":
-        return (
-          <>
-            <CodeBlock code={importSnippet ?? ""} language="tsx" />
-            <ComponentUsage slug={component.name} />
-          </>
-        );
+        return <ComponentUsage slug={component.name} importSnippet={importSnippet} />;
       case "examples":
         return <ComponentExamples slug={component.name} />;
       case "api":

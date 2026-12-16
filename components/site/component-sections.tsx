@@ -17,14 +17,21 @@ export function ComponentPreview({ slug }: { slug: string }) {
   );
 }
 
-/** 用法：首个示例的代码，配合安装章节的 import 一起读。 */
-export function ComponentUsage({ slug }: { slug: string }) {
+/** 用法：把导入语句与首个示例合成一个代码块，避免读成两段互不相关的代码。 */
+export function ComponentUsage({
+  slug,
+  importSnippet,
+}: {
+  slug: string;
+  importSnippet?: string | null;
+}) {
   const first = getExamples(slug)?.[0];
   if (!first) return null;
-  return <CodeBlock code={first.code} language="tsx" />;
+  const code = importSnippet ? `${importSnippet}\n\n${first.code}` : first.code;
+  return <CodeBlock code={code} language="tsx" filename="example.tsx" />;
 }
 
-/** 示例：其余示例，保持各自的画布形态。 */
+/** 示例：与 Arc 一致，只展示可直接复制的代码块，不再重复渲染预览。 */
 export function ComponentExamples({ slug }: { slug: string }) {
   const examples = getExamples(slug)?.slice(1) ?? [];
 
@@ -41,17 +48,7 @@ export function ComponentExamples({ slug }: { slug: string }) {
       {examples.map((example) => (
         <div key={example.title} className="s-stack-tight">
           <h3 className="s-example-title">{example.title}</h3>
-          <div>
-            <Preview
-              block={example.block}
-              canvas={example.canvas}
-              shell={example.shell}
-              code={example.code}
-            >
-              <ExampleBody slug={slug} example={example} />
-            </Preview>
-            {example.shell ? null : <CodeBlock code={example.code} language="tsx" />}
-          </div>
+          <CodeBlock code={example.code} language="tsx" filename="example.tsx" />
         </div>
       ))}
     </div>
