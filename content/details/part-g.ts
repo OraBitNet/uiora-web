@@ -66,7 +66,7 @@ export const detailsG: Record<string, ComponentDetail> = {
     performance:
       "背景环为 SVG 与 CSS，不参与布局测量；步骤内容按需挂载，验证码与重发定时器在卸载时清理。",
     notesForAi:
-      "客户端组件；fullScreen 用于独立登录路由，嵌入现有页面时保持默认。onSignIn 的第三个参数区分 sign-in / sign-up，demoEmail 用于模拟通行密钥账户。",
+      "客户端组件；区块自带整页高度，放进独立登录路由即可。onSignIn 的第三个参数区分 sign-in / sign-up，demoEmail 用于模拟通行密钥账户。",
   },
   "signup-form": {
     whenNotToUse: [

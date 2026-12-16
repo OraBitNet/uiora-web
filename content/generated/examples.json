@@ -200,13 +200,13 @@
       "TrialSignups": "<section className=\"s-demo-card\" aria-labelledby={labelId}>\n  <div className=\"s-demo-top\">\n    <h3 id={labelId} className=\"s-demo-title\">\n      Trial signups\n    </h3>\n    <SegmentedControl\n      label=\"Range\"\n      options={lineRangeOptions}\n      value={range}\n      onValueChange={(next) => {\n        setRange(next);\n        if (timer.current) {\n          clearTimeout(timer.current);\n        }\n        timer.current = setTimeout(() => setShown(next), 480);\n      }}\n    />\n  </div>\n  <div className=\"s-demo-readout\">\n    <AnimatedCounter\n      value={total}\n      label={active ? active.label : \"Total signups\"}\n    />\n    <p className=\"s-demo-note\" data-up={(!active && change >= 0) || undefined}>\n      {note}\n    </p>\n  </div>\n  <LineChart\n    data={data}\n    series={lineSeries}\n    label=\"Trial signups\"\n    loading={range !== shown}\n    onActiveChange={(_, datum) => setActive(datum)}\n  />\n</section>"
     },
     "login-centered": {
-      "Default": "<LoginCentered fullScreen />"
+      "Default": "<LoginCentered />"
     },
     "login-immersive": {
-      "Default": "<LoginImmersive fullScreen />"
+      "Default": "<LoginImmersive />"
     },
     "login-split": {
-      "Default": "<LoginSplit fullScreen />"
+      "Default": "<LoginSplit />"
     },
     "magic-link": {
       "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <MagicLink defaultEmail=\"maya@uiora.app\" />\n</div>"

@@ -3475,11 +3475,6 @@
           "required": false
         },
         {
-          "name": "fullScreen",
-          "type": "boolean",
-          "required": false
-        },
-        {
           "name": "demoEmail",
           "type": "string",
           "required": false
@@ -3509,11 +3504,6 @@
     "login-immersive": {
       "typeName": "LoginImmersiveProps",
       "props": [
-        {
-          "name": "fullScreen",
-          "type": "boolean",
-          "required": false
-        },
         {
           "name": "onSignIn",
           "type": "(email: string, method: LoginImmersiveMethod) => void",
@@ -3554,11 +3544,6 @@
     "login-split": {
       "typeName": "LoginSplitProps",
       "props": [
-        {
-          "name": "fullScreen",
-          "type": "boolean",
-          "required": false
-        },
         {
           "name": "onSignIn",
           "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
