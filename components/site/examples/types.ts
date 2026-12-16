@@ -7,6 +7,12 @@ export interface Example {
   /** 预编译预览包里的演示名；源码在 uiaro 的 preview/demos。 */
   demo?: string;
   code: string;
+  /** 完整示例的文件名，供 CodeBlock 展示。 */
+  filename?: string;
+  /** 完整示例的说明。 */
+  summary?: string;
+  /** 完整示例的接入注意事项。 */
+  note?: string;
   block?: boolean;
   /** 图表演示使用独立画布：外层留白、锁定最小高度，与代码块分离。 */
   canvas?: boolean;

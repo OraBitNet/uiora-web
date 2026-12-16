@@ -11,7 +11,7 @@ export function ComponentPreview({ slug }: { slug: string }) {
   if (!first) return null;
 
   return (
-    <Preview shell canvas={first.canvas} code={first.code}>
+    <Preview shell canvas={first.canvas} code={first.code} filename={first.filename}>
       <ExampleBody slug={slug} example={first} />
     </Preview>
   );
@@ -21,24 +21,52 @@ export function ComponentPreview({ slug }: { slug: string }) {
 export function ComponentUsage({
   slug,
   importSnippet,
+  code: codeOverride,
+  codeInPreview = false,
 }: {
   slug: string;
   importSnippet?: string | null;
+  /** 区块的完整示例可以提供一段更贴近真实接入的用法，覆盖生成的首个示例。 */
+  code?: string;
+  /** 区块的完整示例在预览的 Code 标签中，没有独立「代码」区。 */
+  codeInPreview?: boolean;
 }) {
   const first = getExamples(slug)?.[0];
-  if (!first) return null;
-  const code = importSnippet ? `${importSnippet}\n\n${first.code}` : first.code;
+  if (!first && !codeOverride) return null;
+  if (!codeOverride && importSnippet) {
+    return (
+      <>
+        <CodeBlock code={importSnippet} language="tsx" filename="import.tsx" />
+        <p className="s-small">
+          {codeInPreview
+            ? "完整可运行示例见上方预览的 Code 标签，包含数据、状态与事件处理。"
+            : "完整可运行示例见本页「代码」区，包含数据、状态与事件处理。"}
+        </p>
+      </>
+    );
+  }
+  const source = codeOverride ?? first?.code ?? "";
+  const code = importSnippet ? `${importSnippet}\n\n${source}` : source;
   return <CodeBlock code={code} language="tsx" filename="example.tsx" />;
 }
 
 /** 示例：与 Arc 一致，只展示可直接复制的代码块，不再重复渲染预览。 */
-export function ComponentExamples({ slug }: { slug: string }) {
+export function ComponentExamples({
+  slug,
+  codeInPreview = false,
+}: {
+  slug: string;
+  /** 区块的完整示例在预览的 Code 标签中，空示例提示需要指向那里。 */
+  codeInPreview?: boolean;
+}) {
   const examples = getExamples(slug)?.slice(1) ?? [];
 
   if (examples.length === 0) {
     return (
       <p className="s-small">
-        这个组件只有一组示例，已在上方的预览与用法中展示。
+        {codeInPreview
+          ? "这个组件只有一组示例，已在上方预览的 Code 标签中展示。"
+          : "这个组件只有一组示例，已在本页「代码」区展示。"}
       </p>
     );
   }
@@ -48,10 +76,23 @@ export function ComponentExamples({ slug }: { slug: string }) {
       {examples.map((example) => (
         <div key={example.title} className="s-stack-tight">
           <h3 className="s-example-title">{example.title}</h3>
-          <CodeBlock code={example.code} language="tsx" filename="example.tsx" />
+          <CodeBlock code={example.code} language="tsx" filename={example.filename ?? "example.tsx"} />
         </div>
       ))}
     </div>
+  );
+}
+
+/** 代码：展示完整可运行示例、文件名与接入注意事项。 */
+export function ComponentCode({ slug }: { slug: string }) {
+  const example = getExamples(slug)?.[0];
+  if (!example) return null;
+  return (
+    <>
+      {example.summary ? <p className="s-body">{example.summary}</p> : null}
+      <CodeBlock code={example.code} language="tsx" filename={example.filename ?? "example.tsx"} />
+      {example.note ? <p className="s-small">{example.note}</p> : null}
+    </>
   );
 }
 

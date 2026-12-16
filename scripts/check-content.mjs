@@ -6,6 +6,9 @@
  *    components/site/examples/ 中都必须有文案条目；
  * 2. 文案里的 prop 必须能在源码签名中找到（Props 接口删除字段时这里会失败）；
  * 3. 每个示例的代码都必须来自 content/generated/examples.json（渲染树序列化）。
+ * 4. 每个 block 都必须在 content/block-examples/ 中提供完整、可解析的接入示例。
+ * 5. 每个 registry:ui 组件都必须在 content/generated/component-examples.json
+ *    中提供完整、可运行、无站点样式依赖的示例。
  *
  *   npm run check:content
  */
@@ -14,6 +17,7 @@ import path from "node:path";
 import ts from "typescript";
 import { a11y } from "../content/a11y.ts";
 import { a11yEn } from "../content/a11y.en.ts";
+import { blockCodeExamples } from "../content/block-examples/index.ts";
 import { props as documentedProps } from "../content/props.data.ts";
 import { propsEn } from "../content/props.en.ts";
 import { registry } from "../content/generated/registry.ts";
@@ -23,6 +27,7 @@ const problems = [];
 const fail = (message) => problems.push(message);
 
 const components = registry.filter((item) => item.type === "registry:ui");
+const blocks = registry.filter((item) => item.kind === "block");
 
 if (components.length === 0) {
   fail("registry 中没有 registry:ui 条目，请先确认 registry/ 已正确同步。");
@@ -78,6 +83,7 @@ async function readGenerated(name) {
 
 const generatedProps = await readGenerated("props.json");
 const generatedExamples = await readGenerated("examples.json");
+const generatedComponentExamples = await readGenerated("component-examples.json");
 
 for (const item of components) {
   const generated = generatedProps.items?.[item.name];
@@ -170,6 +176,283 @@ for (const file of exampleFiles) {
 }
 
 // ---------------------------------------------------------------------------
+// 区块示例：Blocks 详情页的 Code 标签与 Markdown 的 Code 章节必须提供完整
+// 页面示例，而不是渲染树序列化出的两行组件调用。
+// ---------------------------------------------------------------------------
+for (const item of blocks) {
+  const example = blockCodeExamples[item.name];
+  if (!example) {
+    fail(`${item.name}: content/block-examples/ 缺少完整接入示例。`);
+    continue;
+  }
+  for (const field of ["filename", "summary", "usage", "code"]) {
+    if (typeof example[field] !== "string" || example[field].trim() === "") {
+      fail(`${item.name}: block 示例的 ${field} 不能为空。`);
+    }
+  }
+  if (!example.code || example.code.split("\n").length < 30) {
+    fail(`${item.name}: block 示例的 code 至少需要 30 行，确保是完整页面而不是片段。`);
+  }
+  const expectedImport = `@/components/uiora/blocks/${item.name}/${item.name}`;
+  if (example.code && !example.code.includes(expectedImport)) {
+    fail(`${item.name}: block 示例必须从 ${expectedImport} 导入区块组件。`);
+  }
+  const sourceFile = ts.createSourceFile(
+    example.filename || `${item.name}.tsx`,
+    example.code || "",
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const diagnostics = sourceFile.parseDiagnostics ?? [];
+  if (diagnostics.length > 0) {
+    const detail = diagnostics
+      .slice(0, 3)
+      .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, " "))
+      .join("；");
+    fail(`${item.name}: block 示例代码无法解析：${detail}`);
+  }
+}
+
+for (const name of Object.keys(blockCodeExamples)) {
+  if (!blocks.some((item) => item.name === name)) {
+    fail(`content/block-examples/: ${name} 不是 registry 中的 block。`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 组件示例：131 个组件的「代码」区必须展示完整可运行示例，而不是 preview
+// demo 的 JSX 片段。生成的示例必须包含 imports、数据、状态与默认导出。
+// ---------------------------------------------------------------------------
+const VALUE_GLOBALS = new Set([
+  "React",
+  "Fragment",
+  "window",
+  "document",
+  "console",
+  "Math",
+  "Number",
+  "String",
+  "Boolean",
+  "Array",
+  "Object",
+  "JSON",
+  "Date",
+  "Promise",
+  "Set",
+  "Map",
+  "Intl",
+  "RegExp",
+  "Error",
+  "URL",
+  "URLSearchParams",
+  "FormData",
+  "File",
+  "FileReader",
+  "Blob",
+  "Image",
+  "Audio",
+  "fetch",
+  "performance",
+  "localStorage",
+  "sessionStorage",
+  "crypto",
+  "navigator",
+  "location",
+  "structuredClone",
+  "queueMicrotask",
+  "setTimeout",
+  "clearTimeout",
+  "setInterval",
+  "clearInterval",
+  "requestAnimationFrame",
+  "cancelAnimationFrame",
+  "ResizeObserver",
+  "IntersectionObserver",
+  "MutationObserver",
+  "KeyboardEvent",
+  "MouseEvent",
+  "PointerEvent",
+  "FocusEvent",
+  "Event",
+  "HTMLElement",
+  "HTMLDivElement",
+  "HTMLInputElement",
+  "HTMLTextAreaElement",
+  "HTMLButtonElement",
+  "HTMLFormElement",
+  "HTMLOListElement",
+  "SVGElement",
+  "undefined",
+  "NaN",
+  "Infinity",
+  "parseInt",
+  "parseFloat",
+  "isNaN",
+  "encodeURIComponent",
+  "decodeURIComponent",
+  "getComputedStyle",
+  "matchMedia",
+  "devicePixelRatio",
+]);
+
+function collectBindingNames(name, output) {
+  if (ts.isIdentifier(name)) output.add(name.text);
+  else if (ts.isObjectBindingPattern(name) || ts.isArrayBindingPattern(name)) {
+    for (const element of name.elements) {
+      if (ts.isBindingElement(element)) collectBindingNames(element.name, output);
+    }
+  }
+}
+
+/** 找完整示例中未声明的小写值标识符，防止 demo 内部变量遗漏。类型节点直接跳过。 */
+function unresolvedValueIdentifiers(code) {
+  const sourceFile = ts.createSourceFile(
+    "component-example.tsx",
+    code,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const declared = new Set();
+  const references = [];
+
+  function visit(node, parent) {
+    if (
+      ts.isTypeNode(node) ||
+      ts.isTypeElement(node) ||
+      ts.isHeritageClause(node) ||
+      ts.isTypeParameterDeclaration(node)
+    ) {
+      return;
+    }
+
+    if (ts.isImportDeclaration(node)) {
+      const clause = node.importClause;
+      if (clause?.name) declared.add(clause.name.text);
+      if (clause?.namedBindings) {
+        if (ts.isNamedImports(clause.namedBindings)) {
+          for (const element of clause.namedBindings.elements) declared.add(element.name.text);
+        } else if (ts.isNamespaceImport(clause.namedBindings)) {
+          declared.add(clause.namedBindings.name.text);
+        }
+      }
+    } else if (ts.isVariableDeclaration(node)) {
+      collectBindingNames(node.name, declared);
+    } else if (ts.isParameter(node)) {
+      collectBindingNames(node.name, declared);
+    } else if (
+      (ts.isFunctionDeclaration(node) ||
+        ts.isFunctionExpression(node) ||
+        ts.isMethodDeclaration(node)) &&
+      node.name
+    ) {
+      declared.add(node.name.text);
+    } else if (
+      ts.isInterfaceDeclaration(node) ||
+      ts.isTypeAliasDeclaration(node) ||
+      ts.isEnumDeclaration(node)
+    ) {
+      declared.add(node.name.text);
+    } else if (ts.isCatchClause(node) && node.variableDeclaration) {
+      collectBindingNames(node.variableDeclaration.name, declared);
+    }
+
+    if (ts.isIdentifier(node)) {
+      let isReference = true;
+      if (parent) {
+        if (ts.isPropertyAccessExpression(parent) && parent.name === node) isReference = false;
+        else if (ts.isPropertyAssignment(parent) && parent.name === node) isReference = false;
+        else if (ts.isJsxAttribute(parent) && parent.name === node) isReference = false;
+        else if (ts.isBindingElement(parent) && parent.propertyName === node) isReference = false;
+        else if (ts.isQualifiedName(parent) && parent.right === node) isReference = false;
+        else if (
+          ts.isImportSpecifier(parent) ||
+          ts.isImportClause(parent) ||
+          ts.isNamespaceImport(parent)
+        ) {
+          isReference = false;
+        }
+      }
+      if (isReference) references.push({ text: node.text, parent });
+    }
+
+    ts.forEachChild(node, (child) => visit(child, node));
+  }
+
+  visit(sourceFile, null);
+
+  const onlyJsxTag = (name) =>
+    references
+      .filter((reference) => reference.text === name)
+      .every(
+        ({ parent }) =>
+          parent &&
+          (ts.isJsxOpeningElement(parent) ||
+            ts.isJsxSelfClosingElement(parent) ||
+            ts.isJsxClosingElement(parent)),
+      );
+  const missing = [];
+  for (const { text } of references) {
+    if (declared.has(text) || VALUE_GLOBALS.has(text)) continue;
+    if (!/^[A-Za-z_$][\w$]*$/.test(text)) continue;
+    if (text[0] === text[0].toLowerCase() && onlyJsxTag(text)) continue;
+    if (!missing.includes(text)) missing.push(text);
+  }
+  return missing;
+}
+
+for (const item of components) {
+  const examples = generatedComponentExamples.items?.[item.name];
+  if (!examples || Object.keys(examples).length === 0) {
+    fail(`${item.name}: content/generated/component-examples.json 缺少完整示例。`);
+    continue;
+  }
+  for (const [demo, example] of Object.entries(examples)) {
+    const prefix = `${item.name}/${demo}`;
+    for (const field of ["filename", "summary", "note", "code"]) {
+      if (typeof example[field] !== "string" || example[field].trim() === "") {
+        fail(`${prefix}: 完整示例的 ${field} 不能为空。`);
+      }
+    }
+    if (!example.code?.startsWith('"use client";')) {
+      fail(`${prefix}: 完整示例必须以 "use client"; 开头。`);
+    }
+    if (!example.code?.includes(`@/components/uiora/${item.name}/`)) {
+      fail(`${prefix}: 完整示例必须从 @/components/uiora/${item.name}/ 导入组件。`);
+    }
+    if (example.code.split("\n").length < 8) {
+      fail(`${prefix}: 完整示例至少需要 8 行，确保包含 import 与默认导出。`);
+    }
+    if (/className=[^\n]*\bs-[a-z]/.test(example.code)) {
+      fail(`${prefix}: 完整示例不能依赖站点专用的 s-* 样式类。`);
+    }
+    if (/["'`]\/media\//.test(example.code)) {
+      fail(`${prefix}: 完整示例不能引用站点相对 /media/ 资源。`);
+    }
+    const missing = unresolvedValueIdentifiers(example.code);
+    if (missing.length > 0) {
+      fail(`${prefix}: 完整示例存在未声明变量：${missing.join("、")}。`);
+    }
+    const sourceFile = ts.createSourceFile(
+      example.filename || `${item.name}.tsx`,
+      example.code,
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    const diagnostics = sourceFile.parseDiagnostics ?? [];
+    if (diagnostics.length > 0) {
+      const detail = diagnostics
+        .slice(0, 3)
+        .map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, " "))
+        .join("；");
+      fail(`${prefix}: 完整示例无法解析：${detail}`);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 英文覆盖层一致性校验。
 // Phase 0 起覆盖层允许为空：解析时逐条回退中文，因此空覆盖不算失败。
 // 只在「结构对不上」时报错：未知组件、未知 prop、空字符串、可访问性条目数不匹配。
@@ -222,7 +505,7 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`文档覆盖 OK: ${components.length} 个组件均有 Props、可访问性与示例。`);
+console.log(`文档覆盖 OK: ${components.length} 个组件均有 Props、可访问性与示例，${blocks.length} 个 block 均有完整接入示例。`);
 console.log(
   `生成数据: Props ${Object.keys(generatedProps.items ?? {}).length} 个组件，示例代码 ${Object.keys(generatedExamples.items ?? {}).length} 个组件。`,
 );

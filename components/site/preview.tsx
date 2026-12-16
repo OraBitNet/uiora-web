@@ -12,19 +12,21 @@ type PreviewTab = "preview" | "code";
 export function Preview({
   children,
   code,
+  filename,
   block = false,
   canvas = false,
   shell = false,
 }: {
   children: ReactNode;
   code?: string;
+  filename?: string;
   block?: boolean;
   canvas?: boolean;
   shell?: boolean;
 }) {
   if (shell) {
     return (
-      <PreviewShell code={code} canvas={canvas}>
+      <PreviewShell code={code} filename={filename} canvas={canvas}>
         {children}
       </PreviewShell>
     );
@@ -49,10 +51,12 @@ export function Preview({
 function PreviewShell({
   children,
   code,
+  filename,
   canvas,
 }: {
   children: ReactNode;
   code?: string;
+  filename?: string;
   canvas?: boolean;
 }) {
   const [tab, setTab] = React.useState<PreviewTab>("preview");
@@ -154,7 +158,7 @@ function PreviewShell({
 
       {tab === "code" ? (
         <div className="s-preview-code">
-          <CodeBlock code={code ?? ""} language="tsx" filename="example.tsx" />
+          <CodeBlock code={code ?? ""} language="tsx" filename={filename ?? "example.tsx"} />
         </div>
       ) : (
         <div className={`s-preview-stage${fullscreen ? " is-fullscreen" : ""}`}>
