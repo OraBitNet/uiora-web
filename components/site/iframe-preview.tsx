@@ -122,7 +122,7 @@ export function IframePreview({ entry, demo, title }: IframePreviewProps) {
       className="s-preview-iframe"
       title={title}
       srcDoc={srcDoc}
-      sandbox="allow-scripts allow-same-origin"
+      sandbox="allow-scripts allow-same-origin allow-forms"
     />
   );
 }

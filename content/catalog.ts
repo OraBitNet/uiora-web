@@ -31,6 +31,7 @@ const CATEGORY_EN: Record<string, string> = {
   活动: "activity",
   媒体: "media",
   文本效果: "text-effects",
+  认证: "auth",
 };
 
 export interface CatalogEntry {
