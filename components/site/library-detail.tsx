@@ -10,6 +10,7 @@ import { IframePreview } from "@/components/site/iframe-preview";
 import { ItemHistory } from "@/components/site/changelog";
 import { Preview } from "@/components/site/preview";
 import { a11y } from "@/content/a11y";
+import { blockCodeExampleFor } from "@/content/block-examples";
 import { getItemChangeCount } from "@/content/changelog";
 import { docBlocksFor } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
@@ -65,7 +66,8 @@ export function LibraryDetail({
   const basePath = kind === "block" ? "/blocks" : "/screens";
   const codes = EXAMPLE_CODE[item.name];
   const firstCode = codes ? (codes.Default ?? Object.values(codes)[0] ?? "") : "";
-  const previewCode = firstCode || `<${pascalCase(item.name)} />`;
+  const blockExample = blockCodeExampleFor(item.name);
+  const previewCode = blockExample?.code || firstCode || `<${pascalCase(item.name)} />`;
   const changeCount = getItemChangeCount(item.name);
   const related = libraryItems
     .filter((entry) => entry.kind === kind && entry.name !== item.name)
@@ -82,6 +84,7 @@ export function LibraryDetail({
     hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
     hasUsage: Boolean(importSnippet),
     hasExamples: true,
+    hasCode: kind === "screen" && Boolean(firstCode),
     hasApi: rows.length > 0,
     hasKeyboard: Boolean(detail?.keyboard?.length),
     hasAccessibility: notes.length > 0,
@@ -91,10 +94,6 @@ export function LibraryDetail({
     hasAi: Boolean(detail?.notesForAi),
   };
   const blocks = docBlocksFor(context);
-  const examplesIndex = blocks.findIndex((block) => block.id === "examples");
-  if (firstCode && examplesIndex >= 0) {
-    blocks.splice(examplesIndex + 1, 0, { id: "code", label: "代码" });
-  }
   const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
   if (hasSampleData) toc.push({ id: "sample-data", label: "示例数据" });
   if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
@@ -104,7 +103,7 @@ export function LibraryDetail({
     switch (id) {
       case "preview":
         return (
-          <Preview shell code={previewCode}>
+          <Preview shell code={previewCode} filename={blockExample?.filename}>
             <IframePreview entry={item.name} demo="Default" title={`${item.title} 预览`} />
           </Preview>
         );
@@ -148,11 +147,34 @@ export function LibraryDetail({
           </>
         );
       case "usage":
-        return <ComponentUsage slug={item.name} importSnippet={importSnippet} />;
+        return (
+          <ComponentUsage
+            slug={item.name}
+            importSnippet={importSnippet}
+            code={blockExample?.usage}
+            codeInPreview={kind === "block"}
+          />
+        );
       case "examples":
-        return <ComponentExamples slug={item.name} />;
+        return (
+          <>
+            {blockExample?.summary ? <p className="s-body">{blockExample.summary}</p> : null}
+            <ComponentExamples slug={item.name} codeInPreview={kind === "block"} />
+            {blockExample?.note ? <p className="s-small">{blockExample.note}</p> : null}
+          </>
+        );
       case "code":
-        return <CodeBlock code={firstCode} language="tsx" filename="example.tsx" />;
+        return (
+          <>
+            {blockExample ? <p className="s-body">{blockExample.summary}</p> : null}
+            <CodeBlock
+              code={blockExample?.code ?? firstCode}
+              language="tsx"
+              filename={blockExample?.filename ?? "example.tsx"}
+            />
+            {blockExample?.note ? <p className="s-small">{blockExample.note}</p> : null}
+          </>
+        );
       case "api":
         return (
           <div className="s-table-wrap">

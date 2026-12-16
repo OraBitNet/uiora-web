@@ -10,6 +10,7 @@ export interface DocBlockContext {
   hasWhenNotToUse: boolean;
   hasUsage: boolean;
   hasExamples: boolean;
+  hasCode?: boolean;
   hasApi: boolean;
   hasKeyboard: boolean;
   hasAccessibility: boolean;
@@ -56,6 +57,12 @@ const BLOCKS: Array<DocBlock & { show: (context: DocBlockContext) => boolean }> 
     id: "examples",
     label: "示例",
     show: (context) => context.hasExamples,
+  },
+  {
+    id: "code",
+    label: "代码",
+    description: "完整可运行示例，包含数据、状态与事件处理。",
+    show: (context) => Boolean(context.hasCode),
   },
   {
     id: "api",

@@ -1,6 +1,7 @@
 "use client";
 
 import generatedExamples from "@/content/generated/examples.json";
+import { componentCodeExamplesFor } from "@/content/component-examples";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { Preview } from "./preview";
 import { RemotePreview } from "./remote-preview";
@@ -55,17 +56,38 @@ const EXAMPLE_CODE = (generatedExamples as {
  * 这里只按 demo 名取用，避免代码块与真实渲染节点漂移。
  */
 export function getExamples(slug: string): Example[] | undefined {
+  const fullExamples = componentCodeExamplesFor(slug);
   const examples = EXAMPLES[slug];
   if (!examples) {
-    const codes = EXAMPLE_CODE[slug];
-    if (!codes) return undefined;
-    return Object.entries(codes).map(([demo, code]) => ({
-      title: demo === "Default" ? "默认" : demo,
+    if (!fullExamples) {
+      const codes = EXAMPLE_CODE[slug];
+      if (!codes) return undefined;
+      return Object.entries(codes).map(([demo, code]) => ({
+        title: demo === "Default" ? "默认" : demo,
+        demo,
+        code,
+      }));
+    }
+    return Object.entries(fullExamples).map(([demo, example], index) => ({
+      title: index === 0 ? "默认" : demo,
       demo,
-      code,
+      code: example.code,
+      filename: example.filename,
+      summary: example.summary,
+      note: example.note,
     }));
   }
   return examples.map((example) => {
+    const fullExample = example.demo ? fullExamples?.[example.demo] : undefined;
+    if (fullExample) {
+      return {
+        ...example,
+        code: fullExample.code,
+        filename: fullExample.filename,
+        summary: fullExample.summary,
+        note: fullExample.note,
+      };
+    }
     const code = example.demo ? EXAMPLE_CODE[slug]?.[example.demo] : undefined;
     return code ? { ...example, code } : example;
   });

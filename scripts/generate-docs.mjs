@@ -13,6 +13,7 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import ts from "typescript";
+import { buildComponentExamples } from "./lib/component-examples.mjs";
 import { extractDocs } from "./lib/props-extractor.mjs";
 
 const ROOT = process.cwd();
@@ -129,6 +130,30 @@ async function loadDemoCodes(index) {
   }
 }
 
+async function loadComponentExamples(index) {
+  try {
+    const files = (await readdir(DEMO_DIR)).filter((file) => file.endsWith(".tsx"));
+    const wanted = new Set(
+      index.items.filter((item) => item.type === "registry:ui").map((item) => item.name),
+    );
+    const entries = await Promise.all(
+      files
+        .filter((file) => wanted.has(file.replace(/\.tsx$/, "")))
+        .map(async (file) => {
+          const slug = file.replace(/\.tsx$/, "");
+          const item = index.items.find((entry) => entry.name === slug);
+          const source = await readFile(path.join(DEMO_DIR, file), "utf8");
+          return [slug, buildComponentExamples(source, file, item)];
+        }),
+    );
+    const items = Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b)));
+    return { source: "uiaro/preview/demos", items };
+  } catch (error) {
+    if (error.code === "ENOENT") return null;
+    throw error;
+  }
+}
+
 let index;
 try {
   index = await readJson("registry.json");
@@ -180,6 +205,7 @@ for (const { name, docs } of extracted.sort((a, b) => a.name.localeCompare(b.nam
 }
 
 const demoCodes = await loadDemoCodes(index);
+const componentExamples = await loadComponentExamples(index);
 
 const outputs = new Map();
 outputs.set(
@@ -198,6 +224,9 @@ outputs.set(
 );
 if (demoCodes) {
   outputs.set(path.join(GENERATED, "examples.json"), demoCodes);
+}
+if (componentExamples) {
+  outputs.set(path.join(GENERATED, "component-examples.json"), componentExamples);
 }
 
 let stale = 0;
