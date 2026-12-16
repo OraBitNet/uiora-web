@@ -3,17 +3,25 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { InstallCommand } from "@/components/site/code-block";
+import { ComponentExamples, ComponentUsage } from "@/components/site/component-sections";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { IframePreview } from "@/components/site/iframe-preview";
 import { ItemHistory } from "@/components/site/changelog";
 import { Preview } from "@/components/site/preview";
+import { a11y } from "@/content/a11y";
 import { getItemChangeCount } from "@/content/changelog";
+import { docBlocksFor } from "@/content/doc-template";
+import type { DocBlockContext } from "@/content/doc-template";
+import { getDetail } from "@/content/details";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
+import { importSnippetFor } from "@/content/markdown";
+import { props } from "@/content/props";
 import { registryUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
+import { Kbd } from "@/components/uiora/kbd/kbd";
 
 type LibraryKind = "block" | "screen";
 
@@ -56,13 +64,143 @@ export function LibraryDetail({
   const related = libraryItems
     .filter((entry) => entry.kind === kind && entry.name !== item.name)
     .slice(0, 6);
-  const toc: TocItem[] = [
-    { id: "preview", label: "预览" },
-    { id: "installation", label: "安装" },
-  ];
-  if ((item.sampleData ?? []).length > 0) toc.push({ id: "sample-data", label: "示例数据" });
+  const rows = props[item.name] ?? [];
+  const notes = a11y[item.name] ?? [];
+  const detail = getDetail(item.name);
+  const importSnippet = importSnippetFor(item);
+  const whenToUse = item.whenToUseZh ?? item.whenToUse;
+  const hasSampleData = (item.sampleData ?? []).length > 0;
+
+  const context: DocBlockContext = {
+    hasWhenToUse: Boolean(whenToUse),
+    hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
+    hasUsage: Boolean(importSnippet),
+    hasExamples: true,
+    hasApi: rows.length > 0,
+    hasKeyboard: Boolean(detail?.keyboard?.length),
+    hasAccessibility: notes.length > 0,
+    hasMotion: Boolean(detail?.motion),
+    hasResponsive: Boolean(detail?.responsive),
+    hasPerformance: Boolean(detail?.performance),
+    hasAi: Boolean(detail?.notesForAi),
+  };
+  const blocks = docBlocksFor(context);
+  const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
+  if (hasSampleData) toc.push({ id: "sample-data", label: "示例数据" });
   if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
   if (related.length > 0) toc.push({ id: "related", label: "相关条目" });
+
+  function blockBody(id: string) {
+    switch (id) {
+      case "preview":
+        return (
+          <Preview shell code={previewCode}>
+            <IframePreview entry={item.name} demo="Default" title={`${item.title} 预览`} />
+          </Preview>
+        );
+      case "when-to-use":
+        return <p className="s-body">{whenToUse}</p>;
+      case "when-not-to-use":
+        return (
+          <ul className="s-list">
+            {detail?.whenNotToUse?.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        );
+      case "installation":
+        return (
+          <>
+            <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
+            <div className="s-table-wrap">
+              <table className="s-table">
+                <thead>
+                  <tr>
+                    <th scope="col">文件位置</th>
+                    <th scope="col">说明</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {item.files.map((file) => (
+                    <tr key={file.target}>
+                      <td>
+                        <code className="s-path">{file.target}</code>
+                      </td>
+                      <td>{file.type === "registry:ui" ? "组件源码" : "样式与数据"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {item.registryDependencies?.length ? (
+              <p className="s-small">依赖：{item.registryDependencies.join("、")}</p>
+            ) : null}
+          </>
+        );
+      case "usage":
+        return <ComponentUsage slug={item.name} importSnippet={importSnippet} />;
+      case "examples":
+        return <ComponentExamples slug={item.name} />;
+      case "api":
+        return (
+          <div className="s-table-wrap">
+            <table className="s-table s-api-table">
+              <thead>
+                <tr>
+                  <th scope="col">属性</th>
+                  <th scope="col">类型</th>
+                  <th scope="col">默认</th>
+                  <th scope="col">说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.name}>
+                    <td>
+                      <code>{row.name}</code>
+                    </td>
+                    <td>
+                      <code>{row.type}</code>
+                    </td>
+                    <td>{row.defaultValue ?? "无"}</td>
+                    <td>{row.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      case "keyboard":
+        return (
+          <ul className="s-keyboard">
+            {detail?.keyboard?.map((row) => (
+              <li key={`${row.keys}-${row.action}`} className="s-keyboard-row">
+                <Kbd size="sm" keys={row.keys} />
+                <span>{row.action}</span>
+              </li>
+            ))}
+          </ul>
+        );
+      case "accessibility":
+        return (
+          <ul className="s-list">
+            {notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        );
+      case "motion":
+        return <p className="s-body">{detail?.motion}</p>;
+      case "responsive":
+        return <p className="s-body">{detail?.responsive}</p>;
+      case "performance":
+        return <p className="s-body">{detail?.performance}</p>;
+      case "ai":
+        return <p className="s-body">{detail?.notesForAi}</p>;
+      default:
+        return null;
+    }
+  }
 
   return (
     <DocsShell toc={toc}>
@@ -104,46 +242,22 @@ export function LibraryDetail({
         </div>
       </div>
 
-      <DocSection
-        id="preview"
-        title="预览"
-        description="在独立 iframe 中渲染，组件样式与脚本不会影响站点。"
-      >
-        <Preview shell code={previewCode}>
-          <IframePreview entry={item.name} demo="Default" title={`${item.title} 预览`} />
-        </Preview>
-      </DocSection>
+      {blocks.map((block) => (
+        <DocSection
+          key={block.id}
+          id={block.id}
+          title={block.label}
+          description={
+            block.id === "preview"
+              ? "在独立 iframe 中渲染，组件样式与脚本不会影响站点。"
+              : block.description
+          }
+        >
+          {blockBody(block.id)}
+        </DocSection>
+      ))}
 
-      <DocSection id="installation" title="安装">
-        <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
-        <div className="s-table-wrap">
-          <table className="s-table">
-            <thead>
-              <tr>
-                <th scope="col">文件位置</th>
-                <th scope="col">说明</th>
-              </tr>
-            </thead>
-            <tbody>
-              {item.files.map((file) => (
-                <tr key={file.target}>
-                  <td>
-                    <code className="s-path">{file.target}</code>
-                  </td>
-                  <td>{file.type === "registry:ui" ? "组件源码" : "样式与数据"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {item.registryDependencies?.length ? (
-          <p className="s-small">
-            依赖：{item.registryDependencies.join("、")}
-          </p>
-        ) : null}
-      </DocSection>
-
-      {(item.sampleData ?? []).length > 0 ? (
+      {hasSampleData ? (
         <DocSection id="sample-data" title="示例数据">
           <p className="s-body">安装后附带以下示例数据，保证区块首次渲染不是空白：</p>
           <ul className="s-list">

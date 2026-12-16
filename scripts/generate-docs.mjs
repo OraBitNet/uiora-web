@@ -140,7 +140,9 @@ try {
   }
   throw error;
 }
-const components = index.items.filter((item) => item.type === "registry:ui");
+const components = index.items.filter(
+  (item) => item.type === "registry:ui" || item.type === "registry:block",
+);
 
 const extracted = await mapLimit(components, 8, async (item) => {
   try {
