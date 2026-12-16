@@ -9774,13 +9774,6 @@
           "description": "The code the simulated email contains."
         },
         {
-          "name": "fullScreen",
-          "type": "boolean",
-          "required": false,
-          "defaultValue": "false",
-          "description": "Fill the viewport (100dvh, no frame) when the block is the whole page."
-        },
-        {
           "name": "demoEmail",
           "type": "string",
           "required": false,
@@ -9824,12 +9817,6 @@
               "description": "The code the simulated email contains."
             },
             {
-              "name": "fullScreen",
-              "type": "boolean",
-              "optional": true,
-              "description": "Fill the viewport (100dvh, no frame) when the block is the whole page."
-            },
-            {
               "name": "demoEmail",
               "type": "string",
               "optional": true,
@@ -9867,13 +9854,6 @@
     "login-immersive": {
       "typeName": "LoginImmersiveProps",
       "props": [
-        {
-          "name": "fullScreen",
-          "type": "boolean",
-          "required": false,
-          "defaultValue": "false",
-          "description": "Fill the viewport with square corners when the block is the whole page."
-        },
         {
           "name": "onSignIn",
           "type": "(email: string, method: LoginImmersiveMethod) => void",
@@ -9923,12 +9903,6 @@
       "interfaces": {
         "LoginImmersiveProps": {
           "members": [
-            {
-              "name": "fullScreen",
-              "type": "boolean",
-              "optional": true,
-              "description": "Fill the viewport with square corners when the block is the whole page."
-            },
             {
               "name": "onSignIn",
               "type": "(email: string, method: LoginImmersiveMethod) => void",
@@ -9980,13 +9954,6 @@
       "typeName": "LoginSplitProps",
       "props": [
         {
-          "name": "fullScreen",
-          "type": "boolean",
-          "required": false,
-          "defaultValue": "false",
-          "description": "Fill the viewport when the screen is used as a page."
-        },
-        {
           "name": "onSignIn",
           "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
           "required": false,
@@ -10022,12 +9989,6 @@
       "interfaces": {
         "LoginSplitProps": {
           "members": [
-            {
-              "name": "fullScreen",
-              "type": "boolean",
-              "optional": true,
-              "description": "Fill the viewport when the screen is used as a page."
-            },
             {
               "name": "onSignIn",
               "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
