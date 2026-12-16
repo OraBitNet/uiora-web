@@ -14,6 +14,7 @@ import { getItemChangeCount } from "@/content/changelog";
 import { docBlocksFor } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
 import { getDetail } from "@/content/details";
+import generatedExamples from "@/content/generated/examples.json";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
 import { importSnippetFor } from "@/content/markdown";
@@ -21,7 +22,10 @@ import { props } from "@/content/props";
 import { registryUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
+import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { Kbd } from "@/components/uiora/kbd/kbd";
+
+const EXAMPLE_CODE = (generatedExamples as { items: Record<string, Record<string, string>> }).items;
 
 type LibraryKind = "block" | "screen";
 
@@ -59,7 +63,9 @@ export function LibraryDetail({
   kind: LibraryKind;
 }) {
   const basePath = kind === "block" ? "/blocks" : "/screens";
-  const previewCode = `<${pascalCase(item.name)} />`;
+  const codes = EXAMPLE_CODE[item.name];
+  const firstCode = codes ? (codes.Default ?? Object.values(codes)[0] ?? "") : "";
+  const previewCode = firstCode || `<${pascalCase(item.name)} />`;
   const changeCount = getItemChangeCount(item.name);
   const related = libraryItems
     .filter((entry) => entry.kind === kind && entry.name !== item.name)
@@ -85,6 +91,10 @@ export function LibraryDetail({
     hasAi: Boolean(detail?.notesForAi),
   };
   const blocks = docBlocksFor(context);
+  const examplesIndex = blocks.findIndex((block) => block.id === "examples");
+  if (firstCode && examplesIndex >= 0) {
+    blocks.splice(examplesIndex + 1, 0, { id: "code", label: "代码" });
+  }
   const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
   if (hasSampleData) toc.push({ id: "sample-data", label: "示例数据" });
   if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
@@ -141,6 +151,8 @@ export function LibraryDetail({
         return <ComponentUsage slug={item.name} importSnippet={importSnippet} />;
       case "examples":
         return <ComponentExamples slug={item.name} />;
+      case "code":
+        return <CodeBlock code={firstCode} language="tsx" filename="example.tsx" />;
       case "api":
         return (
           <div className="s-table-wrap">
@@ -203,7 +215,10 @@ export function LibraryDetail({
   }
 
   return (
-    <DocsShell toc={toc}>
+    <DocsShell
+      toc={toc}
+      markdownHref={kind === "block" ? `/blocks/${item.name}/markdown` : undefined}
+    >
       <div className="s-breadcrumb">
         <Breadcrumb
           ariaLabel="面包屑"

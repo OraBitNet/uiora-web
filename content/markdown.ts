@@ -7,6 +7,7 @@
  * zh 用中文主源；details 章节（键盘/动效等）仍为中文，待 Phase 4 再英文化。
  */
 import { getDetail } from "@/content/details";
+import generatedExamples from "@/content/generated/examples.json";
 import { resolveA11y, resolvePropRows, type Locale } from "@/content/i18n";
 import type { RegistryItem } from "@/content/generated/registry";
 
@@ -102,4 +103,24 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
 
   lines.push("---", "", `来源：uiora 文档站 /components/${item.name}`);
   return lines.join("\n");
+}
+
+/** 区块 Markdown：在组件 Markdown 基础上补上可直接复制的示例代码。 */
+export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
+  const base = buildComponentMarkdown(item, locale).replace(
+    `来源：uiora 文档站 /components/${item.name}`,
+    `来源：uiora 文档站 /blocks/${item.name}`,
+  );
+  const codes = (generatedExamples as { items: Record<string, Record<string, string>> }).items[
+    item.name
+  ];
+  const code = codes ? (codes.Default ?? Object.values(codes)[0] ?? "") : "";
+  if (!code) return base;
+
+  const footer = "\n---\n";
+  const index = base.lastIndexOf(footer);
+  const section = `## Code\n\n\`\`\`tsx\n${code}\n\`\`\`\n\n`;
+  return index >= 0
+    ? `${base.slice(0, index)}\n${section}${base.slice(index + 1)}`
+    : `${base}\n${section}`;
 }
