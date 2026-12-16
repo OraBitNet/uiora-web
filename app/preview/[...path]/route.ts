@@ -49,11 +49,13 @@ function respond(body: BodyInit, file: string) {
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   const { path: parts } = await params;
   const relative = parts.join("/");
+  // 预览文件保持固定文件名，用版本查询串击穿 CDN 的 immutable 缓存。
+  const search = new URL(request.url).search;
 
   if (!safe(relative)) {
     return new Response("Not found", { status: 404 });
@@ -69,8 +71,9 @@ export async function GET(
   }
 
   try {
-    const response = await fetch(`${REMOTE}/preview/${relative}`, {
+    const response = await fetch(`${REMOTE}/preview/${relative}${search}`, {
       headers: { accept: "*/*" },
+      cache: "no-store",
     });
     if (response.ok) {
       return respond(await response.arrayBuffer(), relative);

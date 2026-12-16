@@ -17,8 +17,9 @@ function attr(value: string) {
 }
 
 function buildDocument(entry: PreviewEntry, demo: string | undefined, theme: string, accent: string) {
+  const version = entry.revision ? `?v=${encodeURIComponent(entry.revision)}` : "";
   const styles = ["foundation.css", ...entry.css]
-    .map((file) => `<link rel="stylesheet" href="/preview/${file}">`)
+    .map((file) => `<link rel="stylesheet" href="/preview/${file}${version}">`)
     .join("");
   const mount = demo
     ? `const mount = mod.mountDemo; if (!mount) throw new Error("Missing mountDemo"); root.replaceChildren(); mount(root, ${JSON.stringify(demo)}, {});`
@@ -42,7 +43,7 @@ ${styles}
 <script type="module">
   const root = document.getElementById("root");
   try {
-    const mod = await import(${JSON.stringify(`/preview/${entry.entry}`)});
+    const mod = await import(${JSON.stringify(`/preview/${entry.entry}${version}`)});
     ${mount}
   } catch (error) {
     console.error("[uiora iframe preview]", error);

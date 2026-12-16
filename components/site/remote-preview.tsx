@@ -19,9 +19,13 @@ export type PreviewEntry = {
   css: string[];
   exportName: string;
   demo?: boolean;
+  /** 构建版本；资源 URL 带上它，绕过 CDN 对固定文件名的长缓存。 */
+  revision?: string;
 };
 
 type PreviewIndex = {
+  version?: string;
+  generatedAt?: string;
   items: Record<string, PreviewEntry>;
 };
 
@@ -73,7 +77,11 @@ export async function getPreviewEntry(item: string): Promise<PreviewEntry> {
   const index = await loadIndex();
   const entry = index.items[item];
   if (!entry) throw new Error(`预览产物缺少 ${item}`);
-  return entry;
+  return { ...entry, revision: index.generatedAt ?? index.version ?? "" };
+}
+
+function previewUrl(file: string, revision?: string) {
+  return `${BASE}/${file}${revision ? `?v=${encodeURIComponent(revision)}` : ""}`;
 }
 
 function loadBundle(item: string) {
@@ -81,7 +89,7 @@ function loadBundle(item: string) {
   if (cached) return cached;
 
   const next = getPreviewEntry(item).then(async (entry) => ({
-    bundle: await runImport(`${BASE}/${entry.entry}`),
+    bundle: await runImport(previewUrl(entry.entry, entry.revision)),
     entry,
   }));
   bundles.set(item, next);
@@ -96,7 +104,7 @@ function ensureStyles(entry: PreviewEntry) {
     styles.add(file);
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = `${BASE}/${file}`;
+    link.href = previewUrl(file, entry.revision);
     link.dataset.uioraPreview = file;
     document.head.appendChild(link);
   }
