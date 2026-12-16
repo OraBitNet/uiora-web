@@ -50,13 +50,11 @@ const BLOCKS: Array<DocBlock & { show: (context: DocBlockContext) => boolean }> 
   {
     id: "usage",
     label: "用法",
-    description: "从安装目录导入，直接放进页面；样式由组件自带的 CSS Modules 提供。",
     show: (context) => context.hasUsage,
   },
   {
     id: "examples",
     label: "示例",
-    description: "更多变体与状态，每段代码都可以直接复制。",
     show: (context) => context.hasExamples,
   },
   {

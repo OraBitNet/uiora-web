@@ -1,6 +1,6 @@
 "use client";
 
-import { Bookmark, BookmarkCheck } from "lucide-react";
+import { Bookmark } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "uiora-saved";
@@ -25,12 +25,19 @@ export function SaveButton({ name }: { name: string }) {
   }, [name]);
 
   function toggle() {
+    const nextSaved = !saved;
     const current = readSaved();
-    const next = current.includes(name)
-      ? current.filter((item) => item !== name)
-      : [...current, name];
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    setSaved(next.includes(name));
+    const next = nextSaved
+      ? current.includes(name)
+        ? current
+        : [...current, name]
+      : current.filter((item) => item !== name);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // 浏览器禁用存储时仍要切换按钮状态，避免点击看起来没有反应。
+    }
+    setSaved(nextSaved);
   }
 
   return (
@@ -38,13 +45,16 @@ export function SaveButton({ name }: { name: string }) {
       type="button"
       className="s-page-action s-page-action-secondary"
       aria-pressed={saved}
+      data-saved={saved ? "true" : undefined}
+      title={saved ? "取消收藏" : "收藏"}
       onClick={toggle}
     >
-      {saved ? (
-        <BookmarkCheck aria-hidden="true" size={14} strokeWidth={1.75} />
-      ) : (
-        <Bookmark aria-hidden="true" size={14} strokeWidth={1.75} />
-      )}
+      <Bookmark
+        aria-hidden="true"
+        size={14}
+        strokeWidth={1.75}
+        fill={saved ? "currentColor" : "none"}
+      />
       {saved ? "已收藏" : "收藏"}
     </button>
   );
