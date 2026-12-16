@@ -275,7 +275,7 @@ export default async function ComponentPage({
   }
 
   return (
-    <DocsShell toc={toc}>
+    <DocsShell toc={toc} markdownHref={`/components/${item.name}/markdown`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

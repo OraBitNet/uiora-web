@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FileText } from "lucide-react";
 import type { TocItem } from "./docs-shell";
 
 /**
  * 本页目录：随滚动高亮当前章节。
  * 用「最后一个越过吸顶栏下沿的标题」判定当前章节，比 IntersectionObserver 在长短不一的章节间更稳定。
  */
-export function TableOfContents({ items }: { items: TocItem[] }) {
+export function TableOfContents({
+  items,
+  markdownHref,
+}: {
+  items: TocItem[];
+  markdownHref?: string;
+}) {
   const [active, setActive] = useState(items[0]?.id ?? "");
   const signature = items.map((item) => item.id).join("|");
 
@@ -60,6 +67,19 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
           </li>
         ))}
       </ul>
+      {markdownHref ? (
+        <div className="s-toc-footer">
+          <a
+            className="s-toc-link"
+            href={markdownHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FileText aria-hidden="true" size={13} strokeWidth={1.8} />
+            View as Markdown
+          </a>
+        </div>
+      ) : null}
     </aside>
   );
 }
