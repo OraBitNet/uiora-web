@@ -15,6 +15,7 @@ const TOC = [
   { id: "mcp", label: "MCP 服务器" },
   { id: "pro-access", label: "Pro 访问" },
   { id: "skill", label: "Agent Skill" },
+  { id: "migration-skill", label: "迁移 Skill" },
   { id: "context", label: "可读上下文" },
   { id: "prompt", label: "试一条提示词" },
 ];
@@ -23,7 +24,11 @@ const mcpAddSnippet = `claude mcp add --transport http uiora https://ui.orabit.n
 
 const skillReadSnippet = `# 直接读取入口文件，或把始终生效的规则贴进 AGENTS.md / CLAUDE.md
 https://ui.orabit.net/skills/uiora/SKILL.md
-https://ui.orabit.net/skills/uiora/INSTRUCTIONS.md`;
+https://ui.orabit.net/skills/uiora/INSTRUCTIONS.md
+
+# 迁移 Skill
+https://ui.orabit.net/skills/migrate-from-shadcn/SKILL.md
+https://ui.orabit.net/skills/migrate-from-shadcn/component-mapping.md`;
 
 const promptSnippet = `用 uiora 做一个设置页：通过 uiora MCP 找到
 资料表单、通知开关和删除操作对应的组件，用 shadcn CLI 安装，
@@ -69,8 +74,9 @@ export default function AiDocsPage() {
             <code>get_install_command</code>：把多个组件拼成一条 shadcn 安装命令。
           </li>
           <li>
-            <code>get_skill</code>：读取 Skill 的任意分册。已安装本地 Skill 时先读
-            本地文件；未安装或怀疑过期时再调用，返回内容带版本号与哈希。
+            <code>get_skill</code>：读取 Skill 的任意分册，<code>skill</code> 参数支持
+            <code> uiora </code> 与 <code>migrate-from-shadcn</code>。已安装本地
+            Skill 时先读本地文件；未安装或怀疑过期时再调用，返回内容带版本号与哈希。
           </li>
           <li>
             <code>get_changelog</code>：返回结构化发布数据，包含
@@ -131,6 +137,39 @@ curl -X POST https://ui.orabit.net/api/mcp \\
           Skill 包含 SKILL.md（入口）、INSTRUCTIONS.md、checklist.md、components.md、
           design.md、motion.md、accessibility.md、responsive.md、copy.md 与 pro.md。
           SKILL.md 按任务给出阅读路由，只加载当前任务需要的分册。
+        </p>
+      </DocSection>
+
+      <DocSection id="migration-skill" title="迁移 Skill（migrate-from-shadcn）">
+        <p className="s-body">
+          从 shadcn/ui + Tailwind 迁到 uiora 是一个独立任务：组件 API 不同、
+          样式体系不同，还需要机械替换 import。迁移 Skill 把映射、样式规则、验收
+          清单和一个替换 CLI 打包在一起，装到项目的
+          <code> .claude/skills/migrate-from-shadcn/ </code>。
+        </p>
+        <InstallCommand command="npx shadcn@latest add https://ui.orabit.net/r/migrate-from-shadcn-skill.json" />
+        <p className="s-body">
+          文件包括 SKILL.md（入口与任务路由）、component-mapping.md、style-migration.md、
+          verify.md，以及 scripts/migrate-from-shadcn.mjs 和 scripts/lib/shadcn-migration.mjs。
+          入口会按任务指向分册：判断能否替换读映射，改样式读 style-migration，
+          交付前读 verify。
+        </p>
+        <CodeBlock
+          code={`# 默认 dry-run，只输出报告
+node .claude/skills/migrate-from-shadcn/scripts/migrate-from-shadcn.mjs .
+
+# 机器可读报告
+node .claude/skills/migrate-from-shadcn/scripts/migrate-from-shadcn.mjs . --json
+
+# 只改写可安全替换的 import
+node .claude/skills/migrate-from-shadcn/scripts/migrate-from-shadcn.mjs . --write`}
+          language="bash"
+          filename="terminal"
+        />
+        <p className="s-small">
+          完整指南：<Link href="/docs/migrate-from-shadcn">从 shadcn 迁移</Link>。
+          未安装本地 Skill 时，用 <code>get_skill</code> 加
+          <code> skill: "migrate-from-shadcn" </code> 读取入口或分册。
         </p>
       </DocSection>
 

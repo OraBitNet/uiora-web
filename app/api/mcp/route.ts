@@ -5,7 +5,10 @@ import { buildComponentMarkdown } from "@/content/markdown";
 import { getRegistryItem, registry } from "@/content/generated/registry";
 import {
   getSkillMeta,
+  isSkillAsset,
   isSkillFile,
+  isSkillName,
+  readSkillAsset,
   readSkillFile,
   withSkillMeta,
 } from "@/content/skill";
@@ -121,11 +124,16 @@ const TOOLS = [
   {
     name: "get_skill",
     description:
-      "Read a uiora skill file: SKILL.md (entry point), INSTRUCTIONS.md, checklist.md, components.md, design.md, motion.md, accessibility.md, responsive.md, copy.md, or pro.md. If the uiora skill is already installed locally, read the local file first and only call this tool when it is missing or may be stale. Every response starts with the skill version and contentHash.",
+      "Read a uiora skill file. skill defaults to 'uiora'. uiora files: SKILL.md (entry point), INSTRUCTIONS.md, checklist.md, components.md, design.md, motion.md, accessibility.md, responsive.md, copy.md, pro.md. migrate-from-shadcn files: SKILL.md, component-mapping.md, style-migration.md, verify.md. If the skill is already installed locally, read the local file first and only call this tool when it is missing or may be stale. Every response starts with the skill version and contentHash.",
     inputSchema: {
       type: "object",
       properties: {
         file: { type: "string", description: "Skill file name, defaults to SKILL.md." },
+        skill: {
+          type: "string",
+          enum: ["uiora", "migrate-from-shadcn"],
+          description: "Skill name, defaults to uiora.",
+        },
       },
     },
   },
@@ -372,10 +380,18 @@ async function getInstallCommand(
 }
 
 async function getSkill(args: Record<string, unknown>) {
+  const requestedSkill = String(args.skill ?? "uiora");
+  const skill = isSkillName(requestedSkill) ? requestedSkill : "uiora";
   const requested = String(args.file ?? "SKILL.md");
-  const content = await readSkillFile(isSkillFile(requested) ? requested : "SKILL.md");
-  const meta = await getSkillMeta();
-  return textResult(withSkillMeta(content, meta));
+  const meta = await getSkillMeta(skill);
+  if (isSkillAsset(requested, skill)) {
+    return textResult(withSkillMeta(await readSkillAsset(requested, skill), meta, skill));
+  }
+  const content = await readSkillFile(
+    isSkillFile(requested, skill) ? requested : "SKILL.md",
+    skill,
+  );
+  return textResult(withSkillMeta(content, meta, skill));
 }
 
 interface ReleaseNote {

@@ -6,7 +6,7 @@ uiora 文档站：组件展示、Props 表、示例与安装指南；`@uiora/*` 
 
 - **站点**：Next.js 16 App Router + React 19.2+，服务端组件优先
 - **样式**：复用 `foundation.css` 的语义 token，站点自有样式集中在 `app/site.css`（`s-` 前缀）
-- **分发**：Nginx 把 `/r/*`（free）代理到 `registry.orabit.net`；`/r/uiora-skill.json` 由站点按 tier 生成
+- **分发**：Nginx 把 `/r/*`（free）代理到 `registry.orabit.net`；`/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json` 由站点按 tier 生成
 - **数据**：Drizzle + Postgres，模型在 `lib/db/schema.ts`
 
 ## 前置条件
@@ -88,9 +88,11 @@ app/
   site.css                    站点样式（s- 前缀，不进 registry）
   components/page.tsx         组件总览
   components/[slug]/page.tsx  组件详情页
-  docs/                       安装、主题、可访问性、动效、AI
+  docs/                       安装、主题、可访问性、动效、迁移、AI
   changelog/page.tsx          更新日志
-  r/[name]/route.ts           registry JSON 接口
+  r/uiora-skill.json/route.ts uiora Skill 安装包
+  r/migrate-from-shadcn-skill.json/route.ts 迁移 Skill 安装包
+  r/pro/[name]/route.ts       Pro 发放接口
 components/uiora/             通过 shadcn CLI 安装的组件源码
 components/site/              站点专用组件
 content/generated/            由发布产物生成的元数据与 changelog
