@@ -106,6 +106,86 @@
   color: var(--accent);
 }
 
+/* MCP client installer ---------------------------------------------------- */
+
+/* 安装卡由组件自己管理 tab 的焦点与显隐；外壳只负责边界和留白。 */
+.s-mcp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background-color: var(--surface);
+}
+
+.s-mcp-install-title {
+  scroll-margin-top: var(--site-anchor-offset);
+}
+
+/* 窄屏可横向滚动，tab 本身不换行，避免标签和状态徽标被拆成两行。 */
+.s-mcp-tabs {
+  display: flex;
+  gap: var(--space-1);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.s-mcp-tabs button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height-sm);
+  padding-inline: var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.s-mcp-tabs button:hover,
+.s-mcp-tabs button[aria-selected="true"] {
+  color: var(--foreground);
+}
+
+.s-mcp-tabs button[aria-selected="true"] {
+  border-color: var(--border);
+  background-color: var(--surface-muted);
+}
+
+.s-mcp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.s-mcp-panel[hidden] {
+  display: none;
+}
+
+.s-mcp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-mcp-tabs button {
+    transition: none;
+  }
+}
+
 /* Sections ---------------------------------------------------------------- */
 
 .s-doc-section {

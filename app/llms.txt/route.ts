@@ -19,7 +19,7 @@ export function GET() {
     `- [安装](${SITE}/docs)`,
     `- [主题与 token](${SITE}/docs/theming)`,
     `- [可访问性](${SITE}/docs/accessibility)`,
-    `- [从 shadcn 迁移](${SITE}/docs/migrate-from-shadcn)`,
+    `- [AI 与 MCP](${SITE}/docs/ai)`,
     `- [迁移 Skill](${SITE}/skills/migrate-from-shadcn/SKILL.md)`,
     `- [registry 索引](${REGISTRY}/r/registry.json)`,
     `- [catalog（关键词）](${REGISTRY}/r/catalog.json)`,

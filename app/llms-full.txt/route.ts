@@ -18,7 +18,7 @@ export function GET() {
     `- Docs: ${SITE}/docs`,
     `- Theming and tokens: ${SITE}/docs/theming`,
     `- Accessibility: ${SITE}/docs/accessibility`,
-    `- Migrating from shadcn/ui: ${SITE}/docs/migrate-from-shadcn`,
+    `- AI and MCP: ${SITE}/docs/ai`,
     `- Migration skill: ${SITE}/skills/migrate-from-shadcn/SKILL.md`,
     `- Machine-readable index: ${REGISTRY}/r/registry.json`,
     `- Catalog with keywords: ${REGISTRY}/r/catalog.json`,

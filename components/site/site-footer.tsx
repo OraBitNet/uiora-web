@@ -10,7 +10,6 @@ export function SiteFooter() {
           <Link href="/docs/motion">动效</Link>
           <Link href="/docs/theming">主题</Link>
           <Link href="/docs/accessibility">可访问性</Link>
-          <Link href="/docs/migrate-from-shadcn">从 shadcn 迁移</Link>
           <Link href="/docs/ai">AI 与 MCP</Link>
           <Link href="/changelog">更新日志</Link>
           <Link href="/design">设计规范</Link>
