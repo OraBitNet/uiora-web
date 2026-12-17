@@ -7,6 +7,8 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Kbd } from "@/components/uiora/kbd/kbd";
 import { libraryItems } from "@/content/generated/registry";
+import type { RegistryPreview } from "@/content/generated/registry";
+import { prefetchPreview } from "./remote-preview";
 
 const CATEGORY_ORDER = [
   "基础",
@@ -47,6 +49,7 @@ const options = libraryItems
     title: item.title,
     category: item.category,
     description: item.descriptionZh ?? item.description,
+    preview: item.preview,
     search: [
       item.name,
       item.title,
@@ -75,7 +78,23 @@ export function CommandMenu({
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const prefetchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const router = useRouter();
+
+  function schedulePrefetch(preview: RegistryPreview | undefined) {
+    if (!preview) return;
+    if (prefetchTimer.current) clearTimeout(prefetchTimer.current);
+    prefetchTimer.current = setTimeout(() => {
+      prefetchTimer.current = undefined;
+      prefetchPreview(preview);
+    }, 100);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (prefetchTimer.current) clearTimeout(prefetchTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!hotkey) return;
@@ -125,6 +144,7 @@ export function CommandMenu({
   function openItem(index: number) {
     const option = matches[index];
     if (!option) return;
+    prefetchPreview(option.preview);
     close();
     router.push(option.href);
   }
@@ -134,17 +154,21 @@ export function CommandMenu({
       event.preventDefault();
       if (matches.length === 0) return;
       const step = event.key === "ArrowDown" ? 1 : -1;
-      setActive((active + step + matches.length) % matches.length);
+      const next = (active + step + matches.length) % matches.length;
+      setActive(next);
+      schedulePrefetch(matches[next]?.preview);
       return;
     }
     if (event.key === "Home") {
       event.preventDefault();
       setActive(0);
+      schedulePrefetch(matches[0]?.preview);
       return;
     }
     if (event.key === "End") {
       event.preventDefault();
       setActive(matches.length - 1);
+      schedulePrefetch(matches[matches.length - 1]?.preview);
       return;
     }
     if (event.key === "Enter") {
@@ -231,7 +255,10 @@ export function CommandMenu({
                 tabIndex={-1}
                 aria-selected={index === active}
                 className="s-cmdk-option"
-                onMouseMove={() => setActive(index)}
+                onMouseMove={() => {
+                  setActive(index);
+                  schedulePrefetch(option.preview);
+                }}
                 onClick={() => openItem(index)}
               >
                 <span className="s-cmdk-option-title">{option.title}</span>

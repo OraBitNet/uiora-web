@@ -35,13 +35,13 @@ function safe(relative: string) {
   return !relative.split("/").some((part) => part === ".." || part === "");
 }
 
-function respond(body: BodyInit, file: string) {
+function respond(body: BodyInit, file: string, versioned: boolean) {
   return new Response(body, {
     headers: {
       "content-type": contentType(file),
-      // chunks 带内容哈希可以长缓存；入口文件与 index 随发布替换，交给浏览器每次校验，
-      // 否则刚重新构建的演示名会和旧包对不上。
-      "cache-control": file.startsWith("chunks/")
+      // chunks 带内容哈希；入口与 CSS 由 ?v= 固化版本后同样可以长期缓存。
+      // 没有版本串的 index.json 仍每次校验，保证重新发布后能拿到新元数据。
+      "cache-control": file.startsWith("chunks/") || versioned
         ? "public, max-age=31536000, immutable"
         : "no-cache",
     },
@@ -56,6 +56,7 @@ export async function GET(
   const relative = parts.join("/");
   // 预览文件保持固定文件名，用版本查询串击穿 CDN 的 immutable 缓存。
   const search = new URL(request.url).search;
+  const versioned = new URL(request.url).searchParams.has("v");
 
   if (!safe(relative)) {
     return new Response("Not found", { status: 404 });
@@ -64,7 +65,7 @@ export async function GET(
   try {
     const file = path.join(LOCAL, relative);
     if ((await stat(file)).isFile()) {
-      return respond(await readFile(file), relative);
+      return respond(await readFile(file), relative, versioned);
     }
   } catch {
     // 本地没有构建产物时走回源，容器与 CI 都依赖这个分支。
@@ -76,7 +77,7 @@ export async function GET(
       cache: "no-store",
     });
     if (response.ok) {
-      return respond(await response.arrayBuffer(), relative);
+      return respond(await response.arrayBuffer(), relative, versioned);
     }
   } catch {
     // 回源失败与 404 同样处理，避免把上游错误暴露给浏览器。

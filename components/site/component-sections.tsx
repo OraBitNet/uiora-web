@@ -2,17 +2,24 @@
 
 import { CopyButton } from "@/components/uiora/copy-button/copy-button";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
+import type { RegistryPreview } from "@/content/generated/registry";
 import { ExampleBody, getExamples } from "./examples";
 import { Preview } from "./preview";
 
 /** 预览：首个示例放进带 Preview/Code 标签栏的外骨骼画布。 */
-export function ComponentPreview({ slug }: { slug: string }) {
+export function ComponentPreview({
+  slug,
+  preview,
+}: {
+  slug: string;
+  preview?: RegistryPreview;
+}) {
   const first = getExamples(slug)?.[0];
   if (!first) return null;
 
   return (
     <Preview shell canvas={first.canvas} code={first.code} filename={first.filename}>
-      <ExampleBody slug={slug} example={first} />
+      <ExampleBody slug={slug} example={first} preview={preview} />
     </Preview>
   );
 }

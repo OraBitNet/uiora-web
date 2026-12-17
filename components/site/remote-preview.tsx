@@ -1,12 +1,14 @@
 "use client";
 
 import * as React from "react";
+import type { RegistryPreview } from "@/content/generated/registry";
+import { previewUrl, type PreviewEntry } from "@/lib/preview";
 
 /**
  * 远程预览加载器
  * ---------------------------------------------------------------------------
  * 组件页的演示不再由站点编译组件源码，而是加载 uiaro 发布的预编译包：
- *   - 首次挂载时拉 `index.json`，按条目注入它自己的 CSS；
+ *   - 正常页面直接使用生成期固化的预览元数据；只有旧数据才回退到 `index.json`；
  *   - 每个演示实例在独立 React root 里渲染，主题切换靠 CSS 变量天然跟随；
  *   - props 原样透传，回调、children、ref 都不需要序列化。
  *
@@ -14,19 +16,10 @@ import * as React from "react";
  * 两套 React 副本之间只有「无 hook 的组件」是安全的。
  */
 
-export type PreviewEntry = {
-  entry: string;
-  css: string[];
-  exportName: string;
-  demo?: boolean;
-  /** 构建版本；资源 URL 带上它，绕过 CDN 对固定文件名的长缓存。 */
-  revision?: string;
-};
-
 type PreviewIndex = {
   version?: string;
   generatedAt?: string;
-  items: Record<string, PreviewEntry>;
+  items: Record<string, Omit<PreviewEntry, "revision">>;
 };
 
 type PreviewHandle = {
@@ -80,23 +73,37 @@ export async function getPreviewEntry(item: string): Promise<PreviewEntry> {
   return { ...entry, revision: index.generatedAt ?? index.version ?? "" };
 }
 
-function previewUrl(file: string, revision?: string) {
-  return `${BASE}/${file}${revision ? `?v=${encodeURIComponent(revision)}` : ""}`;
+function previewKey(entry: PreviewEntry) {
+  return `${entry.entry}@${entry.revision ?? ""}`;
 }
 
-function loadBundle(item: string) {
-  const cached = bundles.get(item);
+function loadPreview(entry: PreviewEntry) {
+  const key = previewKey(entry);
+  const cached = bundles.get(key);
   if (cached) return cached;
 
-  const next = getPreviewEntry(item).then(async (entry) => {
+  const next = (async () => {
     // 样式与脚本并行加载；挂载前等样式表真正生效，避免先出现无样式骨架。
     const stylesReady = ensureStyles(entry);
     const bundle = await runImport(previewUrl(entry.entry, entry.revision));
     await stylesReady;
     return { bundle, entry };
+  })();
+  bundles.set(key, next);
+  void next.catch(() => {
+    if (bundles.get(key) === next) bundles.delete(key);
   });
-  bundles.set(item, next);
   return next;
+}
+
+function loadBundle(item: string, preview?: PreviewEntry) {
+  if (preview) return loadPreview(preview);
+  return getPreviewEntry(item).then(loadPreview);
+}
+
+/** 侧栏、搜索与关联链接在指针悬停时提前拉取目标组件的预览包。 */
+export function prefetchPreview(preview?: PreviewEntry) {
+  if (preview) void loadPreview(preview).catch(() => undefined);
 }
 
 const styles = new Map<string, Promise<void>>();
@@ -107,16 +114,30 @@ function ensureStyles(entry: PreviewEntry): Promise<void> {
     const key = `${file}@${entry.revision ?? ""}`;
     let ready = styles.get(key);
     if (!ready) {
-      ready = new Promise<void>((resolve) => {
-        const link = document.createElement("link");
-        link.rel = "stylesheet";
-        link.href = previewUrl(file, entry.revision);
-        link.dataset.uioraPreview = file;
-        const done = () => resolve();
-        link.addEventListener("load", done, { once: true });
-        link.addEventListener("error", done, { once: true });
-        document.head.appendChild(link);
-      });
+      const href = previewUrl(file, entry.revision);
+      const existing = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].find(
+        (link) => link.href === new URL(href, window.location.href).href,
+      );
+      if (existing) {
+        ready = existing.sheet
+          ? Promise.resolve()
+          : new Promise<void>((resolve) => {
+              const done = () => resolve();
+              existing.addEventListener("load", done, { once: true });
+              existing.addEventListener("error", done, { once: true });
+            });
+      } else {
+        ready = new Promise<void>((resolve) => {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          link.dataset.uioraPreview = file;
+          const done = () => resolve();
+          link.addEventListener("load", done, { once: true });
+          link.addEventListener("error", done, { once: true });
+          document.head.appendChild(link);
+        });
+      }
       styles.set(key, ready);
     }
     pending.push(ready);
@@ -131,6 +152,8 @@ export interface RemotePreviewProps {
   demo?: string;
   /** 包内组件导出名。 */
   exportName?: string;
+  /** 生成期固化的预览元数据；传入后不再请求 index.json。 */
+  preview?: RegistryPreview;
   /** forwardRef 透传进来的 ref，最终作为 prop 交给包内组件。 */
   forwardedRef?: React.Ref<unknown>;
   [key: string]: unknown;
@@ -149,7 +172,19 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
     void this.attach();
   }
 
-  componentDidUpdate() {
+  componentDidUpdate(previous: RemotePreviewProps) {
+    if (
+      previous.entry !== this.props.entry ||
+      previous.demo !== this.props.demo ||
+      previous.exportName !== this.props.exportName ||
+      previous.preview?.entry !== this.props.preview?.entry ||
+      previous.preview?.revision !== this.props.preview?.revision
+    ) {
+      this.handle?.unmount();
+      this.handle = null;
+      void this.attach();
+      return;
+    }
     this.handle?.update(this.collectProps());
   }
 
@@ -160,15 +195,21 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
   }
 
   private collectProps(): Record<string, unknown> {
-    const { entry: _entry, demo: _demo, exportName: _exportName, forwardedRef, ...rest } =
-      this.props;
+    const {
+      entry: _entry,
+      demo: _demo,
+      exportName: _exportName,
+      preview: _preview,
+      forwardedRef,
+      ...rest
+    } = this.props;
     return forwardedRef ? { ...rest, ref: forwardedRef } : rest;
   }
 
   private async attach() {
     const token = ++this.token;
     try {
-      const { bundle } = await loadBundle(this.props.entry);
+      const { bundle } = await loadBundle(this.props.entry, this.props.preview);
       if (token !== this.token || !this.host) return;
 
       if (this.props.demo) {

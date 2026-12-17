@@ -12,6 +12,7 @@ import {
   CopyPageButton,
 } from "@/components/site/component-sections";
 import { ItemHistory } from "@/components/site/changelog";
+import { PreviewHints } from "@/components/site/preview-hints";
 import { SaveButton } from "@/components/site/save-button";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
@@ -160,7 +161,12 @@ export default async function ComponentPage({
   function blockBody(id: string) {
     switch (id) {
       case "preview":
-        return <ComponentPreview slug={component.name} />;
+        return (
+          <>
+            <PreviewHints preview={component.preview} />
+            <ComponentPreview slug={component.name} preview={component.preview} />
+          </>
+        );
       case "when-to-use":
         return <p className="s-body">{whenToUse}</p>;
       case "when-not-to-use":

@@ -1,6 +1,7 @@
 "use client";
 
 import generatedExamples from "@/content/generated/examples.json";
+import type { RegistryPreview } from "@/content/generated/registry";
 import { componentCodeExamplesFor } from "@/content/component-examples";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { Preview } from "./preview";
@@ -97,17 +98,19 @@ export function getExamples(slug: string): Example[] | undefined {
 export function ExampleBody({
   slug,
   example,
+  preview,
 }: {
   slug: string;
   example: Example;
+  preview?: RegistryPreview;
 }) {
   if (example.demo) {
-    return <RemotePreview entry={slug} demo={example.demo} />;
+    return <RemotePreview entry={slug} demo={example.demo} preview={preview} />;
   }
   return <>{example.node}</>;
 }
 
-export function Examples({ slug }: { slug: string }) {
+export function Examples({ slug, preview }: { slug: string; preview?: RegistryPreview }) {
   const examples = getExamples(slug);
 
   if (!examples) {
@@ -126,7 +129,7 @@ export function Examples({ slug }: { slug: string }) {
               shell={example.shell}
               code={example.code}
             >
-              <ExampleBody slug={slug} example={example} />
+              <ExampleBody slug={slug} example={example} preview={preview} />
             </Preview>
             {example.shell ? null : <CodeBlock code={example.code} />}
           </div>

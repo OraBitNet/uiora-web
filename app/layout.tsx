@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Inter } from "next/font/google";
 import "./globals.css";
+import { PreviewPrefetch } from "@/components/site/preview-prefetch";
 import { SiteHeader } from "@/components/site/site-header";
 import { siteUrl } from "@/lib/config";
 
@@ -61,6 +62,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <PreviewPrefetch />
         <SiteHeader />
         {children}
       </body>

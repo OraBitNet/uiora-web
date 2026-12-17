@@ -1,36 +1,43 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getPreviewEntry, type PreviewEntry } from "./remote-preview";
+import type { RegistryPreview } from "@/content/generated/registry";
+import { previewUrl, type PreviewEntry } from "@/lib/preview";
+import { getPreviewEntry } from "./remote-preview";
 
 interface IframePreviewProps {
   /** registry 条目名，用来定位预览包。 */
   entry: string;
   /** 演示名；区块与整屏约定导出 Default。 */
   demo?: string;
+  /** 生成期固化的预览元数据；传入后首屏直接渲染 iframe，不再等待索引请求。 */
+  preview?: RegistryPreview;
   /** iframe 的可访问名称。 */
   title: string;
 }
 
-function attr(value: string) {
-  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-}
-
-function buildDocument(entry: PreviewEntry, demo: string | undefined, theme: string, accent: string) {
-  const version = entry.revision ? `?v=${encodeURIComponent(entry.revision)}` : "";
+function buildDocument(entry: PreviewEntry, demo: string | undefined) {
   const styles = ["foundation.css", ...entry.css]
-    .map((file) => `<link rel="stylesheet" href="/preview/${file}${version}">`)
+    .map((file) => `<link rel="stylesheet" href="${previewUrl(file, entry.revision)}">`)
     .join("");
   const mount = demo
     ? `const mount = mod.mountDemo; if (!mount) throw new Error("Missing mountDemo"); root.replaceChildren(); mount(root, ${JSON.stringify(demo)}, {});`
     : `const mount = mod.mountNamed; if (!mount) throw new Error("Missing mountNamed"); root.replaceChildren(); mount(root, ${JSON.stringify(entry.exportName)}, {});`;
 
   return `<!doctype html>
-<html lang="zh-CN" data-theme="${attr(theme)}" data-accent="${attr(accent)}">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  try {
+    var source = parent.document.documentElement;
+    if (source.dataset.theme) document.documentElement.dataset.theme = source.dataset.theme;
+    if (source.dataset.accent) document.documentElement.dataset.accent = source.dataset.accent;
+  } catch (error) {}
+</script>
 ${styles}
+<link rel="modulepreload" href="${previewUrl(entry.entry, entry.revision)}">
 <style>
   html, body { margin: 0; min-height: 100%; background: var(--background); color: var(--foreground); }
   body { font-family: var(--font-body); }
@@ -53,7 +60,7 @@ ${styles}
             }),
       ),
     );
-    const mod = await import(${JSON.stringify(`/preview/${entry.entry}${version}`)});
+    const mod = await import(${JSON.stringify(previewUrl(entry.entry, entry.revision))});
     await stylesReady;
     ${mount}
   } catch (error) {
@@ -65,27 +72,24 @@ ${styles}
 </html>`;
 }
 
-export function IframePreview({ entry, demo, title }: IframePreviewProps) {
+export function IframePreview({ entry, demo, preview, title }: IframePreviewProps) {
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
-  const [srcDoc, setSrcDoc] = useState<string | null>(null);
+  const [resolved, setResolved] = useState<PreviewEntry | null>(preview ?? null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (preview) {
+      setResolved(preview);
+      setError(null);
+      return;
+    }
     let alive = true;
-    setSrcDoc(null);
+    setResolved(null);
     setError(null);
     getPreviewEntry(entry)
-      .then((preview) => {
+      .then((next) => {
         if (!alive) return;
-        const root = document.documentElement;
-        setSrcDoc(
-          buildDocument(
-            preview,
-            demo,
-            root.dataset.theme ?? "light",
-            root.dataset.accent ?? "",
-          ),
-        );
+        setResolved(next);
       })
       .catch((cause: unknown) => {
         if (!alive) return;
@@ -94,7 +98,7 @@ export function IframePreview({ entry, demo, title }: IframePreviewProps) {
     return () => {
       alive = false;
     };
-  }, [entry, demo]);
+  }, [entry, preview]);
 
   useEffect(() => {
     if (!frame) return;
@@ -124,7 +128,7 @@ export function IframePreview({ entry, demo, title }: IframePreviewProps) {
     return <p className="s-small">预览不可用：{error}</p>;
   }
 
-  if (!srcDoc) {
+  if (!resolved) {
     return <p className="s-small">正在加载预览…</p>;
   }
 
@@ -133,7 +137,7 @@ export function IframePreview({ entry, demo, title }: IframePreviewProps) {
       ref={setFrame}
       className="s-preview-iframe"
       title={title}
-      srcDoc={srcDoc}
+      srcDoc={buildDocument(resolved, demo)}
       sandbox="allow-scripts allow-same-origin allow-forms"
     />
   );
