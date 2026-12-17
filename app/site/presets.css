@@ -1,0 +1,239 @@
+/* Preset builder ---------------------------------------------------------- */
+
+.s-preset-builder {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.s-preset-controls {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background-color: var(--surface);
+}
+
+.s-preset-group {
+  display: grid;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.s-preset-legend {
+  padding: 0;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.s-preset-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.s-preset-option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 30px;
+  padding: 4px var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-preset-option:hover {
+  border-color: var(--border-strong);
+  color: var(--foreground);
+}
+
+.s-preset-option[aria-pressed="true"] {
+  border-color: var(--accent);
+  background-color: var(--accent-subtle);
+  color: var(--foreground);
+}
+
+.s-preset-swatch {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  box-shadow: inset 0 0 0 1px oklch(0% 0 0 / 0.08);
+}
+
+.s-preset-hint {
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.s-preset-output {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background-color: var(--surface-muted);
+}
+
+.s-preset-output-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.s-preset-output-label {
+  flex: none;
+  min-width: 7.5em;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.s-preset-code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--foreground);
+}
+
+.s-preset-copy {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  margin-inline-start: auto;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-preset-copy:hover {
+  background-color: var(--surface-raised);
+  color: var(--foreground);
+}
+
+.s-preset-output-command {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.s-preset-output-command .s-install {
+  background-color: var(--surface);
+}
+
+.s-preset-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.s-preset-preview {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+/* 预览卡不跟随站点当前主题：浅色一栏固定使用 foundation 的浅色语义值，
+   深色一栏由 .dark 提供，两边才能始终并排比较同一枚 Preset。 */
+.s-preset-preview[data-preview-theme="light"] {
+  --background: var(--neutral-0);
+  --surface: var(--neutral-0);
+  --surface-raised: var(--neutral-0);
+  --surface-muted: var(--neutral-2);
+  --foreground: var(--neutral-11);
+  --text-secondary: var(--neutral-8);
+  --text-muted: var(--neutral-7);
+  --border: oklch(93.5% 0 0);
+  --border-subtle: oklch(96.5% 0 0);
+  --border-strong: oklch(82% 0 0);
+  --control-track: oklch(89.5% 0 0);
+  --control-track-hover: oklch(86% 0 0);
+  --control-thumb: oklch(100% 0 0);
+  --control-thumb-shadow:
+    0 0 0 0.5px oklch(0% 0 0 / 0.07),
+    0 1px 2px oklch(0% 0 0 / 0.14),
+    0 2px 6px oklch(0% 0 0 / 0.06);
+  --shadow-resting: 0 1px 2px oklch(0% 0 0 / 0.035);
+  color-scheme: light;
+}
+
+.s-preset-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.s-preset-preview-title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.s-preset-preview-badge {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+}
+
+.s-preset-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .s-preset-previews {
+    grid-template-columns: 1fr;
+  }
+
+  .s-preset-output-row {
+    flex-wrap: wrap;
+  }
+
+  .s-preset-output-label {
+    min-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-preset-option,
+  .s-preset-copy {
+    transition: none;
+  }
+}

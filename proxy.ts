@@ -16,6 +16,7 @@ const ALLOWED = [
   "/oauth",
   "/.well-known",
   "/r",
+  "/presets",
   "/skills",
   "/_next",
   "/favicon.ico",
