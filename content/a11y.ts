@@ -828,4 +828,58 @@ export const a11y: Record<string, string[]> = {
     "错误、建议与成功提示都显示在字段附近，并通过 aria-describedby 关联；不会只依赖颜色。",
     "reduced motion 下信封折合与卡片切换即时完成。",
   ],
+  "settings-page": [
+    "根节点是带标题的 section，分区导航使用 roving tabindex，方向键与 Home/End 在分区之间移动。",
+    "资料、通知、安全与账单字段都使用可见 label；开关、复选框与下拉沿用基础组件的可访问语义。",
+    "底部保存栏统计已修改字段数，保存与放弃结果通过 polite 实时区域播报，颜色不是唯一提示。",
+    "reduced motion 下取消指示条滑动与保存栏变形，字段与按钮保持完整键盘可达。",
+  ],
+  "settings-command": [
+    "搜索面板是模态 dialog，搜索框是 combobox，结果是 listbox；遮罩点击可关闭，Escape 关闭后焦点回到搜索框。",
+    "每一行用设置标签作为控件名称，并用提示与校验错误补充描述；未保存的分区与行同时显示圆点和视觉隐藏的 Edited 文本。",
+    "polite 状态区域播报跳转、保存、放弃与校验问题；保存被无效字段阻止时会跳到第一条无效行。",
+    "reduced motion 下面板不再飞行，滚动即时完成，行高亮只保留一次柔和脉冲。",
+  ],
+  "security-settings": [
+    "密码错误通过 role=\"alert\" 与 aria-describedby 关联并设置 aria-invalid，密码字段使用 autoComplete=\"current-password\"。",
+    "撤销会话后焦点移到相邻的撤销按钮或会话标题；双因素验证码沿用 otp-input 的分组与错误语义。",
+    "保存、验证与会话变化通过 polite 实时区域播报，备份码下载按钮给出文件名。",
+    "reduced motion 下双因素步骤即时切换，展开分区跳过高度动画。",
+  ],
+  "billing-overview": [
+    "套餐选择器是 role=\"radiogroup\"，每个套餐是 role=\"radio\" 按钮，不可用套餐带 disabled。",
+    "价格报价在 polite 实时区域更新，确认、保存与下载结果通过状态区域播报。",
+    "用量条是 meter 角色并提供可读的数值文本，发票状态同时显示圆点与文字，不依赖颜色。",
+    "reduced motion 下套餐卡变形、数字滚动与用量填充即时完成。",
+  ],
+  "cancel-flow": [
+    "原因卡片组成 role=\"radiogroup\"，选中状态用 aria-checked 表达；暂停月数是 role=\"spinbutton\"，aria-valuetext 包含恢复日期。",
+    "最终确认通过 hold-to-confirm 完成，键盘按住 Space 或 Enter 即可，提前松开回退。",
+    "方案变化与最终结果通过 polite 状态区域播报，价格与影响范围配有可读文本。",
+    "reduced motion 下步骤切换改为淡入，价格数字直接替换，按住进度仍完整可见。",
+  ],
+  "spend-alert": [
+    "阈值是 role=\"slider\"，名称为 Alert at，aria-valuetext 同时给出百分比与金额；预算字段有 label 与帮助文本，并通过 aria-invalid 表达错误。",
+    "每个渠道开关都有独立标签，硬性停止开关由整行标题命名；按 Space 可切换。",
+    "保存与测试结果写入 polite 实时区域，未接入处理函数时会说明这是模拟操作；状态始终图标与文字成对出现。",
+    "reduced motion 下取消填充生长与滑块滑动，保留所有终态与错误提示。",
+  ],
+  "usage-billing": [
+    "图表是带可读摘要的图片，键盘游标可以逐日移动；每张计量表使用 meter 角色，并在数值文本中说明接近或超出限额。",
+    "警告同时使用图标、文字与颜色，发票状态用圆点加标签；升级面板是模态 dialog，Tab 被限制在内部，关闭后焦点回到套餐卡。",
+    "确认面板明确说明预览不会真实扣款；升级成功与下载状态通过实时区域播报。",
+    "reduced motion 下取消绘制、填充 stagger 与面板飞行，只保留短淡入。",
+  ],
+  "onboarding-survey": [
+    "每道题是按其标题命名的 radiogroup，选项是带 aria-checked 与 aria-keyshortcuts 的 radio，整组只有一个 Tab 停点。",
+    "进度条是 progressbar 并给出百分比；每一步切换后焦点移到新步骤的选中项或第一个选项。",
+    "选项、清单状态与结果都通过 polite 实时区域播报，清单的完成、失败与等待状态同时使用图标和文字。",
+    "reduced motion 下取消上浮、高度弹簧与自动演示，保留交叉淡入与全部终态。",
+  ],
+  "notification-preferences": [
+    "矩阵是 role=\"grid\"，分类命名 rowgroup，事件是行标题，通道是列标题；单元格与列标题是 role=\"checkbox\"，列标题在部分选中时报告 mixed。",
+    "静音按钮使用 aria-pressed 且名称包含事件；锁定单元格会说明为何始终开启。",
+    "每次变更、撤销与保存失败都写入 polite 实时区域，提示条本身也是状态区域；项目覆盖抽屉是模态 dialog，关闭后焦点回到触发器。",
+    "reduced motion 下取消整列涟漪、行高亮滑动与预览高度变化，状态、勾选与提示立即更新。",
+  ],
 };

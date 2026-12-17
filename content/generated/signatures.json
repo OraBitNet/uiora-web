@@ -536,6 +536,10 @@
         }
       ]
     },
+    "billing-overview": {
+      "typeName": null,
+      "props": []
+    },
     "billing-toggle": {
       "typeName": "BillingToggleProps",
       "props": [
@@ -870,6 +874,10 @@
           "required": false
         }
       ]
+    },
+    "cancel-flow": {
+      "typeName": null,
+      "props": []
     },
     "card": {
       "typeName": "CardProps",
@@ -4191,6 +4199,71 @@
         }
       ]
     },
+    "notification-preferences": {
+      "typeName": "NotificationPreferencesProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "categories",
+          "type": "EventCategory[]",
+          "required": false
+        },
+        {
+          "name": "channels",
+          "type": "Channel[]",
+          "required": false
+        },
+        {
+          "name": "routing",
+          "type": "Routing",
+          "required": false
+        },
+        {
+          "name": "muted",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "projects",
+          "type": "Project[]",
+          "required": false
+        },
+        {
+          "name": "overrides",
+          "type": "Overrides",
+          "required": false
+        },
+        {
+          "name": "recipient",
+          "type": "{ name: string; email: string; workspace: string }",
+          "required": false
+        },
+        {
+          "name": "defaultEvent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(state: { routing: Routing; muted: string[]; overrides: Overrides; }) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "number-field": {
       "typeName": "NumberFieldProps",
       "props": [
@@ -4342,6 +4415,71 @@
         {
           "name": "onSkip",
           "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "onboarding-survey": {
+      "typeName": "OnboardingSurveyProps",
+      "props": [
+        {
+          "name": "questions",
+          "type": "OnboardingSurveyQuestion[]",
+          "required": false
+        },
+        {
+          "name": "defaultAnswers",
+          "type": "Record<string, string>",
+          "required": false
+        },
+        {
+          "name": "setupSteps",
+          "type": "string[] | ((answers: Record<string, string>) => string[])",
+          "required": false
+        },
+        {
+          "name": "personalize",
+          "type": "(answers: Record<string, string>, signal: AbortSignal) => Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onAnswer",
+          "type": "(questionId: string, value: string | undefined, answers: Record<string, string>) => void",
+          "required": false
+        },
+        {
+          "name": "onComplete",
+          "type": "(answers: Record<string, string>) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "doneTitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "doneDescription",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "finishLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
           "required": false
         },
         {
@@ -5490,6 +5628,10 @@
         }
       ]
     },
+    "security-settings": {
+      "typeName": null,
+      "props": []
+    },
     "segmented-control": {
       "typeName": "SegmentedControlProps",
       "props": [
@@ -5564,6 +5706,55 @@
           "required": true
         }
       ]
+    },
+    "settings-command": {
+      "typeName": "SettingsCommandProps",
+      "props": [
+        {
+          "name": "sections",
+          "type": "SettingsSection[]",
+          "required": false
+        },
+        {
+          "name": "settings",
+          "type": "SettingDefinition[]",
+          "required": false
+        },
+        {
+          "name": "defaultValues",
+          "type": "Record<string, string | boolean>",
+          "required": false
+        },
+        {
+          "name": "suggested",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onSave",
+          "type": "(values: Record<string, string | boolean>, changedIds: string[]) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onValuesChange",
+          "type": "(values: Record<string, string | boolean>) => void",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "settings-page": {
+      "typeName": null,
+      "props": []
     },
     "share-access": {
       "typeName": "ShareAccessProps",
@@ -6156,6 +6347,91 @@
         {
           "name": "interactive",
           "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "spend-alert": {
+      "typeName": "SpendAlertProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "spend",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "forecast",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "period",
+          "type": "SpendAlertPeriod",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "Partial<SpendAlertSettings>",
+          "required": false
+        },
+        {
+          "name": "markers",
+          "type": "number[]",
+          "required": false
+        },
+        {
+          "name": "destinations",
+          "type": "Partial<Record<SpendChannelId, string>>",
+          "required": false
+        },
+        {
+          "name": "appName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "lastSaved",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(settings: SpendAlertSettings) => void",
+          "required": false
+        },
+        {
+          "name": "onSave",
+          "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onSendTest",
+          "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
           "required": false
         }
       ]
@@ -7280,6 +7556,81 @@
         {
           "name": "ref",
           "type": "Ref<UndoToastHandle>",
+          "required": false
+        }
+      ]
+    },
+    "usage-billing": {
+      "typeName": "UsageBillingProps",
+      "props": [
+        {
+          "name": "period",
+          "type": "BillingPeriod",
+          "required": false
+        },
+        {
+          "name": "daily",
+          "type": "number[]",
+          "required": false
+        },
+        {
+          "name": "budget",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "meters",
+          "type": "Meter[]",
+          "required": false
+        },
+        {
+          "name": "plan",
+          "type": "Plan",
+          "required": false
+        },
+        {
+          "name": "upgrade",
+          "type": "Plan | null",
+          "required": false
+        },
+        {
+          "name": "defaultAlerts",
+          "type": "SpendAlert[]",
+          "required": false
+        },
+        {
+          "name": "onAlertsChange",
+          "type": "(alerts: SpendAlert[]) => void",
+          "required": false
+        },
+        {
+          "name": "invoices",
+          "type": "Invoice[]",
+          "required": false
+        },
+        {
+          "name": "payment",
+          "type": "PaymentMethod",
+          "required": false
+        },
+        {
+          "name": "onUpgrade",
+          "type": "(plan: Plan) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onDownloadInvoice",
+          "type": "(invoice: Invoice) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
           "required": false
         }
       ]
