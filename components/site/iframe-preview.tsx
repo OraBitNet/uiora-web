@@ -43,7 +43,18 @@ ${styles}
 <script type="module">
   const root = document.getElementById("root");
   try {
+    const stylesReady = Promise.all(
+      [...document.querySelectorAll('link[rel="stylesheet"]')].map((link) =>
+        link.sheet
+          ? Promise.resolve()
+          : new Promise((resolve) => {
+              link.addEventListener("load", resolve, { once: true });
+              link.addEventListener("error", resolve, { once: true });
+            }),
+      ),
+    );
     const mod = await import(${JSON.stringify(`/preview/${entry.entry}${version}`)});
+    await stylesReady;
     ${mount}
   } catch (error) {
     console.error("[uiora iframe preview]", error);

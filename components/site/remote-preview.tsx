@@ -88,26 +88,40 @@ function loadBundle(item: string) {
   const cached = bundles.get(item);
   if (cached) return cached;
 
-  const next = getPreviewEntry(item).then(async (entry) => ({
-    bundle: await runImport(previewUrl(entry.entry, entry.revision)),
-    entry,
-  }));
+  const next = getPreviewEntry(item).then(async (entry) => {
+    // 样式与脚本并行加载；挂载前等样式表真正生效，避免先出现无样式骨架。
+    const stylesReady = ensureStyles(entry);
+    const bundle = await runImport(previewUrl(entry.entry, entry.revision));
+    await stylesReady;
+    return { bundle, entry };
+  });
   bundles.set(item, next);
   return next;
 }
 
-const styles = new Set<string>();
+const styles = new Map<string, Promise<void>>();
 
-function ensureStyles(entry: PreviewEntry) {
+function ensureStyles(entry: PreviewEntry): Promise<void> {
+  const pending: Promise<void>[] = [];
   for (const file of entry.css) {
-    if (styles.has(file)) continue;
-    styles.add(file);
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = previewUrl(file, entry.revision);
-    link.dataset.uioraPreview = file;
-    document.head.appendChild(link);
+    const key = `${file}@${entry.revision ?? ""}`;
+    let ready = styles.get(key);
+    if (!ready) {
+      ready = new Promise<void>((resolve) => {
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = previewUrl(file, entry.revision);
+        link.dataset.uioraPreview = file;
+        const done = () => resolve();
+        link.addEventListener("load", done, { once: true });
+        link.addEventListener("error", done, { once: true });
+        document.head.appendChild(link);
+      });
+      styles.set(key, ready);
+    }
+    pending.push(ready);
   }
+  return Promise.all(pending).then(() => undefined);
 }
 
 export interface RemotePreviewProps {
@@ -154,9 +168,8 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
   private async attach() {
     const token = ++this.token;
     try {
-      const { bundle, entry } = await loadBundle(this.props.entry);
+      const { bundle } = await loadBundle(this.props.entry);
       if (token !== this.token || !this.host) return;
-      ensureStyles(entry);
 
       if (this.props.demo) {
         if (!bundle.mountDemo) {
