@@ -51,8 +51,7 @@ export default function AiDocsPage() {
         <p className="s-body">
           远端只读服务器，地址是
           <code> https://ui.orabit.net/api/mcp </code>
-          。支持 Claude（Web/Desktop）、Claude Code、Cursor、VS Code、Codex、
-          Windsurf 以及其他兼容 Streamable HTTP 的客户端。
+          。支持 Claude Code、Cursor、VS Code、Codex 以及其他兼容 Streamable HTTP 的客户端。
         </p>
         <p className="s-body">
           MCP 仍处于 Beta：工具与响应字段会持续演进，重要集成请以
