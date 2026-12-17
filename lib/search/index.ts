@@ -8,12 +8,14 @@
 import { and, cosineDistance, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { item, itemEmbedding } from "@/lib/db/schema";
+import type { ProStatus } from "@/lib/pro/contract";
 import { embedText, embedTexts, embeddingModel, itemEmbeddingText } from "./embedding.ts";
 import { rerankWithKeyword, type RankedItem, type SearchableItem } from "./rank.ts";
 
 export interface ProSearchItem extends SearchableItem {
   tier: "pro";
   kind: string;
+  status: ProStatus;
 }
 
 export interface EmbeddingIndexResult {
@@ -85,6 +87,7 @@ export async function searchProItems(
       whenToUse: item.whenToUse,
       whenToUseZh: item.whenToUseZh,
       category: item.category,
+      status: item.status,
       kind: item.kind,
       similarity: sql<number>`1 - ${distance}`,
     })

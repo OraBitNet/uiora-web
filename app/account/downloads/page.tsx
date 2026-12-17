@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "下载中心",
-  description: "按组件获取 uiora Pro 的最新版本、安装信息与版本记录。",
+  description: "按组件获取 uiora Pro 的最新版本、成熟度与接入契约。",
   alternates: { canonical: "/account/downloads" },
 };
 
@@ -32,7 +32,8 @@ export default async function DownloadsPage() {
       <div className="s-page-head">
         <h1 className="s-h1">下载中心</h1>
         <p className="s-lede">
-          按组件重新获取最新版。下载会经过 Pro 授权校验，并记录到发放日志；令牌只用于本次请求。
+          按组件重新获取最新版，并查看成熟度与接入契约。下载会经过 Pro 授权校验，
+          并记录到发放日志；令牌只用于本次请求。
         </p>
       </div>
 

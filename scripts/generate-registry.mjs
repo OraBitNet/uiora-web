@@ -66,6 +66,7 @@ const items = index.items.map((item) => {
     type: item.type,
     kind: item.kind ?? "component",
     tier: item.tier ?? "free",
+    status: meta.status ?? item.status ?? "beta",
     category: meta.category ?? "基础",
     dependencies: item.dependencies ?? [],
     registryDependencies: item.registryDependencies ?? [],
@@ -109,6 +110,8 @@ export type RegistryKind = "component" | "special" | "block" | "screen";
 
 export type RegistryTier = "free" | "pro";
 
+export type RegistryStatus = "stable" | "beta" | "experimental";
+
 export type RegistryCategory = ${categories.map((category) => JSON.stringify(category)).join(" | ")};
 
 export interface RegistryFile {
@@ -133,6 +136,7 @@ export interface RegistryItem {
   type: "registry:ui" | "registry:block" | "registry:file" | "registry:lib";
   kind: RegistryKind;
   tier: RegistryTier;
+  status: RegistryStatus;
   category: RegistryCategory;
   dependencies: string[];
   registryDependencies: string[];
@@ -144,6 +148,8 @@ export interface RegistryItem {
 }
 
 export const registry: RegistryItem[] = ${JSON.stringify(items, null, 2)};
+
+export const registryVersion = ${JSON.stringify(index.version)};
 
 export function getRegistryItem(name: string): RegistryItem | undefined {
   return registry.find((item) => item.name === name);

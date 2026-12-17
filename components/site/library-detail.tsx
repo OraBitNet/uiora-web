@@ -21,6 +21,7 @@ import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
 import { importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
+import { statusMeta } from "@/content/status";
 import { registryUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
@@ -267,6 +268,14 @@ export function LibraryDetail({
           <p className="s-page-meta">
             <Badge size="sm" pill>{item.category}</Badge>
             <Badge size="sm" pill>{KIND_LABEL[kind]}</Badge>
+            <Badge
+              size="sm"
+              pill
+              tone={statusMeta(item.status).tone}
+              title={statusMeta(item.status).description}
+            >
+              {statusMeta(item.status).label}
+            </Badge>
             <Badge size="sm" pill tone={item.tier === "pro" ? "info" : "neutral"}>
               {item.tier === "pro" ? "Pro" : "免费"}
             </Badge>

@@ -41,7 +41,8 @@ export default async function BillingPage() {
       <div className="s-page-head">
         <h1 className="s-h1">账单与收据</h1>
         <p className="s-lede">
-          这里列出你的 Pro 订单与支付记录。一次性买断没有到期日，退款后对应授权会立即失效。
+这里列出你的 Pro 订单与支付记录。一次性买断没有到期日；退款后授权与令牌会失效，
+后续升级与 MCP 访问停止，已下载源码不受影响。
         </p>
       </div>
 

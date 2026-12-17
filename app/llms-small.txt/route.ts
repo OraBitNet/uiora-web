@@ -11,7 +11,7 @@ export function GET() {
   const lines: string[] = [
     "# uiora",
     "",
-    "> React component library distributed as a shadcn registry: copy-in source, no runtime dependency, CSS Modules and semantic tokens.",
+    "> React component library distributed as a shadcn registry: copy-in source, CSS Modules and semantic tokens with no style runtime; motion is the only animation runtime, and per-component Radix/icon dependencies are declared in the registry.",
     "",
     `Docs: ${SITE}/docs`,
     `Registry index: ${REGISTRY}/r/registry.json`,

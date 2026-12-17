@@ -40,6 +40,7 @@ export function buildProMetadataMarkdown(item: RegistryItem, locale: Locale = "e
     "",
     `- Kind: ${item.kind}`,
     "- Tier: pro",
+    `- Status: ${item.status}`,
     `- Category: ${item.category}`,
     "",
     "## Install",
@@ -79,10 +80,11 @@ export function buildLlmsIndexLine(
   registryUrl: string,
 ): string {
   const marker = isFreeItem(item) ? "" : " [Pro]";
+  const status = ` [${item.status}]`;
   const install = isFreeItem(item)
     ? `npx shadcn@latest add ${registryUrl}/r/${item.name}.json`
     : installCommandFor(item);
-  return `- [${item.title}](${site}/components/${item.name})${marker}: ${
+  return `- [${item.title}](${site}/components/${item.name})${marker}${status}: ${
     item.descriptionZh ?? item.description
   } 安装: ${install} · [markdown](${site}/components/${item.name}/markdown)`;
 }
@@ -90,5 +92,5 @@ export function buildLlmsIndexLine(
 /** /llms-small.txt 的单行概览：Pro 项在分类后标注授权层级。 */
 export function buildLlmsSmallLine(item: RegistryItem): string {
   const tier = isFreeItem(item) ? "" : ", Pro";
-  return `- ${item.name} (${item.category}${tier}) — ${item.description}`;
+  return `- ${item.name} (${item.category}${tier}, ${item.status}) — ${item.description}`;
 }

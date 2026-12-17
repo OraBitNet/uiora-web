@@ -25,6 +25,7 @@ import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { componentCodeExampleFor } from "@/content/component-examples";
 import { props } from "@/content/props";
 import { componentItems, getRegistryItem } from "@/content/generated/registry";
+import { statusMeta } from "@/content/status";
 import { registryUrl, siteUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
@@ -303,6 +304,14 @@ export default async function ComponentPage({
             </Badge>
             <Badge size="sm" pill>
               {kindLabel(item.kind)}
+            </Badge>
+            <Badge
+              size="sm"
+              pill
+              tone={statusMeta(item.status).tone}
+              title={statusMeta(item.status).description}
+            >
+              {statusMeta(item.status).label}
             </Badge>
             <Badge size="sm" pill tone={item.tier === "pro" ? "info" : "neutral"}>
               {tierLabel(item.tier)}

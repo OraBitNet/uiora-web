@@ -85,7 +85,7 @@ export default function DocsPage() {
 
       <DocSection id="requirements" title="环境要求">
         <ul className="s-list">
-          <li>React 19 + TypeScript，推荐开启 strict。</li>
+          <li>React 19.2+ 与 TypeScript，推荐开启 strict。</li>
           <li>Node.js 22.18 或更高版本，shadcn CLI 需要 Node 运行环境。</li>
           <li>
             项目配置了 <code>@/*</code> 路径别名；Next.js 默认提供，Vite 按下文配置。
@@ -204,7 +204,12 @@ export default function DocsPage() {
             需要先在 components.json 配置 <code>@uiora-pro</code>。
           </li>
           <li>
-            退款或撤销授权后，该账户的全部令牌立即失效；重新获取请回到账户页。
+            下载中心会标注每个 Pro 条目的成熟度（stable / beta / experimental），
+            并在下载前展示接入契约：回调签名、状态归属与失败默认行为。
+          </li>
+          <li>
+            退款或撤销授权后，该账户的令牌会失效，后续升级与 MCP 访问停止；
+            已下载到仓库的源码不受影响。重新获取请回到账户页。
           </li>
         </ul>
         <p className="s-small">

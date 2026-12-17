@@ -43,6 +43,13 @@
       "when": 1797322802062,
       "tag": "0005_brainy_jigsaw",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797508704855,
+      "tag": "0006_left_christian_walker",
+      "breakpoints": true
     }
   ]
 }

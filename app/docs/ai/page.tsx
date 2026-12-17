@@ -41,12 +41,16 @@ export default function AiDocsPage() {
         </p>
       </div>
 
-      <DocSection id="mcp" title="MCP 服务器">
+      <DocSection id="mcp" title="MCP 服务器（Beta）">
         <p className="s-body">
           远端只读服务器，地址是
           <code> https://ui.orabit.net/api/mcp </code>
           。在 Claude 的 Settings 页面打开 Connectors，添加自定义连接器并粘贴该地址；
           Claude Code 可以用命令行登记。
+        </p>
+        <p className="s-body">
+          MCP 仍处于 Beta：工具与响应字段会持续演进，重要集成请以
+          <code> get_changelog </code> 的版本与 <code>contentHash</code> 为准。
         </p>
         <CodeBlock code={mcpAddSnippet} />
         <p className="s-body">它提供六个工具：</p>
@@ -65,10 +69,13 @@ export default function AiDocsPage() {
             <code>get_install_command</code>：把多个组件拼成一条 shadcn 安装命令。
           </li>
           <li>
-            <code>get_skill</code>：读取 Skill 的任意分册。
+            <code>get_skill</code>：读取 Skill 的任意分册。已安装本地 Skill 时先读
+            本地文件；未安装或怀疑过期时再调用，返回内容带版本号与哈希。
           </li>
           <li>
-            <code>get_changelog</code>：读取发布记录，判断某个组件是否需要重装。
+            <code>get_changelog</code>：返回结构化发布数据，包含
+            <code> version </code>、<code>contentHash</code>、<code>changedFiles</code>、
+            <code>summary</code> 与逐条 changes。
           </li>
         </ul>
       </DocSection>
@@ -84,14 +91,25 @@ export default function AiDocsPage() {
           code={`GET /.well-known/oauth-protected-resource
 GET /.well-known/oauth-authorization-server
 
-# 手动调试：把 PAT 放进 Authorization
+# 1. 先初始化（无令牌也可）
+curl -X POST https://ui.orabit.net/api/mcp \\
+  -H "Content-Type: application/json" \\
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"uiora-check","version":"1.0.0"}}}'
+
+# 2. 再带 PAT 重试 Pro 工具
 curl -X POST https://ui.orabit.net/api/mcp \\
   -H "Content-Type: application/json" \\
   -H "Authorization: Bearer $UIORA_PRO_TOKEN" \\
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_component","arguments":{"name":"button"}}}'`}
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_component","arguments":{"name":"spotlight-card"}}}'`}
         />
         <p className="s-small">
-          MCP 访问令牌有效期 30 天；账户 PAT 在退款或撤销后立即失效。
+          MCP 访问令牌有效期 30 天；账户 PAT 在退款或撤销后失效，约束的是后续升级
+          与 MCP 访问，已经下载进仓库的源码仍归用户所有。
+        </p>
+        <p className="s-body">
+          Pro 条目的 <code>get_component</code> 还会返回成熟度（stable / beta /
+          experimental）与接入契约：回调签名、状态归属、失败默认行为和必须替换的
+          演示数据。文档站与 Skill 读取的是同一份契约，不要从截图或相似组件推断 API。
         </p>
       </DocSection>
 
@@ -101,11 +119,18 @@ curl -X POST https://ui.orabit.net/api/mcp \\
           <code> .claude/skills/uiora/ </code>：
         </p>
         <InstallCommand command="npx shadcn@latest add https://ui.orabit.net/r/uiora-skill.json" />
-        <p className="s-body">也可以直接读取原始文件，或用 INSTRUCTIONS.md 让别的工具常驻规则：</p>
+        <p className="s-body">
+          其他工具的落点：Claude Code 用 <code>.claude/skills/uiora/</code>（或用户级
+          <code> ~/.claude/skills/uiora/</code>）；Codex 把 <code>INSTRUCTIONS.md</code>
+          贴进项目 <code>AGENTS.md</code> 或 <code>~/.codex/AGENTS.md</code>，完整 Skill
+          也可放到 <code>~/.codex/skills/uiora/</code>；Cursor 写入
+          <code> .cursor/rules/uiora.mdc</code>。也可以直接读取原始文件：
+        </p>
         <CodeBlock code={skillReadSnippet} />
         <p className="s-small">
           Skill 包含 SKILL.md（入口）、INSTRUCTIONS.md、checklist.md、components.md、
-          design.md、motion.md、accessibility.md、responsive.md 与 copy.md。
+          design.md、motion.md、accessibility.md、responsive.md、copy.md 与 pro.md。
+          SKILL.md 按任务给出阅读路由，只加载当前任务需要的分册。
         </p>
       </DocSection>
 

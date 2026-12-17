@@ -1,4 +1,10 @@
-import { isSkillFile, readSkillFile, SKILL_FILES } from "@/content/skill";
+import {
+  getSkillMeta,
+  isSkillFile,
+  readSkillFile,
+  SKILL_FILES,
+  withSkillMeta,
+} from "@/content/skill";
 
 export const dynamic = "force-static";
 
@@ -17,8 +23,14 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  const content = await readSkillFile(slug[1]);
-  return new Response(content, {
-    headers: { "content-type": "text/markdown; charset=utf-8" },
+  const file = slug[1];
+  const content = await readSkillFile(file);
+  const meta = await getSkillMeta();
+  return new Response(file === "SKILL.md" ? withSkillMeta(content, meta) : content, {
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      "x-uiora-skill-version": meta.version,
+      "x-uiora-skill-hash": meta.contentHash,
+    },
   });
 }

@@ -8,6 +8,7 @@ import type { InferSelectModel } from "drizzle-orm";
 import { count, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { item, itemFile, itemVersion } from "@/lib/db/schema";
+import type { ProContract, ProStatus } from "@/lib/pro/contract";
 
 type ItemRow = InferSelectModel<typeof item>;
 type VersionRow = InferSelectModel<typeof itemVersion>;
@@ -15,6 +16,8 @@ type VersionRow = InferSelectModel<typeof itemVersion>;
 export interface ProDownloadItem {
   name: string;
   kind: string;
+  status: ProStatus;
+  contract: ProContract | null;
   title: string;
   description: string;
   version: string | null;
@@ -64,6 +67,8 @@ export async function proDownloads(): Promise<ProDownloadItem[]> {
     return {
       name: row.name,
       kind: row.kind,
+      status: row.status,
+      contract: row.contract ?? null,
       title: row.title,
       description: row.descriptionZh ?? row.description,
       version: version?.version ?? null,

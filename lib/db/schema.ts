@@ -11,6 +11,7 @@ import {
   uuid,
   vector,
 } from "drizzle-orm/pg-core";
+import type { ProContract } from "../pro/contract";
 
 /**
  * 数据模型分六组：认证与组织、商业、产品与版本、内容、AI、事件。
@@ -22,6 +23,11 @@ import {
 
 export const roleEnum = pgEnum("role", ["owner", "admin", "support"]);
 export const tierEnum = pgEnum("tier", ["free", "pro"]);
+export const registryStatusEnum = pgEnum("registry_status", [
+  "stable",
+  "beta",
+  "experimental",
+]);
 export const kindEnum = pgEnum("kind", ["component", "special", "block", "screen"]);
 export const changeTypeEnum = pgEnum("change_type", [
   "added",
@@ -266,6 +272,8 @@ export const item = pgTable(
     name: text("name").notNull(),
     kind: kindEnum("kind").notNull().default("component"),
     tier: tierEnum("tier").notNull().default("free"),
+    status: registryStatusEnum("status").notNull().default("beta"),
+    contract: jsonb("contract").$type<ProContract | null>(),
     category: text("category").notNull(),
     title: text("title").notNull(),
     description: text("description").notNull(),
