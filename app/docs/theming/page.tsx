@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import Link from "next/link";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
+import { PresetBuilder } from "@/components/site/preset-builder";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ const TOC = [
   { id: "dark-mode", label: "深色模式" },
   { id: "typography", label: "字体与排版" },
   { id: "scale", label: "间距、圆角与动效" },
+  { id: "preset", label: "Preset 短码" },
   { id: "override", label: "覆盖方式" },
 ];
 
@@ -214,6 +216,26 @@ export default function ThemingPage() {
             prefers-reduced-motion 分支。
           </p>
         </div>
+      </DocSection>
+
+      <DocSection id="preset" title="Preset 短码">
+        <p className="s-body">
+          把默认主题、强调色、间距、圆角与过渡节奏选成一组，就得到一枚可分享的短码。
+          短码只编码固定选项，不携带任意 CSS；同一枚短码可以交给 shadcn CLI
+          写入项目的全局样式。
+        </p>
+        <PresetBuilder />
+        <p className="s-small">
+          一条命令只负责写入 <code>--space-*</code>、<code>--radius-*</code>、
+          <code>--duration-*</code> 与 <code>--accent-*</code> token。根节点仍需按
+          「根节点」一行设置 <code>data-theme</code> 与 <code>data-accent</code>；
+          「跟随系统」表示不写 <code>data-theme</code>，需要像「深色模式」一节那样在首帧前运行主题脚本，
+          uiora 的 CSS 本身不会读取系统偏好。
+        </p>
+        <p className="s-small">
+          过渡节奏档位只修改 CSS duration token。组件内部基于 motion 的弹簧动画不读取
+          CSS 变量，仍由 <code>prefers-reduced-motion</code> 处理。
+        </p>
       </DocSection>
 
       <DocSection id="override" title="覆盖方式">

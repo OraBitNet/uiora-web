@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { DocsShell } from "@/components/site/docs-shell";
 import { AccentPicker } from "@/components/site/accent-picker";
 
@@ -84,6 +85,9 @@ export default function DesignPage() {
           就会重新推导整套 accent 取值。高亮只用在选中项、主操作和最重要的那一个数据上。
         </p>
         <AccentPicker />
+        <p className="s-small">
+          把强调色、间距、圆角与过渡节奏一起打包：<Link href="/docs/theming#preset">Preset 短码</Link>。
+        </p>
       </section>
 
       <section className="s-section">
