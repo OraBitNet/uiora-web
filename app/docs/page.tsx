@@ -233,7 +233,8 @@ export default function DocsPage() {
         <p className="s-small">
           下一步：<Link href="/components">挑一个组件</Link>，看
           <Link href="/docs/theming"> 主题与 token</Link>，或
-          <Link href="/docs/accessibility"> 可访问性约定</Link>。
+          <Link href="/docs/accessibility"> 可访问性约定</Link>。从 shadcn/ui
+          迁移过来，直接看 <Link href="/docs/migrate-from-shadcn">迁移指南</Link>。
         </p>
       </DocSection>
     </DocsShell>

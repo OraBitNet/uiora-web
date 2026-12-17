@@ -31,10 +31,30 @@ if (!(await exists(path.join(ROOT, "content", "generated", "registry.ts")))) {
   problems.push("content/generated/registry.ts 缺失，请运行 npm run generate:registry。");
 }
 if (await exists(path.join(ROOT, "app", "r", "[name]", "route.ts"))) {
-  problems.push("app/r/[name]/route.ts 仍然存在：free 分发已交给 registry.orabit.net，只保留 /r/uiora-skill.json。");
+  problems.push("app/r/[name]/route.ts 仍然存在：free 分发已交给 registry.orabit.net，应用内只保留 Skill 安装包路由。");
 }
 if (!(await exists(path.join(ROOT, "app", "r", "uiora-skill.json", "route.ts")))) {
-  problems.push("app/r/uiora-skill.json/route.ts 缺失：Skill 安装入口必须保留。");
+  problems.push("app/r/uiora-skill.json/route.ts 缺失：uiora Skill 安装入口必须保留。");
+}
+if (!(await exists(path.join(ROOT, "app", "r", "migrate-from-shadcn-skill.json", "route.ts")))) {
+  problems.push("app/r/migrate-from-shadcn-skill.json/route.ts 缺失：迁移 Skill 安装入口必须保留。");
+}
+if (!(await exists(path.join(ROOT, "app", "docs", "migrate-from-shadcn", "page.tsx")))) {
+  problems.push("app/docs/migrate-from-shadcn/page.tsx 缺失：迁移指南必须保留。");
+}
+
+const migrationSkillFiles = [
+  "SKILL.md",
+  "component-mapping.md",
+  "style-migration.md",
+  "verify.md",
+  "scripts/migrate-from-shadcn.mjs",
+  "scripts/lib/shadcn-migration.mjs",
+];
+for (const file of migrationSkillFiles) {
+  if (!(await exists(path.join(ROOT, "content", "skills", "migrate-from-shadcn", file)))) {
+    problems.push(`content/skills/migrate-from-shadcn/${file} 缺失：迁移 Skill 不完整。`);
+  }
 }
 
 async function walk(dir, base = dir) {

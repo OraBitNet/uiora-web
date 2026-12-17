@@ -2,7 +2,7 @@
   "name": "uiora-web",
   "version": "0.1.0",
   "private": true,
-  "description": "uiora 文档站：组件展示、Props、示例与安装指南；free registry 由 Nginx 分发，站点只保留 /r/uiora-skill.json。",
+  "description": "uiora 文档站：组件展示、Props、示例与安装指南；free registry 由 Nginx 分发，站点只保留 uiora 与 migrate-from-shadcn 两个 Skill 安装包。",
   "license": "MIT",
   "homepage": "https://ui.orabit.net",
   "repository": {

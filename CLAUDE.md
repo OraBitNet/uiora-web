@@ -7,7 +7,7 @@
 本仓库是 uiora 的文档站与分发入口：
 
 1. **文档站**：基于 Next.js App Router，展示组件、Props、示例、安装、主题与可访问性约定。
-2. **分发入口**：free 条目的 `/r/*` 由 Nginx 直接代理到 `registry.orabit.net`；站点只保留 `/r/uiora-skill.json`，用于按 tier 拼装 Skill 安装包。
+2. **分发入口**：free 条目的 `/r/*` 由 Nginx 直接代理到 `registry.orabit.net`；站点保留 `/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json`，用于按 tier 拼装 Skill 安装包。
 
 组件源码、CSS Modules 与设计 token 不在本仓库维护，而在 [uiora](https://github.com/OraBitNet/uiora)。本仓库以**消费端**方式工作：组件源码通过 shadcn CLI 安装到 `components/uiora/` 并随站点提交；组件清单与元数据由 `npm run generate:registry` 从已发布的 `registry.json` + `catalog.json` 生成到 `content/generated/registry.ts`。仓库内不再保留 `registry/` 源码副本。
 
@@ -59,6 +59,7 @@ app/
   docs/theming/page.tsx       主题与 token
   docs/accessibility/page.tsx 可访问性约定
   docs/motion/page.tsx        动效约定：弹簧、时长、减弱动效
+  docs/migrate-from-shadcn/page.tsx 从 shadcn 迁移指南
   changelog/page.tsx          更新日志（读取 content/generated/changelog.json）
   login/page.tsx              登录与注册
   setup/page.tsx              首次安装向导：数据库、初始化、管理员
@@ -66,6 +67,7 @@ app/
   admin/                      管理端：概览、用户与授权、观测、审计（员工角色门槛）
   design/page.tsx             设计 token 展示
   r/uiora-skill.json/route.ts Skill 安装包（按 tier 拼装）
+  r/migrate-from-shadcn-skill.json/route.ts 迁移 Skill 安装包（含 CLI）
   r/pro/[name]/route.ts       Pro 发放：Bearer + entitlement + 发放日志
   api/auth/[...all]/route.ts  Better Auth 端点
   api/account/tokens/route.ts 令牌创建、列表、撤销
@@ -116,7 +118,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 - **`params` 与 `searchParams` 是 Promise**，必须 `await`。参考 `app/components/[slug]/page.tsx`。
 - Route Handler 使用标准 `Response.json()`，不要套旧版 `NextResponse` 习惯。
 - App Router 默认服务端组件；服务端代码不要 import 进客户端组件。
-- free registry 的 `/r/*` 不在 Next 应用内处理：生产由 Nginx 代理到 `registry.orabit.net`；应用只保留 `/r/uiora-skill.json` 的静态 Route Handler。
+- free registry 的 `/r/*` 不在 Next 应用内处理：生产由 Nginx 代理到 `registry.orabit.net`；应用只保留两个 Skill 安装包的静态 Route Handler。
 - 使用不熟悉的 API 前，先查 `node_modules/next/dist/docs/`，不要凭记忆写旧版本写法。
 - `next dev` 会自动向 `AGENTS.md` 写入/重写 Next 提示块。这些块是工具产物，不要删除或与工具对抗。
 
@@ -125,7 +127,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 - 默认使用服务端组件；只有需要 hooks、事件或浏览器 API 时加 `"use client"`（`theme-toggle`、`code-block`、`accent-picker`、`examples`）。
 - 每个页面导出 `metadata`（title + description），详情页用 `generateMetadata`。
 - 详情页通过 `generateStaticParams` 覆盖全部 `componentItems`；未知 slug 调用 `notFound()`。
-- 文档分四类：安装（`/docs`）、主题（`/docs/theming`）、可访问性（`/docs/accessibility`）、组件详情；新增能力时补对应页面，并在页脚加入口。
+- 文档分五类：安装（`/docs`）、主题（`/docs/theming`）、可访问性（`/docs/accessibility`）、迁移（`/docs/migrate-from-shadcn`）与组件详情；新增能力时补对应页面，并在页脚加入口。
 - 导航与分类从 `content/generated/registry.ts` 派生，不要在 `side-nav.tsx` 里手写组件列表。
 - 文案统一中文、语气克制、句子完整；不使用 emoji，不使用营销式夸张表达。
 - 代码示例优先用 `CodeBlock` / `InstallCommand` 渲染，保证可复制；`examples.tsx` 中 `code` 字符串必须与 `node` 实际渲染的代码一致。
