@@ -13,6 +13,7 @@ import path from "node:path";
 
 const ROOT = process.cwd();
 const LOCAL_DIR = path.resolve(ROOT, "..", "uiaro", "public", "r");
+const LOCAL_PREVIEW = path.resolve(ROOT, "..", "uiaro", "public", "preview", "index.json");
 const BASE = (process.env.UIORA_REGISTRY_URL ?? "").replace(/\/+$/, "");
 
 async function readJson(name) {
@@ -26,13 +27,37 @@ async function readJson(name) {
   return response.json();
 }
 
+async function readPreviewIndex() {
+  try {
+    if (!BASE) {
+      return JSON.parse(await readFile(LOCAL_PREVIEW, "utf8"));
+    }
+    const response = await fetch(`${BASE}/preview/index.json`, {
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.warn(
+      `预览索引不可用，预览元数据回退到运行时加载：${error instanceof Error ? error.message : String(error)}`,
+    );
+    return { items: {} };
+  }
+}
+
 const index = await readJson("registry.json");
 const catalog = await readJson("catalog.json");
 const changelog = await readJson("changelog.json").catch(() => ({ name: "uiora", releases: [] }));
+const preview = await readPreviewIndex();
 const catalogByName = new Map(catalog.items.map((item) => [item.name, item]));
+const previewByName = new Map(Object.entries(preview.items ?? {}));
+const previewRevision = preview.generatedAt ?? preview.version ?? "";
 
 const items = index.items.map((item) => {
   const meta = catalogByName.get(item.name) ?? {};
+  const previewEntry = previewByName.get(item.name);
   return {
     name: item.name,
     title: item.title,
@@ -56,6 +81,16 @@ const items = index.items.map((item) => {
     sampleData: (meta.sampleData ?? []).map((file) =>
       file.replace(/^registry\//, "components/"),
     ),
+    // 预览产物信息随 registry 一起固化，详情页可在 SSR 阶段直接预载 CSS/JS。
+    preview: previewEntry
+      ? {
+          entry: previewEntry.entry,
+          css: previewEntry.css ?? [],
+          exportName: previewEntry.exportName,
+          demo: Boolean(previewEntry.demo),
+          revision: previewRevision,
+        }
+      : undefined,
   };
 });
 
@@ -63,7 +98,7 @@ const categories = [...new Set(items.map((item) => item.category))];
 
 const header = `/**
  * 本文件由 scripts/generate-registry.mjs 生成，请勿手工修改。
- * 数据来源：${BASE ? `${BASE}/r` : "../uiaro/public/r"}（registry.json + catalog.json）。
+ * 数据来源：${BASE ? BASE : "../uiaro/public"}（registry.json + catalog.json + preview/index.json）。
  */
 `;
 
@@ -82,6 +117,14 @@ export interface RegistryFile {
   type: RegistryFileType;
 }
 
+export interface RegistryPreview {
+  entry: string;
+  css: string[];
+  exportName: string;
+  demo?: boolean;
+  revision: string;
+}
+
 export interface RegistryItem {
   name: string;
   title: string;
@@ -97,6 +140,7 @@ export interface RegistryItem {
   whenToUse?: string;
   whenToUseZh?: string;
   sampleData: string[];
+  preview?: RegistryPreview;
 }
 
 export const registry: RegistryItem[] = ${JSON.stringify(items, null, 2)};

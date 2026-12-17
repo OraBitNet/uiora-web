@@ -9,6 +9,7 @@ import type { TocItem } from "@/components/site/docs-shell";
 import { IframePreview } from "@/components/site/iframe-preview";
 import { ItemHistory } from "@/components/site/changelog";
 import { Preview } from "@/components/site/preview";
+import { PreviewHints } from "@/components/site/preview-hints";
 import { a11y } from "@/content/a11y";
 import { blockCodeExampleFor } from "@/content/block-examples";
 import { getItemChangeCount } from "@/content/changelog";
@@ -103,9 +104,17 @@ export function LibraryDetail({
     switch (id) {
       case "preview":
         return (
-          <Preview shell code={previewCode} filename={blockExample?.filename}>
-            <IframePreview entry={item.name} demo="Default" title={`${item.title} 预览`} />
-          </Preview>
+          <>
+            <PreviewHints preview={item.preview} frame />
+            <Preview shell code={previewCode} filename={blockExample?.filename}>
+              <IframePreview
+                entry={item.name}
+                demo="Default"
+                preview={item.preview}
+                title={`${item.title} 预览`}
+              />
+            </Preview>
+          </>
         );
       case "when-to-use":
         return <p className="s-body">{whenToUse}</p>;
