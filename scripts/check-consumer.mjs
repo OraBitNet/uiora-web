@@ -39,8 +39,11 @@ if (!(await exists(path.join(ROOT, "app", "r", "uiora-skill.json", "route.ts")))
 if (!(await exists(path.join(ROOT, "app", "r", "migrate-from-shadcn-skill.json", "route.ts")))) {
   problems.push("app/r/migrate-from-shadcn-skill.json/route.ts 缺失：迁移 Skill 安装入口必须保留。");
 }
-if (!(await exists(path.join(ROOT, "app", "docs", "migrate-from-shadcn", "page.tsx")))) {
-  problems.push("app/docs/migrate-from-shadcn/page.tsx 缺失：迁移指南必须保留。");
+const aiDocs = path.join(ROOT, "app", "docs", "ai", "page.tsx");
+if (!(await exists(aiDocs))) {
+  problems.push("app/docs/ai/page.tsx 缺失：AI 与 MCP 页面必须保留。");
+} else if (!(await readFile(aiDocs, "utf8")).includes("/r/migrate-from-shadcn-skill.json")) {
+  problems.push("app/docs/ai/page.tsx 缺少迁移 Skill 安装入口：迁移 Skill 必须放在 /docs/ai。");
 }
 
 const migrationSkillFiles = [

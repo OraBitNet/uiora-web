@@ -98,11 +98,6 @@ const DOC_LINKS: DocLink[] = [
     owns: (pathname) => pathname.startsWith("/docs/accessibility"),
   },
   {
-    href: "/docs/migrate-from-shadcn",
-    label: "从 shadcn 迁移",
-    owns: (pathname) => pathname.startsWith("/docs/migrate-from-shadcn"),
-  },
-  {
     href: "/docs/ai",
     label: "AI 与 MCP",
     owns: (pathname) => pathname.startsWith("/docs/ai"),

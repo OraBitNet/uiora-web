@@ -1,8 +1,9 @@
 /**
  * 构建产物断言
  * ---------------------------------------------------------------------------
- * 构建完成后确认产物中没有旧的 registry 源码路径。当前仓库没有 Pro 条目；
- * 一旦引入 Pro，这里还应断言私有源码标记不会进入公开构建。
+ * 构建完成后确认产物中没有旧的 registry 源码路径、没有 Pro 源码标记，
+ * 并且 /docs/ai 确实生成了多客户端 MCP 与迁移 Skill 入口。
+ * 当前仓库没有 Pro 条目；一旦引入 Pro，这里还应断言更多私有边界。
  *
  * 运行：npm run check:build-output（需先 npm run build）
  */
@@ -48,9 +49,39 @@ for (const file of await walk(SERVER)) {
   }
 }
 
+const aiDocs = path.join(ROOT, ".next", "server", "app", "docs", "ai.html");
+if (await exists(aiDocs)) {
+  const html = await readFile(aiDocs, "utf8");
+  const installMarkers = [
+    "cursor://anysphere.cursor-deeplink/mcp/install",
+    "vscode:mcp/install",
+    "claude mcp add --transport http uiora",
+    "codex mcp add uiora",
+    "/r/migrate-from-shadcn-skill.json",
+    "migration-skill",
+  ];
+  for (const marker of installMarkers) {
+    if (!html.includes(marker)) {
+      problems.push(`/docs/ai 构建产物缺少安装或 Skill 入口：${marker}`);
+    }
+  }
+}
+
+const retiredMigrationDocs = path.join(
+  ROOT,
+  ".next",
+  "server",
+  "app",
+  "docs",
+  "migrate-from-shadcn.html",
+);
+if (await exists(retiredMigrationDocs)) {
+  problems.push("/docs/migrate-from-shadcn 仍在构建产物中：迁移指南应只作为 /docs/ai#migration-skill 的 Skill 入口。");
+}
+
 if (problems.length > 0) {
   console.error(`构建产物检查失败：\n${problems.map((problem) => `  - ${problem}`).join("\n")}`);
   process.exit(1);
 }
 
-console.log("构建产物 OK：无 registry/uiora 旧路径，无 Pro 源码标记。");
+console.log("构建产物 OK：无 registry/uiora 旧路径，无 Pro 源码标记，MCP 与迁移 Skill 入口完整。");

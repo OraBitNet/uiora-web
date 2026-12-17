@@ -88,7 +88,7 @@ app/
   site.css                    站点样式（s- 前缀，不进 registry）
   components/page.tsx         组件总览
   components/[slug]/page.tsx  组件详情页
-  docs/                       安装、主题、可访问性、动效、迁移、AI
+  docs/                       安装、主题、可访问性、动效、AI 与 MCP
   changelog/page.tsx          更新日志
   r/uiora-skill.json/route.ts uiora Skill 安装包
   r/migrate-from-shadcn-skill.json/route.ts 迁移 Skill 安装包

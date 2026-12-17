@@ -74,7 +74,7 @@ const FAQ = [
   {
     question: "AI 工具能直接用吗？",
     answer:
-      "可以。站点提供 MCP 服务器（Beta）、llms.txt 索引，以及每个组件页的 Markdown 版本；Claude Code、Cursor、Codex 都能先检索、再阅读、最后一条命令安装。",
+      "可以。站点提供 MCP 服务器（Beta）、llms.txt 索引，以及每个组件页的 Markdown 版本；Claude Code、Cursor、VS Code、Codex 等客户端都能先检索、再阅读、最后一条命令安装。",
   },
 ];
 
@@ -197,8 +197,14 @@ export default function HomePage() {
             </div>
             <div className="s-home-panel">
               <h3 className="s-h3">MCP 服务器（Beta）</h3>
-              <p className="s-small">Claude Code、Cursor 与 Codex 代为检索和安装。</p>
+              <p className="s-small">
+                Cursor 与 VS Code 可一键安装；Claude Code、Codex 用一条命令接入。
+              </p>
               <InstallCommand command="claude mcp add --transport http uiora https://ui.orabit.net/api/mcp" />
+              <Link href="/docs/ai#mcp-install" className="s-home-link">
+                查看全部安装方式
+                <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
+              </Link>
             </div>
           </div>
         </section>

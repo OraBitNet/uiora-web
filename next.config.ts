@@ -9,6 +9,11 @@ const RENAMED_COMPONENTS: Record<string, string> = {
   // "old-name": "new-name",
 };
 
+/** 迁移指南已收敛为 /docs/ai 里的 Skill，旧地址保留永久跳转。 */
+const RETIRED_PAGES: Record<string, string> = {
+  "/docs/migrate-from-shadcn": "/docs/ai#migration-skill",
+};
+
 const nextConfig: NextConfig = {
   // Docker 部署只带运行时需要的文件，镜像体积与启动时间都由 standalone 决定。
   output: "standalone",
@@ -17,11 +22,18 @@ const nextConfig: NextConfig = {
   // 本地预览时隐藏左下角悬浮的开发指示器，避免它看起来像页面阴影。
   devIndicators: false,
   async redirects() {
-    return Object.entries(RENAMED_COMPONENTS).map(([from, to]) => ({
-      source: `/components/${from}`,
-      destination: `/components/${to}`,
-      statusCode: 301 as const,
-    }));
+    return [
+      ...Object.entries(RENAMED_COMPONENTS).map(([from, to]) => ({
+        source: `/components/${from}`,
+        destination: `/components/${to}`,
+        statusCode: 301 as const,
+      })),
+      ...Object.entries(RETIRED_PAGES).map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301 as const,
+      })),
+    ];
   },
 };
 

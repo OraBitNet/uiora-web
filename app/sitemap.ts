@@ -18,7 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/docs/motion",
     "/docs/theming",
     "/docs/accessibility",
-    "/docs/migrate-from-shadcn",
     "/docs/ai",
     "/changelog",
   ];

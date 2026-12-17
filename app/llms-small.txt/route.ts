@@ -14,7 +14,7 @@ export function GET() {
     "> React component library distributed as a shadcn registry: copy-in source, CSS Modules and semantic tokens with no style runtime; motion is the only animation runtime, and per-component Radix/icon dependencies are declared in the registry.",
     "",
     `Docs: ${SITE}/docs`,
-    `Migrating from shadcn/ui: ${SITE}/docs/migrate-from-shadcn`,
+    `AI and MCP: ${SITE}/docs/ai`,
     `Migration skill: ${SITE}/skills/migrate-from-shadcn/SKILL.md`,
     `Registry index: ${REGISTRY}/r/registry.json`,
     `Catalog: ${REGISTRY}/r/catalog.json`,

@@ -59,7 +59,7 @@ app/
   docs/theming/page.tsx       主题与 token
   docs/accessibility/page.tsx 可访问性约定
   docs/motion/page.tsx        动效约定：弹簧、时长、减弱动效
-  docs/migrate-from-shadcn/page.tsx 从 shadcn 迁移指南
+  docs/ai/page.tsx            AI 与 MCP：MCP 安装、uiora Skill、迁移 Skill
   changelog/page.tsx          更新日志（读取 content/generated/changelog.json）
   login/page.tsx              登录与注册
   setup/page.tsx              首次安装向导：数据库、初始化、管理员
@@ -127,7 +127,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 - 默认使用服务端组件；只有需要 hooks、事件或浏览器 API 时加 `"use client"`（`theme-toggle`、`code-block`、`accent-picker`、`examples`）。
 - 每个页面导出 `metadata`（title + description），详情页用 `generateMetadata`。
 - 详情页通过 `generateStaticParams` 覆盖全部 `componentItems`；未知 slug 调用 `notFound()`。
-- 文档分五类：安装（`/docs`）、主题（`/docs/theming`）、可访问性（`/docs/accessibility`）、迁移（`/docs/migrate-from-shadcn`）与组件详情；新增能力时补对应页面，并在页脚加入口。
+- 文档入口包括安装（`/docs`）、主题（`/docs/theming`）、可访问性（`/docs/accessibility`）、动效（`/docs/motion`）与 AI/MCP（`/docs/ai`）；从 shadcn 迁移作为 Skill 放在 `/docs/ai#migration-skill`，不再单独占文档页。新增能力时补对应页面，并在页脚加入口。
 - 导航与分类从 `content/generated/registry.ts` 派生，不要在 `side-nav.tsx` 里手写组件列表。
 - 文案统一中文、语气克制、句子完整；不使用 emoji，不使用营销式夸张表达。
 - 代码示例优先用 `CodeBlock` / `InstallCommand` 渲染，保证可复制；`examples.tsx` 中 `code` 字符串必须与 `node` 实际渲染的代码一致。
