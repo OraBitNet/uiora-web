@@ -5724,19 +5724,19 @@
           "name": "title",
           "type": "string",
           "required": true,
-          "description": ""
+          "description": "Dialog title; Radix uses it as the accessible name."
         },
         {
           "name": "description",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Optional description linked with aria-describedby."
         },
         {
           "name": "children",
           "type": "ReactNode",
           "required": true,
-          "description": ""
+          "description": "Body content rendered below the title."
         },
         {
           "name": "...props",
@@ -5752,19 +5752,19 @@
               "name": "title",
               "type": "string",
               "optional": false,
-              "description": ""
+              "description": "Dialog title; Radix uses it as the accessible name."
             },
             {
               "name": "description",
               "type": "string",
               "optional": true,
-              "description": ""
+              "description": "Optional description linked with aria-describedby."
             },
             {
               "name": "children",
               "type": "ReactNode",
               "optional": false,
-              "description": ""
+              "description": "Body content rendered below the title."
             }
           ],
           "heritage": [
@@ -8898,19 +8898,19 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": ""
+          "description": "Visible label; always rendered and tied to the control with htmlFor."
         },
         {
           "name": "description",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Helper copy linked through aria-describedby."
         },
         {
           "name": "error",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Error copy linked through aria-describedby; also sets aria-invalid and role=\"alert\"."
         },
         {
           "name": "...props",
@@ -8926,19 +8926,19 @@
               "name": "label",
               "type": "string",
               "optional": false,
-              "description": ""
+              "description": "Visible label; always rendered and tied to the control with htmlFor."
             },
             {
               "name": "description",
               "type": "string",
               "optional": true,
-              "description": ""
+              "description": "Helper copy linked through aria-describedby."
             },
             {
               "name": "error",
               "type": "string",
               "optional": true,
-              "description": ""
+              "description": "Error copy linked through aria-describedby; also sets aria-invalid and role=\"alert\"."
             }
           ],
           "heritage": [
@@ -15614,26 +15614,26 @@
           "name": "label",
           "type": "string",
           "required": true,
-          "description": ""
+          "description": "Visible label tied to the combobox trigger."
         },
         {
           "name": "description",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Helper copy linked to the trigger through aria-describedby."
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
           "defaultValue": "\"Select an option\"",
-          "description": ""
+          "description": "Shown inside the trigger until a value is selected."
         },
         {
           "name": "id",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Id for the trigger; generated when omitted."
         },
         {
           "name": "className",
@@ -15645,7 +15645,7 @@
           "name": "options",
           "type": "{ value: string; label: string; disabled?: boolean }[]",
           "required": true,
-          "description": ""
+          "description": "Options rendered in the listbox; disabled entries stay visible but cannot be chosen."
         },
         {
           "name": "...props",
@@ -15661,25 +15661,25 @@
               "name": "label",
               "type": "string",
               "optional": false,
-              "description": ""
+              "description": "Visible label tied to the combobox trigger."
             },
             {
               "name": "description",
               "type": "string",
               "optional": true,
-              "description": ""
+              "description": "Helper copy linked to the trigger through aria-describedby."
             },
             {
               "name": "placeholder",
               "type": "string",
               "optional": true,
-              "description": ""
+              "description": "Shown inside the trigger until a value is selected."
             },
             {
               "name": "id",
               "type": "string",
               "optional": true,
-              "description": ""
+              "description": "Id for the trigger; generated when omitted."
             },
             {
               "name": "className",
@@ -15691,7 +15691,7 @@
               "name": "options",
               "type": "{ value: string; label: string; disabled?: boolean }[]",
               "optional": false,
-              "description": ""
+              "description": "Options rendered in the listbox; disabled entries stay visible but cannot be chosen."
             }
           ],
           "heritage": [
@@ -18499,7 +18499,7 @@
           "name": "label",
           "type": "string",
           "required": false,
-          "description": ""
+          "description": "Visible label and fallback aria-label; pass aria-label to override the accessible name."
         },
         {
           "name": "...props",
@@ -18515,7 +18515,7 @@
               "name": "label",
               "type": "string",
               "optional": true,
-              "description": ""
+              "description": "Visible label and fallback aria-label; pass aria-label to override the accessible name."
             }
           ],
           "heritage": [

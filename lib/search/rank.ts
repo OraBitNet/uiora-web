@@ -15,6 +15,7 @@ export interface SearchableItem {
   whenToUseZh?: string | null;
   category: string;
   tier?: string;
+  status?: string;
   dependencies?: readonly string[];
 }
 

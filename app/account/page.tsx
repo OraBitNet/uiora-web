@@ -59,7 +59,7 @@ export default async function AccountPage({
           </div>
         </div>
         <p className="s-small">
-          买断版不显示到期日。退款后 Pro 访问与全部令牌会立即失效。
+买断版不显示到期日。退款后 Pro 访问与令牌会失效，但已下载源码仍归你所有。
         </p>
       </section>
 

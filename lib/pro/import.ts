@@ -2,6 +2,12 @@ import { createHash } from "node:crypto";
 import { and, eq, notInArray } from "drizzle-orm";
 import { getDb } from "@/lib/db";
 import { item, itemFile, itemVersion, publishJob, release } from "@/lib/db/schema";
+import {
+  isProStatus,
+  type ProContract,
+  type ProStatus,
+  validateProContract,
+} from "@/lib/pro/contract";
 
 /**
  * Pro 发布载荷由 `uiora-pro` 的 `npm run bundle:build` 生成。
@@ -17,6 +23,8 @@ export interface ProBundleFile {
 export interface ProBundleItem {
   name: string;
   kind: "component" | "special" | "block" | "screen";
+  status?: ProStatus;
+  contract?: ProContract | null;
   category: string;
   title: string;
   description: string;
@@ -57,6 +65,20 @@ function assertBundle(bundle: ProBundle) {
     }
     if (!KINDS.has(entry.kind)) {
       throw new BundleError(`${entry.name}: kind 不合法（${entry.kind}）`);
+    }
+    if (entry.status !== undefined && !isProStatus(entry.status)) {
+      throw new BundleError(`${entry.name}: status 不合法（${entry.status}）`);
+    }
+    if (entry.contract !== undefined && entry.contract !== null) {
+      const contractProblems = validateProContract(entry.contract);
+      if (contractProblems.length > 0) {
+        throw new BundleError(
+          `${entry.name}: 接入契约无效（${contractProblems.join("；")}）`,
+        );
+      }
+    }
+    if ((entry.kind === "block" || entry.kind === "screen") && !entry.contract) {
+      throw new BundleError(`${entry.name}: ${entry.kind} 必须提供接入契约`);
     }
     if (!entry.title?.trim() || !entry.description?.trim()) {
       throw new BundleError(`${entry.name}: 缺少 title 或 description`);
@@ -120,6 +142,8 @@ export async function importProBundle(bundle: ProBundle): Promise<ImportResult> 
           name: entry.name,
           kind: entry.kind,
           tier: "pro",
+          status: entry.status ?? "beta",
+          contract: entry.contract ?? null,
           category: entry.category,
           title: entry.title,
           description: entry.description,
@@ -132,6 +156,8 @@ export async function importProBundle(bundle: ProBundle): Promise<ImportResult> 
           set: {
             kind: entry.kind,
             tier: "pro",
+            status: entry.status ?? "beta",
+            contract: entry.contract ?? null,
             category: entry.category,
             title: entry.title,
             description: entry.description,

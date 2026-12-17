@@ -62,6 +62,8 @@ export async function GET(
       .select({
         name: item.name,
         kind: item.kind,
+        tier: item.tier,
+        status: item.status,
         title: item.title,
         description: item.description,
       })
@@ -127,8 +129,11 @@ export async function GET(
       $schema: "https://ui.shadcn.com/schema/registry-item.json",
       name: current.name,
       type: current.kind === "block" || current.kind === "screen" ? "registry:block" : "registry:ui",
+      tier: "pro",
+      status: current.status,
       title: current.title,
       description: current.description,
+      contract: current.contract ?? null,
       dependencies: [],
       registryDependencies: [],
       files: files.map((file) => ({

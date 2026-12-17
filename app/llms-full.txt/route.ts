@@ -11,7 +11,7 @@ export function GET() {
   const parts: string[] = [
     "# uiora",
     "",
-    "> uiora is a React component library distributed as a shadcn registry. Component source is copied into your project; there is no runtime dependency. Styles use CSS Modules and semantic tokens.",
+    "> uiora is a React component library distributed as a shadcn registry. Component source is copied into your project; styles use CSS Modules and semantic tokens with no style runtime. Motion is the only animation runtime, and each component declares its Radix and icon dependencies in the registry.",
     "",
     "## Getting started",
     "",

@@ -43,7 +43,14 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
   const summary = locale === "zh" ? (item.descriptionZh ?? item.description) : item.description;
   const whenToUse = locale === "zh" ? (item.whenToUseZh ?? item.whenToUse) : item.whenToUse;
 
-  const lines: string[] = [`# ${item.title}`, "", summary, ""];
+  const lines: string[] = [
+    `# ${item.title}`,
+    "",
+    `Status: ${item.status} · Tier: ${item.tier}`,
+    "",
+    summary,
+    "",
+  ];
 
   if (whenToUse) {
     lines.push(locale === "zh" ? "## 何时使用" : "## When to use", "", whenToUse, "");

@@ -3,11 +3,17 @@ import path from "node:path";
 import { and, desc, eq } from "drizzle-orm";
 import { buildComponentMarkdown } from "@/content/markdown";
 import { getRegistryItem, registry } from "@/content/generated/registry";
-import { isSkillFile, readSkillFile } from "@/content/skill";
+import {
+  getSkillMeta,
+  isSkillFile,
+  readSkillFile,
+  withSkillMeta,
+} from "@/content/skill";
 import { getDb } from "@/lib/db";
 import { deliveryLog, item as itemTable, itemFile, itemVersion } from "@/lib/db/schema";
 import { hasProAccess } from "@/lib/entitlements/access";
 import { resolveMcpIdentity, SITE_URL, type McpIdentity } from "@/lib/mcp/oauth";
+import { formatProContractMarkdown } from "@/lib/pro/contract";
 import { searchFreeItems } from "@/lib/search/free";
 import { searchProItems } from "@/lib/search/index";
 import { rankByKeyword, type RankedItem, type SearchableItem } from "@/lib/search/rank";
@@ -55,6 +61,12 @@ function textResult(text: string, isError = false) {
   };
 }
 
+function installCommandFor(item: { name: string; tier?: string }) {
+  return item.tier === "pro"
+    ? `npx shadcn@latest add @uiora-pro/${item.name}`
+    : `npx shadcn@latest add @uiora/${item.name}`;
+}
+
 const TOOLS = [
   {
     name: "search_components",
@@ -84,7 +96,7 @@ const TOOLS = [
   {
     name: "get_component",
     description:
-      "Get full details for one component: description, when to use and when not to, install, files, usage, props, accessibility, keyboard, motion, responsive, performance, and notes for AI. Returns Markdown.",
+      "Get full details for one component: description, when to use and when not to, install, files, usage, props, accessibility, keyboard, motion, responsive, performance, and notes for AI. Pro items also include status, tier, and the integration contract. Returns Markdown.",
     inputSchema: {
       type: "object",
       properties: { name: { type: "string", description: "Component id, e.g. 'button'." } },
@@ -109,7 +121,7 @@ const TOOLS = [
   {
     name: "get_skill",
     description:
-      "Read a uiora skill file: SKILL.md (entry point), INSTRUCTIONS.md, checklist.md, components.md, design.md, motion.md, accessibility.md, responsive.md, or copy.md.",
+      "Read a uiora skill file: SKILL.md (entry point), INSTRUCTIONS.md, checklist.md, components.md, design.md, motion.md, accessibility.md, responsive.md, copy.md, or pro.md. If the uiora skill is already installed locally, read the local file first and only call this tool when it is missing or may be stale. Every response starts with the skill version and contentHash.",
     inputSchema: {
       type: "object",
       properties: {
@@ -120,7 +132,7 @@ const TOOLS = [
   {
     name: "get_changelog",
     description:
-      "Read uiora release notes. Without a version, returns the latest releases; with a version, returns that release and flags any item that needs reinstalling.",
+      "Read structured uiora release notes. Without a version, returns { releases }. With a version, returns { version, contentHash, changedFiles, summary, date, changes }; changes flags items that need reinstalling.",
     inputSchema: {
       type: "object",
       properties: {
@@ -167,7 +179,7 @@ async function searchComponents(args: Record<string, unknown>, identity: McpIden
   const lines = top.map(({ item }) => {
     const tier = item.tier === "pro" ? " [Pro]" : "";
     const deps = item.dependencies?.length ? ` (deps: ${item.dependencies.join(", ")})` : "";
-    return `- ${item.name}${tier} — ${item.description}${deps}`;
+    return `- ${item.name}${tier} [${item.status ?? "beta"}] — ${item.description}${deps} — install: ${installCommandFor(item)}`;
   });
   return textResult(
     [
@@ -175,7 +187,7 @@ async function searchComponents(args: Record<string, unknown>, identity: McpIden
       "",
       ...lines,
       "",
-      "Call get_component for full details, then npx shadcn@latest add @uiora/<name>.",
+      "Call get_component for full details. Install with the command shown on each line.",
       ...(top.some(({ item }) => item.tier === "pro")
         ? ["Pro items install from the @uiora-pro registry and require a Pro plan."]
         : []),
@@ -192,7 +204,10 @@ function listComponents(args: Record<string, unknown>) {
     : registry;
   const top = items.slice(0, limit);
 
-  const lines = top.map((item) => `- ${item.name} (${item.category}) — ${item.description}`);
+  const lines = top.map(
+    (item) =>
+      `- ${item.name} (${item.category}, ${item.status}, ${item.tier}) — ${item.description} — install: ${installCommandFor(item)}`,
+  );
   return textResult(
     [
       `# ${top.length}${items.length > top.length ? ` of ${items.length}` : ""} component${
@@ -266,6 +281,8 @@ async function buildProComponentMarkdown(name: string, identity: McpIdentity) {
       "",
       current.description,
       "",
+      `Status: ${current.status} · Tier: pro`,
+      "",
       "## Install",
       "",
       "```bash",
@@ -275,6 +292,8 @@ async function buildProComponentMarkdown(name: string, identity: McpIdentity) {
       "Set UIORA_PRO_TOKEN and configure the @uiora-pro registry in components.json first.",
       "",
       `Version: ${version.version}`,
+      "",
+      formatProContractMarkdown(current.contract ?? null),
       "",
       "## Files",
       "",
@@ -355,13 +374,17 @@ async function getInstallCommand(
 async function getSkill(args: Record<string, unknown>) {
   const requested = String(args.file ?? "SKILL.md");
   const content = await readSkillFile(isSkillFile(requested) ? requested : "SKILL.md");
-  return textResult(content);
+  const meta = await getSkillMeta();
+  return textResult(withSkillMeta(content, meta));
 }
 
 interface ReleaseNote {
   version: string;
   date: string;
   summary?: string;
+  contentHash?: string | null;
+  contentHashNote?: string;
+  changedFiles?: string[];
   changes: Array<{
     item: string;
     kind: string;
@@ -370,6 +393,7 @@ interface ReleaseNote {
     title: string;
     body?: string;
     action: string;
+    files?: string[];
   }>;
 }
 
@@ -394,22 +418,32 @@ async function getChangelog(args: Record<string, unknown>) {
     return textResult(`No release found for version "${requested}".`, true);
   }
 
-  const lines = ["# uiora changelog", ""];
-  for (const release of selected) {
-    lines.push(`## ${release.version} — ${release.date}`, "");
-    if (release.summary) lines.push(release.summary, "");
-    for (const change of release.changes) {
-      lines.push(
-        `- [${change.type}] ${change.item} (${change.kind}, ${change.tier}): ${change.title}`,
-      );
-      if (change.body) lines.push(`  ${change.body}`);
-      if (change.action === "reinstall") {
-        lines.push(`  Reinstall: npx shadcn@latest add @uiora/${change.item}`);
+  const release = selected[0];
+  const structured = requested
+    ? {
+        version: release.version,
+        contentHash: release.contentHash ?? null,
+        ...(release.contentHashNote ? { contentHashNote: release.contentHashNote } : {}),
+        changedFiles: release.changedFiles ?? [],
+        summary: release.summary ?? "",
+        date: release.date,
+        changes: release.changes,
       }
-    }
-    lines.push("");
-  }
-  return textResult(lines.join("\n"));
+    : {
+        releases: selected.map((release) => ({
+          version: release.version,
+          contentHash: release.contentHash ?? null,
+          ...(release.contentHashNote ? { contentHashNote: release.contentHashNote } : {}),
+          changedFiles: release.changedFiles ?? [],
+          summary: release.summary ?? "",
+          date: release.date,
+          changes: release.changes,
+        })),
+      };
+  return {
+    content: [{ type: "text" as const, text: JSON.stringify(structured, null, 2) }],
+    structuredContent: structured,
+  };
 }
 
 async function callTool(

@@ -29,7 +29,7 @@ export default function IntroductionPage() {
 
       <DocSection id="what" title="什么是 uiora">
         <p className="s-body">
-          uiora 使用 React 19、TypeScript strict、原生 CSS Modules 与 CSS
+          uiora 使用 React 19.2+、TypeScript strict、原生 CSS Modules 与 CSS
           变量，不依赖 Tailwind。每个组件只消费语义 token，深色模式与强调色由
           foundation.css 统一控制。
         </p>

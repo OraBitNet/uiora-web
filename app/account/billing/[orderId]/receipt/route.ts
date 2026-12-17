@@ -131,7 +131,7 @@ export async function GET(
     <div class="footer">
       <p>订单号：${escapeHtml(order.providerOrderId)}</p>
       <p>支付时间：${escapeHtml(formatDate(latestPayment?.paidAt ?? null))}</p>
-      <p>本收据由 uiora 自动生成。一次性买断不显示到期日，退款后授权与令牌立即失效。</p>
+      <p>本收据由 uiora 自动生成。一次性买断不显示到期日；退款后授权与令牌会被撤销，后续升级与 MCP 访问停止，已下载源码不受影响。</p>
       <p class="no-print"><a href="?download=1">下载为 HTML</a> · <a href="/account/billing">返回账单</a></p>
     </div>
   </main>

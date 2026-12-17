@@ -1,4 +1,4 @@
-import { readSkillFile, SKILL_FILES } from "@/content/skill";
+import { getSkillMeta, readSkillFile, SKILL_FILES, withSkillMeta } from "@/content/skill";
 
 export const dynamic = "force-static";
 
@@ -9,13 +9,17 @@ export const dynamic = "force-static";
  * 因为它需要按站点当前的 tier 过滤结果拼装完整 Skill 包。
  */
 async function buildSkillItem() {
+  const meta = await getSkillMeta();
   const files = await Promise.all(
-    SKILL_FILES.map(async (file) => ({
-      path: `content/skills/uiora/${file}`,
-      target: `.claude/skills/uiora/${file}`,
-      type: "registry:file" as const,
-      content: await readSkillFile(file),
-    })),
+    SKILL_FILES.map(async (file) => {
+      const content = await readSkillFile(file);
+      return {
+        path: `content/skills/uiora/${file}`,
+        target: `.claude/skills/uiora/${file}`,
+        type: "registry:file" as const,
+        content: file === "SKILL.md" ? withSkillMeta(content, meta) : content,
+      };
+    }),
   );
 
   return {
@@ -23,6 +27,8 @@ async function buildSkillItem() {
     name: "uiora-skill",
     type: "registry:file",
     title: "uiora skill",
+    version: meta.version,
+    contentHash: meta.contentHash,
     description:
       "Agent skill for uiora: when to reach for it, how to install components, and the design, motion, accessibility, and responsive rules to keep.",
     files,

@@ -4,7 +4,7 @@ uiora 文档站：组件展示、Props 表、示例与安装指南；`@uiora/*` 
 
 组件源码、CSS Modules 与设计 token 在另一个仓库：[uiora](https://github.com/OraBitNet/uiora)。本仓库是**消费端**：组件通过 shadcn CLI 安装到 `components/uiora/`，组件清单由发布产物生成，仓库内不保存 `registry/` 源码副本。
 
-- **站点**：Next.js 16 App Router + React 19，服务端组件优先
+- **站点**：Next.js 16 App Router + React 19.2+，服务端组件优先
 - **样式**：复用 `foundation.css` 的语义 token，站点自有样式集中在 `app/site.css`（`s-` 前缀）
 - **分发**：Nginx 把 `/r/*`（free）代理到 `registry.orabit.net`；`/r/uiora-skill.json` 由站点按 tier 生成
 - **数据**：Drizzle + Postgres，模型在 `lib/db/schema.ts`

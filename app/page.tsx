@@ -64,7 +64,7 @@ const FAQ = [
   {
     question: "免费和 Pro 有什么区别？",
     answer:
-      "免费组件以 MIT 许可发布，不需要账号。Pro 组件通过授权令牌按需发放源码，覆盖更复杂的图表、区块与整屏场景，一次性买断后永久可用。",
+      "免费组件以 MIT 许可发布，不需要账号。Pro 组件通过授权令牌按需发放源码，覆盖更复杂的图表、区块与整屏场景；已下载的源码永久可用，退款后停止后续升级与 MCP 访问。",
   },
   {
     question: "为什么不用 Tailwind？",
@@ -74,7 +74,7 @@ const FAQ = [
   {
     question: "AI 工具能直接用吗？",
     answer:
-      "可以。站点提供 MCP 服务器、llms.txt 索引，以及每个组件页的 Markdown 版本；Claude Code、Cursor、Codex 都能先检索、再阅读、最后一条命令安装。",
+      "可以。站点提供 MCP 服务器（Beta）、llms.txt 索引，以及每个组件页的 Markdown 版本；Claude Code、Cursor、Codex 都能先检索、再阅读、最后一条命令安装。",
   },
 ];
 
@@ -196,7 +196,7 @@ export default function HomePage() {
               <InstallCommand command="npx shadcn@latest add @uiora/button" />
             </div>
             <div className="s-home-panel">
-              <h3 className="s-h3">MCP 服务器</h3>
+              <h3 className="s-h3">MCP 服务器（Beta）</h3>
               <p className="s-small">Claude Code、Cursor 与 Codex 代为检索和安装。</p>
               <InstallCommand command="claude mcp add --transport http uiora https://ui.orabit.net/api/mcp" />
             </div>
@@ -224,7 +224,8 @@ export default function HomePage() {
               <span className="s-home-card-tag">Pro</span>
               <h3 className="s-h3">一次性买断</h3>
               <p className="s-small">
-                按账户或团队授权，令牌换取源码；退款后授权与令牌立即失效。
+                按账户或团队授权，令牌换取源码；退款后停止后续升级与 MCP 访问，
+                已下载的源码仍归你所有。
               </p>
               <Link href="/account" className="s-home-link">
                 查看套餐与购买

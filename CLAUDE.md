@@ -16,7 +16,7 @@
 | 项 | 版本 / 选择 |
 | --- | --- |
 | 框架 | Next.js 16（App Router） |
-| UI | React 19 + TypeScript 7（strict） |
+| UI | React 19.2+ + TypeScript 7（strict） |
 | 图标 | lucide-react |
 | 动效 | 由 registry 源码携带（Motion 与 CSS transition） |
 | 样式 | 原生 CSS + CSS Modules + CSS 变量，**不使用 Tailwind** |

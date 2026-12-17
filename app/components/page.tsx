@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { DocsShell } from "@/components/site/docs-shell";
 import { Badge } from "@/components/uiora/badge/badge";
 import { componentItems } from "@/content/generated/registry";
+import { statusMeta } from "@/content/status";
 
 export const metadata: Metadata = {
   title: "组件",
@@ -67,7 +68,17 @@ export default function ComponentsPage() {
                 className="s-catalog-card"
               >
                 <span className="s-catalog-card-head">
-                  <span className="s-catalog-card-name">{item.title}</span>
+                  <span className="s-catalog-card-title">
+                    <span className="s-catalog-card-name">{item.title}</span>
+                    <Badge
+                      size="sm"
+                      pill
+                      tone={statusMeta(item.status).tone}
+                      title={statusMeta(item.status).description}
+                    >
+                      {statusMeta(item.status).label}
+                    </Badge>
+                  </span>
                   <ArrowUpRight
                     aria-hidden="true"
                     className="s-catalog-card-arrow"

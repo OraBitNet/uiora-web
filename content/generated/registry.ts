@@ -9,6 +9,8 @@ export type RegistryKind = "component" | "special" | "block" | "screen";
 
 export type RegistryTier = "free" | "pro";
 
+export type RegistryStatus = "stable" | "beta" | "experimental";
+
 export type RegistryCategory = "基础" | "按钮" | "手势" | "菜单" | "文本输入" | "选择" | "开关" | "滑块" | "选择器" | "编辑" | "导航" | "展开" | "浮层" | "消息" | "进度" | "头像" | "卡片" | "图表" | "表格" | "活动" | "媒体" | "文本效果" | "认证" | "设置";
 
 export interface RegistryFile {
@@ -33,6 +35,7 @@ export interface RegistryItem {
   type: "registry:ui" | "registry:block" | "registry:file" | "registry:lib";
   kind: RegistryKind;
   tier: RegistryTier;
+  status: RegistryStatus;
   category: RegistryCategory;
   dependencies: string[];
   registryDependencies: string[];
@@ -52,6 +55,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:file",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "基础",
     "dependencies": [],
     "registryDependencies": [],
@@ -72,6 +76,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:lib",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "基础",
     "dependencies": [],
     "registryDependencies": [],
@@ -92,6 +97,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:lib",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "基础",
     "dependencies": [],
     "registryDependencies": [],
@@ -112,6 +118,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion",
@@ -153,6 +160,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion",
@@ -194,6 +202,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion",
@@ -236,6 +245,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion",
@@ -278,6 +288,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion",
@@ -320,6 +331,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion"
@@ -360,6 +372,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion"
@@ -405,6 +418,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion",
@@ -446,6 +460,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "手势",
     "dependencies": [
       "motion",
@@ -487,6 +502,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion",
@@ -528,6 +544,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "按钮",
     "dependencies": [
       "motion"
@@ -568,6 +585,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "手势",
     "dependencies": [
       "@radix-ui/react-dropdown-menu",
@@ -610,6 +628,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "手势",
     "dependencies": [
       "@radix-ui/react-popover",
@@ -652,6 +671,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "菜单",
     "dependencies": [
       "@radix-ui/react-dropdown-menu",
@@ -694,6 +714,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "菜单",
     "dependencies": [
       "lucide-react",
@@ -735,6 +756,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "菜单",
     "dependencies": [
       "lucide-react",
@@ -776,6 +798,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "stable",
     "category": "文本输入",
     "dependencies": [
       "motion"
@@ -816,6 +839,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion",
@@ -857,6 +881,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion"
@@ -897,6 +922,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion"
@@ -937,6 +963,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion"
@@ -977,6 +1004,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion",
@@ -1018,6 +1046,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion",
@@ -1059,6 +1088,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion",
@@ -1100,6 +1130,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "lucide-react",
@@ -1141,6 +1172,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "lucide-react",
@@ -1182,6 +1214,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "lucide-react",
@@ -1223,6 +1256,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "motion"
@@ -1263,6 +1297,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "lucide-react",
@@ -1304,6 +1339,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "lucide-react",
@@ -1345,6 +1381,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本输入",
     "dependencies": [
       "lucide-react",
@@ -1386,6 +1423,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "stable",
     "category": "选择",
     "dependencies": [
       "@radix-ui/react-select",
@@ -1428,6 +1466,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择",
     "dependencies": [
       "lucide-react",
@@ -1469,6 +1508,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择",
     "dependencies": [
       "lucide-react",
@@ -1510,6 +1550,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择",
     "dependencies": [
       "lucide-react",
@@ -1551,6 +1592,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择",
     "dependencies": [
       "motion"
@@ -1591,6 +1633,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "stable",
     "category": "开关",
     "dependencies": [
       "@radix-ui/react-switch",
@@ -1632,6 +1675,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "开关",
     "dependencies": [
       "@radix-ui/react-checkbox",
@@ -1673,6 +1717,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "开关",
     "dependencies": [
       "motion"
@@ -1713,6 +1758,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "开关",
     "dependencies": [
       "motion"
@@ -1753,6 +1799,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "开关",
     "dependencies": [
       "motion"
@@ -1793,6 +1840,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "开关",
     "dependencies": [
       "motion"
@@ -1833,6 +1881,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "开关",
     "dependencies": [
       "lucide-react",
@@ -1874,6 +1923,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "开关",
     "dependencies": [
       "motion"
@@ -1914,6 +1964,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "滑块",
     "dependencies": [
       "motion"
@@ -1954,6 +2005,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "滑块",
     "dependencies": [
       "motion"
@@ -1994,6 +2046,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "滑块",
     "dependencies": [
       "motion"
@@ -2034,6 +2087,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "滑块",
     "dependencies": [
       "motion"
@@ -2074,6 +2128,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "滑块",
     "dependencies": [
       "motion"
@@ -2114,6 +2169,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "滑块",
     "dependencies": [
       "motion"
@@ -2154,6 +2210,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择器",
     "dependencies": [
       "lucide-react",
@@ -2200,6 +2257,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择器",
     "dependencies": [
       "lucide-react",
@@ -2242,6 +2300,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择器",
     "dependencies": [
       "lucide-react",
@@ -2288,6 +2347,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择器",
     "dependencies": [
       "lucide-react",
@@ -2329,6 +2389,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择器",
     "dependencies": [
       "lucide-react",
@@ -2370,6 +2431,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "选择器",
     "dependencies": [
       "lucide-react",
@@ -2416,6 +2478,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "编辑",
     "dependencies": [
       "lucide-react",
@@ -2457,6 +2520,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "编辑",
     "dependencies": [
       "lucide-react",
@@ -2498,6 +2562,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "编辑",
     "dependencies": [
       "lucide-react",
@@ -2539,6 +2604,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "编辑",
     "dependencies": [
       "lucide-react",
@@ -2580,6 +2646,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "导航",
     "dependencies": [
       "@radix-ui/react-tabs",
@@ -2622,6 +2689,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "导航",
     "dependencies": [
       "lucide-react",
@@ -2663,6 +2731,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "导航",
     "dependencies": [
       "lucide-react",
@@ -2704,6 +2773,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "导航",
     "dependencies": [
       "lucide-react",
@@ -2745,6 +2815,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "导航",
     "dependencies": [
       "lucide-react",
@@ -2786,6 +2857,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "展开",
     "dependencies": [
       "@radix-ui/react-accordion",
@@ -2828,6 +2900,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "展开",
     "dependencies": [
       "lucide-react",
@@ -2869,6 +2942,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "展开",
     "dependencies": [
       "lucide-react",
@@ -2910,6 +2984,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "展开",
     "dependencies": [
       "lucide-react",
@@ -2951,6 +3026,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "展开",
     "dependencies": [],
     "registryDependencies": [],
@@ -2987,6 +3063,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "stable",
     "category": "浮层",
     "dependencies": [
       "@radix-ui/react-dialog",
@@ -3029,6 +3106,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "浮层",
     "dependencies": [
       "@radix-ui/react-dialog",
@@ -3071,6 +3149,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "浮层",
     "dependencies": [
       "@radix-ui/react-dialog",
@@ -3113,6 +3192,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "浮层",
     "dependencies": [
       "@radix-ui/react-popover"
@@ -3151,6 +3231,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "浮层",
     "dependencies": [
       "@radix-ui/react-popover",
@@ -3192,6 +3273,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "浮层",
     "dependencies": [
       "@radix-ui/react-tooltip",
@@ -3233,6 +3315,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "浮层",
     "dependencies": [
       "@radix-ui/react-dropdown-menu",
@@ -3275,6 +3358,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "浮层",
     "dependencies": [
       "lucide-react",
@@ -3316,6 +3400,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "消息",
     "dependencies": [
       "lucide-react",
@@ -3357,6 +3442,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "消息",
     "dependencies": [
       "lucide-react",
@@ -3398,6 +3484,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "消息",
     "dependencies": [
       "lucide-react",
@@ -3439,6 +3526,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "消息",
     "dependencies": [
       "lucide-react",
@@ -3480,6 +3568,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "消息",
     "dependencies": [
       "lucide-react",
@@ -3523,6 +3612,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "消息",
     "dependencies": [
       "lucide-react",
@@ -3564,6 +3654,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "进度",
     "dependencies": [
       "lucide-react",
@@ -3605,6 +3696,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "进度",
     "dependencies": [
       "motion"
@@ -3645,6 +3737,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "进度",
     "dependencies": [
       "motion"
@@ -3685,6 +3778,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "进度",
     "dependencies": [
       "motion"
@@ -3725,6 +3819,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "进度",
     "dependencies": [
       "lucide-react",
@@ -3766,6 +3861,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "进度",
     "dependencies": [
       "lucide-react",
@@ -3807,6 +3903,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "头像",
     "dependencies": [
       "motion"
@@ -3847,6 +3944,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "头像",
     "dependencies": [
       "motion"
@@ -3888,6 +3986,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "头像",
     "dependencies": [
       "motion"
@@ -3928,6 +4027,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "头像",
     "dependencies": [],
     "registryDependencies": [],
@@ -3964,6 +4064,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "头像",
     "dependencies": [
       "motion",
@@ -4005,6 +4106,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "卡片",
     "dependencies": [
       "motion",
@@ -4048,6 +4150,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "卡片",
     "dependencies": [
       "motion"
@@ -4098,6 +4201,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "卡片",
     "dependencies": [
       "motion",
@@ -4139,6 +4243,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "卡片",
     "dependencies": [
       "motion",
@@ -4180,6 +4285,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:lib",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4209,6 +4315,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4249,6 +4356,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4289,6 +4397,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4329,6 +4438,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4369,6 +4479,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4409,6 +4520,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4449,6 +4561,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4489,6 +4602,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4529,6 +4643,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4569,6 +4684,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4609,6 +4725,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4649,6 +4766,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4689,6 +4807,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4729,6 +4848,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "图表",
     "dependencies": [
       "motion"
@@ -4769,6 +4889,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "表格",
     "dependencies": [
       "motion",
@@ -4810,6 +4931,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "表格",
     "dependencies": [
       "motion",
@@ -4854,6 +4976,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "表格",
     "dependencies": [
       "motion",
@@ -4895,6 +5018,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "表格",
     "dependencies": [
       "motion",
@@ -4936,6 +5060,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "表格",
     "dependencies": [
       "motion",
@@ -4977,6 +5102,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "表格",
     "dependencies": [
       "motion",
@@ -5019,6 +5145,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "表格",
     "dependencies": [
       "motion",
@@ -5066,6 +5193,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "活动",
     "dependencies": [
       "motion",
@@ -5107,6 +5235,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "活动",
     "dependencies": [
       "motion",
@@ -5148,6 +5277,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "活动",
     "dependencies": [
       "motion",
@@ -5189,6 +5319,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "媒体",
     "dependencies": [
       "motion",
@@ -5230,6 +5361,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "媒体",
     "dependencies": [
       "motion",
@@ -5271,6 +5403,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "媒体",
     "dependencies": [
       "motion",
@@ -5312,6 +5445,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本效果",
     "dependencies": [
       "motion"
@@ -5352,6 +5486,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本效果",
     "dependencies": [],
     "registryDependencies": [
@@ -5390,6 +5525,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本效果",
     "dependencies": [
       "motion"
@@ -5430,6 +5566,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本效果",
     "dependencies": [
       "motion"
@@ -5471,6 +5608,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:ui",
     "kind": "component",
     "tier": "free",
+    "status": "beta",
     "category": "文本效果",
     "dependencies": [
       "motion"
@@ -5512,6 +5650,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion"
@@ -5560,6 +5699,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -5611,6 +5751,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -5661,6 +5802,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion"
@@ -5711,6 +5853,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -5760,6 +5903,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -5809,6 +5953,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -5858,6 +6003,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -5907,6 +6053,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -5956,6 +6103,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "认证",
     "dependencies": [
       "motion",
@@ -6005,6 +6153,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "stable",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6059,6 +6208,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6111,6 +6261,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6167,6 +6318,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6220,6 +6372,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6274,6 +6427,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6323,6 +6477,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6374,6 +6529,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6425,6 +6581,7 @@ export const registry: RegistryItem[] = [
     "type": "registry:block",
     "kind": "block",
     "tier": "free",
+    "status": "beta",
     "category": "设置",
     "dependencies": [
       "motion",
@@ -6471,6 +6628,8 @@ export const registry: RegistryItem[] = [
     }
   }
 ];
+
+export const registryVersion = "0.1.0";
 
 export function getRegistryItem(name: string): RegistryItem | undefined {
   return registry.find((item) => item.name === name);
