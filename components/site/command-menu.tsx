@@ -32,6 +32,7 @@ const CATEGORY_ORDER = [
   "头像",
   "文本效果",
   "认证",
+  "设置",
 ] as const;
 
 const options = libraryItems

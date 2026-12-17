@@ -32,6 +32,7 @@ const CATEGORY_EN: Record<string, string> = {
   媒体: "media",
   文本效果: "text-effects",
   认证: "auth",
+  设置: "settings",
 };
 
 export interface CatalogEntry {

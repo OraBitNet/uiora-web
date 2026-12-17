@@ -1390,6 +1390,11 @@
         }
       }
     },
+    "billing-overview": {
+      "typeName": null,
+      "props": [],
+      "interfaces": {}
+    },
     "billing-toggle": {
       "typeName": "BillingToggleProps",
       "props": [
@@ -2270,6 +2275,11 @@
           "heritage": []
         }
       }
+    },
+    "cancel-flow": {
+      "typeName": null,
+      "props": [],
+      "interfaces": {}
     },
     "card": {
       "typeName": "CardProps",
@@ -11564,6 +11574,171 @@
         }
       }
     },
+    "notification-preferences": {
+      "typeName": "NotificationPreferencesProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Notifications\"",
+          "description": "Block heading."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Choose where each event reaches you. Changes save as you go.\"",
+          "description": "Line under the heading. Pass an empty string to hide it."
+        },
+        {
+          "name": "categories",
+          "type": "EventCategory[]",
+          "required": false,
+          "defaultValue": "notificationCategories",
+          "description": "Event groups in display order."
+        },
+        {
+          "name": "channels",
+          "type": "Channel[]",
+          "required": false,
+          "defaultValue": "notificationChannels",
+          "description": "Columns, each with an id, a label, and a short label for narrow layouts."
+        },
+        {
+          "name": "routing",
+          "type": "Routing",
+          "required": false,
+          "defaultValue": "notificationRouting",
+          "description": "Initial workspace default: which channels each event goes to."
+        },
+        {
+          "name": "muted",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "notificationMuted",
+          "description": "Event ids that start muted. A muted event keeps its channel choices but sends nothing."
+        },
+        {
+          "name": "projects",
+          "type": "Project[]",
+          "required": false,
+          "defaultValue": "notificationProjects",
+          "description": "Projects that can override the default, each with an id, name, and lead."
+        },
+        {
+          "name": "overrides",
+          "type": "Overrides",
+          "required": false,
+          "defaultValue": "notificationOverrides",
+          "description": "Initial per-project cells, keyed by project then event. Only cells that differ from the default count as overrides."
+        },
+        {
+          "name": "recipient",
+          "type": "{ name: string; email: string; workspace: string }",
+          "required": false,
+          "defaultValue": "notificationRecipient",
+          "description": "Who the preview is addressed to: the email destination and the sender name on every channel."
+        },
+        {
+          "name": "defaultEvent",
+          "type": "string",
+          "required": false,
+          "description": "Event shown in the preview on first render. Defaults to the first event."
+        },
+        {
+          "name": "onChange",
+          "type": "(state: { routing: Routing; muted: string[]; overrides: Overrides; }) => void | Promise<void>",
+          "required": false,
+          "description": "Called once changes settle (debounced) with the full routing, muted list, and overrides. Return a promise to drive Saving, saved, and retry states."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Class on the root section."
+        }
+      ],
+      "interfaces": {
+        "NotificationPreferencesProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Block heading."
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "optional": true,
+              "description": "Line under the heading. Pass an empty string to hide it."
+            },
+            {
+              "name": "categories",
+              "type": "EventCategory[]",
+              "optional": true,
+              "description": "Event groups in display order."
+            },
+            {
+              "name": "channels",
+              "type": "Channel[]",
+              "optional": true,
+              "description": "Columns, each with an id, a label, and a short label for narrow layouts."
+            },
+            {
+              "name": "routing",
+              "type": "Routing",
+              "optional": true,
+              "description": "Initial workspace default: which channels each event goes to."
+            },
+            {
+              "name": "muted",
+              "type": "string[]",
+              "optional": true,
+              "description": "Event ids that start muted. A muted event keeps its channel choices but sends nothing."
+            },
+            {
+              "name": "projects",
+              "type": "Project[]",
+              "optional": true,
+              "description": "Projects that can override the default, each with an id, name, and lead."
+            },
+            {
+              "name": "overrides",
+              "type": "Overrides",
+              "optional": true,
+              "description": "Initial per-project cells, keyed by project then event. Only cells that differ from the default count as overrides."
+            },
+            {
+              "name": "recipient",
+              "type": "{ name: string; email: string; workspace: string }",
+              "optional": true,
+              "description": "Who the preview is addressed to: the email destination and the sender name on every channel."
+            },
+            {
+              "name": "defaultEvent",
+              "type": "string",
+              "optional": true,
+              "description": "Event shown in the preview on first render. Defaults to the first event."
+            },
+            {
+              "name": "onChange",
+              "type": "(state: { routing: Routing; muted: string[]; overrides: Overrides; }) => void | Promise<void>",
+              "optional": true,
+              "description": "Called once changes settle (debounced) with the full routing, muted list, and overrides. Return a promise to drive Saving, saved, and retry states."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Class on the root section."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "number-field": {
       "typeName": "NumberFieldProps",
       "props": [
@@ -12017,6 +12192,167 @@
               "type": "string",
               "optional": true,
               "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "onboarding-survey": {
+      "typeName": "OnboardingSurveyProps",
+      "props": [
+        {
+          "name": "questions",
+          "type": "OnboardingSurveyQuestion[]",
+          "required": false,
+          "defaultValue": "onboardingSurveySampleQuestions",
+          "description": "One question per step: id, title, description, label, and two to four options."
+        },
+        {
+          "name": "defaultAnswers",
+          "type": "Record<string, string>",
+          "required": false,
+          "defaultValue": "{}",
+          "description": "Answers to start from, keyed by question id. Start over resets to these."
+        },
+        {
+          "name": "setupSteps",
+          "type": "string[] | ((answers: Record<string, string>) => string[])",
+          "required": false,
+          "description": "Checklist labels for the personalization step. Defaults to steps derived from the sample answers."
+        },
+        {
+          "name": "personalize",
+          "type": "(answers: Record<string, string>, signal: AbortSignal) => Promise<void>",
+          "required": false,
+          "description": "Your real setup work, started when the last question is answered. The signal aborts when the person goes back or the card unmounts."
+        },
+        {
+          "name": "onAnswer",
+          "type": "(questionId: string, value: string | undefined, answers: Record<string, string>) => void",
+          "required": false,
+          "description": "Fires on every pick. value is undefined when a question is skipped."
+        },
+        {
+          "name": "onComplete",
+          "type": "(answers: Record<string, string>) => void | Promise<void>",
+          "required": false,
+          "description": "Runs when the finish button is pressed; the button shows a spinner while a returned promise is pending."
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "description": "Plays a sample run and loops. Stops for good on the first pointer or key press and never runs with reduced motion."
+        },
+        {
+          "name": "doneTitle",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"You're all set\"",
+          "description": "Title of the final step."
+        },
+        {
+          "name": "doneDescription",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Your workspace is ready. Change any answer below.\"",
+          "description": "Line under the final title."
+        },
+        {
+          "name": "finishLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Open workspace\"",
+          "description": "Label of the finish button."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name of the card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the card."
+        }
+      ],
+      "interfaces": {
+        "OnboardingSurveyProps": {
+          "members": [
+            {
+              "name": "questions",
+              "type": "OnboardingSurveyQuestion[]",
+              "optional": true,
+              "description": "One question per step: id, title, description, label, and two to four options."
+            },
+            {
+              "name": "defaultAnswers",
+              "type": "Record<string, string>",
+              "optional": true,
+              "description": "Answers to start from, keyed by question id. Start over resets to these."
+            },
+            {
+              "name": "setupSteps",
+              "type": "string[] | ((answers: Record<string, string>) => string[])",
+              "optional": true,
+              "description": "Checklist labels for the personalization step. Defaults to steps derived from the sample answers."
+            },
+            {
+              "name": "personalize",
+              "type": "(answers: Record<string, string>, signal: AbortSignal) => Promise<void>",
+              "optional": true,
+              "description": "Your real setup work, started when the last question is answered. The signal aborts when the person goes back or the card unmounts."
+            },
+            {
+              "name": "onAnswer",
+              "type": "(questionId: string, value: string | undefined, answers: Record<string, string>) => void",
+              "optional": true,
+              "description": "Fires on every pick. value is undefined when a question is skipped."
+            },
+            {
+              "name": "onComplete",
+              "type": "(answers: Record<string, string>) => void | Promise<void>",
+              "optional": true,
+              "description": "Runs when the finish button is pressed; the button shows a spinner while a returned promise is pending."
+            },
+            {
+              "name": "autoPlay",
+              "type": "boolean",
+              "optional": true,
+              "description": "Plays a sample run and loops. Stops for good on the first pointer or key press and never runs with reduced motion."
+            },
+            {
+              "name": "doneTitle",
+              "type": "string",
+              "optional": true,
+              "description": "Title of the final step."
+            },
+            {
+              "name": "doneDescription",
+              "type": "string",
+              "optional": true,
+              "description": "Line under the final title."
+            },
+            {
+              "name": "finishLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Label of the finish button."
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the card."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Extra class on the card."
             }
           ],
           "heritage": []
@@ -15170,6 +15506,11 @@
         }
       }
     },
+    "security-settings": {
+      "typeName": null,
+      "props": [],
+      "interfaces": {}
+    },
     "segmented-control": {
       "typeName": "SegmentedControlProps",
       "props": [
@@ -15358,6 +15699,124 @@
           ]
         }
       }
+    },
+    "settings-command": {
+      "typeName": "SettingsCommandProps",
+      "props": [
+        {
+          "name": "sections",
+          "type": "SettingsSection[]",
+          "required": false,
+          "defaultValue": "settingsSections",
+          "description": "Sections in page order: id, label, and a one line description."
+        },
+        {
+          "name": "settings",
+          "type": "SettingDefinition[]",
+          "required": false,
+          "defaultValue": "settingDefinitions",
+          "description": "Every setting: id, section, label, description, kind, options, keywords, placeholder, prefix, and required."
+        },
+        {
+          "name": "defaultValues",
+          "type": "Record<string, string | boolean>",
+          "required": false,
+          "defaultValue": "savedSettings",
+          "description": "Saved values keyed by setting id. Edits are compared against these to count unsaved changes."
+        },
+        {
+          "name": "suggested",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "suggestedSettingIds",
+          "description": "Setting ids listed in the palette before anything is typed."
+        },
+        {
+          "name": "onSave",
+          "type": "(values: Record<string, string | boolean>, changedIds: string[]) => void | Promise<void>",
+          "required": false,
+          "description": "Persists the draft. Resolve to confirm; reject to keep the bar open with Retry. Without it the save is simulated."
+        },
+        {
+          "name": "onValuesChange",
+          "type": "(values: Record<string, string | boolean>) => void",
+          "required": false,
+          "description": "Called on every edit with the full draft."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Settings\"",
+          "description": "Heading beside the search field."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root."
+        }
+      ],
+      "interfaces": {
+        "SettingsCommandProps": {
+          "members": [
+            {
+              "name": "sections",
+              "type": "SettingsSection[]",
+              "optional": true,
+              "description": "Sections in page order: id, label, and a one line description."
+            },
+            {
+              "name": "settings",
+              "type": "SettingDefinition[]",
+              "optional": true,
+              "description": "Every setting: id, section, label, description, kind, options, keywords, placeholder, prefix, and required."
+            },
+            {
+              "name": "defaultValues",
+              "type": "Record<string, string | boolean>",
+              "optional": true,
+              "description": "Saved values keyed by setting id. Edits are compared against these to count unsaved changes."
+            },
+            {
+              "name": "suggested",
+              "type": "string[]",
+              "optional": true,
+              "description": "Setting ids listed in the palette before anything is typed."
+            },
+            {
+              "name": "onSave",
+              "type": "(values: Record<string, string | boolean>, changedIds: string[]) => void | Promise<void>",
+              "optional": true,
+              "description": "Persists the draft. Resolve to confirm; reject to keep the bar open with Retry. Without it the save is simulated."
+            },
+            {
+              "name": "onValuesChange",
+              "type": "(values: Record<string, string | boolean>) => void",
+              "optional": true,
+              "description": "Called on every edit with the full draft."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Heading beside the search field."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Extra class on the root."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "settings-page": {
+      "typeName": null,
+      "props": [],
+      "interfaces": {}
     },
     "share-access": {
       "typeName": "ShareAccessProps",
@@ -17054,6 +17513,219 @@
               "type": "boolean",
               "optional": true,
               "description": "Pointer and keyboard scrubbing through the points."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "spend-alert": {
+      "typeName": "SpendAlertProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "spendAlertFixture.title",
+          "description": "Card title."
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "required": false,
+          "defaultValue": "spendAlertFixture.project",
+          "description": "Project or workspace the budget applies to, used in the subtitle and the Slack message."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": false,
+          "defaultValue": "spendAlertFixture.scope",
+          "description": "What is being metered, shown in the subtitle."
+        },
+        {
+          "name": "spend",
+          "type": "number",
+          "required": false,
+          "defaultValue": "spendAlertFixture.spend",
+          "description": "Spend so far this period, drawn as the solid fill on the bar."
+        },
+        {
+          "name": "forecast",
+          "type": "number",
+          "required": false,
+          "description": "Projected spend at period end, drawn as the lighter fill. Defaults to a linear projection from spend and period."
+        },
+        {
+          "name": "period",
+          "type": "SpendAlertPeriod",
+          "required": false,
+          "defaultValue": "spendAlertPeriod",
+          "description": "Billing period used for the forecast, the crossing date, and the reset copy."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"USD\"",
+          "description": "ISO 4217 currency code for formatting."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Partial<SpendAlertSettings>",
+          "required": false,
+          "description": "Initial settings. Missing fields fall back to the demo defaults."
+        },
+        {
+          "name": "markers",
+          "type": "number[]",
+          "required": false,
+          "defaultValue": "[50, 80, 100]",
+          "description": "Threshold markers on the bar. The thumb snaps to them within 2% while dragging, and PageUp or PageDown jumps between them."
+        },
+        {
+          "name": "destinations",
+          "type": "Partial<Record<SpendChannelId, string>>",
+          "required": false,
+          "description": "Where each channel delivers. PagerDuty pages only at 100%."
+        },
+        {
+          "name": "appName",
+          "type": "string",
+          "required": false,
+          "defaultValue": "spendAlertFixture.appName",
+          "description": "Sender name in the Slack preview."
+        },
+        {
+          "name": "lastSaved",
+          "type": "string",
+          "required": false,
+          "defaultValue": "spendAlertFixture.lastSaved",
+          "description": "Footer copy while nothing has changed."
+        },
+        {
+          "name": "onChange",
+          "type": "(settings: SpendAlertSettings) => void",
+          "required": false,
+          "description": "Called on every edit."
+        },
+        {
+          "name": "onSave",
+          "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+          "required": false,
+          "description": "Persist the settings. Without it the save is simulated. Reject to show the error state."
+        },
+        {
+          "name": "onSendTest",
+          "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+          "required": false,
+          "description": "Send a test alert to the enabled channels. Without it the send is simulated."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the card."
+        }
+      ],
+      "interfaces": {
+        "SpendAlertProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Card title."
+            },
+            {
+              "name": "project",
+              "type": "string",
+              "optional": true,
+              "description": "Project or workspace the budget applies to, used in the subtitle and the Slack message."
+            },
+            {
+              "name": "scope",
+              "type": "string",
+              "optional": true,
+              "description": "What is being metered, shown in the subtitle."
+            },
+            {
+              "name": "spend",
+              "type": "number",
+              "optional": true,
+              "description": "Spend so far this period, drawn as the solid fill on the bar."
+            },
+            {
+              "name": "forecast",
+              "type": "number",
+              "optional": true,
+              "description": "Projected spend at period end, drawn as the lighter fill. Defaults to a linear projection from spend and period."
+            },
+            {
+              "name": "period",
+              "type": "SpendAlertPeriod",
+              "optional": true,
+              "description": "Billing period used for the forecast, the crossing date, and the reset copy."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "optional": true,
+              "description": "ISO 4217 currency code for formatting."
+            },
+            {
+              "name": "defaultValue",
+              "type": "Partial<SpendAlertSettings>",
+              "optional": true,
+              "description": "Initial settings. Missing fields fall back to the demo defaults."
+            },
+            {
+              "name": "markers",
+              "type": "number[]",
+              "optional": true,
+              "description": "Threshold markers on the bar. The thumb snaps to them within 2% while dragging, and PageUp or PageDown jumps between them."
+            },
+            {
+              "name": "destinations",
+              "type": "Partial<Record<SpendChannelId, string>>",
+              "optional": true,
+              "description": "Where each channel delivers. PagerDuty pages only at 100%."
+            },
+            {
+              "name": "appName",
+              "type": "string",
+              "optional": true,
+              "description": "Sender name in the Slack preview."
+            },
+            {
+              "name": "lastSaved",
+              "type": "string",
+              "optional": true,
+              "description": "Footer copy while nothing has changed."
+            },
+            {
+              "name": "onChange",
+              "type": "(settings: SpendAlertSettings) => void",
+              "optional": true,
+              "description": "Called on every edit."
+            },
+            {
+              "name": "onSave",
+              "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+              "optional": true,
+              "description": "Persist the settings. Without it the save is simulated. Reject to show the error state."
+            },
+            {
+              "name": "onSendTest",
+              "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+              "optional": true,
+              "description": "Send a test alert to the enabled channels. Without it the send is simulated."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Extra class on the card."
             }
           ],
           "heritage": []
@@ -20366,6 +21038,196 @@
               "type": "string",
               "optional": true,
               "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "usage-billing": {
+      "typeName": "UsageBillingProps",
+      "props": [
+        {
+          "name": "period",
+          "type": "BillingPeriod",
+          "required": false,
+          "defaultValue": "usageBillingPeriod",
+          "description": "The current billing period and which day it is."
+        },
+        {
+          "name": "daily",
+          "type": "number[]",
+          "required": false,
+          "defaultValue": "usageBillingDaily",
+          "description": "Usage charges per day so far. Its length is the number of days elapsed."
+        },
+        {
+          "name": "budget",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2000",
+          "description": "Monthly budget drawn on the chart."
+        },
+        {
+          "name": "meters",
+          "type": "Meter[]",
+          "required": false,
+          "defaultValue": "usageBillingMeters",
+          "description": "Metered resources: id, name, unit, used, limit, and an overage price label."
+        },
+        {
+          "name": "plan",
+          "type": "Plan",
+          "required": false,
+          "defaultValue": "usageBillingPlans[0]!",
+          "description": "The current plan: name, monthly price, limits keyed by meter id, and perks."
+        },
+        {
+          "name": "upgrade",
+          "type": "Plan | null",
+          "required": false,
+          "defaultValue": "usageBillingPlans[1]!",
+          "description": "The plan offered in the upgrade card. Pass null to hide the offer."
+        },
+        {
+          "name": "defaultAlerts",
+          "type": "SpendAlert[]",
+          "required": false,
+          "defaultValue": "usageBillingAlerts",
+          "description": "Initial alerts: amount, email, and slack."
+        },
+        {
+          "name": "onAlertsChange",
+          "type": "(alerts: SpendAlert[]) => void",
+          "required": false,
+          "description": "Called whenever alerts are added, edited, or removed."
+        },
+        {
+          "name": "invoices",
+          "type": "Invoice[]",
+          "required": false,
+          "defaultValue": "usageBillingInvoices",
+          "description": "Past invoices with number, period, issue date, amount, and status."
+        },
+        {
+          "name": "payment",
+          "type": "PaymentMethod",
+          "required": false,
+          "defaultValue": "usageBillingPayment",
+          "description": "Card shown on the plan card, the invoices header, and the confirm sheet."
+        },
+        {
+          "name": "onUpgrade",
+          "type": "(plan: Plan) => void | Promise<void>",
+          "required": false,
+          "description": "Runs the upgrade. Resolve to switch plans, reject to show a declined message. Without it the upgrade is simulated."
+        },
+        {
+          "name": "onDownloadInvoice",
+          "type": "(invoice: Invoice) => void | Promise<void>",
+          "required": false,
+          "description": "Fetches an invoice PDF. Without it the download is simulated."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"EUR\"",
+          "description": "ISO currency code for every amount."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Class on the root."
+        }
+      ],
+      "interfaces": {
+        "UsageBillingProps": {
+          "members": [
+            {
+              "name": "period",
+              "type": "BillingPeriod",
+              "optional": true,
+              "description": "The current billing period and which day it is."
+            },
+            {
+              "name": "daily",
+              "type": "number[]",
+              "optional": true,
+              "description": "Usage charges per day so far. Its length is the number of days elapsed."
+            },
+            {
+              "name": "budget",
+              "type": "number",
+              "optional": true,
+              "description": "Monthly budget drawn on the chart."
+            },
+            {
+              "name": "meters",
+              "type": "Meter[]",
+              "optional": true,
+              "description": "Metered resources: id, name, unit, used, limit, and an overage price label."
+            },
+            {
+              "name": "plan",
+              "type": "Plan",
+              "optional": true,
+              "description": "The current plan: name, monthly price, limits keyed by meter id, and perks."
+            },
+            {
+              "name": "upgrade",
+              "type": "Plan | null",
+              "optional": true,
+              "description": "The plan offered in the upgrade card. Pass null to hide the offer."
+            },
+            {
+              "name": "defaultAlerts",
+              "type": "SpendAlert[]",
+              "optional": true,
+              "description": "Initial alerts: amount, email, and slack."
+            },
+            {
+              "name": "onAlertsChange",
+              "type": "(alerts: SpendAlert[]) => void",
+              "optional": true,
+              "description": "Called whenever alerts are added, edited, or removed."
+            },
+            {
+              "name": "invoices",
+              "type": "Invoice[]",
+              "optional": true,
+              "description": "Past invoices with number, period, issue date, amount, and status."
+            },
+            {
+              "name": "payment",
+              "type": "PaymentMethod",
+              "optional": true,
+              "description": "Card shown on the plan card, the invoices header, and the confirm sheet."
+            },
+            {
+              "name": "onUpgrade",
+              "type": "(plan: Plan) => void | Promise<void>",
+              "optional": true,
+              "description": "Runs the upgrade. Resolve to switch plans, reject to show a declined message. Without it the upgrade is simulated."
+            },
+            {
+              "name": "onDownloadInvoice",
+              "type": "(invoice: Invoice) => void | Promise<void>",
+              "optional": true,
+              "description": "Fetches an invoice PDF. Without it the download is simulated."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "optional": true,
+              "description": "ISO currency code for every amount."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Class on the root."
             }
           ],
           "heritage": []

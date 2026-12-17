@@ -37,6 +37,9 @@
     "bar-chart": {
       "ActiveMinutes": "<section className=\"s-demo-card s-demo-card-bar\" aria-labelledby={labelId}>\n  <div className=\"s-demo-top\">\n    <h3 id={labelId} className=\"s-demo-title\">\n      Active minutes\n    </h3>\n    <SegmentedControl\n      label=\"Range\"\n      options={barRangeOptions}\n      value={range}\n      onValueChange={(next) => setRange(next as \"week\" | \"month\")}\n    />\n  </div>\n  <BarChart\n    data={range === \"week\" ? barWeek : barDays}\n    label=\"Active minutes\"\n    unit=\"min\"\n    period={barPeriods[range]}\n  />\n</section>"
     },
+    "billing-overview": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <BillingOverview />\n</div>"
+    },
     "billing-toggle": {
       "Plans": "<div className=\"s-billing-card\">\n  <div className=\"s-billing-head\">\n    <h3 className=\"s-billing-title\">Plans</h3>\n    <BillingToggle\n      value={period}\n      onValueChange={setPeriod}\n      options={options}\n    />\n  </div>\n  <ul className=\"s-billing-plans\">\n    {plans.map((plan) => (\n      <li className=\"s-billing-plan\" key={plan.name}>\n        <div className=\"s-billing-copy\">\n          <span className=\"s-billing-name\">{plan.name}</span>\n          <span className=\"s-billing-detail\">{plan.detail}</span>\n        </div>\n        <div className=\"s-billing-price-cell\">\n          <BillingPrice\n            className=\"s-billing-price\"\n            amount={yearly ? plan.yearly : plan.monthly}\n            was={yearly ? plan.monthly : undefined}\n            period=\"/ mo\"\n          />\n          <span className=\"s-billing-note\">\n            <AnimatePresence initial={false} mode=\"wait\">\n              <motion.span\n                key={yearly ? \"yearly\" : \"monthly\"}\n                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 4 }}\n                animate={{ opacity: 1, y: 0 }}\n                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4 }}\n                transition={{ duration: reduced ? 0 : 0.16 }}\n              >\n                {yearly\n                  ? `$${plan.yearly * 12} billed yearly`\n                  : \"Billed monthly\"}\n              </motion.span>\n            </AnimatePresence>\n          </span>\n        </div>\n      </li>\n    ))}\n  </ul>\n</div>"
     },
@@ -60,6 +63,9 @@
     },
     "calendar": {
       "PickerCalendar": "<div className=\"s-calendar-demo\">\n  <div className=\"s-calendar-frame\">\n    <div className=\"s-calendar-card\">\n      <Calendar value={date} onChange={setDate} showToday />\n    </div>\n  </div>\n</div>"
+    },
+    "cancel-flow": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <CancelFlow />\n</div>"
     },
     "card": {
       "LobbyLoungeCard": "<div className=\"s-cards-canvas\">\n  <Card\n    className=\"s-cards-demo\"\n    title=\"Lobby lounge\"\n    description=\"A deep armchair and ottoman against dark green walls, lit by one window.\"\n    media={\n      <img\n        className=\"s-cards-photo\"\n        src=\"/media/photos/terracotta-waves.jpg\"\n        alt=\"Warm textured walls in a quiet lounge\"\n      />\n    }\n    avatar={<img src=\"/media/people/sofia-ramirez.svg\" alt=\"\" />}\n    meta=\"Sofia Ramirez\"\n    status=\"Updated 2 hours ago\"\n    action={\n      <Button\n        size=\"sm\"\n        variant={saved ? \"secondary\" : \"primary\"}\n        aria-pressed={saved}\n        onClick={() => setSaved(!saved)}\n      >\n        {saved ? (\n          <>\n            <Check width={16} height={16} strokeWidth={1.75} />\n            Saved\n          </>\n        ) : (\n          \"Save\"\n        )}\n      </Button>\n    }\n    details={\n      <div className=\"s-cards-details\">\n        <p>\n          Book the lounge for a quiet hour between meetings. The ottoman holds a tray\n          for two, and the window seat catches the afternoon light.\n        </p>\n        <dl className=\"s-cards-facts\">\n          <div>\n            <dt>Floor</dt>\n            <dd>Ground level</dd>\n          </div>\n          <div>\n            <dt>Seats</dt>\n            <dd>12</dd>\n          </div>\n          <div>\n            <dt>Hours</dt>\n            <dd>07:00 – 23:00</dd>\n          </div>\n        </dl>\n      </div>\n    }\n  />\n</div>"
@@ -236,6 +242,9 @@
     "multi-step-form": {
       "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <div style={{ width: \"100%\", maxWidth: 440 }}>\n    <MultiStepForm steps={steps} />\n  </div>\n</div>"
     },
+    "notification-preferences": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <NotificationPreferences />\n</div>"
+    },
     "number-field": {
       "Seats": "<div className=\"s-number-preview\">\n  <div className=\"s-number-surface\">\n    <div className=\"s-number-number-field-demo\">\n      <NumberField\n        label=\"Seats\"\n        value={seats}\n        onValueChange={(next) => {\n          setSeats(next);\n          setStatus(`${next} ${next === 1 ? \"seat\" : \"seats\"} · ${planTotal(next)} per month`);\n        }}\n        min={1}\n        max={10}\n        suffix={seats === 1 ? \" seat\" : \" seats\"}\n        scrub\n        description={`${planTotal(seats)} per month, billed monthly`}\n      />\n      <NumberField\n        label=\"Guest passes\"\n        size=\"sm\"\n        value={guests}\n        onValueChange={setGuests}\n        min={0}\n        max={3}\n        description=\"$4 each, up to 3 per workspace\"\n      />\n    </div>\n    <div className=\"s-number-status\" role=\"status\">\n      {status}\n    </div>\n  </div>\n</div>"
     },
@@ -244,6 +253,9 @@
     },
     "onboarding-illustration": {
       "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <OnboardingIllustration />\n</div>"
+    },
+    "onboarding-survey": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <OnboardingSurvey />\n</div>"
     },
     "otp-input": {
       "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <div style={{ width: \"100%\", maxWidth: 360 }}>\n    <OtpInput label=\"Verification code\" description=\"Use the six digit code from your email.\" value={code} onChange={setCode} autoFocus />\n  </div>\n</div>"
@@ -309,11 +321,20 @@
     "search-field": {
       "MemberSearch": "<div className=\"s-stack-tight\" style={{ width: \"100%\", maxWidth: 360 }}>\n  <SearchField\n    label=\"搜索成员\"\n    placeholder=\"姓名或邮箱\"\n    value={query}\n    onValueChange={setQuery}\n  />\n  <p className=\"s-small\">\n    {query ? `匹配 ${results.length} 位成员` : `共 ${members.length} 位成员`}\n  </p>\n</div>"
     },
+    "security-settings": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <SecuritySettings />\n</div>"
+    },
     "segmented-control": {
       "ProjectView": "<div className=\"s-segmented-preview\">\n  <SegmentedControl\n    label=\"Project view\"\n    value={view}\n    onValueChange={setView}\n    options={options}\n  />\n</div>"
     },
     "select": {
       "Region": "<div style={{ width: \"100%\", maxWidth: 360 }}>\n  <Select\n    label=\"地区\"\n    value={region}\n    onValueChange={setRegion}\n    options={options}\n    description=\"影响结算货币与合规提示\"\n  />\n</div>"
+    },
+    "settings-command": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <SettingsCommand />\n</div>"
+    },
+    "settings-page": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <SettingsPage />\n</div>"
     },
     "share-access": {
       "ShareDialog": "<div className=\"s-share-demo\">\n  <div className=\"s-share-bar\">\n    <span className=\"s-share-doc\">\n      <FileText size={18} />\n    </span>\n    <span className=\"s-share-name\">Q3 launch plan</span>\n    <button\n      type=\"button\"\n      className=\"s-share-action\"\n      aria-haspopup=\"dialog\"\n      aria-expanded={open}\n      onClick={() => setOpen((value) => !value)}\n    >\n      <Share2 size={16} aria-hidden=\"true\" />\n      Share\n    </button>\n  </div>\n  <div className=\"s-share-stage\">\n    <div\n      className=\"s-share-popover\"\n      data-open={open}\n      aria-hidden={!open}\n      inert={!open || undefined}\n    >\n      <ShareAccess\n        title=\"Q3 launch plan\"\n        defaultMembers={[\n          { id: \"jasmine\", email: \"jasmine.brooks@fieldwork.example\", name: \"Jasmine Brooks\", src: \"/avatars/jasmine.svg\", role: \"owner\" },\n          { id: \"nathan\", email: \"nathan.cole@fieldwork.example\", name: \"Nathan Cole\", src: \"/avatars/nathan.svg\", role: \"editor\" },\n          { id: \"chloe\", email: \"chloe.nguyen@fieldwork.example\", name: \"Chloe Nguyen\", src: \"/avatars/chloe.svg\", role: \"commenter\" },\n          { id: \"daniel\", email: \"daniel.kim@fieldwork.example\", name: \"Daniel Kim\", role: \"viewer\" },\n        ]}\n        directory={[\n          { email: \"maya.chen@fieldwork.example\", name: \"Maya Chen\" },\n          { email: \"liam.ortiz@fieldwork.example\", name: \"Liam Ortiz\" },\n          { email: \"sara.park@fieldwork.example\", name: \"Sara Park\" },\n        ]}\n        link=\"https://ui.orabit.net/d/q3-launch-plan\"\n        selfId=\"jasmine\"\n        onInvite={() => new Promise((resolve) => setTimeout(resolve, 900))}\n        onCopyLink={() => new Promise((resolve) => setTimeout(resolve, 400))}\n        onDone={() => setOpen(false)}\n      />\n    </div>\n  </div>\n</div>"
@@ -346,6 +367,9 @@
     },
     "sparkline": {
       "DailyActiveUsers": "<div className=\"s-demo-spark\">\n  <Sparkline\n    data={data}\n    labels={labels}\n    label=\"Daily active users\"\n    value=\"2,486\"\n    change={`${change < 0 ? \"−\" : \"+\"}${Math.abs(change).toFixed(1)}%`}\n    tone={change < 0 ? \"danger\" : \"success\"}\n    width={340}\n    height={96}\n  />\n  <SegmentedControl\n    label=\"Chart range\"\n    options={sparkRangeOptions}\n    value={range}\n    onValueChange={(next) => setRange(next as \"1W\" | \"1M\" | \"1Y\")}\n  />\n</div>"
+    },
+    "spend-alert": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <SpendAlert />\n</div>"
     },
     "split-bar": {
       "TrafficSources": "<div className=\"s-chart-demo\">\n  <SegmentedControl\n    label=\"Period\"\n    options={splitBarRangeOptions}\n    value={range}\n    onValueChange={(next) => setRange(next as \"7d\" | \"30d\" | \"90d\")}\n  />\n  <SplitBar\n    segments={splitBarRanges[range]}\n    title=\"Traffic by source\"\n    description=\"Sessions on northwind.shop\"\n    unit=\"sessions\"\n    totalLabel=\"Total\"\n  />\n</div>"
@@ -418,6 +442,9 @@
     },
     "undo-toast": {
       "InboxUndo": "<div className=\"s-msg-canvas\">\n  <div className=\"s-msg-undo-demo\">\n    <div className=\"s-msg-inbox\">\n      <div className=\"s-msg-inbox-head\">\n        <h3>Inbox</h3>\n        {items.length === 0 ? (\n          <Button variant=\"ghost\" size=\"sm\" onClick={refill}>\n            Refill inbox\n          </Button>\n        ) : null}\n      </div>\n      <UndoToast\n        key={resetKey}\n        label=\"Archived conversations\"\n        getKey={thread => thread.id}\n        items={items}\n        onItemsChange={setItems}\n        noun={[\"conversation\", \"conversations\"]}\n        empty=\"Nothing archived. Undo to bring it back.\"\n        style={{ maxWidth: \"none\" }}\n        renderItem={(thread, row) => (\n          <UndoToastRow\n            title={thread.from}\n            description={thread.subject}\n            snippet={thread.snippet}\n            meta={thread.time}\n            shortcuts={{ archive: \"e\", delete: \"#\" }}\n            onShortcut={actionId => row.remove(actionId)}\n            leading={<span className=\"s-msg-avatar\" data-tone={thread.tone} />}\n            actions={\n              <>\n                <UndoToastRowAction\n                  label=\"Archive\"\n                  icon={<Archive size={15} />}\n                  shortcut=\"e\"\n                  onClick={() => row.remove(\"archive\")}\n                />\n                <UndoToastRowAction\n                  label=\"Delete\"\n                  icon={<Trash2 size={15} />}\n                  shortcut=\"#\"\n                  onClick={() => row.remove(\"delete\")}\n                />\n              </>\n            }\n          />\n        )}\n      />\n    </div>\n    <p className=\"s-msg-undo-note\">\n      Archive a few in a row, then undo with the button or ⌘Z. Nothing is sent.\n    </p>\n  </div>\n</div>"
+    },
+    "usage-billing": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <UsageBilling />\n</div>"
     },
     "usage-meter": {
       "StorageUsage": "<div className=\"s-progress-canvas\">\n  <section className=\"s-progress-usage-card\">\n    <UsageMeter label=\"Storage\" limit={Number(plan)} unit=\"GB\" segments={segments} />\n    <div className=\"s-progress-usage-controls\">\n      <div className=\"s-progress-usage-actions\">\n        <button\n          type=\"button\"\n          className=\"s-progress-usage-btn s-progress-usage-primary\"\n          onClick={addFiles}\n          aria-disabled={!file || undefined}\n        >\n          <Upload size={16} strokeWidth={1.75} aria-hidden=\"true\" />\n          Add files\n        </button>\n        <button\n          type=\"button\"\n          className=\"s-progress-usage-btn\"\n          onClick={reset}\n          aria-disabled={pristine || undefined}\n        >\n          <RotateCcw size={16} strokeWidth={1.75} aria-hidden=\"true\" />\n          Reset\n        </button>\n      </div>\n      <SegmentedControl\n        label=\"Plan\"\n        options={[\n          { value: \"15\", label: \"15 GB\" },\n          { value: \"50\", label: \"50 GB\" },\n        ]}\n        value={plan}\n        onValueChange={(value) => {\n          setPlan(value);\n          setMessage(value === \"50\" ? \"Switched to the 50 GB plan.\" : \"Back on the 15 GB plan.\");\n        }}\n      />\n    </div>\n    <p className=\"s-progress-sr-only\" aria-live=\"polite\">\n      {message}\n    </p>\n  </section>\n</div>"
