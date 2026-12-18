@@ -17,7 +17,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  if (!item) return {};
+  if (item?.type !== "registry:ui" || item.tier !== "free") return {};
   return {
     title: `${item.title} 更新日志`,
     description: `${item.title} 在 uiora 各版本中的变更记录。`,
@@ -32,7 +32,7 @@ export default async function ComponentChangelogPage({
 }) {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  if (!item) notFound();
+  if (item?.type !== "registry:ui" || item.tier !== "free") notFound();
 
   const releases = getItemReleases(item.name);
   const total = releases.reduce((count, entry) => count + entry.changes.length, 0);

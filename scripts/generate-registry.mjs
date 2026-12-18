@@ -14,6 +14,7 @@ import path from "node:path";
 const ROOT = process.cwd();
 const LOCAL_DIR = path.resolve(ROOT, "..", "uiaro", "public", "r");
 const LOCAL_PREVIEW = path.resolve(ROOT, "..", "uiaro", "public", "preview", "index.json");
+const PRO_GENERATED = path.join(ROOT, "content", "generated", "pro-registry.json");
 const BASE = (process.env.UIORA_REGISTRY_URL ?? "").replace(/\/+$/, "");
 
 async function readJson(name) {
@@ -55,7 +56,14 @@ const catalogByName = new Map(catalog.items.map((item) => [item.name, item]));
 const previewByName = new Map(Object.entries(preview.items ?? {}));
 const previewRevision = preview.generatedAt ?? preview.version ?? "";
 
-const items = index.items.map((item) => {
+let pro = null;
+try {
+  pro = JSON.parse(await readFile(PRO_GENERATED, "utf8"));
+} catch {
+  console.warn("未找到 content/generated/pro-registry.json，本次只生成 free 条目。");
+}
+
+const freeItems = index.items.map((item) => {
   const meta = catalogByName.get(item.name) ?? {};
   const previewEntry = previewByName.get(item.name);
   return {
@@ -85,6 +93,7 @@ const items = index.items.map((item) => {
     // 预览产物信息随 registry 一起固化，详情页可在 SSR 阶段直接预载 CSS/JS。
     preview: previewEntry
       ? {
+          base: "free",
           entry: previewEntry.entry,
           css: previewEntry.css ?? [],
           exportName: previewEntry.exportName,
@@ -95,6 +104,53 @@ const items = index.items.map((item) => {
   };
 });
 
+/** Pro 只把区块与整屏放进公开文档；Pro 组件（如 spotlight-card）不公开浏览。 */
+const proItems = (pro?.items ?? [])
+  .filter((item) => item.kind === "block" || item.kind === "screen")
+  .map((item) => ({
+    name: item.name,
+    title: item.title,
+    description: item.description,
+    descriptionZh: item.descriptionZh ?? undefined,
+    type: item.type,
+    kind: item.kind,
+    tier: "pro",
+    status: item.status ?? "beta",
+    category: item.category,
+    dependencies: item.dependencies ?? [],
+    registryDependencies: item.registryDependencies ?? [],
+    files: (item.files ?? []).map((file) => ({
+      path: file.target ?? file.path,
+      target: file.target ?? file.path,
+      type: file.type,
+    })),
+    whenToUse: item.whenToUse ?? undefined,
+    whenToUseZh: item.whenToUseZh ?? undefined,
+    sampleData: (item.sampleData ?? []).map((file) =>
+      String(file).replace(/^registry\//, "components/"),
+    ),
+    contract: item.contract ?? undefined,
+    preview: item.preview
+      ? {
+          base: "pro",
+          entry: item.preview.entry,
+          css: item.preview.css ?? [],
+          exportName: item.preview.exportName,
+          demo: Boolean(item.preview.demo),
+          revision: pro?.generatedAt ?? pro?.version ?? "",
+        }
+      : undefined,
+  }));
+
+const allProNames = new Set((pro?.items ?? []).map((item) => item.name));
+const freeNames = new Set(freeItems.map((item) => item.name));
+for (const name of allProNames) {
+  if (freeNames.has(name)) {
+    throw new Error(`Free 与 Pro 条目重名：${name}。请先在两个 registry 中重命名。`);
+  }
+}
+
+const items = [...freeItems, ...proItems];
 const categories = [...new Set(items.map((item) => item.category))];
 
 const header = `/**
@@ -121,6 +177,7 @@ export interface RegistryFile {
 }
 
 export interface RegistryPreview {
+  base?: "free" | "pro";
   entry: string;
   css: string[];
   exportName: string;
@@ -145,6 +202,7 @@ export interface RegistryItem {
   whenToUseZh?: string;
   sampleData: string[];
   preview?: RegistryPreview;
+  contract?: string | null;
 }
 
 export const registry: RegistryItem[] = ${JSON.stringify(items, null, 2)};
@@ -156,12 +214,14 @@ export function getRegistryItem(name: string): RegistryItem | undefined {
 }
 
 export const componentItems = registry.filter(
-  (item) => item.type === "registry:ui",
+  (item) => item.type === "registry:ui" && item.tier === "free",
 );
 
 /** 侧栏与目录使用的全部可浏览条目，包含组件、区块与整屏。 */
 export const libraryItems = registry.filter(
-  (item) => item.type === "registry:ui" || item.type === "registry:block",
+  (item) =>
+    (item.type === "registry:ui" || item.type === "registry:block") &&
+    (item.tier === "free" || item.kind === "block" || item.kind === "screen"),
 );
 `;
 

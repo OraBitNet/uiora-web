@@ -67,7 +67,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  if (!item) return {};
+  if (item?.type !== "registry:ui" || item.tier !== "free") return {};
 
   return {
     title: item.title,
@@ -91,7 +91,7 @@ export default async function ComponentPage({
   const { slug } = await params;
   const item = getRegistryItem(slug);
 
-  if (!item) {
+  if (item?.type !== "registry:ui" || item.tier !== "free") {
     notFound();
   }
   const component = item;
@@ -313,7 +313,7 @@ export default async function ComponentPage({
             >
               {statusMeta(item.status).label}
             </Badge>
-            <Badge size="sm" pill tone={item.tier === "pro" ? "info" : "neutral"}>
+            <Badge size="sm" pill tone="neutral">
               {tierLabel(item.tier)}
             </Badge>
           </p>

@@ -883,4 +883,16 @@ export const a11y: Record<string, string[]> = {
     "每次变更、撤销与保存失败都写入 polite 实时区域，提示条本身也是状态区域；项目覆盖抽屉是模态 dialog，关闭后焦点回到触发器。",
     "reduced motion 下取消整列涟漪、行高亮滑动与预览高度变化，状态、勾选与提示立即更新。",
   ],
+  "file-upload": [
+    "拖放区是 role=\"button\"，Enter 与 Space 都能打开文件选择器；隐藏的 file input 只负责接收文件。",
+    "accept 与 maxSize 的校验结果会显示在文件行内，并以 polite 实时状态播报；错误文案不能只靠颜色。",
+    "每个文件都有包含文件名的 Remove 与 Retry 可访问名称；删除后焦点移到相邻文件的删除按钮，列表清空后回到拖放区。",
+    "上传进度同时显示百分比文本；reduced motion 下进度条与文件行高度即时变化。",
+  ],
+  "media-player": [
+    "播放器是带 aria-label 的 section；播放、暂停、上一首、下一首与静音按钮都有可读名称，播放状态通过按钮名称变化被感知。",
+    "进度与音量是原生 range 滑块，提供 aria-label 与 aria-valuetext（时间或百分比），方向键与 Home/End 可直接调整。",
+    "当前曲目在列表按钮上用 aria-current=\"true\" 标记，选中竖条只是视觉补充；曲名与时长始终以文本呈现。",
+    "reduced motion 下封面切换、标题出入与播放指示条都改为静态或即时状态。",
+  ],
 };

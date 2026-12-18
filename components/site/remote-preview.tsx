@@ -49,32 +49,44 @@ const runImport = new Function("url", "return import(url)") as (
   url: string,
 ) => Promise<PreviewBundle>;
 
-let indexPromise: Promise<PreviewIndex> | null = null;
+const indexes = new Map<string, Promise<PreviewIndex>>();
 
-function loadIndex(): Promise<PreviewIndex> {
-  indexPromise ??= fetch(`${BASE}/index.json`, { cache: "no-cache" }).then(
-    async (response) => {
-      if (!response.ok) {
-        throw new Error(`预览索引不可用（HTTP ${response.status}）`);
-      }
-      return (await response.json()) as PreviewIndex;
-    },
-  );
-  return indexPromise;
+function loadIndex(base: "free" | "pro" = "free"): Promise<PreviewIndex> {
+  const key = base;
+  let pending = indexes.get(key);
+  if (!pending) {
+    const prefix = base === "pro" ? `${BASE}/pro` : BASE;
+    pending = fetch(`${prefix}/index.json`, { cache: "no-cache" }).then(
+      async (response) => {
+        if (!response.ok) {
+          throw new Error(`预览索引不可用（HTTP ${response.status}）`);
+        }
+        return (await response.json()) as PreviewIndex;
+      },
+    );
+    indexes.set(key, pending);
+    void pending.catch(() => {
+      if (indexes.get(key) === pending) indexes.delete(key);
+    });
+  }
+  return pending;
 }
 
 const bundles = new Map<string, Promise<{ bundle: PreviewBundle; entry: PreviewEntry }>>();
 
 /** 供 iframe 预览读取同一份索引，避免两套加载逻辑。 */
-export async function getPreviewEntry(item: string): Promise<PreviewEntry> {
-  const index = await loadIndex();
+export async function getPreviewEntry(
+  item: string,
+  base: "free" | "pro" = "free",
+): Promise<PreviewEntry> {
+  const index = await loadIndex(base);
   const entry = index.items[item];
   if (!entry) throw new Error(`预览产物缺少 ${item}`);
-  return { ...entry, revision: index.generatedAt ?? index.version ?? "" };
+  return { ...entry, base, revision: index.generatedAt ?? index.version ?? "" };
 }
 
 function previewKey(entry: PreviewEntry) {
-  return `${entry.entry}@${entry.revision ?? ""}`;
+  return `${entry.base ?? "free"}/${entry.entry}@${entry.revision ?? ""}`;
 }
 
 function loadPreview(entry: PreviewEntry) {
@@ -85,7 +97,7 @@ function loadPreview(entry: PreviewEntry) {
   const next = (async () => {
     // 样式与脚本并行加载；挂载前等样式表真正生效，避免先出现无样式骨架。
     const stylesReady = ensureStyles(entry);
-    const bundle = await runImport(previewUrl(entry.entry, entry.revision));
+    const bundle = await runImport(previewUrl(entry.entry, entry.revision, entry.base));
     await stylesReady;
     return { bundle, entry };
   })();
@@ -98,7 +110,7 @@ function loadPreview(entry: PreviewEntry) {
 
 function loadBundle(item: string, preview?: PreviewEntry) {
   if (preview) return loadPreview(preview);
-  return getPreviewEntry(item).then(loadPreview);
+  return getPreviewEntry(item, "free").then(loadPreview);
 }
 
 /** 侧栏、搜索与关联链接在指针悬停时提前拉取目标组件的预览包。 */
@@ -111,10 +123,10 @@ const styles = new Map<string, Promise<void>>();
 function ensureStyles(entry: PreviewEntry): Promise<void> {
   const pending: Promise<void>[] = [];
   for (const file of entry.css) {
-    const key = `${file}@${entry.revision ?? ""}`;
+    const key = `${entry.base ?? "free"}/${file}@${entry.revision ?? ""}`;
     let ready = styles.get(key);
     if (!ready) {
-      const href = previewUrl(file, entry.revision);
+      const href = previewUrl(file, entry.revision, entry.base);
       const existing = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].find(
         (link) => link.href === new URL(href, window.location.href).href,
       );
@@ -178,7 +190,8 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
       previous.demo !== this.props.demo ||
       previous.exportName !== this.props.exportName ||
       previous.preview?.entry !== this.props.preview?.entry ||
-      previous.preview?.revision !== this.props.preview?.revision
+      previous.preview?.revision !== this.props.preview?.revision ||
+      previous.preview?.base !== this.props.preview?.base
     ) {
       this.handle?.unmount();
       this.handle = null;

@@ -15,7 +15,7 @@ export async function GET(
   const { slug } = await params;
   const item = getRegistryItem(slug);
 
-  if (!item) {
+  if (item?.type !== "registry:ui" || item.tier !== "free") {
     return new Response("Not found", { status: 404 });
   }
 

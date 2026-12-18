@@ -7496,6 +7496,130 @@
         }
       }
     },
+    "file-upload": {
+      "typeName": "FileUploadProps",
+      "props": [
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "description": "Comma-separated extensions or MIME types, including wildcards such as image/*."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Disables the dropzone and the file input."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Upload files\"",
+          "description": "Dropzone heading."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Drop files here or browse from your device.\"",
+          "description": "Helper text linked to the dropzone with aria-describedby."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Allows several files. When false, a new file replaces the previous one."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "required": false,
+          "description": "Maximum file size in bytes. Larger files stay listed with an error."
+        },
+        {
+          "name": "value",
+          "type": "FileUploadItem[]",
+          "required": false,
+          "description": "Controlled file list."
+        },
+        {
+          "name": "onChange",
+          "type": "(files: FileUploadItem[]) => void",
+          "required": false,
+          "description": "Called when files are added or removed."
+        },
+        {
+          "name": "onUpload",
+          "type": "( file: File, options: { onProgress: (percent: number) => void; signal: AbortSignal }, ) => Promise<void>",
+          "required": false,
+          "description": "Uploads each accepted file. Report progress from 0 to 100, resolve when done, or reject to mark the file as failed. Removing a file aborts its signal."
+        }
+      ],
+      "interfaces": {
+        "FileUploadProps": {
+          "members": [
+            {
+              "name": "accept",
+              "type": "string",
+              "optional": true,
+              "description": "Comma-separated extensions or MIME types, including wildcards such as image/*."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": "Disables the dropzone and the file input."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Dropzone heading."
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "optional": true,
+              "description": "Helper text linked to the dropzone with aria-describedby."
+            },
+            {
+              "name": "multiple",
+              "type": "boolean",
+              "optional": true,
+              "description": "Allows several files. When false, a new file replaces the previous one."
+            },
+            {
+              "name": "maxSize",
+              "type": "number",
+              "optional": true,
+              "description": "Maximum file size in bytes. Larger files stay listed with an error."
+            },
+            {
+              "name": "value",
+              "type": "FileUploadItem[]",
+              "optional": true,
+              "description": "Controlled file list."
+            },
+            {
+              "name": "onChange",
+              "type": "(files: FileUploadItem[]) => void",
+              "optional": true,
+              "description": "Called when files are added or removed."
+            },
+            {
+              "name": "onUpload",
+              "type": "( file: File, options: { onProgress: (percent: number) => void; signal: AbortSignal }, ) => Promise<void>",
+              "optional": true,
+              "description": "Uploads each accepted file. Report progress from 0 to 100, resolve when done, or reject to mark the file as failed. Removing a file aborts its signal."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "filter-toolbar": {
       "typeName": "FilterToolbarProps",
       "props": [

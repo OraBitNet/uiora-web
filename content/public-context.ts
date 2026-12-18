@@ -5,7 +5,11 @@
  * free 条目可以完整展示；Pro 条目只允许出现元数据，绝不能带出源码或文件内容。
  * 这里把 tier 判断集中到一处，避免各个端点各写一套导致边界漂移。
  */
-import { buildComponentMarkdown } from "@/content/markdown";
+import {
+  buildComponentMarkdown,
+  buildProMetadataMarkdown,
+  itemDocPath,
+} from "@/content/markdown";
 import type { Locale } from "@/content/i18n";
 import type { RegistryItem } from "@/content/generated/registry";
 
@@ -20,45 +24,7 @@ export function installCommandFor(item: RegistryItem): string {
   return `npx shadcn@latest add ${scope}/${item.name}`;
 }
 
-function summaryFor(item: RegistryItem, locale: Locale): string {
-  return locale === "zh" ? (item.descriptionZh ?? item.description) : item.description;
-}
-
-function whenToUseFor(item: RegistryItem, locale: Locale): string | undefined {
-  return locale === "zh" ? (item.whenToUseZh ?? item.whenToUse) : item.whenToUse;
-}
-
-/**
- * Pro 条目的公开 Markdown：只保留定位与安装信息。
- * 不输出 files 清单，更不读取 files[].content，避免任何源码片段进入公开响应。
- */
-export function buildProMetadataMarkdown(item: RegistryItem, locale: Locale = "en"): string {
-  const lines = [
-    `# ${item.title}`,
-    "",
-    summaryFor(item, locale),
-    "",
-    `- Kind: ${item.kind}`,
-    "- Tier: pro",
-    `- Status: ${item.status}`,
-    `- Category: ${item.category}`,
-    "",
-    "## Install",
-    "",
-    "```bash",
-    installCommandFor(item),
-    "```",
-    "",
-    "Source is available to Pro subscribers only. Set `UIORA_PRO_TOKEN` and configure the `@uiora-pro` registry in `components.json` first; `get_component` through the MCP server returns the source after entitlement verification.",
-    "",
-  ];
-
-  const whenToUse = whenToUseFor(item, locale);
-  if (whenToUse) lines.push("## When to use", "", whenToUse, "");
-
-  lines.push("---", "", `Source: uiora docs /components/${item.name}`);
-  return lines.join("\n");
-}
+export { buildProMetadataMarkdown };
 
 /** 公开 Markdown 的唯一入口：free 完整、Pro 仅元数据。 */
 export function buildPublicComponentMarkdown(
@@ -84,9 +50,10 @@ export function buildLlmsIndexLine(
   const install = isFreeItem(item)
     ? `npx shadcn@latest add ${registryUrl}/r/${item.name}.json`
     : installCommandFor(item);
-  return `- [${item.title}](${site}/components/${item.name})${marker}${status}: ${
+  const path = itemDocPath(item);
+  return `- [${item.title}](${site}${path})${marker}${status}: ${
     item.descriptionZh ?? item.description
-  } 安装: ${install} · [markdown](${site}/components/${item.name}/markdown)`;
+  } 安装: ${install} · [markdown](${site}${path}/markdown)`;
 }
 
 /** /llms-small.txt 的单行概览：Pro 项在分类后标注授权层级。 */

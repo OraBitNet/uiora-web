@@ -4,6 +4,7 @@ import { deliveryLog, item, itemFile, itemVersion } from "@/lib/db/schema";
 import { findTokenOwner, hasProAccess } from "@/lib/entitlements/access";
 import { consumeToken } from "@/lib/rate-limit";
 import { bearerFrom } from "@/lib/tokens";
+import proRegistry from "@/content/generated/pro-registry.json";
 
 export const dynamic = "force-dynamic";
 
@@ -116,6 +117,11 @@ export async function GET(
     .select()
     .from(itemFile)
     .where(eq(itemFile.itemVersionId, version.id));
+  // 依赖与文件类型属于公开安装元数据，不进数据库；随 Pro 产物一起生成后在这里合并。
+  const meta = proRegistry.items.find((entry) => entry.name === current.name);
+  const fileTypes = new Map(
+    (meta?.files ?? []).map((file) => [file.target ?? file.path, file.type]),
+  );
 
   await db.insert(deliveryLog).values({
     userId: owner.userId,
@@ -134,12 +140,12 @@ export async function GET(
       title: current.title,
       description: current.description,
       contract: current.contract ?? null,
-      dependencies: [],
-      registryDependencies: [],
+      dependencies: meta?.dependencies ?? [],
+      registryDependencies: meta?.registryDependencies ?? [],
       files: files.map((file) => ({
         path: file.path,
         target: file.target,
-        type: "registry:ui",
+        type: fileTypes.get(file.target) ?? "registry:ui",
         content: file.content,
       })),
     },

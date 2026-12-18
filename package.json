@@ -13,6 +13,7 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "generate:pro-registry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-pro-registry.mjs",
     "generate:registry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-registry.mjs",
     "generate:docs": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-docs.mjs",
     "dev": "next dev",

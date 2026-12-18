@@ -20,6 +20,7 @@ import generatedExamples from "@/content/generated/examples.json";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
 import { importSnippetFor } from "@/content/markdown";
+import { installCommandFor } from "@/content/public-context";
 import { props } from "@/content/props";
 import { statusMeta } from "@/content/status";
 import { registryUrl } from "@/lib/config";
@@ -78,6 +79,7 @@ export function LibraryDetail({
   const notes = a11y[item.name] ?? [];
   const detail = getDetail(item.name);
   const importSnippet = importSnippetFor(item);
+  const isPro = item.tier === "pro";
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
   const hasSampleData = (item.sampleData ?? []).length > 0;
 
@@ -128,9 +130,24 @@ export function LibraryDetail({
           </ul>
         );
       case "installation":
+        if (isPro) {
+          return (
+            <>
+              <p className="s-body">预览公开；源码与安装命令需要 Pro 访问。</p>
+              <p className="s-small">
+                开通后使用 <code className="s-path">npx shadcn@latest add @uiora-pro/{item.name}</code>
+                安装，命令只在授权环境中可用。
+              </p>
+              <Link className="s-page-action" href="/account/pro-access">
+                获取 Pro 访问
+                <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.75} />
+              </Link>
+            </>
+          );
+        }
         return (
           <>
-            <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
+            <InstallCommand command={installCommandFor(item)} />
             <div className="s-table-wrap">
               <table className="s-table">
                 <thead>
@@ -169,7 +186,15 @@ export function LibraryDetail({
         return (
           <>
             {blockExample?.summary ? <p className="s-body">{blockExample.summary}</p> : null}
-            <ComponentExamples slug={item.name} codeInPreview={kind === "block"} />
+            {codes ? (
+              <ComponentExamples slug={item.name} codeInPreview={kind === "block"} />
+            ) : blockExample ? (
+              <CodeBlock
+                code={blockExample.usage}
+                language="tsx"
+                filename="usage.tsx"
+              />
+            ) : null}
             {blockExample?.note ? <p className="s-small">{blockExample.note}</p> : null}
           </>
         );
@@ -281,15 +306,21 @@ export function LibraryDetail({
             </Badge>
           </p>
           <div className="s-page-install">
-            <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
+            {isPro ? (
+              <p className="s-small">
+                预览公开；源码与安装命令需要 Pro 访问。
+                <Link href="/account/pro-access"> 获取 Pro 访问</Link>
+              </p>
+            ) : (
+              <InstallCommand command={installCommandFor(item)} />
+            )}
           </div>
         </div>
         <div className="s-page-actions">
           <Link
             className="s-page-action"
-            href={`${registryUrl()}/r/${item.name}.json`}
-            target="_blank"
-            rel="noreferrer"
+            href={isPro ? "/account/pro-access" : `${registryUrl()}/r/${item.name}.json`}
+            {...(isPro ? {} : { target: "_blank", rel: "noreferrer" })}
           >
             查看源码
             <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.75} />
