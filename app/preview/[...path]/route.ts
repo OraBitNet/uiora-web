@@ -16,7 +16,7 @@ const REMOTE_FREE = (process.env.UIORA_REGISTRY_URL ?? "https://registry.orabit.
   /\/+$/,
   "",
 );
-const REMOTE_PRO = (process.env.UIORA_PRO_PREVIEW_URL ?? "https://uiora-pro.pages.dev").replace(
+const REMOTE_PRO = (process.env.UIORA_PRO_PREVIEW_URL ?? "https://uiora-pro.orabit.net").replace(
   /\/+$/,
   "",
 );
