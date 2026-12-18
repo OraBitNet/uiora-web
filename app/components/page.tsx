@@ -26,7 +26,7 @@ export default function ComponentsPage() {
         <div className="s-page-head-main">
           <h1 className="s-h1">组件</h1>
           <p className="s-lede">
-            全部以源码形式安装进你的项目。详情页里有预览、示例、可用的 props，以及什么时候不该用它。
+            全部以源码形式安装进你的项目。详情页里有预览、可用的 props，以及什么时候不该用它。
           </p>
           <p className="s-catalog-meta">
             <span className="s-catalog-meta-item">{componentItems.length} 个组件</span>

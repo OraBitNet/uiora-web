@@ -49,7 +49,7 @@ export function buildLlmsIndexLine(
   const status = ` [${item.status}]`;
   const install = isFreeItem(item)
     ? `npx shadcn@latest add ${registryUrl}/r/${item.name}.json`
-    : installCommandFor(item);
+    : `获取 Pro 访问: ${site}/account/pro-access`;
   const path = itemDocPath(item);
   return `- [${item.title}](${site}${path})${marker}${status}: ${
     item.descriptionZh ?? item.description

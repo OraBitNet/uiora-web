@@ -12,7 +12,7 @@ export default function ScreensPage() {
     <LibraryCatalog
       kind="screen"
       title="整屏"
-      lede="由多个区块组成的完整页面，一次安装整页结构与示例数据。"
+      lede="由多个区块组成的完整页面，一次安装整页结构与初始数据。"
     />
   );
 }

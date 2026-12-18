@@ -186,7 +186,7 @@ export const detailsB: Record<string, ComponentDetail> = {
     motion:
       "国家按钮就地展开成同一块面板，宽高与圆角共用弹簧，国旗与区号按方向滚动换入；reduced motion 下直接切换内容。",
     responsive:
-      "390px 下国家按钮压缩为国旗与区号，数字区自适应；部分国家的示例引导数字较长，窄屏需验证是否被裁切。",
+      "390px 下国家按钮压缩为国旗与区号，数字区自适应；部分国家的演示引导数字较长，窄屏需验证是否被裁切。",
     performance:
       "国家表是模块级常量，切换国家不会重建数据；搜索只在打开时过滤该表，成本低，别在外部再复制一份。",
     notesForAi:

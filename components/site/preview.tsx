@@ -1,10 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { CodeXml, Eye, Maximize2, Scan, Smartphone, X } from "lucide-react";
+import { CodeXml, Eye, Lock, Maximize2, Scan, Smartphone, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
+import { ProUnlock } from "./pro-unlock";
 
 type PreviewMode = "fit" | "mobile";
 type PreviewTab = "preview" | "code";
@@ -16,6 +17,7 @@ export function Preview({
   block = false,
   canvas = false,
   shell = false,
+  locked = false,
 }: {
   children: ReactNode;
   code?: string;
@@ -23,10 +25,12 @@ export function Preview({
   block?: boolean;
   canvas?: boolean;
   shell?: boolean;
+  /** Pro 条目展示预览，但 Code 标签只显示解锁引导。 */
+  locked?: boolean;
 }) {
   if (shell) {
     return (
-      <PreviewShell code={code} filename={filename} canvas={canvas}>
+      <PreviewShell code={code} filename={filename} canvas={canvas} locked={locked}>
         {children}
       </PreviewShell>
     );
@@ -53,11 +57,13 @@ function PreviewShell({
   code,
   filename,
   canvas,
+  locked,
 }: {
   children: ReactNode;
   code?: string;
   filename?: string;
   canvas?: boolean;
+  locked?: boolean;
 }) {
   const [tab, setTab] = React.useState<PreviewTab>("preview");
   const [mode, setMode] = React.useState<PreviewMode>("fit");
@@ -99,7 +105,11 @@ function PreviewShell({
             onClick={() => setTab("code")}
           >
             <span>
-              <CodeXml aria-hidden="true" size={14} strokeWidth={1.8} />
+              {locked ? (
+                <Lock aria-hidden="true" size={14} strokeWidth={1.8} />
+              ) : (
+                <CodeXml aria-hidden="true" size={14} strokeWidth={1.8} />
+              )}
               Code
             </span>
             {tab === "code" ? <i className="s-view-indicator" /> : null}
@@ -158,7 +168,11 @@ function PreviewShell({
 
       {tab === "code" ? (
         <div className="s-preview-code">
-          <CodeBlock code={code ?? ""} language="tsx" filename={filename ?? "example.tsx"} />
+          {locked ? (
+            <ProUnlock />
+          ) : (
+            <CodeBlock code={code ?? ""} language="tsx" filename={filename ?? "usage.tsx"} />
+          )}
         </div>
       ) : (
         <div className={`s-preview-stage${fullscreen ? " is-fullscreen" : ""}`}>

@@ -220,10 +220,14 @@ export function SideNav() {
                       <li key={item.name}>
                         <Link
                           href={itemHref(item)}
+                          className="s-side-link"
                           data-active={current === item.name ? "" : undefined}
                           aria-current={current === item.name ? "page" : undefined}
                         >
-                          {item.title}
+                          <span className="s-side-link-label">{item.title}</span>
+                          {item.tier === "pro" ? (
+                            <span className="s-side-pro">Pro</span>
+                          ) : null}
                         </Link>
                       </li>
                     ))}

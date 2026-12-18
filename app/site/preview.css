@@ -444,6 +444,12 @@
   border-radius: var(--radius-panel);
 }
 
+.s-preview-code .s-pro-unlock {
+  min-height: 520px;
+  justify-content: center;
+  border-radius: var(--radius-panel);
+}
+
 /* 全屏：遮罩 + 悬浮面板。 */
 .s-preview-stage.is-fullscreen {
   position: fixed;
@@ -535,6 +541,10 @@
   }
 
   .s-preview-code .s-code {
+    min-height: 480px;
+  }
+
+  .s-preview-code .s-pro-unlock {
     min-height: 480px;
   }
 }

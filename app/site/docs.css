@@ -106,6 +106,67 @@
   color: var(--accent);
 }
 
+/* Pro unlock -------------------------------------------------------------- */
+
+/* Pro 条目的统一引导块：不展示源码、用法或安装命令，只说明解锁后可得内容。 */
+.s-pro-unlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+}
+
+.s-pro-unlock-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.s-pro-unlock-copy {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.s-pro-unlock-title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.s-pro-unlock-desc {
+  margin: 0;
+  font-size: var(--site-text-small);
+  line-height: var(--leading-body);
+  color: var(--text-secondary);
+}
+
+.s-pro-unlock .s-page-action {
+  margin-inline-start: auto;
+}
+
+.s-pro-unlock-compact {
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+}
+
+.s-pro-unlock-compact .s-pro-unlock-copy {
+  flex-basis: 160px;
+}
+
 /* MCP client installer ---------------------------------------------------- */
 
 /* 安装卡由组件自己管理 tab 的焦点与显隐；外壳只负责边界和留白。 */
@@ -748,10 +809,31 @@
 }
 
 .s-side-links a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.s-side-link-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.s-side-pro {
+  flex: none;
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-subtle);
+  color: var(--accent-strong);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
 }
 
 /* On this page ------------------------------------------------------------ */

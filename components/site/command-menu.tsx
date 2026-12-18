@@ -47,6 +47,7 @@ const options = libraryItems
           ? `/screens/${item.name}`
           : `/components/${item.name}`,
     title: item.title,
+    tier: item.tier,
     category: item.category,
     description: item.descriptionZh ?? item.description,
     preview: item.preview,
@@ -261,7 +262,12 @@ export function CommandMenu({
                 }}
                 onClick={() => openItem(index)}
               >
-                <span className="s-cmdk-option-title">{option.title}</span>
+                <span className="s-cmdk-option-title">
+                  {option.title}
+                  {option.tier === "pro" ? (
+                    <span className="s-cmdk-option-pro">Pro</span>
+                  ) : null}
+                </span>
                 <span className="s-cmdk-option-category">
                   {option.category}
                 </span>
