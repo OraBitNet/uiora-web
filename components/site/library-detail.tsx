@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { InstallCommand } from "@/components/site/code-block";
-import { ComponentExamples, ComponentUsage } from "@/components/site/component-sections";
+import { ComponentUsage } from "@/components/site/component-sections";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { IframePreview } from "@/components/site/iframe-preview";
 import { ItemHistory } from "@/components/site/changelog";
 import { Preview } from "@/components/site/preview";
 import { PreviewHints } from "@/components/site/preview-hints";
+import { ProUnlock } from "@/components/site/pro-unlock";
 import { a11y } from "@/content/a11y";
 import { blockCodeExampleFor } from "@/content/block-examples";
 import { getItemChangeCount } from "@/content/changelog";
@@ -70,7 +71,10 @@ export function LibraryDetail({
   const codes = EXAMPLE_CODE[item.name];
   const firstCode = codes ? (codes.Default ?? Object.values(codes)[0] ?? "") : "";
   const blockExample = blockCodeExampleFor(item.name);
-  const previewCode = blockExample?.code || firstCode || `<${pascalCase(item.name)} />`;
+  const isPro = item.tier === "pro";
+  const previewCode = isPro
+    ? undefined
+    : blockExample?.code || firstCode || `<${pascalCase(item.name)} />`;
   const changeCount = getItemChangeCount(item.name);
   const related = libraryItems
     .filter((entry) => entry.kind === kind && entry.name !== item.name)
@@ -79,16 +83,14 @@ export function LibraryDetail({
   const notes = a11y[item.name] ?? [];
   const detail = getDetail(item.name);
   const importSnippet = importSnippetFor(item);
-  const isPro = item.tier === "pro";
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
   const hasSampleData = (item.sampleData ?? []).length > 0;
 
   const context: DocBlockContext = {
     hasWhenToUse: Boolean(whenToUse),
     hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
-    hasUsage: Boolean(importSnippet),
-    hasExamples: true,
-    hasCode: kind === "screen" && Boolean(firstCode),
+    hasUsage: !isPro && Boolean(importSnippet),
+    hasCode: !isPro && kind === "screen" && Boolean(firstCode),
     hasApi: rows.length > 0,
     hasKeyboard: Boolean(detail?.keyboard?.length),
     hasAccessibility: notes.length > 0,
@@ -99,7 +101,7 @@ export function LibraryDetail({
   };
   const blocks = docBlocksFor(context);
   const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
-  if (hasSampleData) toc.push({ id: "sample-data", label: "示例数据" });
+  if (hasSampleData) toc.push({ id: "sample-data", label: "初始数据" });
   if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
   if (related.length > 0) toc.push({ id: "related", label: "相关条目" });
 
@@ -109,7 +111,12 @@ export function LibraryDetail({
         return (
           <>
             <PreviewHints preview={item.preview} frame />
-            <Preview shell code={previewCode} filename={blockExample?.filename}>
+            <Preview
+              shell
+              code={previewCode}
+              filename={isPro ? undefined : blockExample?.filename}
+              locked={isPro}
+            >
               <IframePreview
                 entry={item.name}
                 demo="Default"
@@ -131,19 +138,7 @@ export function LibraryDetail({
         );
       case "installation":
         if (isPro) {
-          return (
-            <>
-              <p className="s-body">预览公开；源码与安装命令需要 Pro 访问。</p>
-              <p className="s-small">
-                开通后使用 <code className="s-path">npx shadcn@latest add @uiora-pro/{item.name}</code>
-                安装，命令只在授权环境中可用。
-              </p>
-              <Link className="s-page-action" href="/account/pro-access">
-                获取 Pro 访问
-                <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.75} />
-              </Link>
-            </>
-          );
+          return <ProUnlock />;
         }
         return (
           <>
@@ -181,22 +176,6 @@ export function LibraryDetail({
             code={blockExample?.usage}
             codeInPreview={kind === "block"}
           />
-        );
-      case "examples":
-        return (
-          <>
-            {blockExample?.summary ? <p className="s-body">{blockExample.summary}</p> : null}
-            {codes ? (
-              <ComponentExamples slug={item.name} codeInPreview={kind === "block"} />
-            ) : blockExample ? (
-              <CodeBlock
-                code={blockExample.usage}
-                language="tsx"
-                filename="usage.tsx"
-              />
-            ) : null}
-            {blockExample?.note ? <p className="s-small">{blockExample.note}</p> : null}
-          </>
         );
       case "code":
         return (
@@ -301,16 +280,15 @@ export function LibraryDetail({
             >
               {statusMeta(item.status).label}
             </Badge>
-            <Badge size="sm" pill tone={item.tier === "pro" ? "info" : "neutral"}>
-              {item.tier === "pro" ? "Pro" : "免费"}
-            </Badge>
+            {isPro ? (
+              <Badge size="sm" pill tone="info">
+                Pro
+              </Badge>
+            ) : null}
           </p>
           <div className="s-page-install">
             {isPro ? (
-              <p className="s-small">
-                预览公开；源码与安装命令需要 Pro 访问。
-                <Link href="/account/pro-access"> 获取 Pro 访问</Link>
-              </p>
+              <ProUnlock compact />
             ) : (
               <InstallCommand command={installCommandFor(item)} />
             )}
@@ -322,7 +300,7 @@ export function LibraryDetail({
             href={isPro ? "/account/pro-access" : `${registryUrl()}/r/${item.name}.json`}
             {...(isPro ? {} : { target: "_blank", rel: "noreferrer" })}
           >
-            查看源码
+            {isPro ? "获取 Pro 访问" : "查看源码"}
             <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.75} />
           </Link>
         </div>
@@ -336,6 +314,8 @@ export function LibraryDetail({
           description={
             block.id === "preview"
               ? "在独立 iframe 中渲染，组件样式与脚本不会影响站点。"
+              : block.id === "installation" && isPro
+                ? "解锁 Pro 后获取源码、用法与安装命令。"
               : block.description
           }
         >
@@ -344,8 +324,8 @@ export function LibraryDetail({
       ))}
 
       {hasSampleData ? (
-        <DocSection id="sample-data" title="示例数据">
-          <p className="s-body">安装后附带以下示例数据，保证区块首次渲染不是空白：</p>
+        <DocSection id="sample-data" title="初始数据">
+          <p className="s-body">安装后附带以下初始数据，保证区块首次渲染不是空白：</p>
           <ul className="s-list">
             {item.sampleData.map((file) => (
               <li key={file}>

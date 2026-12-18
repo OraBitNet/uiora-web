@@ -56,8 +56,11 @@ export default function IntroductionPage() {
 
       <DocSection id="pages" title="怎么读一个页面">
         <p className="s-body">
-          每个组件页都按同一顺序展开：预览与代码、何时使用、安装、用法、示例、API
+          每个组件页都按同一顺序展开：预览、何时使用、安装、用法、代码、API
           参考、键盘交互、可访问性、动效、响应式、性能与 AI 说明。右侧目录只列出当前页面实际渲染的章节。
+        </p>
+        <p className="s-body">
+          Pro 条目公开预览，源码、用法与安装命令在获取 Pro 访问后解锁。
         </p>
         <p className="s-small">
           按 <kbd>/</kbd> 或 <kbd>Ctrl K</kbd> 可以在任意页面打开搜索。

@@ -6,7 +6,6 @@ import { ArrowUpRight } from "lucide-react";
 import { InstallCommand } from "@/components/site/code-block";
 import {
   ComponentCode,
-  ComponentExamples,
   ComponentPreview,
   ComponentUsage,
   CopyPageButton,
@@ -43,11 +42,6 @@ const KIND_LABELS: Record<string, string> = {
 
 function kindLabel(kind: string): string {
   return KIND_LABELS[kind] ?? "组件";
-}
-
-/** 授权只有两档，缺省按免费处理，保证徽标永远有内容。 */
-function tierLabel(tier: string): string {
-  return tier === "pro" ? "Pro" : "免费";
 }
 
 function fileLabel(type: string) {
@@ -113,7 +107,6 @@ export default async function ComponentPage({
     hasWhenToUse: Boolean(whenToUse),
     hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
     hasUsage: Boolean(importSnippet),
-    hasExamples: true,
     hasCode: Boolean(componentCodeExampleFor(item.name)),
     hasApi: rows.length > 0,
     hasKeyboard: Boolean(detail?.keyboard?.length),
@@ -216,8 +209,6 @@ export default async function ComponentPage({
         );
       case "usage":
         return <ComponentUsage slug={component.name} importSnippet={importSnippet} />;
-      case "examples":
-        return <ComponentExamples slug={component.name} />;
       case "code":
         return <ComponentCode slug={component.name} />;
       case "api":
@@ -312,9 +303,6 @@ export default async function ComponentPage({
               title={statusMeta(item.status).description}
             >
               {statusMeta(item.status).label}
-            </Badge>
-            <Badge size="sm" pill tone="neutral">
-              {tierLabel(item.tier)}
             </Badge>
           </p>
           <div className="s-page-install">

@@ -44,7 +44,7 @@ export const detailsG: Record<string, ComponentDetail> = {
     performance:
       "只挂载当前步骤的表单，验证码定时器与动画在卸载时清理；账号数据来自 sign-in.data.ts，避免把大段演示数据写进渲染逻辑。",
     notesForAi:
-      "客户端组件；demoCode 仅用于演示，真实项目由 onSignIn 接管登录结果。账号数据从 sign-in.data.ts 读取并替换为你的用户列表，onSignIn 的 method 区分通行密钥、验证码与第三方登录。完整接入示例见预览的 Code 标签；组件内的发送与校验定时器需要替换为你的 /api/auth 请求。",
+      "客户端组件；demoCode 仅用于演示，真实项目由 onSignIn 接管登录结果。账号数据从 sign-in.data.ts 读取并替换为你的用户列表，onSignIn 的 method 区分通行密钥、验证码与第三方登录。完整接入代码见预览的 Code 标签；组件内的发送与校验定时器需要替换为你的 /api/auth 请求。",
   },
   "login-centered": {
     whenNotToUse: [
@@ -66,7 +66,7 @@ export const detailsG: Record<string, ComponentDetail> = {
     performance:
       "背景环为 SVG 与 CSS，不参与布局测量；步骤内容按需挂载，验证码与重发定时器在卸载时清理。",
     notesForAi:
-      "客户端组件；区块自带整页高度，放进独立登录路由即可。onSignIn 的第三个参数区分 sign-in / sign-up，demoEmail 用于模拟通行密钥账户。预览的 Code 标签提供完整接入示例，接入时把通行密钥与验证码的演示定时器替换为真实的 WebAuthn / 服务端校验。",
+      "客户端组件；区块自带整页高度，放进独立登录路由即可。onSignIn 的第三个参数区分 sign-in / sign-up，demoEmail 用于模拟通行密钥账户。预览的 Code 标签提供完整接入代码，接入时把通行密钥与验证码的演示定时器替换为真实的 WebAuthn / 服务端校验。",
   },
   "signup-form": {
     whenNotToUse: [
@@ -108,7 +108,7 @@ export const detailsG: Record<string, ComponentDetail> = {
     performance:
       "照片使用固定比例容器并处理加载失败，避免布局跳动；表单只挂载当前步骤，演示账号数据为常量。",
     notesForAi:
-      "客户端组件；demoPassword 默认 \"uiora-demo\"，仅用于演示。links 可传 signUp / terms / privacy 的真实地址；photoSrc 加载失败会自动隐藏右栏。预览的 Code 标签提供完整接入示例；submitPassword 里的 demoPassword 判断必须替换为服务端密码校验。",
+      "客户端组件；demoPassword 默认 \"uiora-demo\"，仅用于演示。links 可传 signUp / terms / privacy 的真实地址；photoSrc 加载失败会自动隐藏右栏。预览的 Code 标签提供完整接入代码；submitPassword 里的 demoPassword 判断必须替换为服务端密码校验。",
   },
   "login-immersive": {
     whenNotToUse: [
@@ -128,7 +128,7 @@ export const detailsG: Record<string, ComponentDetail> = {
     performance:
       "背景图使用固定尺寸与 onError 处理；倒计时只在发送后启动，并在卸载时清理定时器。",
     notesForAi:
-      "客户端组件；resendSeconds 控制重发间隔，expiresInMinutes 仅影响展示。photoSrc 加载失败会隐藏照片；onSignIn 的 method 区分 Magic link 与第三方登录。预览的 Code 标签提供完整接入示例；send() 目前只模拟发送，接入时替换为 /api/auth/magic-link/send，并在邮件回调页完成会话创建。",
+      "客户端组件；resendSeconds 控制重发间隔，expiresInMinutes 仅影响展示。photoSrc 加载失败会隐藏照片；onSignIn 的 method 区分 Magic link 与第三方登录。预览的 Code 标签提供完整接入代码；send() 目前只模拟发送，接入时替换为 /api/auth/magic-link/send，并在邮件回调页完成会话创建。",
   },
   "onboarding-illustration": {
     whenNotToUse: [

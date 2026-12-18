@@ -185,7 +185,7 @@ export const detailsH: Record<string, ComponentDetail> = {
     performance:
       "单组件本地状态，只挂载当前步骤与 100ms 内正在离场的上一步。自动演示一次只有一个计时器，离屏时暂停。图标是内联 SVG，不发起图片或网络请求。",
     notesForAi:
-      "客户端组件；questions 每题建议 2 到 4 个选项，setupSteps 可以是数组或按回答计算的函数。personalize(answers, signal) 在最后一题后执行，最后一项清单等待它完成；onComplete 控制完成按钮的 pending。autoPlay 只用于示例，真实接入时关闭或保持默认。",
+      "客户端组件；questions 每题建议 2 到 4 个选项，setupSteps 可以是数组或按回答计算的函数。personalize(answers, signal) 在最后一题后执行，最后一项清单等待它完成；onComplete 控制完成按钮的 pending。autoPlay 只用于演示，真实接入时关闭或保持默认。",
   },
   "notification-preferences": {
     whenNotToUse: [

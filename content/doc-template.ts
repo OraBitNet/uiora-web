@@ -1,7 +1,7 @@
 /**
  * 文档页区块模板
  * ---------------------------------------------------------------------------
- * 四类 kind（component / special / block / screen）共用同一套 13 区块顺序，
+ * 四类 kind（component / special / block / screen）共用同一套区块顺序，
  * 某一块是否有内容由数据决定：有内容才渲染，也才会进入右侧目录。
  * 新增文档区块时只改这里，页面与 Markdown 都按同一顺序输出。
  */
@@ -9,7 +9,6 @@ export interface DocBlockContext {
   hasWhenToUse: boolean;
   hasWhenNotToUse: boolean;
   hasUsage: boolean;
-  hasExamples: boolean;
   hasCode?: boolean;
   hasApi: boolean;
   hasKeyboard: boolean;
@@ -54,14 +53,9 @@ const BLOCKS: Array<DocBlock & { show: (context: DocBlockContext) => boolean }> 
     show: (context) => context.hasUsage,
   },
   {
-    id: "examples",
-    label: "示例",
-    show: (context) => context.hasExamples,
-  },
-  {
     id: "code",
     label: "代码",
-    description: "完整可运行示例，包含数据、状态与事件处理。",
+    description: "完整可运行代码，包含数据、状态与事件处理。",
     show: (context) => Boolean(context.hasCode),
   },
   {

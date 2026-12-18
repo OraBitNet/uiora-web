@@ -39,7 +39,7 @@ export function itemDocPath(item: RegistryItem): string {
 }
 
 /**
- * Pro 条目的公开 Markdown：只保留定位与安装信息。
+ * Pro 条目的公开 Markdown：只保留定位与 Pro 访问引导。
  * 不输出 files 清单，更不读取 files[].content，避免任何源码片段进入公开响应。
  */
 export function buildProMetadataMarkdown(item: RegistryItem, locale: Locale = "en"): string {
@@ -56,13 +56,11 @@ export function buildProMetadataMarkdown(item: RegistryItem, locale: Locale = "e
     `- Status: ${item.status}`,
     `- Category: ${item.category}`,
     "",
-    "## Install",
+    "## Pro access",
     "",
-    "```bash",
-    `npx shadcn@latest add @uiora-pro/${item.name}`,
-    "```",
+    "Preview is public. Source code, usage, and the install command are available with Pro access.",
     "",
-    "Source is available to Pro subscribers only. Set `UIORA_PRO_TOKEN` and configure the `@uiora-pro` registry in `components.json` first; `get_component` through the MCP server returns the source after entitlement verification.",
+    "Get Pro access: /account/pro-access",
     "",
   ];
 
@@ -125,7 +123,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
     lines.push(
       "## Code",
       "",
-      `示例文件：\`${componentExample.filename}\``,
+      `代码文件：\`${componentExample.filename}\``,
       "",
       componentExample.summary,
       "",
@@ -172,7 +170,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
   return lines.join("\n");
 }
 
-/** 区块 Markdown：在组件 Markdown 基础上补上可直接复制的示例代码。 */
+/** 区块 Markdown：在组件 Markdown 基础上补上可直接复制的完整代码。 */
 export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
   if (item.tier === "pro") return buildProMetadataMarkdown(item, locale);
   const base = buildComponentMarkdown(item, locale).replace(
@@ -188,7 +186,7 @@ export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): s
 
   const footer = "\n---\n";
   const index = base.lastIndexOf(footer);
-  const filename = example ? `示例文件：\`${example.filename}\`\n\n` : "";
+  const filename = example ? `代码文件：\`${example.filename}\`\n\n` : "";
   const note = example?.note ? `${example.note}\n\n` : "";
   const section = `## Code\n\n${filename}${note}\`\`\`tsx\n${code}\n\`\`\`\n\n`;
   return index >= 0

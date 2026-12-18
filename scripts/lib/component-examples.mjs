@@ -12,7 +12,7 @@ function kebabCase(value) {
 
 /**
  * 预览 demo 的 className 里混有站点专用的 s-* 布局类，这些类不会随组件安装。
- * 复制到用户项目前统一剔除，避免示例看起来能用、实际却没有样式定义。
+ * 复制到用户项目前统一剔除，避免代码看起来能用、实际却没有样式定义。
  */
 function stripPreviewClasses(text) {
   return text
@@ -116,10 +116,10 @@ export function buildComponentExamples(source, fileName, item) {
     examples[demoName] = {
       filename: `components/examples/${item.name}/${kebabCase(demoName)}.tsx`,
       summary:
-        index === 0 ? `${title} 完整示例` : `${title} 完整示例：${demoName}`,
+        index === 0 ? `${title} 完整代码` : `${title} 完整代码：${demoName}`,
       note: [
-        "完整可运行示例，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        hasMedia ? "示例图片来自 uiora 文档站，生产环境请替换为你自己的图片地址。" : "",
+        "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        hasMedia ? "演示图片来自 uiora 文档站，生产环境请替换为你自己的图片地址。" : "",
       ]
         .filter(Boolean)
         .join(""),
