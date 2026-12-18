@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { and, desc, eq } from "drizzle-orm";
-import { buildComponentMarkdown } from "@/content/markdown";
+import { buildComponentMarkdown, buildProMetadataMarkdown } from "@/content/markdown";
 import { getRegistryItem, registry } from "@/content/generated/registry";
 import {
   getSkillMeta,
@@ -153,13 +153,14 @@ const TOOLS = [
 async function searchComponents(args: Record<string, unknown>, identity: McpIdentity | null) {
   const query = String(args.query ?? "").trim();
   const limit = Math.max(1, Math.min(Number(args.limit ?? 8) || 8, 50));
+  const freeItems = registry.filter((item) => item.tier === "free");
 
   let free: RankedItem<SearchableItem>[];
   try {
-    free = await searchFreeItems(registry, query, limit);
+    free = await searchFreeItems(freeItems, query, limit);
   } catch {
     // 远程 embedding 不可用时退回关键词，搜索本身不能把 MCP 工具打挂。
-    free = rankByKeyword(registry, query, limit);
+    free = rankByKeyword(freeItems, query, limit);
   }
 
   let pro: RankedItem<SearchableItem>[] = [];
@@ -318,10 +319,17 @@ async function buildProComponentMarkdown(name: string, identity: McpIdentity) {
 }
 
 async function getComponent(args: Record<string, unknown>, identity: McpIdentity | null) {
-  const name = String(args.name ?? "").replace(/^@uiora\//, "").replace(/^@uiora-pro\//, "");
+  const name = String(args.name ?? "").replace(/^@uiora(?:-pro)?\//, "");
   const item = getRegistryItem(name);
-  if (item) {
+  if (item?.tier === "free") {
     return textResult(buildComponentMarkdown(item, "en"));
+  }
+
+  if (item?.tier === "pro") {
+    const pro = await findProItem(name);
+    if (!pro) return textResult(buildProMetadataMarkdown(item, "en"));
+    if (!identity) throw new ProAuthRequiredError();
+    return buildProComponentMarkdown(name, identity);
   }
 
   const pro = await findProItem(name);
@@ -338,9 +346,9 @@ async function getInstallCommand(
   identity: McpIdentity | null,
 ) {
   const names = Array.isArray(args.names)
-    ? args.names.map((value) => String(value).replace(/^@uiora\//, "")).filter(Boolean)
+    ? args.names.map((value) => String(value).replace(/^@uiora(?:-pro)?\//, "")).filter(Boolean)
     : typeof args.name === "string"
-      ? [String(args.name).replace(/^@uiora\//, "")]
+      ? [String(args.name).replace(/^@uiora(?:-pro)?\//, "")]
       : [];
   if (names.length === 0) {
     return textResult("Provide one or more component names, e.g. names: ['dialog','switch'].", true);
@@ -349,8 +357,9 @@ async function getInstallCommand(
   const freeNames: string[] = [];
   const proNames: string[] = [];
   for (const name of names) {
-    if (getRegistryItem(name)) freeNames.push(name);
-    else if (await findProItem(name)) proNames.push(name);
+    const item = getRegistryItem(name);
+    if (item?.tier === "free") freeNames.push(name);
+    else if (item?.tier === "pro" || (await findProItem(name))) proNames.push(name);
     else return textResult(`Unknown component "${name}".`, true);
   }
 

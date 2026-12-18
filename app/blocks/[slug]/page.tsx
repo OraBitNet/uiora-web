@@ -14,7 +14,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  return libraryMetadata(getRegistryItem(slug), "block");
+  const item = getRegistryItem(slug);
+  return libraryMetadata(item?.kind === "block" ? item : undefined, "block");
 }
 
 export default async function BlockPage({

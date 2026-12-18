@@ -1,0 +1,90 @@
+{
+  "name": "uiora-pro",
+  "version": "0.1.0",
+  "generatedAt": "2026-12-18T05:55:07.419Z",
+  "items": [
+    {
+      "name": "spotlight-card",
+      "title": "Spotlight Card",
+      "description": "A card whose surface follows the pointer with a soft accent spotlight. Pro.",
+      "descriptionZh": "表面跟随指针移动、带柔和强调色聚光的卡片，属于 Pro 组件。",
+      "type": "registry:ui",
+      "kind": "component",
+      "tier": "pro",
+      "status": "beta",
+      "category": "卡片",
+      "dependencies": [],
+      "registryDependencies": [
+        "@uiora/cx"
+      ],
+      "files": [
+        {
+          "path": "components/uiora/spotlight-card/spotlight-card.tsx",
+          "target": "components/uiora/spotlight-card/spotlight-card.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/uiora/spotlight-card/spotlight-card.module.css",
+          "target": "components/uiora/spotlight-card/spotlight-card.module.css",
+          "type": "registry:file"
+        }
+      ],
+      "sampleData": [],
+      "contract": "contracts/spotlight-card.contract.json",
+      "whenToUse": "A small number of premium surfaces that need to feel alive, such as a pricing highlight or a featured case study. Use `card` for static content and lists; do not use the spotlight on every card, because constant motion competes with the content.",
+      "whenToUseZh": "少量需要“活起来”的重点面板，例如定价高亮、精选案例。静态内容与列表用 card；不要给每张卡片都加聚光，持续运动会和内容抢注意力。",
+      "preview": null
+    },
+    {
+      "name": "media-player",
+      "title": "Media Player",
+      "description": "An audio player with cover art, a three-track playlist, seek, skip, and volume with mute.",
+      "descriptionZh": "带封面、三首曲目列表、进度跳转、上一首/下一首与音量静音控制的音频播放器。",
+      "type": "registry:block",
+      "kind": "block",
+      "tier": "pro",
+      "status": "beta",
+      "category": "媒体",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@uiora/cx",
+        "@uiora/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/uiora/blocks/media-player/media-player.tsx",
+          "target": "components/uiora/blocks/media-player/media-player.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/uiora/blocks/media-player/media-player.module.css",
+          "target": "components/uiora/blocks/media-player/media-player.module.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/media-player/media-player.data.ts",
+          "target": "components/uiora/blocks/media-player/media-player.data.ts",
+          "type": "registry:file"
+        }
+      ],
+      "sampleData": [
+        "components/uiora/blocks/media-player/media-player.data.ts"
+      ],
+      "contract": "contracts/media-player.contract.json",
+      "whenToUse": "A small audio collection such as a podcast, sample pack, or playlist that needs transport, seek, volume, and a visible queue. Use a compact now-playing widget when the queue is secondary; use a recorder when people need to capture audio.",
+      "whenToUseZh": "播客、采样包或播放列表等小型音频集合，需要播放控制、进度、音量与可见队列时使用。队列次要时用紧凑的正在播放组件；需要录制音频时用录音组件。",
+      "preview": {
+        "base": "pro",
+        "entry": "media-player.js",
+        "css": [
+          "media-player.css"
+        ],
+        "exportName": "MediaPlayer",
+        "demo": true
+      }
+    }
+  ]
+}

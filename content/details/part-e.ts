@@ -321,4 +321,46 @@ export const detailsE: Record<string, ComponentDetail> = {
     notesForAi:
       "组件是 \"use client\"；受控用 value + onChange、preferencesOpen + onPreferencesOpenChange，否则用 defaultValue/defaultPreferencesOpen；storageKey 决定 localStorage 键，version 变更触发重新征询，showReopenButton 控制保存后的重开按钮。",
   },
+  "file-upload": {
+    whenNotToUse: [
+      "只需要一个图片占位并立即显示预览时，用 avatar-upload，不必引入多文件队列。",
+      "需要展示已上传文件并管理权限、版本与目录结构时，用表格或文档管理界面，而不是上传队列。",
+      "上传逻辑完全由后端托管、前端只需要一个隐藏 input 时，用 button 触发原生文件选择即可。",
+    ],
+    keyboard: [
+      { keys: "enter", action: "在拖放区打开文件选择器" },
+      { keys: "space", action: "与 Enter 一致，打开文件选择器" },
+      { keys: "tab", action: "在拖放区、每个文件的重试与删除按钮之间移动" },
+    ],
+    motion:
+      "拖入时云图标上浮、边框与底色过渡；文件行按高度弹簧展开，上传条从左侧滑入并在完成后折叠，错误重试按钮缩放淡入。reduced motion 下取消位移与弹簧，只保留透明度。",
+    responsive:
+      "拖放区在 390px 下保持整行，文件名省略但保留 title，元信息与操作按钮不换行；文件行在极窄容器里仍把删除按钮固定在右侧。",
+    performance:
+      "每个文件一个 AbortController，删除或替换时立即中止请求；进度用 motion 值驱动，不按百分比触发 React 重渲染。",
+    notesForAi:
+      "组件是 \"use client\"；受控用 value + onChange，否则内部维护文件列表；onUpload 每个文件调用一次，必须通过 options.onProgress 回报 0–100 并在 signal 中止时停止请求。accept 与 maxSize 只做客户端即时校验，服务端仍需复核。",
+  },
+  "media-player": {
+    whenNotToUse: [
+      "只需要播放一段背景音乐且不展示队列时，用紧凑的播放按钮或系统 audio 控件，不必占一整块卡片。",
+      "需要录制、剪辑或上传音频时，用录音与编辑类组件，而不是只负责播放的播放器。",
+      "视频内容需要字幕与画中画时，使用专门的视频播放器。",
+    ],
+    keyboard: [
+      { keys: "enter", action: "在队列项上播放所选曲目" },
+      { keys: "space", action: "在播放按钮上开始或暂停" },
+      { keys: "left", action: "在进度或音量滑块上减小数值，Home 跳到起点" },
+      { keys: "right", action: "在进度或音量滑块上增大数值，End 跳到终点" },
+      { keys: "tab", action: "在上一首、播放、下一首、进度、音量与队列之间移动" },
+    ],
+    motion:
+      "切歌时封面缩放淡入、标题模糊上移淡出，播放图标与列表选中竖条用弹簧过渡；播放中的三根指示条循环起伏。reduced motion 下关闭指示条动画与所有位移，只保留即时切换。",
+    responsive:
+      "播放器宽度上限 520px；390px 下封面比例改为 1.7、内边距收紧，传输按钮间距缩小，音量滑条变短但保持可操作。",
+    performance:
+      "每首曲目只在首次播放时生成一次 WAV Blob 并缓存 URL，卸载时统一 revoke；时间更新只驱动进度条，不重建队列。",
+    notesForAi:
+      "组件是 \"use client\" 且无 props；曲目、封面与音频生成参数放在 media-player.data.ts。浏览器可能阻止有声自动播放，play() 失败时保持暂停并等待用户手势，这是预期行为。",
+  },
 };

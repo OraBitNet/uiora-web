@@ -31,6 +31,47 @@ export function importSnippetFor(item: RegistryItem) {
   return `import { ${importName} } from "@/${entry.target.replace(/\.tsx$/, "")}";`;
 }
 
+/** 组件、区块与整屏在站点上的详情页路径。 */
+export function itemDocPath(item: RegistryItem): string {
+  if (item.kind === "block") return `/blocks/${item.name}`;
+  if (item.kind === "screen") return `/screens/${item.name}`;
+  return `/components/${item.name}`;
+}
+
+/**
+ * Pro 条目的公开 Markdown：只保留定位与安装信息。
+ * 不输出 files 清单，更不读取 files[].content，避免任何源码片段进入公开响应。
+ */
+export function buildProMetadataMarkdown(item: RegistryItem, locale: Locale = "en"): string {
+  const summary = locale === "zh" ? (item.descriptionZh ?? item.description) : item.description;
+  const whenToUse =
+    locale === "zh" ? (item.whenToUseZh ?? item.whenToUse) : item.whenToUse;
+  const lines = [
+    `# ${item.title}`,
+    "",
+    summary,
+    "",
+    `- Kind: ${item.kind}`,
+    "- Tier: pro",
+    `- Status: ${item.status}`,
+    `- Category: ${item.category}`,
+    "",
+    "## Install",
+    "",
+    "```bash",
+    `npx shadcn@latest add @uiora-pro/${item.name}`,
+    "```",
+    "",
+    "Source is available to Pro subscribers only. Set `UIORA_PRO_TOKEN` and configure the `@uiora-pro` registry in `components.json` first; `get_component` through the MCP server returns the source after entitlement verification.",
+    "",
+  ];
+
+  if (whenToUse) lines.push("## When to use", "", whenToUse, "");
+
+  lines.push("---", "", `Source: uiora docs ${itemDocPath(item)}`);
+  return lines.join("\n");
+}
+
 /**
  * 拼装单个组件的 Markdown。英文摘要在前，事实章节沿用 content/ 里的中文文案。
  * 同一份字符串既用于站点「复制页面」，也用于 AI 可读接口，避免两套逻辑漂移。
@@ -65,7 +106,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
     "## Install",
     "",
     "```bash",
-    `npx shadcn@latest add @uiora/${item.name}`,
+    `npx shadcn@latest add ${item.tier === "pro" ? "@uiora-pro" : "@uiora"}/${item.name}`,
     "```",
     "",
     "## Files",
@@ -133,6 +174,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
 
 /** 区块 Markdown：在组件 Markdown 基础上补上可直接复制的示例代码。 */
 export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
+  if (item.tier === "pro") return buildProMetadataMarkdown(item, locale);
   const base = buildComponentMarkdown(item, locale).replace(
     `来源：uiora 文档站 /components/${item.name}`,
     `来源：uiora 文档站 /blocks/${item.name}`,

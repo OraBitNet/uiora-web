@@ -159,6 +159,9 @@
     "file-dropzone": {
       "AttachmentUpload": "<div className=\"s-drop-demo\">\n  <FileDropzone\n    accept=\".pdf,image/*\"\n    maxFiles={3}\n    maxSize={10 * 1024 * 1024}\n    label=\"添加附件\"\n    description=\"拖入合同或截图，也可以从设备中选择\"\n    defaultItems={uploadHistoryItems}\n    onUpload={simulateFileUpload}\n  />\n</div>"
     },
+    "file-upload": {
+      "Default": "<div\n  style={{\n    display: \"grid\",\n    minHeight: \"100vh\",\n    placeItems: \"center\",\n    padding: 24,\n    boxSizing: \"border-box\",\n  }}\n>\n  <div style={{ width: \"100%\", maxWidth: 520 }}>\n    <FileUpload\n      label=\"Upload brief\"\n      description=\"PDF or markdown, up to 10 MB.\"\n      accept=\".pdf,.md\"\n      maxSize={10 * 1024 * 1024}\n      onUpload={simulateUpload}\n    />\n  </div>\n</div>"
+    },
     "filter-toolbar": {
       "FilterBar": "<div className=\"s-tables-toolbar\">\n  <FilterToolbar\n    filters={filters}\n    onRemove={(id) => setFilters((current) => current.filter((filter) => filter.id !== id))}\n    onClearAll={() => setFilters([])}\n    addFilter={{\n      fields: filterFields,\n      onAdd: (chip) =>\n        setFilters((current) => [...current.filter((filter) => filter.id !== chip.id), chip]),\n    }}\n  />\n</div>"
     },

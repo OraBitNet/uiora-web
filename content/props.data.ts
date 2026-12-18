@@ -7540,4 +7540,56 @@ export const props: Record<string, PropRow[]> = {
       description: "透传给根节点元素。",
     },
   ],
+  "file-upload": [
+    {
+      name: "accept",
+      type: "string",
+      description: "逗号分隔的扩展名或 MIME 类型，支持 image/* 这类通配写法。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用拖放区与文件选择器。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Upload files"',
+      description: "拖放区的标题，同时作为可访问名称的一部分。",
+    },
+    {
+      name: "description",
+      type: "string",
+      defaultValue: '"Drop files here or browse from your device."',
+      description: "标题下方的帮助文本，通过 aria-describedby 与拖放区关联。",
+    },
+    {
+      name: "multiple",
+      type: "boolean",
+      defaultValue: "true",
+      description: "允许一次选择多个文件；关闭后新文件会替换原有列表。",
+    },
+    {
+      name: "maxSize",
+      type: "number",
+      description: "单个文件的最大字节数，超出时保留在列表中并显示错误。",
+    },
+    {
+      name: "value",
+      type: "FileUploadItem[]",
+      description: "受控文件列表；不传时由组件内部维护。",
+    },
+    {
+      name: "onChange",
+      type: "(files: FileUploadItem[]) => void",
+      description: "文件新增、删除或校验结果变化时调用。",
+    },
+    {
+      name: "onUpload",
+      type: "(file, options) => Promise<void>",
+      description:
+        "逐文件上传。通过 options.onProgress 回报 0–100，完成后 resolve；remove 或替换时会触发 options.signal 中止。",
+    },
+  ],
 };

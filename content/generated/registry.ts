@@ -20,6 +20,7 @@ export interface RegistryFile {
 }
 
 export interface RegistryPreview {
+  base?: "free" | "pro";
   entry: string;
   css: string[];
   exportName: string;
@@ -44,6 +45,7 @@ export interface RegistryItem {
   whenToUseZh?: string;
   sampleData: string[];
   preview?: RegistryPreview;
+  contract?: string | null;
 }
 
 export const registry: RegistryItem[] = [
@@ -143,13 +145,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "提交、确认、创建等单一动作。primary 使用前景色填充，破坏性动作用描边的 danger；只需要在按钮内显示异步结果时用 action-button。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "button.js",
       "css": [
         "button.css"
       ],
       "exportName": "Button",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -185,13 +188,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "保存、发布、提交等需要就地显示结果的动作。只是普通 loading 用 button；状态会长期保留时用 action-swap。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "action-button.js",
       "css": [
         "action-button.css"
       ],
       "exportName": "ActionButton",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -228,13 +232,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "一个默认动作加两到五个变体，例如合并方式或导出格式。没有默认动作时用 button-group 或下拉菜单。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "split-button.js",
       "css": [
         "split-button.css"
       ],
       "exportName": "SplitButton",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -271,13 +276,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "同一对象的少量相关动作，例如回复、全部回复与转发。选项需要保持选中时用 toggle-group；只有一个主操作时用 split-button。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "button-group.js",
       "css": [
         "button-group.css"
       ],
       "exportName": "ButtonGroup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -314,13 +320,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "编辑器、画布或选区工具条。选项需要保持选中时用 toggle-group；动作过多时改用下拉菜单。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "floating-button-group.js",
       "css": [
         "floating-button-group.css"
       ],
       "exportName": "FloatingButtonGroup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -355,13 +362,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "空间紧张但标签需要一眼可见的消息、文件或卡片操作条。只有一两个动作时用普通按钮；超过约六个动作时用菜单。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "expanding-button-group.js",
       "css": [
         "expanding-button-group.css"
       ],
       "exportName": "ExpandingButtonGroup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -401,13 +409,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "API key、安装命令、链接或代码片段旁。复制有多个变体时用 split-button；完整代码块用 code-block。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "copy-button.js",
       "css": [
         "copy-button.css"
       ],
       "exportName": "CopyButton",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -443,13 +452,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "删除、撤销访问或丢弃草稿等需要就地确认的动作。后果需要多行说明时不要用它；误触几乎不可能时用 hold-to-confirm。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "confirm-morph.js",
       "css": [
         "confirm-morph.css"
       ],
       "exportName": "ConfirmMorph",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -485,13 +495,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "删除、撤销等破坏性动作，且后果已经在屏幕上可见。需要先阅读说明时不要用它；安全且可撤销的动作用 button。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "hold-to-confirm.js",
       "css": [
         "hold-to-confirm.css"
       ],
       "exportName": "HoldToConfirm",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -527,13 +538,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "关注与已关注、发送与已发送等会长期切换的状态。单次保存结果用 action-button；标签不变时用 button。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "action-swap.js",
       "css": [
         "action-swap.css"
       ],
       "exportName": "ActionSwap",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -568,13 +580,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "菜单与关闭、播放与暂停、复制与勾选等图标切换。完整复制控件用 copy-button；带文字的主题切换用 theme-switch。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "icon-morph.js",
       "css": [
         "icon-morph.css"
       ],
       "exportName": "IconMorph",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -611,13 +624,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "触屏优先的三件式列表：收件箱、通知、任务，每行一到两个快速操作。桌面表格用行内菜单；单条破坏性操作且不在列表里时用 hold-to-confirm。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "swipe-actions.js",
       "css": [
         "swipe-actions.css"
       ],
       "exportName": "SwipeActions",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -654,13 +668,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "评论、动态或发布说明上的轻量表态，需要计数与多人叠加。只想表达单一长期状态时用 action-swap；只展示计数时用纯文本即可。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "reactions.js",
       "css": [
         "reactions.css"
       ],
       "exportName": "Reactions",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -697,13 +712,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "行或卡片上的一组命令，触发器应当常驻可见，例如重命名、复制与删除。某个动作是默认操作时用 split-button；对内容对象做右键操作时用 context-menu；账户入口用 user-menu。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "dropdown-menu.js",
       "css": [
         "dropdown-menu.css"
       ],
       "exportName": "DropdownMenu",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -739,13 +755,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "文件、卡片或行上的次要操作，屏幕上不出现菜单按钮时更安静，并且需要 Shift+F10 键盘入口。动作值得常驻触发器时用 dropdown-menu；触屏列表用 swipe-actions；目标自己需要点击行为时不要用它。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "context-menu.js",
       "css": [
         "context-menu.css"
       ],
       "exportName": "ContextMenu",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -781,13 +798,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "应用顶栏唯一的账户入口，集中身份、账户链接、主题与退出登录，窄屏自动变成底部抽屉。通用命令列表用 dropdown-menu；只需要深浅色切换时用独立的主题切换控件。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "user-menu.js",
       "css": [
         "user-menu.css"
       ],
       "exportName": "UserMenu",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -822,13 +840,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "表单里的姓名、邮箱、标题等单行取值，需要错误与说明就近呈现。多行内容用 textarea；读多写少、就地重命名的字段用 inline-edit。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "input.js",
       "css": [
         "input.css"
       ],
       "exportName": "Input",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -864,13 +883,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "表单里需要统一标签、提示、字数与校验消息的带标签控件，可包裹原生 input、textarea、select 或组合控件。单个固定标签的独立字段用 input；就地编辑取值用 inline-edit；单选组等分组选择用 fieldset/legend 描述整组。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "form-field.js",
       "css": [
         "form-field.css"
       ],
       "exportName": "FormField",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -905,13 +925,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "简介、备注、反馈等自由多行文本，尤其适合实时字数统计。单行取值用 input；页面上就地编辑的段落用 inline-edit 的多行模式。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "textarea.js",
       "css": [
         "textarea.css"
       ],
       "exportName": "Textarea",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -946,13 +967,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "登录、确认密码等需要临时查看的敏感输入。创建或修改密码、需要强度反馈时用 password-strength；非敏感值用 input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "password-field.js",
       "css": [
         "password-field.css"
       ],
       "exportName": "PasswordField",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -987,13 +1009,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "注册与修改密码，规则需要随输入逐条点亮。登录用 password-field；与密码无关的进度展示用 progress。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "password-strength.js",
       "css": [
         "password-strength.css"
       ],
       "exportName": "PasswordStrength",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1029,13 +1052,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "就地过滤可见的列表、表格或看板。空间紧张的页头搜索用 expanding-search；搜索用于确定表单取值时用下拉或组合框。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "search-field.js",
       "css": [
         "search-field.css"
       ],
       "exportName": "SearchField",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1071,13 +1095,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "页头或工具栏空间紧张，但需要结果预览与快速跳转。就地过滤当前列表用 search-field；跨应用命令搜索用命令面板。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "expanding-search.js",
       "css": [
         "expanding-search.css"
       ],
       "exportName": "ExpandingSearch",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1113,13 +1138,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "读多写少的单个标题或描述，例如项目名称。多个字段需要一起提交时用普通表单与 input / textarea；字段应始终看起来可编辑时也用 input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "inline-edit.js",
       "css": [
         "inline-edit.css"
       ],
       "exportName": "InlineEdit",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1155,13 +1181,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "座位数、数量等有上下界、需要精确取值的数字。只要大致位置时用滑块；电话、邮编这类数字串用 input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "number-field.js",
       "css": [
         "number-field.css"
       ],
       "exportName": "NumberField",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1197,13 +1224,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "支付、转账、预算等由用户手输的金额，尤其需要切换币种或快捷加数。非货币数字用 number-field；从区间挑选价格用滑块。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "money-input.js",
       "css": [
         "money-input.css"
       ],
       "exportName": "MoneyInput",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1239,13 +1267,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "注册、结算、双因素设置中需要国际号码并落库为 E.164 的表单。只存自由文本、从不拨号时用 input 的 tel 类型；验证码用独立控件。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "phone-input.js",
       "css": [
         "phone-input.css"
       ],
       "exportName": "PhoneInput",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1280,13 +1309,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "属性面板里的位置、尺寸、旋转、透明度等既要拖动微调又要精确输入的值。普通表单的加减按钮数字用 number-field；关注范围用滑块。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "scrub-input.js",
       "css": [
         "scrub-input.css"
       ],
       "exportName": "ScrubInput",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1322,13 +1352,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "标签、关键词、邮箱等由用户自由添加的短值列表。取值来自固定选项时用多选或 chip-group；只有一个值时用 input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "tag-input.js",
       "css": [
         "tag-input.css"
       ],
       "exportName": "TagInput",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1364,13 +1395,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "评论、回复、任务描述里需要 @ 人、# 频道并保留引用 id 的输入。纯文本备注用 textarea；独立的一串标签用 tag-input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "mention-input.js",
       "css": [
         "mention-input.css"
       ],
       "exportName": "MentionInput",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1406,13 +1438,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "设置页重映射快捷键，或用 ShortcutList 做速查表、ShortcutKbd 在菜单与提示里展示按键。只展示固定组合时直接用 ShortcutKbd；纯触屏产品不要用它。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "shortcut-recorder.js",
       "css": [
         "shortcut-recorder.css"
       ],
       "exportName": "ShortcutRecorder",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1449,13 +1482,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "地区、排序、状态等固定短列表的单选，且需要随表单原生提交。列表很长或需要输入筛选时用 combobox；可以多选时用 multi-select。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "select.js",
       "css": [
         "select.css"
       ],
       "exportName": "Select",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1491,13 +1525,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "时区、城市、成员等长列表的单选，用户更愿意输入关键字。只有十来个固定选项且无需输入时用 select；自由文本用 input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "combobox.js",
       "css": [
         "combobox.css"
       ],
       "exportName": "Combobox",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1533,13 +1568,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "标签、负责人、可见范围等从固定选项中多选的紧凑字段。选项很少且应常驻可见时用 chip-group；值由用户自由输入时用 tag-input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "multi-select.js",
       "css": [
         "multi-select.css"
       ],
       "exportName": "MultiSelect",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1575,13 +1611,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "属性面板、设置项里几十到几百个选项的分组选择，希望展开动作本身有明确的空间关系。选项少用 select；主要靠打字检索时用 combobox。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "morph-select.js",
       "css": [
         "morph-select.css"
       ],
       "exportName": "MorphSelect",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1616,13 +1653,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "主题、状态、标签等常驻可见的多面筛选。空间紧张、选项需要收进弹层时用 multi-select；表单里需要提交的多个勾选用 checkbox。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "chip-group.js",
       "css": [
         "chip-group.css"
       ],
       "exportName": "ChipGroup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1658,13 +1696,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "设置项里立即生效的开与关，例如通知与公开范围。表单中随提交一起生效的多选用 checkbox；少量互斥选项用 radio-group。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "switch.js",
       "css": [
         "switch.css"
       ],
       "exportName": "Switch",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1700,13 +1739,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "表单里可独立勾选的多项，或「全选」这类半选状态。立即生效的设置用 switch；少量互斥选项用 radio-group。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "checkbox.js",
       "css": [
         "checkbox.css"
       ],
       "exportName": "Checkbox",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1741,13 +1781,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "2 到 5 个互斥且需要说明的可见选项。选项很多或需要输入筛选时用 select 与 combobox；需要价格或图标时用 radio-cards。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "radio-group.js",
       "css": [
         "radio-group.css"
       ],
       "exportName": "RadioGroup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1782,13 +1823,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "套餐、配送方式等需要价格、图标或多行说明的单选。只有一行文字时用 radio-group；可多选时用 chip-group。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "radio-cards.js",
       "css": [
         "radio-cards.css"
       ],
       "exportName": "RadioCards",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1823,13 +1865,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "同一份数据的少量视图切换，例如列表与网格。整块内容需要替换时用 tabs；独立的可按下动作用 toggle-group。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "segmented-control.js",
       "css": [
         "segmented-control.css"
       ],
       "exportName": "SegmentedControl",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1864,13 +1907,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "编辑器工具条里的加粗、对齐等可保持按下的动作。互斥的视图切换用 segmented-control；一次性命令用 button。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "toggle-group.js",
       "css": [
         "toggle-group.css"
       ],
       "exportName": "ToggleGroup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1906,13 +1950,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "收集一到五分的评价。需要精确数值时用 number-field；只展示结果时用静态图标加文字。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "rating.js",
       "css": [
         "rating.css"
       ],
       "exportName": "Rating",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1947,13 +1992,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "定价页的计费周期切换，并与价格同步滚动。与价格无关的二元设置用 switch；多于两个周期用 segmented-control。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "billing-toggle.js",
       "css": [
         "billing-toggle.css"
       ],
       "exportName": "BillingToggle",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -1988,13 +2034,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "音量、亮度、筛选阈值等需要一个或一对数值的场景，取值过程本身需要可感知。精确数值由用户输入时用 number-field；离散的少量选项用 segmented-control。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "slider.js",
       "css": [
         "slider.css"
       ],
       "exportName": "Slider",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2029,13 +2076,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "设置面板里希望手感成为主角的单值调节。需要区间、刻度标签或表单密度更高时用 slider；以刻度尺为主的精细取值用 ruler-slider。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "elastic-slider.js",
       "css": [
         "elastic-slider.css"
       ],
       "exportName": "ElasticSlider",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2070,13 +2118,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "价格、面积等有真实分布数据的区间筛选，用户需要看到数据集中在哪。没有分布数据时用 slider；时间窗口用 window-range。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "range-histogram-slider.js",
       "css": [
         "range-histogram-slider.css"
       ],
       "exportName": "RangeHistogramSlider",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2111,13 +2160,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "身高、时长、额度等需要精细到单个刻度的取值，读数本身就是重要信息。粗略调节用 slider；区间用 lens-range。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "ruler-slider.js",
       "css": [
         "ruler-slider.css"
       ],
       "exportName": "RulerSlider",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2152,13 +2202,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "分析报表里选择时间窗口，同时需要看到数据形状的场景。按日历挑选精确日期用日期选择器；没有数据曲线可展示时用 slider。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "window-range.js",
       "css": [
         "window-range.css"
       ],
       "exportName": "WindowRange",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2193,13 +2244,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "薪资、预算等区间需要与几个参考值对齐时。普通单值或表单密度高的区间用 slider；沿刻度尺精确取单值用 ruler-slider。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "lens-range.js",
       "css": [
         "lens-range.css"
       ],
       "exportName": "LensRange",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2240,13 +2292,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "预订、排期等需要始终看到整月的场景。只在弹层里挑一个日期用 date-picker；要选起止区间用 date-range-picker。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "calendar.js",
       "css": [
         "calendar.css"
       ],
       "exportName": "Calendar",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2283,13 +2336,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "表单里的开始日期、截止日期，需要本地化格式与可选范围限制。需要常驻整月用 calendar；起止区间用 date-range-picker。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "date-picker.js",
       "css": [
         "date-picker.css"
       ],
       "exportName": "DatePicker",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2330,13 +2384,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "报表、筛选、预订里的起止日期。只选单日用 date-picker；需要内联常驻月历时用 calendar。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "date-range-picker.js",
       "css": [
         "date-range-picker.css"
       ],
       "exportName": "DateRangePicker",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2372,13 +2427,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "会议、提醒等一天内的具体时刻，值以 24 小时 HH:mm 保存。需要日期用 date-picker；允许任意时间输入时用 input。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "time-picker.js",
       "css": [
         "time-picker.css"
       ],
       "exportName": "TimePicker",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2414,13 +2470,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "主题色、标签色等需要精确取值的场景。只在一组预设色中选择时用 chip-group；需要 alpha 与格式转换时仍用它。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "color-picker.js",
       "css": [
         "color-picker.css"
       ],
       "exportName": "ColorPicker",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2461,13 +2518,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "消息输入框、评论框、状态或页面图标等需要完整表情集与搜索的场景。少量固定回应用 reactions；短固定列表用 select。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "emoji-picker.js",
       "css": [
         "emoji-picker.css"
       ],
       "exportName": "EmojiPicker",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2503,13 +2561,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "评论、笔记、文章这类需要标题、列表、引用与链接的正文。纯文本用 textarea；唯一的结构是 @ 提及时用 mention-input；展示代码用 code-block。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "rich-text-editor.js",
       "css": [
         "rich-text-editor.css"
       ],
       "exportName": "RichTextEditor",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2545,13 +2604,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "合同、签收、授权这类需要手写笔迹的场景。只是确认姓名用 input；已有扫描件时用 file-dropzone；单纯防误触的确认用 hold-to-confirm。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "signature-pad.js",
       "css": [
         "signature-pad.css"
       ],
       "exportName": "SignaturePad",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2587,13 +2647,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "附件、凭证、批量素材等需要上传进度的场景。只弹一次系统选择框时用原生 input type=file；空页面上唯一的行动入口用 empty-state。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "file-dropzone.js",
       "css": [
         "file-dropzone.css"
       ],
       "exportName": "FileDropzone",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2629,13 +2690,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "个人资料、团队头像、组织标识这类只需要一张方形图片的场景。多文件或文档上传用 file-dropzone；只展示头像用 avatar；需要自由裁切比例用专用裁剪工具。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "avatar-upload.js",
       "css": [
         "avatar-upload.css"
       ],
       "exportName": "AvatarUpload",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2672,13 +2734,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "同一对象的对等视图（概览、动态、设置），以及面板高度不一、需要弹性过渡的场景。紧凑的取值切换用 segmented-control；顺序阅读的分段内容用 accordion。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "tabs.js",
       "css": [
         "tabs.css"
       ],
       "exportName": "Tabs",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2714,13 +2777,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "展示页面在层级中的位置，或文件浏览这类需要在原地下钻的客户端路径。浏览整棵层级用 tree-view；切换同级视图用 tabs。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "breadcrumb.js",
       "css": [
         "breadcrumb.css"
       ],
       "exportName": "Breadcrumb",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2756,13 +2820,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "分页的服务端结果与长表格。浏览幻灯片用 carousel；连续滚动的时间线不翻页。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "pagination.js",
       "css": [
         "pagination.css"
       ],
       "exportName": "Pagination",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2798,13 +2863,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "营销站或产品站的顶部导航，3 到 6 个分区、每个分区有值得说明的多个目的地。单个动作列表用 dropdown-menu；应用内视图切换用侧边栏。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "mega-menu-morph.js",
       "css": [
         "mega-menu-morph.css"
       ],
       "exportName": "MegaMenuMorph",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2840,13 +2906,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "文档、指南、变更日志这类长文的目录。同级替代视图用 tabs；不足四个标题时用普通锚点列表。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "toc-progress.js",
       "css": [
         "toc-progress.css"
       ],
       "exportName": "TocProgress",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2883,13 +2950,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "常见问题、设置分组等一列可折叠内容，同一时间只展开一项。需要同时展开多项时用可展开卡片；内容很短无需折叠时直接排版。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "accordion.js",
       "css": [
         "accordion.css"
       ],
       "exportName": "Accordion",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2925,13 +2993,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "列表里需要就地展开更多信息而不跳转的条目，例如成员、账单或任务。详情需要独立页面时改为跳转；纯文本折叠用可展开文本。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "expandable-card.js",
       "css": [
         "expandable-card.css"
       ],
       "exportName": "ExpandableCard",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -2967,13 +3036,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "评论、简介、条款这类可能很长的段落，只占几行、按需展开。整段都要展示时直接排版；多段结构化内容用可展开卡片。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "expandable-text.js",
       "css": [
         "expandable-text.css"
       ],
       "exportName": "ExpandableText",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3009,13 +3079,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "邮件客户端、编辑器、检查器这类需要用户自定栏宽的工作台。固定栏宽用普通网格；栏数很多、需要整体重排时用标签或折叠面板。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "resizable-panels.js",
       "css": [
         "resizable-panels.css"
       ],
       "exportName": "ResizablePanels",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3046,13 +3117,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "列表、侧栏、代码或长表单等需要限高滚动、又要保持滚动条轻量的区域。内容能一次放下时不必包裹；整页滚动交给浏览器即可。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "scroll-area.js",
       "css": [
         "scroll-area.css"
       ],
       "exportName": "ScrollArea",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3089,13 +3161,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "确认、重命名、邀请等需要打断当前流程的短决策与短表单。长篇表单或需要保留页面上下文时改用 drawer；移动优先的次要任务用 bottom-sheet；轻量非模态内容用 popover。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "dialog.js",
       "css": [
         "dialog.css"
       ],
       "exportName": "Dialog",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3132,13 +3205,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "筛选、设置、记录详情等需要保留页面上下文的长表单或侧面板。短决策用 dialog；移动优先且需要停靠点的面板用 bottom-sheet；无需遮罩的小面板用 popover。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "drawer.js",
       "css": [
         "drawer.css"
       ],
       "exportName": "Drawer",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3175,13 +3249,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "手机上的详情、筛选、分享等次要任务，先露出 peek 高度再展开到接近全屏。任何尺寸都需要打断的决策用 dialog；宽屏侧面板用 drawer；不应压暗页面的小内容用 popover。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "bottom-sheet.js",
       "css": [
         "bottom-sheet.css"
       ],
       "exportName": "BottomSheet",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3214,13 +3289,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "分享设置、轻量筛选表单等包含交互内容的非模态面板。短悬停标签用 tooltip；只读预览用 hover-card；必须阻断页面的选择用 dialog，命令列表用 dropdown-menu。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "popover.js",
       "css": [
         "popover.css"
       ],
       "exportName": "Popover",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3256,13 +3332,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "提及、头像、作者名或链接的预览，点击仍需保留用于导航。纯文本标签用 tooltip；内容含按钮或输入时用 popover；自己的账号入口用 user-menu。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "hover-card.js",
       "css": [
         "hover-card.css"
       ],
       "exportName": "HoverCard",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3298,13 +3375,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "工具栏图标按钮的短标签，或悬停/聚焦时展开完整文本。含链接与控件的内容用 popover；丰富预览用 hover-card；触摸设备上看不到的信息不应只放在这里。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "tooltip.js",
       "css": [
         "tooltip.css"
       ],
       "exportName": "Tooltip",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3341,13 +3419,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "文档、看板或项目的分享按钮，用于邀请成员并管理谁可以查看或编辑。只有一条公开链接时用 copy-button；需要席位与套餐的整工作区邀请用独立页面。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "share-access.js",
       "css": [
         "share-access.css"
       ],
       "exportName": "ShareAccess",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3383,13 +3462,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "危险区里的删除、转移所有权、撤销成员等需要一句后果说明又不能丢掉行上下文的操作。可撤销的移除用撤销提示；工具栏的一词确认用 confirm-morph；多步决策用 dialog。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "confirm-popover.js",
       "css": [
         "confirm-popover.css"
       ],
       "exportName": "ConfirmPopover",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3425,13 +3505,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "需要一直留在内容流里的提示，例如即将到期的卡片、表单级错误或可关闭的站点通知。只汇报一次动作结果时用 toast；没有内容可展示时用空状态；必须先作答才能继续时用 dialog。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "alert.js",
       "css": [
         "alert.css"
       ],
       "exportName": "Alert",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3467,13 +3548,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "由本地状态控制的单条成功确认，例如保存、复制或同步完成。应用级的通知队列用 toast-stack；需要长期停留的页内提示用 alert；放置位置由调用方决定。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "toast.js",
       "css": [
         "toast.css"
       ],
       "exportName": "Toast",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3509,13 +3591,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "异步结果、错误与撤销等应用级通知，或 loading 提示完成后原地变成成功/失败。单条本地确认用 toast；需要长期停留的页内提示用 alert；需要可回看历史时用通知中心。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "toast-stack.js",
       "css": [
         "toast-stack.css"
       ],
       "exportName": "ToastStack",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3551,13 +3634,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "站点级促销、发布或维护通知，置于页头之上。只与某个区块或表单相关的提示用 alert；汇报刚刚完成的动作用 toast；需要征求同意时用 cookie-consent。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "announcement-bar.js",
       "css": [
         "announcement-bar.css"
       ],
       "exportName": "AnnouncementBar",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3595,13 +3679,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "营销站或应用首次征求 cookie 与追踪同意，且需要按类别选择、日后可重新打开。无需选择的全站通告用 announcement-bar；一次性自动消失的提示用 toast；必须阻断页面直至决定时用 dialog。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "cookie-consent.js",
       "css": [
         "cookie-consent.css"
       ],
       "exportName": "CookieConsent",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3637,13 +3722,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "收件箱、通知、任务或文件列表里可逆的归档与删除，以及需要一次摘要多行操作的批量整理。不可逆的破坏性操作先用 confirm-popover 说明后果；与删除无关的通用通知用 toast-stack。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "undo-toast.js",
       "css": [
         "undo-toast.css"
       ],
       "exportName": "UndoToast",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3679,13 +3765,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "上传、导入、安装这类有明确总量、需要展示已用百分比的任务进度。未知总时长的等待用 skeleton；分步流程用 stepper；配额占用用 usage-meter。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "progress.js",
       "css": [
         "progress.css"
       ],
       "exportName": "Progress",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3720,13 +3807,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "已知内容形状、正在拉取列表或详情时的占位。有明确百分比的加载用 progress；操作结果的短暂反馈用 toast；已经确定无需提示的空态用空状态说明。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "skeleton.js",
       "css": [
         "skeleton.css"
       ],
       "exportName": "Skeleton",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3761,13 +3849,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "顺序明确的注册、结账或向导，且允许查看与回跳已完成步骤。只需展示整体百分比的用 progress；可展开阅读的分段内容用 accordion；对等视图切换用 tabs。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "stepper.js",
       "css": [
         "stepper.css"
       ],
       "exportName": "Stepper",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3802,13 +3891,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "发布、开售或活动开始前的固定时刻倒计时。只需要剩余阅读时间等粗略估计时用 toc-progress；展示已完成度用 progress；加载等待用 skeleton。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "countdown.js",
       "css": [
         "countdown.css"
       ],
       "exportName": "Countdown",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3844,13 +3934,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "存储、席位或额度这类由多类消费合计、需要对照上限的用量展示。单一任务进度用 progress；无上限的分项占比用普通图表；纯数值用描述文本即可。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "usage-meter.js",
       "css": [
         "usage-meter.css"
       ],
       "exportName": "UsageMeter",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3886,13 +3977,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "新账号或新工作区三到八步的一次性设置，步骤之间顺序宽松。顺序严格的表单流程用 stepper；带百分比的整体任务用 progress；单条引导提示用 toast 或 alert。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "onboarding-checklist.js",
       "css": [
         "onboarding-checklist.css"
       ],
       "exportName": "OnboardingChecklist",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3927,13 +4019,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "展示单个人或实体的身份，重点在脸而不是名字。一次展示多人时用 avatar-group 或 presence-stack；头像上叠加载入、删除等操作时用 avatar-upload；纯文字身份直接用徽标。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "avatar.js",
       "css": [
         "avatar.css"
       ],
       "exportName": "Avatar",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -3969,13 +4062,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "在有限宽度里展示一组成员，例如项目协作者或参与者。只需要一个身份时用 avatar；成员会实时加入、离开或显示正在输入时用 presence-stack；需要逐个选择成员时用 multi-select。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "avatar-group.js",
       "css": [
         "avatar-group.css"
       ],
       "exportName": "AvatarGroup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4010,13 +4104,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "在标题、列表项或头像旁补充简短状态、计数或分类。需要点击筛选时用 chip-group；完整通知用 alert 或 toast；在线状态直接放在 avatar 的状态点上，不要重复成两个信号。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "badge.js",
       "css": [
         "badge.css"
       ],
       "exportName": "Badge",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4047,13 +4142,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "展示一个或一组快捷键，例如命令面板入口或按钮旁的提示。需要用户录入自己的快捷键时用 shortcut-recorder；纯装饰性提示不必监听按键，保持静态即可。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "kbd.js",
       "css": [
         "kbd.css"
       ],
       "exportName": "Kbd",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4089,13 +4185,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "协作界面里展示「谁现在在这里」，人数会增减、状态会变化。静态成员名单用 avatar-group；只需要一个身份时用 avatar；需要从中选择某人时接上 onPersonSelect，把弹层当作轻量的在场菜单。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "presence-stack.js",
       "css": [
         "presence-stack.css"
       ],
       "exportName": "PresenceStack",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4133,13 +4230,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "一组并列的内容缩略，需要点开看完整详情，例如文章、项目或相册条目。内容本身就是页面主体时不要把它包成卡片；只需要一个指标读数时用 metric-card；列表为空时用 empty-state。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "card.js",
       "css": [
         "card.css"
       ],
       "exportName": "Card",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4184,13 +4282,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "仪表盘顶部的单个关键读数，数值会持续更新。一整排会不断刷新的读数用 metric-ticker；没有数据时用 empty-state 说明原因。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "metric-card.js",
       "css": [
         "metric-card.css"
       ],
       "exportName": "MetricCard",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4226,13 +4325,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "列表、搜索结果或面板没有内容时，用一句话说明原因并给出下一步动作。内容存在但指标为零时用 metric-card；加载中骨架用 skeleton。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "empty-state.js",
       "css": [
         "empty-state.css"
       ],
       "exportName": "EmptyState",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4268,13 +4368,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "一屏顶部的多条实时读数，宽度不够全部铺开，例如延迟、吞吐与错误率。只有一两个读数且位置固定时用 metric-card；读数不需要持续更新时用普通的文本列表。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "metric-ticker.js",
       "css": [
         "metric-ticker.css"
       ],
       "exportName": "MetricTicker",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4339,13 +4440,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "按时间比较一到四个序列，关注变化趋势而非单点数值。按周期汇总用 bar-chart；没有轴与标签空间时用 sparkline。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "line-chart.js",
       "css": [
         "line-chart.css"
       ],
       "exportName": "LineChart",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4380,13 +4482,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "每个分桶都是完整单位的周期汇总，例如每日活跃分钟数。连续变化用 line-chart；单个总量的构成用 split-bar。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "bar-chart.js",
       "css": [
         "bar-chart.css"
       ],
       "exportName": "BarChart",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4421,13 +4524,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "卡片、表格行或工具栏中 KPI 数值旁的小趋势。需要坐标轴、多序列或跨时间读数时用 line-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "sparkline.js",
       "css": [
         "sparkline.css"
       ],
       "exportName": "Sparkline",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4462,13 +4566,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "少量分类构成一个总量的比例。关注可数的单位时用 waffle-chart；希望总量读起来是一条横条时用 split-bar。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "donut-chart.js",
       "css": [
         "donut-chart.css"
       ],
       "exportName": "DonutChart",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4503,13 +4608,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "多个分类在较长时间里共同起伏，整体轮廓比单点数值更重要。需要逐日比较精确值用 line-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "streamgraph.js",
       "css": [
         "streamgraph.css"
       ],
       "exportName": "Streamgraph",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4544,13 +4650,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "探索长时间序列，需要缩放到某个窗口并读日期范围。整段能放下、不需要选窗时用 line-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "brush-chart.js",
       "css": [
         "brush-chart.css"
       ],
       "exportName": "BrushChart",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4585,13 +4692,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "以可数单位表达部分与整体，例如 10×10 的百分格。分类更少、只看比例时用 donut-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "waffle-chart.js",
       "css": [
         "waffle-chart.css"
       ],
       "exportName": "WaffleChart",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4626,13 +4734,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "比较同一组项目在两个时点的变化，尤其是谁反超了谁。每个时点独立阅读时用 bar-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "slope-chart.js",
       "css": [
         "slope-chart.css"
       ],
       "exportName": "SlopeChart",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4667,13 +4776,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "单个有界读数与已知上限比较，例如磁盘占用或健康分。任务进度用 progress；没有区间定义时用 metric-card。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "gauge.js",
       "css": [
         "gauge.css"
       ],
       "exportName": "Gauge",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4708,13 +4818,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "较长时间里的每日贡献或活动，连续记录与空档本身就是信息。短周期需要精确数值时用 bar-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "activity-heatmap.js",
       "css": [
         "activity-heatmap.css"
       ],
       "exportName": "ActivityHeatmap",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4749,13 +4860,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "原地更新的单个头条数字，例如筹款总额或实时计数。一条包含多个读数时用 metric-ticker。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "animated-counter.js",
       "css": [
         "animated-counter.css"
       ],
       "exportName": "AnimatedCounter",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4790,13 +4902,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "一次性比较多个分类的分布，例如各地区延迟。只关心均值或总量时用 bar-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "ridgeline.js",
       "css": [
         "ridgeline.css"
       ],
       "exportName": "Ridgeline",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4831,13 +4944,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "层级构成，面积需要对应众多项目的数值。扁平且分类很少时用 donut-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "treemap.js",
       "css": [
         "treemap.css"
       ],
       "exportName": "Treemap",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4872,13 +4986,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "一个总量中各分段需要一眼可比，例如预算分配。更看重形状而非宽度时用 donut-chart。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "split-bar.js",
       "css": [
         "split-bar.css"
       ],
       "exportName": "SplitBar",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4914,13 +5029,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "在少量列之间比较记录，需要排序与可选的多选，行数在几百以内。行有层级嵌套时用 tree-table；数据量一屏放不下时配合 pagination 使用普通表格。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "sortable-data-table.js",
       "css": [
         "sortable-data-table.css"
       ],
       "exportName": "SortableDataTable",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -4959,13 +5075,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "既有层级嵌套又需要列信息的记录，例如带大小与负责人的文件夹。只关心名称与层级时用 tree-view；列表是平面结构时用 sortable-data-table。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "tree-table.js",
       "css": [
         "tree-table.css"
       ],
       "exportName": "TreeTable",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5001,13 +5118,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "浏览只关心名称的嵌套内容，例如文件、文件夹或章节。每行还需要列信息时用 tree-table；单层可堆叠的章节用 accordion。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "tree-view.js",
       "css": [
         "tree-view.css"
       ],
       "exportName": "TreeView",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5043,13 +5161,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "顺序由用户决定的短列表，例如播放列表、步骤或优先级。顺序来自可排序列时用 sortable-data-table；顺序固定时用 stepper。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "reorderable-list.js",
       "css": [
         "reorderable-list.css"
       ],
       "exportName": "ReorderableList",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5085,13 +5204,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "在表格或搜索结果上方按多个字段同时收窄列表，并让已选条件保持可见。只需要一个取值时用 select；一个关键词就够时用 search-field。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "filter-toolbar.js",
       "css": [
         "filter-toolbar.css"
       ],
       "exportName": "FilterToolbar",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5128,13 +5248,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "在文档与设置页展示可复制、可展开的短代码片段。需要编辑内容时用 rich-text-editor；内容是结构化数据时用 json-viewer。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "code-block.js",
       "css": [
         "code-block.css"
       ],
       "exportName": "CodeBlock",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5176,13 +5297,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "在面板里查看接口响应或配置对象，需要展开、搜索与复制取值。源码用 code-block；非 JSON 的内容用 tree-view。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "json-viewer.js",
       "css": [
         "json-viewer.css"
       ],
       "exportName": "JsonViewer",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5218,13 +5340,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "展示项目、工单或订单上随时间发生的变更，最新一条最重要。条目是人与人之间的回复时用 comment-thread。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "timeline.js",
       "css": [
         "timeline.css"
       ],
       "exportName": "Timeline",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5260,13 +5383,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "附在文档、设计稿或 issue 上的讨论，需要把线程标记为已解决。实时聊天用 chat-thread；系统动态用 timeline。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "comment-thread.js",
       "css": [
         "comment-thread.css"
       ],
       "exportName": "CommentThread",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5302,13 +5426,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "产品内的实时单聊或小群聊。对象上的可回复讨论用 comment-thread；只读动态用 timeline。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "chat-thread.js",
       "css": [
         "chat-thread.css"
       ],
       "exportName": "ChatThread",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5344,13 +5469,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "比较前后成对的画面，例如原片与调色、旧版与新版设计。浏览互不相关的多张内容用 carousel。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "image-compare.js",
       "css": [
         "image-compare.css"
       ],
       "exportName": "ImageCompare",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5386,13 +5512,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "在页面内横向浏览少量图片或商品。需要逐张做决定时用 card-stack；成对比较前后用 image-compare。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "carousel.js",
       "css": [
         "carousel.css"
       ],
       "exportName": "Carousel",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5428,13 +5555,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "筛选一批候选，例如挑选照片或初步筛选地点，每张只需要快速左或右的决定。只浏览时用 carousel。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "card-stack.js",
       "css": [
         "card-stack.css"
       ],
       "exportName": "CardStack",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5469,13 +5597,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "滚动进入视口时播放一次的区块标题。首屏大标题用 text-reveal，状态行用 text-shimmer。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "in-view-title.js",
       "css": [
         "in-view-title.css"
       ],
       "exportName": "InViewTitle",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5508,13 +5637,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "首屏、随页面加载动画的标题。页面更下方的标题用 in-view-title。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "text-reveal.js",
       "css": [
         "text-reveal.css"
       ],
       "exportName": "TextReveal",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5549,13 +5679,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "几个字符变化的短状态标签，如 Follow 与 Following，或只需要标签形变的按钮；保持单行。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "text-morph.js",
       "css": [
         "text-morph.css"
       ],
       "exportName": "TextMorph",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5591,13 +5722,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "AI 思考或加载标签，如 Generating summary。内容占位用 skeleton，可度量进度用 progress。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "text-shimmer.js",
       "css": [
         "text-shimmer.css"
       ],
       "exportName": "TextShimmer",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5633,13 +5765,14 @@ export const registry: RegistryItem[] = [
     "whenToUseZh": "悬停时应该显得有活力的区块标题、首屏标题与字标，以及成功后调用 play() 的庆祝时刻。进行中的工作用 text-shimmer；正文与长标题不要用。",
     "sampleData": [],
     "preview": {
+      "base": "free",
       "entry": "wave-text.js",
       "css": [
         "wave-text.css"
       ],
       "exportName": "WaveText",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5682,13 +5815,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/otp-input/otp-input.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "otp-input.js",
       "css": [
         "otp-input.css"
       ],
       "exportName": "OtpInput",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5734,13 +5868,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/sign-in/sign-in.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "sign-in.js",
       "css": [
         "sign-in.css"
       ],
       "exportName": "SignIn",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5785,13 +5920,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/login-centered/login-centered.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "login-centered.js",
       "css": [
         "login-centered.css"
       ],
       "exportName": "LoginCentered",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5836,13 +5972,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/signup-form/signup-form.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "signup-form.js",
       "css": [
         "signup-form.css"
       ],
       "exportName": "SignupForm",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5886,13 +6023,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/login-split/login-split.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "login-split.js",
       "css": [
         "login-split.css"
       ],
       "exportName": "LoginSplit",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5936,13 +6074,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/login-immersive/login-immersive.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "login-immersive.js",
       "css": [
         "login-immersive.css"
       ],
       "exportName": "LoginImmersive",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -5986,13 +6125,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/onboarding-illustration/onboarding-illustration.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "onboarding-illustration.js",
       "css": [
         "onboarding-illustration.css"
       ],
       "exportName": "OnboardingIllustration",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6036,13 +6176,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/multi-step-form/multi-step-form.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "multi-step-form.js",
       "css": [
         "multi-step-form.css"
       ],
       "exportName": "MultiStepForm",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6086,13 +6227,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/two-factor-setup/two-factor-setup.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "two-factor-setup.js",
       "css": [
         "two-factor-setup.css"
       ],
       "exportName": "TwoFactorSetup",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6136,13 +6278,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/magic-link/magic-link.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "magic-link.js",
       "css": [
         "magic-link.css"
       ],
       "exportName": "MagicLink",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6191,13 +6334,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/settings-page/settings-page.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "settings-page.js",
       "css": [
         "settings-page.css"
       ],
       "exportName": "SettingsPage",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6244,13 +6388,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/settings-command/settings-command.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "settings-command.js",
       "css": [
         "settings-command.css"
       ],
       "exportName": "SettingsCommand",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6301,13 +6446,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/security-settings/security-settings.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "security-settings.js",
       "css": [
         "security-settings.css"
       ],
       "exportName": "SecuritySettings",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6355,13 +6501,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/billing-overview/billing-overview.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "billing-overview.js",
       "css": [
         "billing-overview.css"
       ],
       "exportName": "BillingOverview",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6410,13 +6557,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/cancel-flow/cancel-flow.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "cancel-flow.js",
       "css": [
         "cancel-flow.css"
       ],
       "exportName": "CancelFlow",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6460,13 +6608,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/spend-alert/spend-alert.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "spend-alert.js",
       "css": [
         "spend-alert.css"
       ],
       "exportName": "SpendAlert",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6512,13 +6661,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/usage-billing/usage-billing.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "usage-billing.js",
       "css": [
         "usage-billing.css"
       ],
       "exportName": "UsageBilling",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6564,13 +6714,14 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/onboarding-survey/onboarding-survey.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "onboarding-survey.js",
       "css": [
         "onboarding-survey.css"
       ],
       "exportName": "OnboardingSurvey",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
     }
   },
   {
@@ -6618,13 +6769,117 @@ export const registry: RegistryItem[] = [
       "components/uiora/blocks/notification-preferences/notification-preferences.data.ts"
     ],
     "preview": {
+      "base": "free",
       "entry": "notification-preferences.js",
       "css": [
         "notification-preferences.css"
       ],
       "exportName": "NotificationPreferences",
       "demo": true,
-      "revision": "2026-12-17T09:22:42.749Z"
+      "revision": "2026-12-18T05:54:57.795Z"
+    }
+  },
+  {
+    "name": "file-upload",
+    "title": "File Upload",
+    "description": "A file selection and upload block with drag and drop, type and size validation, per-file progress, retry, removal, and keyboard access.",
+    "descriptionZh": "文件选择与上传区块：支持拖放、类型与大小校验、逐文件进度、失败重试、删除与键盘操作。",
+    "type": "registry:block",
+    "kind": "block",
+    "tier": "free",
+    "status": "beta",
+    "category": "媒体",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/cx",
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/blocks/file-upload/file-upload.tsx",
+        "target": "components/uiora/blocks/file-upload/file-upload.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/blocks/file-upload/file-upload.module.css",
+        "target": "components/uiora/blocks/file-upload/file-upload.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/blocks/file-upload/file-upload.data.ts",
+        "target": "components/uiora/blocks/file-upload/file-upload.data.ts",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A document or media intake where people need to see constraints, upload progress, and recover from invalid files. Use `input` for a single short text value and `avatar` for a profile image crop.",
+    "whenToUseZh": "需要展示约束、上传进度并可从无效文件恢复的文档或媒体收集场景。单个短文本值用 input；头像裁切用 avatar。",
+    "sampleData": [
+      "components/uiora/blocks/file-upload/file-upload.data.ts"
+    ],
+    "preview": {
+      "base": "free",
+      "entry": "file-upload.js",
+      "css": [
+        "file-upload.css"
+      ],
+      "exportName": "FileUpload",
+      "demo": true,
+      "revision": "2026-12-18T05:54:57.795Z"
+    }
+  },
+  {
+    "name": "media-player",
+    "title": "Media Player",
+    "description": "An audio player with cover art, a three-track playlist, seek, skip, and volume with mute.",
+    "descriptionZh": "带封面、三首曲目列表、进度跳转、上一首/下一首与音量静音控制的音频播放器。",
+    "type": "registry:block",
+    "kind": "block",
+    "tier": "pro",
+    "status": "beta",
+    "category": "媒体",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/cx",
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/blocks/media-player/media-player.tsx",
+        "target": "components/uiora/blocks/media-player/media-player.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/blocks/media-player/media-player.module.css",
+        "target": "components/uiora/blocks/media-player/media-player.module.css",
+        "type": "registry:file"
+      },
+      {
+        "path": "components/uiora/blocks/media-player/media-player.data.ts",
+        "target": "components/uiora/blocks/media-player/media-player.data.ts",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A small audio collection such as a podcast, sample pack, or playlist that needs transport, seek, volume, and a visible queue. Use a compact now-playing widget when the queue is secondary; use a recorder when people need to capture audio.",
+    "whenToUseZh": "播客、采样包或播放列表等小型音频集合，需要播放控制、进度、音量与可见队列时使用。队列次要时用紧凑的正在播放组件；需要录制音频时用录音组件。",
+    "sampleData": [
+      "components/uiora/blocks/media-player/media-player.data.ts"
+    ],
+    "contract": "contracts/media-player.contract.json",
+    "preview": {
+      "base": "pro",
+      "entry": "media-player.js",
+      "css": [
+        "media-player.css"
+      ],
+      "exportName": "MediaPlayer",
+      "demo": true,
+      "revision": "2026-12-18T05:55:07.419Z"
     }
   }
 ];
@@ -6636,10 +6891,12 @@ export function getRegistryItem(name: string): RegistryItem | undefined {
 }
 
 export const componentItems = registry.filter(
-  (item) => item.type === "registry:ui",
+  (item) => item.type === "registry:ui" && item.tier === "free",
 );
 
 /** 侧栏与目录使用的全部可浏览条目，包含组件、区块与整屏。 */
 export const libraryItems = registry.filter(
-  (item) => item.type === "registry:ui" || item.type === "registry:block",
+  (item) =>
+    (item.type === "registry:ui" || item.type === "registry:block") &&
+    (item.tier === "free" || item.kind === "block" || item.kind === "screen"),
 );

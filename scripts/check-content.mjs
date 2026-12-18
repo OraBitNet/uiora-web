@@ -28,6 +28,9 @@ const fail = (message) => problems.push(message);
 
 const components = registry.filter((item) => item.type === "registry:ui");
 const blocks = registry.filter((item) => item.kind === "block");
+const documentedItems = registry.filter(
+  (item) => item.type === "registry:ui" || item.type === "registry:block",
+);
 
 if (components.length === 0) {
   fail("registry 中没有 registry:ui 条目，请先确认 registry/ 已正确同步。");
@@ -111,7 +114,7 @@ function memberNames(item) {
 const PASSTHROUGH_ROWS = new Set(["className", "style", "ref", "children", "key"]);
 
 for (const [component, rows] of Object.entries(documentedProps)) {
-  const item = components.find((entry) => entry.name === component);
+  const item = documentedItems.find((entry) => entry.name === component);
   if (!item) {
     fail(`props.data.ts: 组件 ${component} 在 registry 中不存在。`);
     continue;

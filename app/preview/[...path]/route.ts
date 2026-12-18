@@ -4,25 +4,42 @@ import path from "node:path";
 /**
  * 预编译预览产物
  * ---------------------------------------------------------------------------
- * 站点不持有组件源码，预览改为加载 uiaro 发布的 ESM 包。这里把产物以同源路径
- * 暴露给浏览器，避免动态 import 跨域与 CSP 问题：
- *   - 本地开发优先读 ../uiaro/public/preview，uiaro 重新 preview:build 后即时生效；
- *   - 容器或 CI 没有同级仓库时回源到 registry 源站的 /preview。
+ * 站点不持有组件源码，预览改为加载已发布的 ESM 包。这里把产物以同源路径暴露
+ * 给浏览器，避免动态 import 跨域与 CSP 问题：
+ *   - /preview/*      free 条目，本地读 ../uiaro/public/preview；
+ *   - /preview/pro/*  Pro 条目，本地读 ../uiora-pro/dist/preview；
+ *   - 容器或 CI 没有同级产物时分别回源到 free 与 Pro 预览站点。
  */
 export const dynamic = "force-dynamic";
 
-const REMOTE = (process.env.UIORA_REGISTRY_URL ?? "https://registry.orabit.net").replace(
+const REMOTE_FREE = (process.env.UIORA_REGISTRY_URL ?? "https://registry.orabit.net").replace(
   /\/+$/,
   "",
 );
-const LOCAL =
+const REMOTE_PRO = (process.env.UIORA_PRO_PREVIEW_URL ?? "https://uiora-pro-preview.pages.dev").replace(
+  /\/+$/,
+  "",
+);
+const LOCAL_FREE =
   process.env.UIORA_PREVIEW_DIR ?? path.join(process.cwd(), "..", "uiaro", "public", "preview");
+const LOCAL_PRO =
+  process.env.UIORA_PRO_PREVIEW_DIR ??
+  path.join(process.cwd(), "..", "uiora-pro", "dist", "preview");
 
 const TYPES: Record<string, string> = {
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".map": "application/json; charset=utf-8",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".png": "image/png",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".gif": "image/gif",
+  ".svg": "image/svg+xml",
+  ".woff": "font/woff",
+  ".woff2": "font/woff2",
 };
 
 function contentType(file: string) {
@@ -41,7 +58,11 @@ function respond(body: BodyInit, file: string, versioned: boolean) {
       "content-type": contentType(file),
       // chunks 带内容哈希；入口与 CSS 由 ?v= 固化版本后同样可以长期缓存。
       // 没有版本串的 index.json 仍每次校验，保证重新发布后能拿到新元数据。
-      "cache-control": file.startsWith("chunks/") || versioned
+      "cache-control":
+        file.startsWith("chunks/") ||
+        file.startsWith("assets/") ||
+        file.startsWith("media/") ||
+        versioned
         ? "public, max-age=31536000, immutable"
         : "no-cache",
     },
@@ -53,17 +74,18 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   const { path: parts } = await params;
-  const relative = parts.join("/");
+  const isPro = parts[0] === "pro";
+  const relative = (isPro ? parts.slice(1) : parts).join("/");
   // 预览文件保持固定文件名，用版本查询串击穿 CDN 的 immutable 缓存。
   const search = new URL(request.url).search;
   const versioned = new URL(request.url).searchParams.has("v");
 
-  if (!safe(relative)) {
+  if (!relative || !safe(relative)) {
     return new Response("Not found", { status: 404 });
   }
 
   try {
-    const file = path.join(LOCAL, relative);
+    const file = path.join(isPro ? LOCAL_PRO : LOCAL_FREE, relative);
     if ((await stat(file)).isFile()) {
       return respond(await readFile(file), relative, versioned);
     }
@@ -72,7 +94,10 @@ export async function GET(
   }
 
   try {
-    const response = await fetch(`${REMOTE}/preview/${relative}${search}`, {
+    const remote = isPro
+      ? `${REMOTE_PRO}/${relative}${search}`
+      : `${REMOTE_FREE}/preview/${relative}${search}`;
+    const response = await fetch(remote, {
       headers: { accept: "*/*" },
       cache: "no-store",
     });

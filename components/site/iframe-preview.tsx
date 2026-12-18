@@ -18,7 +18,10 @@ interface IframePreviewProps {
 
 function buildDocument(entry: PreviewEntry, demo: string | undefined) {
   const styles = ["foundation.css", ...entry.css]
-    .map((file) => `<link rel="stylesheet" href="${previewUrl(file, entry.revision)}">`)
+    .map(
+      (file) =>
+        `<link rel="stylesheet" href="${previewUrl(file, entry.revision, entry.base)}">`,
+    )
     .join("");
   const mount = demo
     ? `const mount = mod.mountDemo; if (!mount) throw new Error("Missing mountDemo"); root.replaceChildren(); mount(root, ${JSON.stringify(demo)}, {});`
@@ -37,7 +40,7 @@ function buildDocument(entry: PreviewEntry, demo: string | undefined) {
   } catch (error) {}
 </script>
 ${styles}
-<link rel="modulepreload" href="${previewUrl(entry.entry, entry.revision)}">
+<link rel="modulepreload" href="${previewUrl(entry.entry, entry.revision, entry.base)}">
 <style>
   html, body { margin: 0; min-height: 100%; background: var(--background); color: var(--foreground); }
   body { font-family: var(--font-body); }
@@ -60,7 +63,7 @@ ${styles}
             }),
       ),
     );
-    const mod = await import(${JSON.stringify(previewUrl(entry.entry, entry.revision))});
+    const mod = await import(${JSON.stringify(previewUrl(entry.entry, entry.revision, entry.base))});
     await stylesReady;
     ${mount}
   } catch (error) {
@@ -78,6 +81,7 @@ export function IframePreview({ entry, demo, preview, title }: IframePreviewProp
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const base = preview?.base ?? "free";
     if (preview) {
       setResolved(preview);
       setError(null);
@@ -86,7 +90,7 @@ export function IframePreview({ entry, demo, preview, title }: IframePreviewProp
     let alive = true;
     setResolved(null);
     setError(null);
-    getPreviewEntry(entry)
+    getPreviewEntry(entry, base)
       .then((next) => {
         if (!alive) return;
         setResolved(next);
@@ -98,7 +102,7 @@ export function IframePreview({ entry, demo, preview, title }: IframePreviewProp
     return () => {
       alive = false;
     };
-  }, [entry, preview]);
+  }, [entry, preview, preview?.base]);
 
   useEffect(() => {
     if (!frame) return;

@@ -767,5 +767,17 @@ export const a11yEn: Record<string, string[]> = {
     "Segment visibility is conveyed by strikethrough and reduced opacity together with aria-pressed on the legend and the share text in aria-label, not by color alone.",
     "The hidden table lists the value and share of each segment; state changes are written to an aria-live status region.",
     "Under reduced motion, bar stretching, overshoot jitter, and the tooltip are disabled or complete instantly."
+  ],
+  "file-upload": [
+    "The drop target is role=\"button\"; both Enter and Space open the file picker, while the hidden file input only receives files.",
+    "accept and maxSize validation appears on the file row and is announced through a polite status region; errors never rely on color alone.",
+    "Every remove and retry button includes the file name in its accessible name; after removal focus moves to the next remove button, or back to the drop target when the list is empty.",
+    "Upload progress includes a readable percentage; under reduced motion the progress bar and row heights change instantly."
+  ],
+  "media-player": [
+    "The player is a labelled section; play, pause, previous, next, and mute buttons all have readable names, and playback state is exposed through the play/pause label.",
+    "Seek and volume are native range inputs with aria-label and aria-valuetext (time or percentage), adjustable with arrow keys plus Home and End.",
+    "The current track button is marked with aria-current=\"true\"; the selection rail is decorative and the title and duration always remain visible as text.",
+    "Under reduced motion, cover transitions, title swaps, and the playing indicator become static or update instantly."
   ]
 };
