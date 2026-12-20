@@ -94,6 +94,9 @@
     "combobox": {
       "Timezone": "<div style={{ width: \"100%\", maxWidth: 360 }}>\n  <Combobox\n    label=\"时区\"\n    value={zone}\n    onValueChange={setZone}\n    options={options}\n    description=\"输入城市或缩写筛选\"\n  />\n</div>"
     },
+    "command-palette": {
+      "Default": "<div\n  style={{\n    display: \"grid\",\n    minHeight: \"100vh\",\n    placeItems: \"center\",\n    padding: 24,\n    boxSizing: \"border-box\",\n  }}\n>\n  {open ? (\n    <div style={{ width: \"min(100%, 560px)\" }}>\n      <CommandPalette\n        items={[...commandPaletteItems]}\n        autoFocus\n        onClose={() => setOpen(false)}\n      />\n    </div>\n  ) : (\n    <button\n      type=\"button\"\n      onClick={() => setOpen(true)}\n      style={{\n        minHeight: 38,\n        padding: \"0 16px\",\n        border: \"1px solid var(--border)\",\n        borderRadius: \"var(--radius-pill)\",\n        background: \"var(--surface-raised)\",\n        boxShadow: \"var(--shadow-resting)\",\n        color: \"var(--foreground)\",\n        font: \"inherit\",\n        fontSize: \"var(--text-sm)\",\n        fontWeight: 500,\n        cursor: \"pointer\",\n      }}\n    >\n      Open command palette\n    </button>\n  )}\n</div>"
+    },
     "comment-thread": {
       "ReviewThread": "<div className=\"s-activity-thread\">\n  <CommentThread\n    key={seed}\n    title=\"Hero headline\"\n    defaultComments={threadComments}\n    currentUser={emma}\n    people={[emma, jasmine, marcus, daniel, chloe]}\n    defaultResolved={false}\n  />\n  <div className=\"s-activity-thread-bar\">\n    <span className=\"s-activity-sr-only\">Signed in as Emma Collins</span>\n    <button type=\"button\" className=\"s-activity-thread-reset\" onClick={() => setSeed(value => value + 1)}>\n      Reset\n    </button>\n  </div>\n</div>"
     },
@@ -143,6 +146,9 @@
     "empty-state": {
       "SavedViewsEmpty": "<div className=\"s-cards-canvas\">\n  <EmptyState\n    label=\"Saved views\"\n    icon={created ? <FolderCheck width={24} height={24} strokeWidth={1.75} /> : undefined}\n    title={created ? \"View created\" : \"No saved views\"}\n    description={\n      created\n        ? \"Launch review is saved with your current filters.\"\n        : \"Create a view to keep your favorite filters close at hand.\"\n    }\n    action={\n      created ? (\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setCreated(false)}>\n          Undo\n        </Button>\n      ) : (\n        <Button size=\"sm\" onClick={() => setCreated(true)}>\n          Create view\n        </Button>\n      )\n    }\n  />\n</div>",
       "EmptyStateSwap": "<div className=\"s-cards-empty-stage\">\n  <SegmentedControl\n    label=\"State\"\n    options={emptyStates.map(({ value, label }) => ({ value, label }))}\n    value={state}\n    onValueChange={select}\n  />\n  <EmptyState\n    label=\"Saved views\"\n    icon={resolved ? resolved.icon : current.icon}\n    title={resolved ? resolved.title : current.title}\n    description={resolved ? resolved.description : current.description}\n    action={\n      resolved ? (\n        <Button size=\"sm\" variant=\"secondary\" onClick={() => setDone(false)}>\n          Undo\n        </Button>\n      ) : current.actionLabel ? (\n        <Button size=\"sm\" onClick={() => setDone(true)}>\n          {current.actionLabel}\n        </Button>\n      ) : undefined\n    }\n  />\n</div>"
+    },
+    "empty-states": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <EmptyStates />\n</div>"
     },
     "expandable-card": {
       "TeamPlan": "<div className=\"s-expand-center\">\n  <ExpandableCard\n    title=\"团队版\"\n    description=\"为协作团队准备的席位与权限\"\n    width={340}\n    expandedWidth={460}\n  >\n    <ul className=\"s-expand-card-list\">\n      <li>最多 25 个成员席位，按需增减</li>\n      <li>共享模板、组件与统一品牌</li>\n      <li>审计日志与成员管理后台</li>\n    </ul>\n  </ExpandableCard>\n</div>"
@@ -245,6 +251,9 @@
     "multi-step-form": {
       "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <div style={{ width: \"100%\", maxWidth: 440 }}>\n    <MultiStepForm steps={steps} />\n  </div>\n</div>"
     },
+    "notification-center": {
+      "Default": "<div\n  style={{\n    display: \"grid\",\n    minHeight: \"100vh\",\n    placeItems: \"center\",\n    alignContent: \"end\",\n    gap: 10,\n    padding: \"24px 24px 92px\",\n    boxSizing: \"border-box\",\n    background: \"var(--surface-muted)\",\n  }}\n>\n  <NotificationCenter notifications={[...notificationCenterItems]} />\n  <span style={{ color: \"var(--text-muted)\", fontSize: \"var(--text-xs)\" }}>\n    Open notifications\n  </span>\n</div>"
+    },
     "notification-preferences": {
       "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <NotificationPreferences />\n</div>"
     },
@@ -262,6 +271,9 @@
     },
     "otp-input": {
       "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <div style={{ width: \"100%\", maxWidth: 360 }}>\n    <OtpInput label=\"Verification code\" description=\"Use the six digit code from your email.\" value={code} onChange={setCode} autoFocus />\n  </div>\n</div>"
+    },
+    "page-header": {
+      "Default": "<div style={{ display: \"grid\", minHeight: \"100vh\", placeItems: \"center\", padding: 24, boxSizing: \"border-box\" }}>\n  <PageHeader />\n</div>"
     },
     "pagination": {
       "ProjectPagination": "<div className=\"s-nav-pager-preview\">\n  <div className=\"s-nav-pager-stack\">\n    <p className=\"s-nav-pager-muted\">\n      显示项目{\" \"}\n      <span className=\"s-nav-pager-range\">\n        <span className=\"s-nav-pager-sizer\" aria-hidden=\"true\">\n          00–00\n        </span>\n        <motion.span\n          key={range}\n          initial={{ opacity: 0, filter: \"blur(2px)\" }}\n          animate={{ opacity: 1, filter: \"blur(0px)\" }}\n          transition={{ duration: 0.15 }}\n        >\n          {range}\n        </motion.span>\n      </span>\n    </p>\n    <Pagination page={page} pageCount={5} onPageChange={setPage} label=\"项目分页\" />\n  </div>\n</div>"

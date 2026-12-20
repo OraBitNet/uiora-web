@@ -7592,4 +7592,80 @@ export const props: Record<string, PropRow[]> = {
         "逐文件上传。通过 options.onProgress 回报 0–100，完成后 resolve；remove 或替换时会触发 options.signal 中止。",
     },
   ],
+  "command-palette": [
+    {
+      name: "items",
+      type: "CommandItem[]",
+      description:
+        "可搜索的命令列表。每项包含唯一 id 与 label，可选 description、group、keywords、icon 与 shortcut。",
+    },
+    {
+      name: "placeholder",
+      type: "string",
+      defaultValue: '"Search commands"',
+      description: "搜索输入框的占位文案。",
+    },
+    {
+      name: "onSelect",
+      type: "(item: CommandItem) => void",
+      description: "点击命令或按 Enter 时调用，参数是原始命令对象。",
+    },
+    {
+      name: "onClose",
+      type: "() => void",
+      description: "搜索词为空时按 Escape 或点击关闭按钮触发。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Command palette"',
+      description: "面板与输入框的可访问名称。",
+    },
+    {
+      name: "autoFocus",
+      type: "boolean",
+      defaultValue: "false",
+      description: "挂载后是否立即聚焦搜索输入框。",
+    },
+  ],
+  "notification-center": [
+    {
+      name: "notifications",
+      type: "NotificationItem[]",
+      description:
+        "初始通知列表。组件挂载后维护自己的副本；每项包含 id、title、time，可选 description、read、tone 与 actor。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Notifications"',
+      description: "面板标题与铃铛触发器的可访问名称。",
+    },
+    {
+      name: "onReadChange",
+      type: "(item: NotificationItem, read: boolean) => void",
+      description: "单条通知或 Mark all read 改变已读状态时调用。",
+    },
+    {
+      name: "onDismiss",
+      type: "(item: NotificationItem) => void",
+      description: "单条通知被忽略或 Clear read 批量清除时调用。",
+    },
+    {
+      name: "open",
+      type: "boolean",
+      description: "受控的面板打开状态；不传时由组件内部维护。",
+    },
+    {
+      name: "onOpenChange",
+      type: "(open: boolean) => void",
+      description: "面板打开或关闭时调用。",
+    },
+    {
+      name: "avoidCollisions",
+      type: "boolean",
+      defaultValue: "true",
+      description: "空间不足时让面板翻转或平移以留在视口内。",
+    },
+  ],
 };

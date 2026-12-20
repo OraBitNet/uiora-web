@@ -20,6 +20,7 @@ const CATEGORY_EN: Record<string, string> = {
   滑块: "slider",
   编辑: "editor",
   导航: "navigation",
+  应用外壳: "app-shell",
   展开: "expand",
   卡片: "card",
   浮层: "overlay",

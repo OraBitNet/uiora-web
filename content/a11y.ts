@@ -895,4 +895,46 @@ export const a11y: Record<string, string[]> = {
     "当前曲目在列表按钮上用 aria-current=\"true\" 标记，选中竖条只是视觉补充；曲名与时长始终以文本呈现。",
     "reduced motion 下封面切换、标题出入与播放指示条都改为静态或即时状态。",
   ],
+  "page-header": [
+    "根节点是带名称的 section，项目标签使用 Radix Tabs 的 tablist、tab 与 tabpanel 语义，标签计数对读屏器隐藏。",
+    "面包屑是带 aria-label 的导航，最后一项用 aria-current=\"page\"；更多操作菜单由 Radix 提供 menuitem 与焦点管理。",
+    "Follow 按钮用 aria-pressed 表达关注状态；滚动收起只改变视觉密度，不隐藏当前焦点或读屏内容。",
+    "状态消息写入 polite 实时区域；reduced motion 下进度条与折叠过渡即时完成。",
+  ],
+  "command-palette": [
+    "面板是带可访问名称的 section，搜索框是 combobox，结果列表是 listbox，每个命令是 option，并用 aria-activedescendant 指向高亮项。",
+    "命令按 group 分组，每组用 aria-labelledby 关联组标题；装饰图标与快捷键键帽对读屏器隐藏。",
+    "上下方向键、Home/End、Enter 与 Escape 均可操作；结果数量写入 polite 实时区域。",
+    "关闭按钮提供可读名称；reduced motion 下入场与布局弹簧即时完成。",
+  ],
+  "notification-center": [
+    "铃铛触发器提供包含未读数的可访问名称，未读徽标本身对读屏器隐藏；面板是带名称的 Popover。",
+    "全部与未读视图使用 aria-pressed，通知行按钮用 aria-expanded 与 aria-controls 关联详情区域。",
+    "标记已读、忽略与清空后焦点移到相邻行或视图按钮，所有操作结果写入 polite 实时区域。",
+    "reduced motion 下铃铛旋转、面板缩放与行高展开都即时完成。",
+  ],
+  "empty-states": [
+    "标签条是 tablist，每个标签是 tab，并通过 aria-controls 与 aria-labelledby 与对应 tabpanel 关联；只有当前标签在 Tab 顺序内。",
+    "左右方向键与 Home/End 在标签之间移动，Enter 或 Space 切换场景。",
+    "插画带 aria-label 描述场景，场景标题与说明组成可读文案；主操作仍是原生按钮。",
+    "切换场景与操作结果通过 polite 实时区域播报，reduced motion 下插画形变直接跳变。",
+  ],
+  sidebar: [
+    "四种侧栏都使用具名的 nav 或 section，当前页用 aria-current=\"page\"，折叠按钮用 aria-expanded 与 aria-keyshortcuts=\"[\"。",
+    "工作区收藏支持拖拽排序时也保留键盘上移与下移入口，操作结果写入 polite 实时区域。",
+    "文档树使用 aria-level、aria-expanded 与 roving tabindex，方向键在节点间移动，左右键折叠或展开分组。",
+    "reduced motion 下宽度折叠、列表重排与树展开即时完成，只保留透明度变化。",
+  ],
+  "search-results": [
+    "根区域是带名称的搜索 region，搜索框是 combobox 并关联建议 listbox；建议用 option 表达，支持方向键与 Enter。",
+    "结果列表是 listbox，每条结果是 option，aria-activedescendant 跟随当前项；加载状态通过 aria-busy 与 polite 状态播报。",
+    "筛选栏是带名称的 aside，类型与团队使用原生 checkbox，日期范围两端是带 aria-valuetext 的 range 滑块；窄屏筛选是模态 dialog。",
+    "J/K 与方向键、Home/End、Enter/Space 可完成结果导航与打开；reduced motion 下骨架动画、游标滑动与面板切换即时完成。",
+  ],
+  "selection-toolbar": [
+    "工具条是 role=\"toolbar\" 并带可访问名称，只在实际有选中项时挂载，避免空工具条进入 Tab 顺序。",
+    "计数区对读屏器隐藏，另用 role=\"status\" 的 live region 播报选中数量与单复数。",
+    "每个批量操作都是原生按钮，破坏性操作同时有颜色与文字；清除按钮提供可读名称并把焦点交回集合。",
+    "reduced motion 下数字滚动、单复数宽度与工具条升降即时完成。",
+  ],
 };
