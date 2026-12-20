@@ -7613,7 +7613,7 @@ export const props: Record<string, PropRow[]> = {
     {
       name: "onClose",
       type: "() => void",
-      description: "搜索词为空时按 Escape 或点击关闭按钮触发。",
+      description: "执行命令、搜索词为空时按 Escape，或点击关闭按钮触发。",
     },
     {
       name: "label",
