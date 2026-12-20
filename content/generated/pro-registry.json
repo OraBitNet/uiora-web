@@ -1,7 +1,7 @@
 {
   "name": "uiora-pro",
   "version": "0.1.0",
-  "generatedAt": "2026-12-18T05:55:07.419Z",
+  "generatedAt": "2026-12-20T10:28:50.788Z",
   "items": [
     {
       "name": "spotlight-card",
@@ -83,6 +83,184 @@
           "media-player.css"
         ],
         "exportName": "MediaPlayer",
+        "demo": true
+      }
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "description": "A set of four application sidebars: a compact navigation rail, a workspace navigator, an inbox, and a documentation tree with an outline.",
+      "descriptionZh": "四种应用侧栏：紧凑导航栏、工作区导航、收件箱，以及带文章大纲的文档树。",
+      "type": "registry:block",
+      "kind": "block",
+      "tier": "pro",
+      "status": "beta",
+      "category": "应用外壳",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@uiora/cx",
+        "@uiora/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/uiora/blocks/sidebar/sidebar.tsx",
+          "target": "components/uiora/blocks/sidebar/sidebar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/uiora/blocks/sidebar/sidebar.module.css",
+          "target": "components/uiora/blocks/sidebar/sidebar.module.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/sidebar/sidebar.data.ts",
+          "target": "components/uiora/blocks/sidebar/sidebar.data.ts",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/sidebar/sidebar-primitives.tsx",
+          "target": "components/uiora/blocks/sidebar/sidebar-primitives.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/sidebar/sidebar-rail.tsx",
+          "target": "components/uiora/blocks/sidebar/sidebar-rail.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/sidebar/workspace-sidebar.tsx",
+          "target": "components/uiora/blocks/sidebar/workspace-sidebar.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/sidebar/inbox-sidebar.tsx",
+          "target": "components/uiora/blocks/sidebar/inbox-sidebar.tsx",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/sidebar/docs-sidebar.tsx",
+          "target": "components/uiora/blocks/sidebar/docs-sidebar.tsx",
+          "type": "registry:file"
+        }
+      ],
+      "sampleData": [
+        "components/uiora/blocks/sidebar/sidebar.data.ts"
+      ],
+      "contract": "contracts/sidebar.contract.json",
+      "whenToUse": "Persistent application navigation across a workspace: choose the rail for compact global navigation, the workspace sidebar for projects and favorites, the inbox for message triage, and the docs sidebar for a documentation tree with an article outline.",
+      "whenToUseZh": "工作区中的常驻应用导航：全局导航用紧凑栏，项目与收藏用工作区侧栏，消息处理用收件箱，文档阅读用带文章大纲的文档树。",
+      "preview": {
+        "base": "pro",
+        "entry": "sidebar.js",
+        "css": [
+          "sidebar.css"
+        ],
+        "exportName": "Sidebar",
+        "demo": true
+      }
+    },
+    {
+      "name": "search-results",
+      "title": "Search Results",
+      "description": "A faceted workspace search page with suggestions, filter chips, mixed doc, person and file results, keyboard navigation and a preview pane.",
+      "descriptionZh": "带搜索建议、筛选标签、文档/成员/文件混合结果、键盘导航与预览面板的工作区搜索页。",
+      "type": "registry:block",
+      "kind": "block",
+      "tier": "pro",
+      "status": "beta",
+      "category": "应用外壳",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@uiora/cx",
+        "@uiora/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/uiora/blocks/search-results/search-results.tsx",
+          "target": "components/uiora/blocks/search-results/search-results.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/uiora/blocks/search-results/search-results.module.css",
+          "target": "components/uiora/blocks/search-results/search-results.module.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/search-results/search-results.data.ts",
+          "target": "components/uiora/blocks/search-results/search-results.data.ts",
+          "type": "registry:file"
+        }
+      ],
+      "sampleData": [
+        "components/uiora/blocks/search-results/search-results.data.ts"
+      ],
+      "contract": "contracts/search-results.contract.json",
+      "whenToUse": "A full search page for a workspace or knowledge base that returns several kinds of content at once and lets people narrow by type, team and edit date before opening a result.",
+      "whenToUseZh": "需要同时返回多种内容的工作区或知识库完整搜索页；可按类型、团队与编辑时间收窄范围，并在打开前预览结果。",
+      "preview": {
+        "base": "pro",
+        "entry": "search-results.js",
+        "css": [
+          "search-results.css"
+        ],
+        "exportName": "SearchResults",
+        "demo": true
+      }
+    },
+    {
+      "name": "selection-toolbar",
+      "title": "Selection Toolbar",
+      "description": "A floating bulk action bar with a rolling selection count, inline actions and a clear control.",
+      "descriptionZh": "带滚动计数、批量操作与清除按钮的悬浮选择工具条。",
+      "type": "registry:block",
+      "kind": "block",
+      "tier": "pro",
+      "status": "beta",
+      "category": "应用外壳",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "@uiora/cx",
+        "@uiora/motion-tokens"
+      ],
+      "files": [
+        {
+          "path": "components/uiora/blocks/selection-toolbar/selection-toolbar.tsx",
+          "target": "components/uiora/blocks/selection-toolbar/selection-toolbar.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/uiora/blocks/selection-toolbar/selection-toolbar.module.css",
+          "target": "components/uiora/blocks/selection-toolbar/selection-toolbar.module.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/uiora/blocks/selection-toolbar/selection-toolbar.data.ts",
+          "target": "components/uiora/blocks/selection-toolbar/selection-toolbar.data.ts",
+          "type": "registry:file"
+        }
+      ],
+      "sampleData": [
+        "components/uiora/blocks/selection-toolbar/selection-toolbar.data.ts"
+      ],
+      "contract": "contracts/selection-toolbar.contract.json",
+      "whenToUse": "Bulk actions for checkbox-selectable tables and grids. Show it only while items are selected and place it near the collection, for example fixed at the bottom center.",
+      "whenToUseZh": "复选框可选的表格与网格的批量操作。仅在有选中项时显示，并靠近集合放置，例如固定在底部居中。",
+      "preview": {
+        "base": "pro",
+        "entry": "selection-toolbar.js",
+        "css": [
+          "selection-toolbar.css"
+        ],
+        "exportName": "SelectionToolbar",
         "demo": true
       }
     }

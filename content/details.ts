@@ -13,6 +13,7 @@ import { detailsE } from "./details/part-e";
 import { detailsF } from "./details/part-f";
 import { detailsG } from "./details/part-g";
 import { detailsH } from "./details/part-h";
+import { detailsI } from "./details/part-i";
 import type { ComponentDetail } from "./details/types";
 
 export type { ComponentDetail, KeyboardShortcut } from "./details/types";
@@ -26,6 +27,7 @@ export const details: Record<string, ComponentDetail> = {
   ...detailsF,
   ...detailsG,
   ...detailsH,
+  ...detailsI,
 };
 
 export function getDetail(slug: string): ComponentDetail | undefined {

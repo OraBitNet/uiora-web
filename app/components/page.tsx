@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/components" },
 };
 
-const CATEGORIES = ["基础", "文本输入", "编辑", "选择", "选择器", "滑块", "开关", "按钮", "手势", "菜单", "导航", "展开", "卡片", "表格", "活动", "媒体", "浮层", "消息", "进度", "图表", "头像", "文本效果"] as const;
+const CATEGORIES = ["基础", "文本输入", "编辑", "选择", "选择器", "滑块", "开关", "按钮", "手势", "菜单", "导航", "应用外壳", "展开", "卡片", "表格", "活动", "媒体", "浮层", "消息", "进度", "图表", "头像", "文本效果"] as const;
 
 export default function ComponentsPage() {
   const groups = CATEGORIES.map((category) => ({

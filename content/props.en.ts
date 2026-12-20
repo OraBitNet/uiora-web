@@ -1577,5 +1577,22 @@ export const propsEn: Record<string, Record<string, string>> = {
     "label": "Accessible name for the root figure and the bar group; derived from the title when omitted.",
     "className": "Class name appended to the root node.",
     "style": "Inline styles for the root node."
+  },
+  "command-palette": {
+    "items": "Searchable command list. Each item has a unique id and label, with optional description, group, keywords, icon, and shortcut.",
+    "placeholder": "Placeholder text for the search field.",
+    "onSelect": "Called when a command is clicked or confirmed with Enter, with the original command item.",
+    "onClose": "Called by Escape or the close button when the query is empty.",
+    "label": "Accessible name for the panel and the search field.",
+    "autoFocus": "Whether to focus the search field as soon as the palette mounts."
+  },
+  "notification-center": {
+    "notifications": "Initial notifications. The component keeps its own copy after mount; each item has id, title, and time, with optional description, read, tone, and actor.",
+    "label": "Panel heading and the accessible name of the bell trigger.",
+    "onReadChange": "Called when a single notification or Mark all read changes its read state.",
+    "onDismiss": "Called when a notification is dismissed or Clear read removes several at once.",
+    "open": "Controlled open state; the component maintains its own state when omitted.",
+    "onOpenChange": "Called when the panel opens or closes.",
+    "avoidCollisions": "Whether the panel may flip or shift to stay inside the viewport."
   }
 };

@@ -1349,6 +1349,41 @@
         }
       ]
     },
+    "command-palette": {
+      "typeName": "CommandPaletteProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "CommandItem[]",
+          "required": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: CommandItem) => void",
+          "required": false
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
     "comment-thread": {
       "typeName": "CommentThreadProps",
       "props": [
@@ -2418,6 +2453,10 @@
           "required": false
         }
       ]
+    },
+    "empty-states": {
+      "typeName": null,
+      "props": []
     },
     "expandable-card": {
       "typeName": "ExpandableCardProps",
@@ -4249,6 +4288,46 @@
         }
       ]
     },
+    "notification-center": {
+      "typeName": "NotificationCenterProps",
+      "props": [
+        {
+          "name": "notifications",
+          "type": "NotificationItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onReadChange",
+          "type": "(item: NotificationItem, read: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "onDismiss",
+          "type": "(item: NotificationItem) => void",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
     "notification-preferences": {
       "typeName": "NotificationPreferencesProps",
       "props": [
@@ -4593,6 +4672,10 @@
           "required": false
         }
       ]
+    },
+    "page-header": {
+      "typeName": null,
+      "props": []
     },
     "pagination": {
       "typeName": "PaginationProps",

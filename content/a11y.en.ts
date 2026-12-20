@@ -779,5 +779,47 @@ export const a11yEn: Record<string, string[]> = {
     "Seek and volume are native range inputs with aria-label and aria-valuetext (time or percentage), adjustable with arrow keys plus Home and End.",
     "The current track button is marked with aria-current=\"true\"; the selection rail is decorative and the title and duration always remain visible as text.",
     "Under reduced motion, cover transitions, title swaps, and the playing indicator become static or update instantly."
+  ],
+  "page-header": [
+    "The root is a labelled section; project tabs use Radix Tabs tablist, tab, and tabpanel semantics, while tab counts are hidden from screen readers.",
+    "The breadcrumb is a named navigation and the final item uses aria-current=\"page\"; the more-actions menu comes from Radix with menuitem roles and focus management.",
+    "The Follow button exposes its state with aria-pressed; scroll condensation changes visual density only and never hides the focused control or screen-reader content.",
+    "Status messages go to a polite live region; under reduced motion the progress fill and condensation complete instantly."
+  ],
+  "command-palette": [
+    "The panel is a labelled section; the search field is a combobox, the result list is a listbox, each command is an option, and aria-activedescendant tracks the highlighted item.",
+    "Commands are grouped, with each group labelled through aria-labelledby; decorative icons and shortcut keycaps are hidden from screen readers.",
+    "Arrow keys, Home/End, Enter, and Escape all work; the result count is written to a polite live region.",
+    "The close button has a readable name; under reduced motion the entrance and layout springs complete instantly."
+  ],
+  "notification-center": [
+    "The bell trigger has an accessible name that includes the unread count, while the unread badge itself is hidden from screen readers; the panel is a named popover.",
+    "All and Unread views use aria-pressed, and each notification row button connects to its details with aria-expanded and aria-controls.",
+    "After marking read, dismissing, or clearing, focus moves to the next row or the view button, and every result is written to a polite live region.",
+    "Under reduced motion the bell rotation, panel scale, and row height changes complete instantly."
+  ],
+  "empty-states": [
+    "The tab strip is a tablist; each tab is connected to its tabpanel through aria-controls and aria-labelledby, and only the current tab is in the Tab order.",
+    "Left and right arrows plus Home/End move between tabs, and Enter or Space switches the scene.",
+    "The illustration has an aria-label describing the scene; the heading and description form readable copy, and the main action stays a native button.",
+    "Scene changes and action results are announced through a polite live region; under reduced motion the illustration morph jumps straight to its target."
+  ],
+  sidebar: [
+    "All four variants use a named nav or section, mark the current page with aria-current=\"page\", and expose the collapse control with aria-expanded and aria-keyshortcuts=\"[\".",
+    "When workspace favorites support drag reordering, keyboard move-up and move-down entry points remain available and the result is written to a polite live region.",
+    "The documentation tree uses aria-level, aria-expanded, and roving tabindex; arrow keys move between nodes and left/right collapse or expand groups.",
+    "Under reduced motion, width collapse, list reordering, and tree expansion complete instantly with only opacity changes."
+  ],
+  "search-results": [
+    "The root is a named search region; the search field is a combobox linked to a suggestion listbox, where suggestions are options and support arrow keys plus Enter.",
+    "The result list is a listbox and each result is an option; aria-activedescendant follows the current row, and loading is exposed through aria-busy and a polite status.",
+    "The filter sidebar is a named aside; types and teams use native checkboxes, both ends of the date range are range inputs with aria-valuetext, and narrow screens present filters in a modal dialog.",
+    "J/K, arrow keys, Home/End, and Enter/Space navigate and open results; under reduced motion skeleton shimmer, cursor sliding, and panel switches complete instantly."
+  ],
+  "selection-toolbar": [
+    "The bar is role=\"toolbar\" with an accessible name and mounts only while items are selected, so an empty bar never enters the Tab order.",
+    "The visible count is hidden from screen readers; a role=\"status\" live region announces the selected count with correct singular or plural wording.",
+    "Every bulk action is a native button, destructive actions pair color with text, and the clear button has a readable name and returns focus to the collection.",
+    "Under reduced motion, number rolling, plural width, and bar lift complete instantly."
   ]
 };
