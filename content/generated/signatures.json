@@ -4303,12 +4303,12 @@
         },
         {
           "name": "onReadChange",
-          "type": "(item: NotificationItem, read: boolean) => void",
+          "type": "(notification: NotificationItem, read: boolean) => void",
           "required": false
         },
         {
           "name": "onDismiss",
-          "type": "(item: NotificationItem) => void",
+          "type": "(notification: NotificationItem) => void",
           "required": false
         },
         {

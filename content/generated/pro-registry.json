@@ -1,7 +1,7 @@
 {
   "name": "uiora-pro",
   "version": "0.1.0",
-  "generatedAt": "2026-12-20T10:28:50.788Z",
+  "generatedAt": "2026-12-20T16:33:27.791Z",
   "items": [
     {
       "name": "spotlight-card",
@@ -15,7 +15,8 @@
       "category": "卡片",
       "dependencies": [],
       "registryDependencies": [
-        "@uiora/cx"
+        "@uiora/cx",
+        "@uiora/motion-tokens"
       ],
       "files": [
         {
