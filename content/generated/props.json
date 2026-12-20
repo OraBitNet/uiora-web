@@ -3785,40 +3785,40 @@
           "name": "items",
           "type": "CommandItem[]",
           "required": true,
-          "description": "Commands to search."
+          "description": ""
         },
         {
           "name": "placeholder",
           "type": "string",
           "required": false,
           "defaultValue": "\"Search commands\"",
-          "description": "Input placeholder."
+          "description": ""
         },
         {
           "name": "onSelect",
           "type": "(item: CommandItem) => void",
           "required": false,
-          "description": "Called on click or Enter."
+          "description": ""
         },
         {
           "name": "onClose",
           "type": "() => void",
           "required": false,
-          "description": "Called on Escape with an empty query."
+          "description": ""
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
           "defaultValue": "\"Command palette\"",
-          "description": "Visually hidden label for the input."
+          "description": ""
         },
         {
           "name": "autoFocus",
           "type": "boolean",
           "required": false,
           "defaultValue": "false",
-          "description": "Focus the search input on mount."
+          "description": ""
         }
       ],
       "interfaces": {
@@ -3828,37 +3828,37 @@
               "name": "items",
               "type": "CommandItem[]",
               "optional": false,
-              "description": "Commands to search."
+              "description": ""
             },
             {
               "name": "placeholder",
               "type": "string",
               "optional": true,
-              "description": "Input placeholder."
+              "description": ""
             },
             {
               "name": "onSelect",
               "type": "(item: CommandItem) => void",
               "optional": true,
-              "description": "Called on click or Enter."
+              "description": ""
             },
             {
               "name": "onClose",
               "type": "() => void",
               "optional": true,
-              "description": "Called on Escape with an empty query."
+              "description": ""
             },
             {
               "name": "label",
               "type": "string",
               "optional": true,
-              "description": "Visually hidden label for the input."
+              "description": ""
             },
             {
               "name": "autoFocus",
               "type": "boolean",
               "optional": true,
-              "description": "Focus the search input on mount."
+              "description": ""
             }
           ],
           "heritage": []
@@ -11797,45 +11797,45 @@
           "name": "notifications",
           "type": "NotificationItem[]",
           "required": true,
-          "description": "Initial notifications. The component keeps its own copy after mount."
+          "description": ""
         },
         {
           "name": "label",
           "type": "string",
           "required": false,
           "defaultValue": "\"Notifications\"",
-          "description": "Panel heading and trigger label."
+          "description": ""
         },
         {
           "name": "onReadChange",
-          "type": "(item: NotificationItem, read: boolean) => void",
+          "type": "(notification: NotificationItem, read: boolean) => void",
           "required": false,
-          "description": "Called for each item marked read or unread, including Mark all read."
+          "description": ""
         },
         {
           "name": "onDismiss",
-          "type": "(item: NotificationItem) => void",
+          "type": "(notification: NotificationItem) => void",
           "required": false,
-          "description": "Called for each dismissed item, including Clear read."
+          "description": ""
         },
         {
           "name": "open",
           "type": "boolean",
           "required": false,
-          "description": "Controlled open state."
+          "description": ""
         },
         {
           "name": "onOpenChange",
           "type": "(open: boolean) => void",
           "required": false,
-          "description": "Called when the popover opens or closes."
+          "description": ""
         },
         {
           "name": "avoidCollisions",
           "type": "boolean",
           "required": false,
           "defaultValue": "true",
-          "description": "Lets the popover flip or shift to stay in the viewport."
+          "description": ""
         }
       ],
       "interfaces": {
@@ -11845,43 +11845,43 @@
               "name": "notifications",
               "type": "NotificationItem[]",
               "optional": false,
-              "description": "Initial notifications. The component keeps its own copy after mount."
+              "description": ""
             },
             {
               "name": "label",
               "type": "string",
               "optional": true,
-              "description": "Panel heading and trigger label."
+              "description": ""
             },
             {
               "name": "onReadChange",
-              "type": "(item: NotificationItem, read: boolean) => void",
+              "type": "(notification: NotificationItem, read: boolean) => void",
               "optional": true,
-              "description": "Called for each item marked read or unread, including Mark all read."
+              "description": ""
             },
             {
               "name": "onDismiss",
-              "type": "(item: NotificationItem) => void",
+              "type": "(notification: NotificationItem) => void",
               "optional": true,
-              "description": "Called for each dismissed item, including Clear read."
+              "description": ""
             },
             {
               "name": "open",
               "type": "boolean",
               "optional": true,
-              "description": "Controlled open state."
+              "description": ""
             },
             {
               "name": "onOpenChange",
               "type": "(open: boolean) => void",
               "optional": true,
-              "description": "Called when the popover opens or closes."
+              "description": ""
             },
             {
               "name": "avoidCollisions",
               "type": "boolean",
               "optional": true,
-              "description": "Lets the popover flip or shift to stay in the viewport."
+              "description": ""
             }
           ],
           "heritage": []
