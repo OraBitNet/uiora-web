@@ -7101,7 +7101,7 @@ export const registry: RegistryItem[] = [
       ],
       "exportName": "MediaPlayer",
       "demo": true,
-      "revision": "2026-12-20T17:06:20.144Z"
+      "revision": "2026-12-20T17:35:25.985Z"
     }
   },
   {
@@ -7178,7 +7178,7 @@ export const registry: RegistryItem[] = [
       ],
       "exportName": "Sidebar",
       "demo": true,
-      "revision": "2026-12-20T17:06:20.144Z"
+      "revision": "2026-12-20T17:35:25.985Z"
     }
   },
   {
@@ -7230,7 +7230,7 @@ export const registry: RegistryItem[] = [
       ],
       "exportName": "SearchResults",
       "demo": true,
-      "revision": "2026-12-20T17:06:20.144Z"
+      "revision": "2026-12-20T17:35:25.985Z"
     }
   },
   {
@@ -7282,7 +7282,7 @@ export const registry: RegistryItem[] = [
       ],
       "exportName": "SelectionToolbar",
       "demo": true,
-      "revision": "2026-12-20T17:06:20.144Z"
+      "revision": "2026-12-20T17:35:25.985Z"
     }
   }
 ];
