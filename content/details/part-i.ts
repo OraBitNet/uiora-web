@@ -169,4 +169,72 @@ export const detailsI: Record<string, ComponentDetail> = {
     notesForAi:
       "客户端组件；count 与 actions 必填，onClear 负责重置外层选择状态。noun 默认 item，count 不等于 1 时自动加 s。actions 的 key 使用 label，必须唯一；destructive 只改变视觉与语义提示，不会自动弹出确认。",
   },
+  "status-dot": {
+    whenNotToUse: [
+      "需要带背景的标签式状态时用 badge。",
+      "状态需要解释或附带动作时用 alert。",
+      "有可测量完成度的工作用 progress。",
+    ],
+    motion:
+      "所有形状共用一个元素，切换即形变：填充退成圆环、方角转成菱形、减去与月牙从内部切入；变换走弹簧约 380–480ms，颜色 240ms 交叉。标签从轻微模糊中上浮 0.35em 进入、旧文案向上离开，槽位宽度随形变弹簧到新宽度。live 状态每 2.8s 呼吸一次光晕到 2.6 倍后淡出。reduced motion 下移除光晕，形状与标签近似即时切换。",
+    responsive:
+      "内联且 nowrap，只占圆点与标签的宽度，可放在 320px 列表行末；标签槽动画宽度而非重排，状态变化时相邻文字不跳动。",
+    performance:
+      "形状与光晕都用 CSS transition 与单个 transform / opacity 动画；大列表中只需圆点时可设 showLabel={false} 关闭标签动画。",
+    notesForAi:
+      "presence 用 online / away / busy / offline；服务健康用 online 配 label=Operational、degraded、offline 配 label=Down。自定义状态同时传 status、label、tone、shape。pulse 只给真正实时的状态，列表行关闭 pulse、摘要保留。头像上使用 showLabel={false} 并通过圆点自带的留白与背景形成挖空。",
+  },
+  "theme-switch": {
+    whenNotToUse: [
+      "只需要一个普通图标按钮、不需要外观双面时，用更轻的图标切换。",
+      "需要三态（浅色 / 深色 / 跟随系统）时应在页面层扩展，不要塞进单个开关。",
+      "品牌主题设置需要更完整的选择时，用设置类组件承载。",
+    ],
+    motion:
+      "两枚图标常驻同一网格，切换时按变体进入：reveal 旋转 -30°、eclipse 平移 5px、split 水平压缩、rise 上移 6px，并配合不透明度过渡，均走 --duration-spring 与 --ease-spring；首次水合后的校正直接换图标、不播放。reduced motion 下不做位移，仅即时切换。",
+    responsive:
+      "非 iconOnly 时宽度贴合内容并隐藏溢出；iconOnly 固定 38×38，在窄屏页头可只用图标。",
+    performance: "仅两枚图标常驻切换，成本极低；切换后的主题与视图过渡由页面负责。",
+    notesForAi:
+      "受控组件：必须传 theme 与 onThemeChange；variant 决定图标进入方式。可在 onThemeChange 里用 document.startViewTransition 包裹主题变更以获得整页过渡；iconOnly 时必须提供 label。",
+  },
+  "theme-switch-rise": {
+    whenNotToUse: [
+      "需要让用户在所有过渡方式中选择时，用完整的 theme-switch。",
+      "只需要一个普通图标按钮时，用更轻的图标切换。",
+    ],
+    motion:
+      "固定为 rise 变体：新图标自下方向上位移 6px 并淡入，旧图标淡出，走 --duration-spring 与 --ease-spring。reduced motion 下不做位移，仅即时切换。",
+    responsive: "与主题切换一致：非 iconOnly 时贴合内容，iconOnly 固定 38×38。",
+    performance: "仅两枚图标常驻切换，成本极低；主题与视图过渡由页面负责。",
+    notesForAi:
+      "ThemeSwitch 的 rise 预设：theme 与 onThemeChange 必填，不接受 variant。其余说明同 theme-switch。",
+  },
+  "theme-switch-split": {
+    whenNotToUse: [
+      "需要让用户在所有过渡方式中选择时，用完整的 theme-switch。",
+      "只需要一个普通图标按钮时，用更轻的图标切换。",
+    ],
+    motion:
+      "固定为 split 变体：新图标沿水平方向从中央细缝展开（scaleX 由 0.75 到 1）并淡入，旧图标淡出，走 --duration-spring 与 --ease-spring。reduced motion 下不做位移，仅即时切换。",
+    responsive: "与主题切换一致：非 iconOnly 时贴合内容，iconOnly 固定 38×38。",
+    performance: "仅两枚图标常驻切换，成本极低；主题与视图过渡由页面负责。",
+    notesForAi:
+      "ThemeSwitch 的 split 预设：theme 与 onThemeChange 必填，不接受 variant。其余说明同 theme-switch。",
+  },
+  "slot-text": {
+    whenNotToUse: [
+      "内容不变时用普通文本即可。",
+      "需要进入视口才滚动的数字用 animated-counter。",
+      "超长句子不要逐字滚动，用整句过渡的 text-morph 之类。",
+    ],
+    motion:
+      "每个字符一个滚轮：数字按增减方向滚过轮盘，字母在字母表中打乱，列从左到右依次停下，缓动为快出长落、绝不越过目标；字符增删时槽宽走弹簧展开或收起，滚动速度带轻微模糊。reduced motion 下直接落到新值，仅保留淡入淡出。",
+    responsive:
+      "内联 nowrap，宽度随内容；数字等宽（tabular-nums），长数字在窄屏也不换行，建议外层允许横向滚动或缩小字号。",
+    performance:
+      "仅在值变化时重建受影响列的序列；大量实例或高频更新时建议关闭 announce，必要时降低 spins 或 duration。",
+    notesForAi:
+      "value 为字符串或数字；数字默认 en-US 分组，可用 format 自定义。align 控制长度变化时的对齐端（数字默认 end）。announce 用于需要播报的关键数值，列表或高频场景关闭。",
+  },
 };

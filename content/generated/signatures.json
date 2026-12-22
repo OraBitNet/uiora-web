@@ -6359,6 +6359,56 @@
         }
       ]
     },
+    "slot-text": {
+      "typeName": "SlotTextProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "spins",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
     "sortable-data-table": {
       "typeName": "SortableDataTableProps",
       "props": [
@@ -6675,6 +6725,56 @@
         {
           "name": "variant",
           "type": "\"primary\" | \"secondary\"",
+          "required": false
+        }
+      ]
+    },
+    "status-dot": {
+      "typeName": "StatusDotProps",
+      "props": [
+        {
+          "name": "status",
+          "type": "StatusDotStatus | (string & {})",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "\"success\" | \"info\" | \"warning\" | \"danger\" | \"neutral\"",
+          "required": false
+        },
+        {
+          "name": "shape",
+          "type": "\"dot\" | \"ring\" | \"bar\" | \"moon\" | \"diamond\"",
+          "required": false
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
           "required": false
         }
       ]
@@ -6999,6 +7099,86 @@
         {
           "name": "error",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "theme-switch": {
+      "typeName": "ThemeSwitchProps",
+      "props": [
+        {
+          "name": "theme",
+          "type": "\"light\" | \"dark\"",
+          "required": true
+        },
+        {
+          "name": "variant",
+          "type": "\"reveal\" | \"eclipse\" | \"split\" | \"rise\"",
+          "required": false
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "theme-switch-rise": {
+      "typeName": "ThemeSwitchRiseProps",
+      "props": [
+        {
+          "name": "theme",
+          "type": "Theme",
+          "required": true
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "theme-switch-split": {
+      "typeName": "ThemeSwitchSplitProps",
+      "props": [
+        {
+          "name": "theme",
+          "type": "Theme",
+          "required": true
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
           "required": false
         }
       ]

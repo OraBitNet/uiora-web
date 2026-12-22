@@ -7668,4 +7668,185 @@ export const props: Record<string, PropRow[]> = {
       description: "空间不足时让面板翻转或平移以留在视口内。",
     },
   ],
+  "status-dot": [
+    {
+      name: "status",
+      type: '"online" | "busy" | "away" | "degraded" | "offline" | (string & {})',
+      description: "状态预置，或任意自定义字符串；自定义时用 tone / shape / label 指定外观。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "标签文字。缺省用预置文案；自定义状态则把状态名首字母大写。",
+    },
+    {
+      name: "showLabel",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否在圆点旁显示标签；为 false 时标签仍以视觉隐藏方式保留给读屏器。",
+    },
+    {
+      name: "tone",
+      type: '"success" | "info" | "warning" | "danger" | "neutral"',
+      description: "语义色，决定圆点颜色；预置已各自映射一种。",
+    },
+    {
+      name: "shape",
+      type: '"dot" | "ring" | "bar" | "moon" | "diamond"',
+      description: "标记轮廓；所有形状共用一个元素，切换时原地形变。",
+    },
+    {
+      name: "pulse",
+      type: "boolean",
+      description: "在线时的缓慢光晕，表示状态是实时的；仅 online 预置默认开启。",
+    },
+    {
+      name: "size",
+      type: '"sm" | "md" | "lg"',
+      defaultValue: '"md"',
+      description: "圆点与描边尺寸：8 / 10 / 12px。",
+    },
+    {
+      name: "color",
+      type: "string",
+      description: "用任意 CSS 颜色代替 tone 色。",
+    },
+    {
+      name: "announce",
+      type: "boolean",
+      defaultValue: "false",
+      description: "状态变化时用 aria-live 礼貌播报，适合单个重要状态，不要用在列表每一行。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLSpanElement>",
+      description: "其余属性透传给外层 span，包括 className 与 style。",
+    },
+  ],
+  "theme-switch": [
+    {
+      name: "theme",
+      type: '"light" | "dark"',
+      description: "当前外观。组件受控：由页面持有主题，并在 onThemeChange 中更新。",
+    },
+    {
+      name: "variant",
+      type: '"reveal" | "eclipse" | "split" | "rise"',
+      defaultValue: '"reveal"',
+      description: "新图标进入的方式：旋转、滑动、中缝展开或升起。",
+    },
+    {
+      name: "onThemeChange",
+      type: "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+      description: "切换回调，带回下一个主题、当前变体与触发元素，便于运行页面自己的视图过渡。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "可访问名称；缺省为 Switch to <下一主题> mode。",
+    },
+    {
+      name: "iconOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "折叠为方形图标按钮，需要外部提供可访问名称。",
+    },
+  ],
+  "theme-switch-rise": [
+    {
+      name: "theme",
+      type: '"light" | "dark"',
+      description: "当前外观。组件受控：由页面持有主题，并在 onThemeChange 中更新。",
+    },
+    {
+      name: "onThemeChange",
+      type: "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+      description: "切换回调，带回下一个主题、当前变体与触发元素。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "可访问名称；缺省为 Switch to <下一主题> mode。",
+    },
+    {
+      name: "iconOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "折叠为方形图标按钮，需要外部提供可访问名称。",
+    },
+  ],
+  "theme-switch-split": [
+    {
+      name: "theme",
+      type: '"light" | "dark"',
+      description: "当前外观。组件受控：由页面持有主题，并在 onThemeChange 中更新。",
+    },
+    {
+      name: "onThemeChange",
+      type: "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+      description: "切换回调，带回下一个主题、当前变体与触发元素。",
+    },
+    {
+      name: "label",
+      type: "string",
+      description: "可访问名称；缺省为 Switch to <下一主题> mode。",
+    },
+    {
+      name: "iconOnly",
+      type: "boolean",
+      defaultValue: "false",
+      description: "折叠为方形图标按钮，需要外部提供可访问名称。",
+    },
+  ],
+  "slot-text": [
+    {
+      name: "value",
+      type: "string | number",
+      description: "要显示的值。数字经过 format；字符串原样渲染。",
+    },
+    {
+      name: "format",
+      type: "(value: number) => string",
+      description: "数字格式化函数；缺省按 en-US 分组，12480 显示为 12,480。",
+    },
+    {
+      name: "duration",
+      type: "number",
+      defaultValue: "0.9",
+      description: "第一列滚轮滚动秒数，后续列依次叠加 stagger。",
+    },
+    {
+      name: "stagger",
+      type: "number",
+      defaultValue: "0.07",
+      description: "相邻列停下的间隔秒数，从左到右。",
+    },
+    {
+      name: "spins",
+      type: "number",
+      defaultValue: "1",
+      description: "数字落定前额外转的整圈数；0 直接滚到新值。",
+    },
+    {
+      name: "align",
+      type: '"start" | "end"',
+      description: "长度变化时按哪端对齐；数字默认 end，999 到 1,000 在左侧增长。",
+    },
+    {
+      name: "announce",
+      type: "boolean",
+      defaultValue: "false",
+      description: "新值出现时用 aria-live 礼貌播报。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "附加到根 span 的类名。",
+    },
+    {
+      name: "style",
+      type: "CSSProperties",
+      description: "根 span 的行内样式。",
+    },
+  ],
 };

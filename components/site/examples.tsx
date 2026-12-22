@@ -24,6 +24,7 @@ import { tablesExamples } from "./examples/tables";
 import { activityExamples } from "./examples/activity";
 import { mediaExamples } from "./examples/media";
 import { textEffectsExamples } from "./examples/text-effects";
+import { systemExamples } from "./examples/system";
 import type { Example } from "./examples/types";
 
 const EXAMPLES: Record<string, Example[]> = {
@@ -45,6 +46,7 @@ const EXAMPLES: Record<string, Example[]> = {
   ...activityExamples,
   ...mediaExamples,
   ...textEffectsExamples,
+  ...systemExamples,
 };
 
 const EXAMPLE_CODE = (generatedExamples as {
