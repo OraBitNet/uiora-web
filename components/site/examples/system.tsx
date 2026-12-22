@@ -57,10 +57,10 @@ export const systemExamples: Record<string, Example[]> = {
   ],
   "slot-text": [
     {
-      title: "价格滚动",
-      demo: "Price",
+      title: "收入卡片",
+      demo: "Revenue",
       shell: true,
-      code: `<SlotText value={value} format={(v) => '$' + v.toLocaleString('en-US')} announce />`,
+      code: `<SlotText value={revenue} format={(v) => '$' + v.toLocaleString('en-US')} announce />`,
     },
     {
       title: "文案切换",
