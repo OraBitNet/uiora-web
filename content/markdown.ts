@@ -12,6 +12,7 @@ import { blockCodeExampleFor } from "@/content/block-examples";
 import generatedExamples from "@/content/generated/examples.json";
 import { resolveA11y, resolvePropRows, type Locale } from "@/content/i18n";
 import type { RegistryItem } from "@/content/generated/registry";
+import { formatContractMarkdown } from "@/lib/contract";
 
 function fileLabel(type: string) {
   if (type === "registry:ui") return "component source";
@@ -39,38 +40,6 @@ export function itemDocPath(item: RegistryItem): string {
 }
 
 /**
- * Pro 条目的公开 Markdown：只保留定位与 Pro 访问引导。
- * 不输出 files 清单，更不读取 files[].content，避免任何源码片段进入公开响应。
- */
-export function buildProMetadataMarkdown(item: RegistryItem, locale: Locale = "en"): string {
-  const summary = locale === "zh" ? (item.descriptionZh ?? item.description) : item.description;
-  const whenToUse =
-    locale === "zh" ? (item.whenToUseZh ?? item.whenToUse) : item.whenToUse;
-  const lines = [
-    `# ${item.title}`,
-    "",
-    summary,
-    "",
-    `- Kind: ${item.kind}`,
-    "- Tier: pro",
-    `- Status: ${item.status}`,
-    `- Category: ${item.category}`,
-    "",
-    "## Pro access",
-    "",
-    "Preview is public. Source code, usage, and the install command are available with Pro access.",
-    "",
-    "Get Pro access: /account/pro-access",
-    "",
-  ];
-
-  if (whenToUse) lines.push("## When to use", "", whenToUse, "");
-
-  lines.push("---", "", `Source: uiora docs ${itemDocPath(item)}`);
-  return lines.join("\n");
-}
-
-/**
  * 拼装单个组件的 Markdown。英文摘要在前，事实章节沿用 content/ 里的中文文案。
  * 同一份字符串既用于站点「复制页面」，也用于 AI 可读接口，避免两套逻辑漂移。
  */
@@ -85,7 +54,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
   const lines: string[] = [
     `# ${item.title}`,
     "",
-    `Status: ${item.status} · Tier: ${item.tier}`,
+    `Status: ${item.status}`,
     "",
     summary,
     "",
@@ -93,6 +62,9 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
 
   if (whenToUse) {
     lines.push(locale === "zh" ? "## 何时使用" : "## When to use", "", whenToUse, "");
+  }
+  if (item.contract) {
+    lines.push(formatContractMarkdown(item.contract), "");
   }
   if (detail?.whenNotToUse?.length) {
     lines.push("## When not to use", "");
@@ -104,7 +76,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
     "## Install",
     "",
     "```bash",
-    `npx shadcn@latest add ${item.tier === "pro" ? "@uiora-pro" : "@uiora"}/${item.name}`,
+    `npx shadcn@latest add @uiora/${item.name}`,
     "```",
     "",
     "## Files",
@@ -172,7 +144,6 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
 
 /** 区块 Markdown：在组件 Markdown 基础上补上可直接复制的完整代码。 */
 export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
-  if (item.tier === "pro") return buildProMetadataMarkdown(item, locale);
   const base = buildComponentMarkdown(item, locale).replace(
     `来源：uiora 文档站 /components/${item.name}`,
     `来源：uiora 文档站 /blocks/${item.name}`,

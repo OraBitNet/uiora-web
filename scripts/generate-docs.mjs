@@ -166,9 +166,7 @@ try {
   throw error;
 }
 const components = index.items.filter(
-  (item) =>
-    (item.tier ?? "free") === "free" &&
-    (item.type === "registry:ui" || item.type === "registry:block"),
+  (item) => item.type === "registry:ui" || item.type === "registry:block",
 );
 
 const extracted = await mapLimit(components, 8, async (item) => {
@@ -213,14 +211,12 @@ const outputs = new Map();
 outputs.set(
   path.join(GENERATED, "props.json"),
   {
-    version: index.version,
     items: propsItems,
   },
 );
 outputs.set(
   path.join(GENERATED, "signatures.json"),
   {
-    version: index.version,
     items: signatureItems,
   },
 );

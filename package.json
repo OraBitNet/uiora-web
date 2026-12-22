@@ -1,8 +1,7 @@
 {
   "name": "uiora-web",
-  "version": "0.1.0",
   "private": true,
-  "description": "uiora 文档站：组件展示、Props、示例与安装指南；free registry 由 Nginx 分发，站点只保留 uiora 与 migrate-from-shadcn 两个 Skill 安装包。",
+  "description": "uiora 文档站：组件展示、Props、示例与安装指南；公开 registry 由 Nginx 分发，站点只保留 uiora 与 migrate-from-shadcn 两个 Skill 安装包。",
   "license": "MIT",
   "homepage": "https://ui.orabit.net",
   "repository": {
@@ -13,7 +12,6 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "generate:pro-registry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-pro-registry.mjs",
     "generate:registry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-registry.mjs",
     "generate:docs": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-docs.mjs",
     "dev": "next dev",
@@ -23,7 +21,6 @@
     "lint": "biome lint .",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "deploy:pro": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/deploy-pro.mjs",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "check:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-docs.mjs --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs",

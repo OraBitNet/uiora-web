@@ -48,9 +48,7 @@ export default function IntroductionPage() {
             区块由多个组件组合成完整流程，数量与分类会随 registry 逐步补充；侧栏会按
             kind 自动分组。
           </li>
-          <li>
-            Pro 条目通过私有 registry 发放，详情页与免费组件共用同一套阅读结构。
-          </li>
+          <li>全部条目都通过公开 registry 分发，预览、源码与文档对所有读者一致。</li>
         </ul>
       </DocSection>
 
@@ -58,9 +56,6 @@ export default function IntroductionPage() {
         <p className="s-body">
           每个组件页都按同一顺序展开：预览、何时使用、安装、用法、代码、API
           参考、键盘交互、可访问性、动效、响应式、性能与 AI 说明。右侧目录只列出当前页面实际渲染的章节。
-        </p>
-        <p className="s-body">
-          Pro 条目公开预览，源码、用法与安装命令在获取 Pro 访问后解锁。
         </p>
         <p className="s-small">
           按 <kbd>/</kbd> 或 <kbd>Ctrl K</kbd> 可以在任意页面打开搜索。

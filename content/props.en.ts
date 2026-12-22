@@ -1092,6 +1092,11 @@ export const propsEn: Record<string, Record<string, string>> = {
     "children": "Supplementary content between the description and the footer.",
     "...props": "Remaining attributes are passed through to the root node."
   },
+  "spotlight-card": {
+    "tone": "Spotlight tint; accent uses the accent color, while neutral keeps the surface monochrome with the foreground color.",
+    "spotlight": "Turns pointer tracking and the spotlight layer off for static or reduced-motion contexts.",
+    "...props": "Remaining attributes are passed through to the root node, including children, className, style and event handlers."
+  },
   "metric-card": {
     "label": "Metric name above the value; on change it floats up word by word.",
     "value": "Current reading; on change the digits roll place by place, tweening both added and removed digits.",

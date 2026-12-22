@@ -14,7 +14,6 @@ export interface SearchableItem {
   whenToUse?: string | null;
   whenToUseZh?: string | null;
   category: string;
-  tier?: string;
   status?: string;
   dependencies?: readonly string[];
 }
@@ -137,7 +136,7 @@ export function keywordScore(item: SearchableItem, query: string): number {
   return score;
 }
 
-/** 纯关键词排序，供 MCP 的 free 组件与评测脚本使用。 */
+/** 纯关键词排序，供 MCP 搜索与评测脚本使用。 */
 export function rankByKeyword<T extends SearchableItem>(
   items: readonly T[],
   query: string,

@@ -25,9 +25,9 @@ export function GET() {
         .filter(Boolean)
         .join("\n");
       return `    <item>
-      <title>${escapeXml(`uiora ${release.version}`)}</title>
-      <link>${SITE}/changelog/${escapeXml(release.version)}</link>
-      <guid>${SITE}/changelog/${escapeXml(release.version)}</guid>
+      <title>${escapeXml(`uiora 更新 · ${release.date}`)}</title>
+      <link>${SITE}/changelog/${escapeXml(release.id)}</link>
+      <guid>${SITE}/changelog/${escapeXml(release.id)}</guid>
       <pubDate>${new Date(release.date).toUTCString()}</pubDate>
       <description>${escapeXml(description)}</description>
     </item>`;
@@ -39,7 +39,7 @@ export function GET() {
   <channel>
     <title>uiora changelog</title>
     <link>${SITE}/changelog</link>
-    <description>uiora 每个版本的变更记录。</description>
+    <description>uiora 的更新记录。</description>
     <language>zh-CN</language>
 ${items}
   </channel>

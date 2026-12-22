@@ -6,7 +6,7 @@ import { readReleases } from "@/content/changelog";
 
 export const metadata: Metadata = {
   title: "更新日志",
-  description: "uiora 每个版本的变更记录：新增、修复、行为变化与需要重装的条目。",
+  description: "uiora 的更新记录：新增、修复、行为变化与需要重装的条目。",
   alternates: { canonical: "/changelog" },
 };
 
@@ -36,17 +36,16 @@ export default function ChangelogPage() {
       {releases.length === 0 ? (
         <section className="s-section">
           <p className="s-body">
-            还没有发布记录。下一次 registry 发布后，这里会显示按版本分组的变更。
+            还没有更新记录。下一次 registry 发布后，这里会显示按日期分组的变更。
           </p>
         </section>
       ) : (
         releases.map((release) => (
-          <section className="s-section" key={release.version} id={`v${release.version}`}>
+          <section className="s-section" key={release.id} id={`d${release.id}`}>
             <div className="s-changelog-head">
               <h2 className="s-h3">
-                <Link href={`/changelog/${release.version}`}>{release.version}</Link>
+                <Link href={`/changelog/${release.id}`}>{release.date}</Link>
               </h2>
-              <span className="s-small">{release.date}</span>
               <span className="s-small">{release.changes.length} 条变更</span>
             </div>
             {release.summary ? <p className="s-body">{release.summary}</p> : null}

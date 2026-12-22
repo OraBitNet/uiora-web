@@ -38,7 +38,6 @@ export async function GET(
   return new Response(file === "SKILL.md" ? withSkillMeta(content, meta, skill) : content, {
     headers: {
       "content-type": "text/markdown; charset=utf-8",
-      "x-uiora-skill-version": meta.version,
       "x-uiora-skill-hash": meta.contentHash,
       "x-uiora-skill-name": skill,
     },

@@ -6,25 +6,17 @@ import path from "node:path";
  * ---------------------------------------------------------------------------
  * 站点不持有组件源码，预览改为加载已发布的 ESM 包。这里把产物以同源路径暴露
  * 给浏览器，避免动态 import 跨域与 CSP 问题：
- *   - /preview/*      free 条目，本地读 ../uiaro/public/preview；
- *   - /preview/pro/*  Pro 条目，本地读 ../uiora-pro/dist/preview；
- *   - 容器或 CI 没有同级产物时分别回源到 free 与 Pro 预览站点。
+ *   - /preview/* 本地读 ../uiaro/public/preview；
+ *   - 容器或 CI 没有同级产物时回源到 registry.orabit.net/preview。
  */
 export const dynamic = "force-dynamic";
 
-const REMOTE_FREE = (process.env.UIORA_REGISTRY_URL ?? "https://registry.orabit.net").replace(
+const REMOTE_REGISTRY = (process.env.UIORA_REGISTRY_URL ?? "https://registry.orabit.net").replace(
   /\/+$/,
   "",
 );
-const REMOTE_PRO = (process.env.UIORA_PRO_PREVIEW_URL ?? "https://uiora-pro.orabit.net").replace(
-  /\/+$/,
-  "",
-);
-const LOCAL_FREE =
+const LOCAL_PREVIEW_DIR =
   process.env.UIORA_PREVIEW_DIR ?? path.join(process.cwd(), "..", "uiaro", "public", "preview");
-const LOCAL_PRO =
-  process.env.UIORA_PRO_PREVIEW_DIR ??
-  path.join(process.cwd(), "..", "uiora-pro", "dist", "preview");
 
 const TYPES: Record<string, string> = {
   ".js": "text/javascript; charset=utf-8",
@@ -74,8 +66,7 @@ export async function GET(
   { params }: { params: Promise<{ path: string[] }> },
 ) {
   const { path: parts } = await params;
-  const isPro = parts[0] === "pro";
-  const relative = (isPro ? parts.slice(1) : parts).join("/");
+  const relative = parts.join("/");
   // 预览文件保持固定文件名，用版本查询串击穿 CDN 的 immutable 缓存。
   const search = new URL(request.url).search;
   const versioned = new URL(request.url).searchParams.has("v");
@@ -85,7 +76,7 @@ export async function GET(
   }
 
   try {
-    const file = path.join(isPro ? LOCAL_PRO : LOCAL_FREE, relative);
+    const file = path.join(LOCAL_PREVIEW_DIR, relative);
     if ((await stat(file)).isFile()) {
       return respond(await readFile(file), relative, versioned);
     }
@@ -94,9 +85,7 @@ export async function GET(
   }
 
   try {
-    const remote = isPro
-      ? `${REMOTE_PRO}/${relative}${search}`
-      : `${REMOTE_FREE}/preview/${relative}${search}`;
+    const remote = `${REMOTE_REGISTRY}/preview/${relative}${search}`;
     const response = await fetch(remote, {
       headers: { accept: "*/*" },
       cache: "no-store",

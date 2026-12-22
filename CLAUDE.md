@@ -7,7 +7,7 @@
 本仓库是 uiora 的文档站与分发入口：
 
 1. **文档站**：基于 Next.js App Router，展示组件、Props、示例、安装、主题与可访问性约定。
-2. **分发入口**：free 条目的 `/r/*` 由 Nginx 直接代理到 `registry.orabit.net`；站点保留 `/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json`，用于按 tier 拼装 Skill 安装包。
+2. **分发入口**：`/r/*` 由 Nginx 直接代理到 `registry.orabit.net`；站点保留 `/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json`，用于拼装 Skill 安装包。
 
 组件源码、CSS Modules 与设计 token 不在本仓库维护，而在 [uiora](https://github.com/OraBitNet/uiora)。本仓库以**消费端**方式工作：组件源码通过 shadcn CLI 安装到 `components/uiora/` 并随站点提交；组件清单与元数据由 `npm run generate:registry` 从已发布的 `registry.json` + `catalog.json` 生成到 `content/generated/registry.ts`。仓库内不再保留 `registry/` 源码副本。
 
@@ -35,16 +35,15 @@ npm run lint            # Biome lint
 npm run check:content   # 每个组件都有 Props、可访问性与示例
 npm run check:consumer  # 断言仓库内没有 registry/ 源码副本
 npm run check:search    # 检索评测：意图集 Hit@3 与 MRR
-npm run check:build-output  # 断言构建产物没有旧 registry 路径与 Pro 源码标记
+npm run check:build-output  # 断言构建产物没有旧 registry 路径与已下线的私有仓库引用
 npm run check           # 以上串联，提交前必须通过
 npm run db:generate     # 由 lib/db/schema.ts 生成 Drizzle 迁移
 npm run db:migrate      # 应用迁移
-npm run deploy:pro      # 把 uiora-pro 的 dist/pro-bundle.json 推送到 /api/deploy/pro 入库
 ```
 
 部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。`DATABASE_URL` 与 `BETTER_AUTH_SECRET` 都可以留空。若已配置 `DATABASE_URL`，`/setup` 只检测连通性并完成建表与 owner 创建，不再要求填写连接串；未配置时可在向导中一次性填写。完成安装后配置写入 `uiora-config` 卷（容器内 `/app/config/setup.json`）。默认对接外部 Postgres（需能创建 `vector` 与 `pgcrypto`）；compose 内的 `db` 服务在 `local-db` profile 下，仅用于单机演练，镜像必须是 `pgvector/pgvector:pg17`。环境变量优先级高于向导写入的配置。
 
-调试 registry 输出：直接访问 `https://registry.orabit.net/r/registry.json`（索引）与 `/r/button.json`（单项）。本地联调时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081` 指向 `uiaro/public` 的静态服务，`npm run generate:registry` 会从该地址读取产物；站点本身不再代理 free 条目。
+调试 registry 输出：直接访问 `https://registry.orabit.net/r/registry.json`（索引）与 `/r/button.json`（单项）。本地联调时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081` 指向 `uiaro/public` 的静态服务，`npm run generate:registry` 会从该地址读取产物；站点本身不再代理 registry 条目。
 
 ## 目录结构
 
@@ -63,21 +62,14 @@ app/
   changelog/page.tsx          更新日志（读取 content/generated/changelog.json）
   login/page.tsx              登录与注册
   setup/page.tsx              首次安装向导：数据库、初始化、管理员
-  account/                    账户中心：套餐、账单与收据、Pro 访问令牌、下载中心、团队席位
-  admin/                      管理端：概览、用户与授权、观测、审计（员工角色门槛）
+  account/                    账户中心：概览、团队与账户安全
+  admin/                      管理端：概览、用户、团队、观测、审计（员工角色门槛）
   design/page.tsx             设计 token 展示
-  r/uiora-skill.json/route.ts Skill 安装包（按 tier 拼装）
+  r/uiora-skill.json/route.ts Skill 安装包
   r/migrate-from-shadcn-skill.json/route.ts 迁移 Skill 安装包（含 CLI）
-  r/pro/[name]/route.ts       Pro 发放：Bearer + entitlement + 发放日志
   api/auth/[...all]/route.ts  Better Auth 端点
-  api/account/tokens/route.ts 令牌创建、列表、撤销
-  api/admin/users/route.ts    管理端用户查询、手工发放与撤销
-  api/deploy/pro/route.ts     CI 发布入口：校验载荷、写入条目与发布队列
+  api/admin/users/route.ts    管理端用户查询
   api/setup/*/route.ts        安装向导：状态、连接测试、初始化、完成安装
-  api/checkout/route.ts       创建 Stripe Checkout 或 MoR 托管结账会话
-  api/webhooks/payment/route.ts 支付回调（Stripe 原生签名或通用 HMAC，幂等）
-  oauth/authorize|token|register  MCP OAuth 授权、换令牌、动态注册
-  .well-known/oauth-*          MCP 授权服务器与资源元数据
 components/uiora/             通过 shadcn CLI 安装的组件源码（消费端）
 components/site/              站点专用组件，不对外分发
 content/generated/            由发布产物生成的 registry、changelog、Props、签名与示例代码
@@ -90,11 +82,6 @@ lib/setup/index.ts            安装向导服务端逻辑：连接测试、迁�
 lib/auth/roles.ts             静态角色与能力矩阵
 lib/auth/staff.ts             管理端员工角色读取（user.staff_role）
 lib/admin/audit.ts            管理端审计写入，只追加
-lib/entitlements/index.ts     授权判定
-lib/billing/index.ts          账单聚合：订单、支付、退款与金额格式化
-lib/downloads/index.ts        Pro 下载中心数据：最新版本与文件数量
-lib/payments/index.ts         支付服务商适配：Stripe Checkout / Merchant of Record
-lib/payments/apply-event.ts   订单、支付、权益、退款与 webhook 幂等落库
 deploy/nginx/                 TLS、缓存与限流配置
 deploy/postgres/init/         数据库扩展初始化
 scripts/generate-registry.mjs 从发布产物生成元数据模块
@@ -109,7 +96,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 写任何代码前先接受这四条：
 
 1. **组件源码是已安装的消费端代码。** `components/uiora/` 由 shadcn CLI 从 `@uiora` 安装并随仓库提交；需要改组件行为、样式、API 时，先改 uiora 仓库，再重新安装或同步，不在这里凭空修改。
-2. **`content/generated/registry.ts` 是组件清单的唯一来源。** 侧边栏、组件总览、详情页、`/r/[name]`、MCP 都从它派生；它由 `npm run generate:registry` 从发布产物生成，不要手写第二份清单。
+2. **`content/generated/registry.ts` 是组件清单的唯一来源。** 侧边栏、组件总览、详情页、Skill 与 MCP 都从它派生；它由 `npm run generate:registry` 从发布产物生成，不要手写第二份清单。
 3. **站点与库严格分离。** `components/site/**` 与 `app/site.css` 只服务站点；它们永远不会被用户安装，因此可以自由使用 `@/` 别名与站点类名。反过来，不要假设库源码能引用站点代码。
 4. **Props 与示例代码由构建期生成。** 组件 API 变化后运行 `npm run generate:docs`：Props 来自源码签名，示例代码来自 `uiaro/preview/demos` 的渲染树；人工只维护 `content/props.data.ts` 的说明与 `content/a11y.ts`。`check:content` 会校验生成物是否过期。
 
@@ -118,7 +105,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 - **`params` 与 `searchParams` 是 Promise**，必须 `await`。参考 `app/components/[slug]/page.tsx`。
 - Route Handler 使用标准 `Response.json()`，不要套旧版 `NextResponse` 习惯。
 - App Router 默认服务端组件；服务端代码不要 import 进客户端组件。
-- free registry 的 `/r/*` 不在 Next 应用内处理：生产由 Nginx 代理到 `registry.orabit.net`；应用只保留两个 Skill 安装包的静态 Route Handler。
+- registry 的 `/r/*` 不在 Next 应用内处理：生产由 Nginx 代理到 `registry.orabit.net`；应用只保留两个 Skill 安装包的静态 Route Handler。
 - 使用不熟悉的 API 前，先查 `node_modules/next/dist/docs/`，不要凭记忆写旧版本写法。
 - `next dev` 会自动向 `AGENTS.md` 写入/重写 Next 提示块。这些块是工具产物，不要删除或与工具对抗。
 
@@ -136,13 +123,11 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 ## 管理端规范
 
 - `/setup` 是唯一的一次性安装入口：未安装时可用，写入 `config/setup.json` 后页面 404、接口 409。安装接口按 IP 限流，避免公网探测。
-- `proxy.ts` 负责入口门槛：未安装时页面访问 307 到 `/setup`；安装后 `/admin`、`/account` 没有会话 cookie 时 307 到 `/login?redirect=...`。它只做轻量 cookie 判断，真实角色与 entitlement 校验仍在 layout / route handler。
+- `proxy.ts` 负责入口门槛：未安装时页面访问 307 到 `/setup`；安装后 `/admin`、`/account` 没有会话 cookie 时 307 到 `/login?redirect=...`。它只做轻量 cookie 判断，真实角色与会话校验仍在 layout / route handler。
 - 安装完成后不需要重启：`getDb()` 与 `getAuth()` 按当前配置指纹重建连接池与鉴权实例，因此调用方必须在请求内取用，不要把它们保存成模块级常量。
 - `/admin/**` 由 `user.staff_role` 控制：`owner`、`admin`、`support` 三种员工角色，普通用户为空。角色只在数据库中手工设置，不提供页面自助升级；页面与 API 都必须在服务端重新校验，不能只靠布局守卫。
 - 管理端页面统一 `dynamic = "force-dynamic"`，不参与静态预渲染。
-- 手工发放与撤销要同时写 `entitlement` 与 `admin_audit`；审计只追加，不提供更新与删除入口。
-- 发布不在管理端点按钮，由 CI 构建并写入版本记录；`/admin` 只读展示 `publish_job` 队列。
-- `/api/deploy/pro` 是唯一的 Pro 入库入口：`POST` + `Authorization: Bearer $PRO_DEPLOY_TOKEN`，载荷由 `uiora-pro` 的 `npm run bundle:build` 生成。未配置令牌时返回 503；令牌不匹配返回 401；载荷超过 8MB 返回 413。写入成功会把 `publish_job` 置为 `published`，失败置为 `failed` 并记录原因，两种情况都写 `admin_audit`。
+- 管理端只保留用户、团队、观测与审计能力；所有写操作同样写 `admin_audit`，审计只追加，不提供更新与删除入口。
 
 ## 样式规范
 
@@ -171,7 +156,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 
 - 在 `components/uiora/` 里直接改组件行为：下次安装会覆盖。改 uiora 后重新安装。
 - 改了 registry 条目却忘了重新生成 `content/generated/registry.ts`：详情页、侧边栏与 sitemap 会过期。
-- 在应用内重新加回 free registry 的 `/r/[name]` 代理：分发应交给 Nginx 与 `registry.orabit.net`，`check:consumer` 会拒绝旧路由。
+- 在应用内重新加回 registry 的 `/r/[name]` 代理：分发应交给 Nginx 与 `registry.orabit.net`，`check:consumer` 会拒绝旧路由。
 - 在站点样式里硬编码颜色或字号：深浅色与主题切换失效。
 - 把站点类名或 `s-*` 样式依赖进库源码：安装到用户项目后样式断裂。
 - 重新引入 `registry/` 目录：`check:consumer` 会直接失败。

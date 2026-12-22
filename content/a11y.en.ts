@@ -514,6 +514,13 @@ export const a11yEn: Record<string, string[]> = {
     "status sits in a polite region with role=\"status\", so screen readers announce the full status on change; the word-by-word float is visual only and is replaced instantly under reduced motion.",
     "The hover lift and media zoom respond to the pointer only, and keyboard focus uses an outline; under reduced motion there is no translation or scaling and showing and hiding is instant."
   ],
+  "spotlight-card": [
+    "The root is a plain div and does not change the semantics of headings, links or buttons inside; add a section or aria-label outside when the surface needs a name or grouping.",
+    "The spotlight layer is purely decorative: it is aria-hidden with pointer-events: none, so it stays out of the accessibility tree and never blocks clicks or text selection.",
+    "Pointer movement only updates the decorative highlight and never changes focus or triggers announcements; keyboard and screen-reader users always get the complete static surface.",
+    "tone affects decoration only and carries no information; body content inherits the page foreground color in both tones, preserving contrast.",
+    "Under reduced motion only the spotlight opacity transition is removed; pass spotlight={false} when the surface should be completely static and skip the layer entirely."
+  ],
   "metric-card": [
     "The whole card is an article, with the label, value and comparison note all given as text; the rolling digit layer is hidden from screen readers, which read the full value and suffix once.",
     "The change is expressed with sign, arrow and color at once, never color alone; when there is no change, that slot is not rendered.",

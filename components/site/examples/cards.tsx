@@ -184,9 +184,25 @@ const metricTickerNarrowCode = `<div className="s-cards-ticker-narrow">
   />
 </div>`;
 
+const spotlightCardCode = `<div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+  <SpotlightCard tone="accent">
+    <span style={{ color: "var(--text-secondary)", fontSize: "var(--text-xs)" }}>Case study</span>
+    <h3 style={{ margin: "8px 0" }}>A calmer workspace for Northwind</h3>
+    <p style={{ margin: 0 }}>How a distributed team replaced twelve tools with one shared surface.</p>
+  </SpotlightCard>
+  <SpotlightCard tone="neutral">
+    <span style={{ color: "var(--text-secondary)", fontSize: "var(--text-xs)" }}>Release</span>
+    <h3 style={{ margin: "8px 0" }}>Spring collection</h3>
+    <p style={{ margin: 0 }}>A focused set of surfaces for teams that want the details to feel considered.</p>
+  </SpotlightCard>
+</div>`;
+
 export const cardsExamples: Record<string, Example[]> = {
   card: [
     { title: "空间卡片", code: cardCode, demo: "LobbyLoungeCard", block: true },
+  ],
+  "spotlight-card": [
+    { title: "跟随指针的高光", code: spotlightCardCode, demo: "Default" },
   ],
   "metric-card": [
     { title: "关键指标", code: metricCardCode, demo: "WeeklyActiveUsers", block: true },

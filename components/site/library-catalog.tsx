@@ -47,11 +47,6 @@ export function LibraryCatalog({
                   >
                     {statusMeta(item.status).label}
                   </Badge>
-                  {item.tier === "pro" ? (
-                    <Badge size="sm" pill tone="info">
-                      Pro
-                    </Badge>
-                  ) : null}
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"

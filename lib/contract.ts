@@ -1,26 +1,23 @@
 /**
- * Pro 接入契约
+ * 组件接入契约
  * ---------------------------------------------------------------------------
- * 契约由 uiora-pro 在发布时提供，随 bundle 入库。文档站、MCP get_component
- * 与 Skill 都读取同一份数据，禁止各自维护一份 callback 或状态说明。
+ * 契约由 uiaro 在发布时提供，随 registry catalog 一起分发。文档站、MCP
+ * get_component 与 Skill 读取同一份数据，禁止各自维护 callback 或状态说明。
  */
-
-export const PRO_STATUSES = ["stable", "beta", "experimental"] as const;
-export type ProStatus = (typeof PRO_STATUSES)[number];
 
 export const CONTRACT_STATE_OWNERS = ["component", "consumer", "shared"] as const;
 export type ContractStateOwner = (typeof CONTRACT_STATE_OWNERS)[number];
 
-export interface ProContractCallback {
+export interface RegistryContractCallback {
   name: string;
   signature: string;
   required?: boolean;
   description: string;
 }
 
-export interface ProContract {
+export interface RegistryContract {
   schemaVersion: 1;
-  callbacks: ProContractCallback[];
+  callbacks: RegistryContractCallback[];
   state: {
     owner: ContractStateOwner;
     description: string;
@@ -46,12 +43,8 @@ function isNonEmptyString(value: unknown): value is string {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-export function isProStatus(value: unknown): value is ProStatus {
-  return (PRO_STATUSES as readonly unknown[]).includes(value);
-}
-
 /** 返回人类可读的问题列表；空数组表示契约有效。 */
-export function validateProContract(value: unknown): string[] {
+export function validateContract(value: unknown): string[] {
   if (!isRecord(value)) return ["接入契约必须是对象"];
 
   const problems: string[] = [];
@@ -141,7 +134,7 @@ export function validateProContract(value: unknown): string[] {
 }
 
 /** MCP get_component 使用的 Markdown；缺失契约时明确要求 agent 不要猜。 */
-export function formatProContractMarkdown(contract: ProContract | null): string {
+export function formatContractMarkdown(contract: RegistryContract | null): string {
   const lines = ["## Integration contract", ""];
   if (!contract) {
     lines.push(

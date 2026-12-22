@@ -6,8 +6,6 @@ export type PreviewEntry = RegistryPreview;
 export function previewUrl(
   file: string,
   revision?: string,
-  base: "free" | "pro" = "free",
 ) {
-  const prefix = base === "pro" ? "/preview/pro" : "/preview";
-  return `${prefix}/${file}${revision ? `?v=${encodeURIComponent(revision)}` : ""}`;
+  return `/preview/${file}${revision ? `?v=${encodeURIComponent(revision)}` : ""}`;
 }

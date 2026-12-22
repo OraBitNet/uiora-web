@@ -126,7 +126,7 @@ export function TeamManager({ inviteToken }: { inviteToken?: string }) {
         ) : null}
 
         <p className="s-body">
-          创建团队会把你的 Pro 订单转成团队授权，席位上限来自订单。创建后成员通过组织获得 Pro。
+          创建一个团队来协作管理账户，固定 10 个席位。创建后可以邀请成员并分配角色。
         </p>
         <div className="s-row">
           <Input

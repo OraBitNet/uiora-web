@@ -12,6 +12,9 @@ const RENAMED_COMPONENTS: Record<string, string> = {
 /** 迁移指南已收敛为 /docs/ai 里的 Skill，旧地址保留永久跳转。 */
 const RETIRED_PAGES: Record<string, string> = {
   "/docs/migrate-from-shadcn": "/docs/ai#migration-skill",
+  "/account/billing": "/account",
+  "/account/downloads": "/account",
+  "/account/pro-access": "/account",
 };
 
 const nextConfig: NextConfig = {

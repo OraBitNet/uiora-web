@@ -26,7 +26,6 @@ drop-in replacement:
 | Rewrite a shadcn component into a uiora component | `component-mapping.md` | MCP `get_component` for the exact uiora API |
 | Convert Tailwind classes, `cn()`, variants, or dark-mode classes | `style-migration.md` | `verify.md` |
 | Check the final result before saying done | `verify.md` | Run every command and keyboard check it lists |
-| Migrating a Pro block or screen | — | Read the MCP `get_component` integration contract first; never copy Pro source into a public skill or example |
 
 ## Workflow
 
@@ -77,8 +76,6 @@ every imported symbol, and list everything else as manual work.
   Use your own CSS Module and tokens.
 - Do not copy a shadcn compound component's structure into a uiora file. If the
   target is manual in `component-mapping.md`, rewrite the callsite.
-- Do not apply this skill to Pro source. Pro items are only available through
-  `/r/pro/<name>` or the MCP Pro channel.
 
 ## Skill placement
 

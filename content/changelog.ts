@@ -1,7 +1,7 @@
 /**
  * Changelog 数据访问
  * ---------------------------------------------------------------------------
- * 唯一事实来源是 `uiaro/releases/<version>.json`，经产物链同步到
+ * 唯一事实来源是 `uiaro/releases/<date>.json`，经产物链同步到
  * `content/generated/changelog.json`。页面、RSS、Markdown 与 MCP 都从这里读，
  * 避免各自维护一套解析逻辑。
  */
@@ -14,7 +14,6 @@ export type ChangeType = "added" | "fixed" | "changed" | "deps" | "breaking" | "
 export interface ReleaseChange {
   item: string;
   kind: string;
-  tier: string;
   type: string;
   title: string;
   body?: string;
@@ -22,7 +21,7 @@ export interface ReleaseChange {
 }
 
 export interface Release {
-  version: string;
+  id: string;
   date: string;
   summary?: string;
   changes: ReleaseChange[];
@@ -51,11 +50,6 @@ export const KIND_LABEL: Record<string, string> = {
   screen: "屏幕",
 };
 
-export const TIER_LABEL: Record<string, string> = {
-  free: "免费",
-  pro: "Pro",
-};
-
 let cache: Release[] | null = null;
 
 export function readReleases(): Release[] {
@@ -67,7 +61,7 @@ export function readReleases(): Release[] {
     );
     const parsed = JSON.parse(raw) as { releases?: Release[] };
     cache = [...(parsed.releases ?? [])].sort((a, b) =>
-      b.version.localeCompare(a.version, undefined, { numeric: true }),
+      String(b.date).localeCompare(String(a.date)),
     );
   } catch {
     cache = [];
@@ -75,11 +69,11 @@ export function readReleases(): Release[] {
   return cache;
 }
 
-export function getRelease(version: string): Release | undefined {
-  return readReleases().find((release) => release.version === version);
+export function getRelease(id: string): Release | undefined {
+  return readReleases().find((release) => release.id === id);
 }
 
-/** 某个条目在所有版本里的变更，按版本从新到旧。 */
+/** 某个条目在所有更新里的变更，按日期从新到旧。 */
 export function getItemReleases(item: string): Array<{ release: Release; changes: ReleaseChange[] }> {
   return readReleases()
     .map((release) => ({
@@ -107,16 +101,15 @@ export function buildChangelogMarkdown(): string {
   }
 
   for (const release of releases) {
-    lines.push(`## ${release.version} · ${release.date}`, "");
+    lines.push(`## ${release.date}`, "");
     if (release.summary) lines.push(release.summary, "");
     for (const change of release.changes) {
       lines.push(
-        `- **${TYPE_LABEL[change.type] ?? change.type}** \`${change.item}\` (${KIND_LABEL[change.kind] ?? change.kind} · ${TIER_LABEL[change.tier] ?? change.tier}, ${ACTION_LABEL[change.action] ?? change.action}): ${change.title}`,
+        `- **${TYPE_LABEL[change.type] ?? change.type}** \`${change.item}\` (${KIND_LABEL[change.kind] ?? change.kind}, ${ACTION_LABEL[change.action] ?? change.action}): ${change.title}`,
       );
       if (change.body) lines.push(`  ${change.body}`);
       if (change.action === "reinstall") {
-        const scope = change.tier === "pro" ? "@uiora-pro" : "@uiora";
-        lines.push(`  安装：\`npx shadcn@latest add ${scope}/${change.item}\``);
+        lines.push(`  安装：\`npx shadcn@latest add @uiora/${change.item}\``);
       }
     }
     lines.push("");

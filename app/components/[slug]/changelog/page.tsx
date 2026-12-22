@@ -17,10 +17,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  if (item?.type !== "registry:ui" || item.tier !== "free") return {};
+  if (item?.type !== "registry:ui") return {};
   return {
     title: `${item.title} 更新日志`,
-    description: `${item.title} 在 uiora 各版本中的变更记录。`,
+    description: `${item.title} 在 uiora 各次更新中的变更记录。`,
     alternates: { canonical: `/components/${item.name}/changelog` },
   };
 }
@@ -32,7 +32,7 @@ export default async function ComponentChangelogPage({
 }) {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  if (item?.type !== "registry:ui" || item.tier !== "free") notFound();
+  if (item?.type !== "registry:ui") notFound();
 
   const releases = getItemReleases(item.name);
   const total = releases.reduce((count, entry) => count + entry.changes.length, 0);
@@ -44,7 +44,7 @@ export default async function ComponentChangelogPage({
       </p>
       <div className="s-page-head">
         <h1 className="s-h1">{item.title} 更新日志</h1>
-        <p className="s-lede">只列出挂在该组件上的变更，按版本从新到旧排列。</p>
+        <p className="s-lede">只列出挂在该组件上的变更，按日期从新到旧排列。</p>
         <p className="s-page-meta">
           <span className="s-small">{total} 条变更</span>
         </p>
@@ -52,16 +52,15 @@ export default async function ComponentChangelogPage({
 
       {total === 0 ? (
         <section className="s-section">
-          <p className="s-body">该组件还没有变更记录。下一次 registry 发布后，这里会显示它涉及的版本。</p>
+          <p className="s-body">该组件还没有变更记录。下一次 registry 发布后，这里会显示它涉及的更新。</p>
         </section>
       ) : (
         releases.map((entry) => (
-          <section className="s-section" key={entry.release.version} id={`v${entry.release.version}`}>
+          <section className="s-section" key={entry.release.id} id={`d${entry.release.id}`}>
             <div className="s-changelog-head">
               <h2 className="s-h3">
-                <Link href={`/changelog/${entry.release.version}`}>{entry.release.version}</Link>
+                <Link href={`/changelog/${entry.release.id}`}>{entry.release.date}</Link>
               </h2>
-              <span className="s-small">{entry.release.date}</span>
             </div>
             <ChangeList changes={entry.changes} showItem={false} />
           </section>

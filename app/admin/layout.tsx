@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const NAV = [
   { href: "/admin", label: "概览" },
-  { href: "/admin/users", label: "用户与授权" },
+  { href: "/admin/users", label: "用户" },
   { href: "/admin/ops", label: "观测" },
   { href: "/admin/audit", label: "审计" },
 ];

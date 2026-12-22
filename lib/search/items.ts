@@ -1,22 +1,21 @@
 /**
- * Free 组件检索
+ * 组件检索
  * ---------------------------------------------------------------------------
- * free 组件没有 item 表记录，索引在进程内按 registry 数组缓存：首次搜索时
- * 批量生成向量，之后只做余弦比对。默认本地哈希模型离线可用；配置远程
- * embedding 后与 Pro 索引共用同一模型空间。
+ * 组件索引在进程内按 registry 数组缓存：首次搜索时批量生成向量，之后只做
+ * 余弦比对。默认本地哈希模型离线可用；配置远程 embedding 后使用同一模型空间。
  *
  * 这里刻意不依赖 Next 或数据库，`scripts/check-search.mjs` 可以直接导入。
  */
 import { embedText, embedTexts, embeddingModel, itemEmbeddingText } from "./embedding.ts";
 import { rerankWithKeyword, type RankedItem, type SearchableItem } from "./rank.ts";
 
-interface FreeIndex {
+interface ItemIndex {
   items: readonly SearchableItem[];
   model: string;
   vectors: number[][];
 }
 
-let cachedIndex: FreeIndex | null = null;
+let cachedIndex: ItemIndex | null = null;
 
 async function indexFor(items: readonly SearchableItem[]): Promise<number[][]> {
   const model = embeddingModel();
@@ -40,7 +39,7 @@ function cosineSimilarity(left: number[], right: number[]): number {
 }
 
 /** 向量召回 + 关键词重排；查询为空时按 registry 顺序返回，行为与旧搜索一致。 */
-export async function searchFreeItems<T extends SearchableItem>(
+export async function searchItems<T extends SearchableItem>(
   items: readonly T[],
   query: string,
   limit = 8,

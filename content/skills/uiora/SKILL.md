@@ -17,14 +17,14 @@ Read local files first when this skill is installed. Do not call `get_skill` for
 every task, and do not re-fetch a file you already have.
 
 - The local `SKILL.md` carries
-  `<!-- uiora-skill version=... contentHash=... -->` under its frontmatter.
+  `<!-- uiora-skill contentHash=... -->` under its frontmatter.
 - Call MCP `get_skill` only when the skill is not installed, or when the local
   copy may be stale. Its response starts with the same marker; compare the two.
-- `/skills/uiora/<file>` also returns `x-uiora-skill-version` and
-  `x-uiora-skill-hash`. `/r/uiora-skill.json` exposes both at the top level.
+- `/skills/uiora/<file>` also returns `x-uiora-skill-hash`.
+  `/r/uiora-skill.json` exposes `contentHash` at the top level.
 - If the hashes differ, refresh the local skill with
   `npx shadcn@latest add https://ui.orabit.net/r/uiora-skill.json` instead of
-  mixing two versions.
+  mixing two copies.
 
 The uiora MCP server is Beta: tools and response fields can evolve. Treat
 `get_changelog` as the upgrade source of truth.
@@ -43,7 +43,6 @@ whole skill up front.
 | Color, type, spacing, radius, dark theme | `design.md` | `checklist.md` → Tokens, not literals |
 | Narrow screen, overflow, touch target | `responsive.md` | `checklist.md` → States are all designed |
 | UI copy, labels, errors, empty states | `copy.md` | — |
-| Pro install, 401 retry, PAT/OAuth, integration contract | `pro.md` | MCP `get_component` → Integration contract |
 | Final review before saying done | `checklist.md` | Run the grep sweeps it lists |
 
 ## Skill placement

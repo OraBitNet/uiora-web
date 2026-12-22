@@ -27,7 +27,7 @@ export function GET() {
     "",
   ];
 
-  // free 项输出完整文档；Pro 项只输出元数据，源码永远不会进入公开全文。
+  // 所有条目都输出完整公开文档。
   for (const item of componentItems) {
     parts.push(buildPublicComponentMarkdown(item, "en"), "", "---", "");
   }

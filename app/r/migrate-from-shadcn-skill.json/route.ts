@@ -40,7 +40,6 @@ async function buildSkillItem() {
     name: "migrate-from-shadcn-skill",
     type: "registry:file",
     title: "uiora migrate-from-shadcn skill",
-    version: meta.version,
     contentHash: meta.contentHash,
     description:
       "Agent skill and CLI for migrating a React project from shadcn/ui + Tailwind to uiora: component mapping, style/token migration, incremental rollout, and verification.",

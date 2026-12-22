@@ -134,18 +134,6 @@ html body[data-scroll-locked] {
   color: var(--foreground);
 }
 
-.s-cmdk-option-pro {
-  flex: none;
-  padding: 1px 5px;
-  border-radius: var(--radius-pill);
-  background-color: var(--accent-subtle);
-  color: var(--accent-strong);
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-}
-
 .s-cmdk-option-category {
   font-size: var(--text-xs);
   color: var(--text-muted);

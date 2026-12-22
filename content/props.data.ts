@@ -5387,6 +5387,25 @@ export const props: Record<string, PropRow[]> = {
       description: "其余属性透传给根节点。",
     },
   ],
+  "spotlight-card": [
+    {
+      name: "tone",
+      type: '"neutral" | "accent"',
+      defaultValue: '"accent"',
+      description: "聚光颜色。accent 使用强调色，neutral 使用前景色保持单色表面。",
+    },
+    {
+      name: "spotlight",
+      type: "boolean",
+      defaultValue: "true",
+      description: "关闭指针跟踪与聚光层，适合静态展示或 reduced motion 场景。",
+    },
+    {
+      name: "...props",
+      type: "HTMLAttributes<HTMLDivElement>",
+      description: "其余属性透传给根节点，包括 children、className、style 与事件处理器。",
+    },
+  ],
   "metric-card": [
     {
       name: "label",

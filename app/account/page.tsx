@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Alert } from "@/components/uiora/alert/alert";
 import { AccountShell } from "@/components/site/account-shell";
-import { UpgradeButton } from "@/components/site/upgrade-button";
 import { getAuth } from "@/lib/auth";
-import { proEntitlementsFor } from "@/lib/entitlements/access";
-import { isActive } from "@/lib/entitlements";
-import { paymentProvider, priceLabel } from "@/lib/payments";
+import { membershipFor, seatUsage } from "@/lib/team";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "账户",
-  description: "查看套餐状态、Pro 访问与团队席位。",
+  description: "查看账户、团队与安全状态。",
   alternates: { canonical: "/account" },
 };
 
@@ -26,16 +24,14 @@ export default async function AccountPage({
   if (!session?.user) redirect("/login");
 
   const params = await searchParams;
-  const entitlements = await proEntitlementsFor(session.user.id);
-  const active = entitlements.find((state) => isActive(state));
-  const lifetime = active && active.expiresAt === null;
-  const purchaseEnabled = paymentProvider() !== null;
+  const membership = await membershipFor(session.user.id).catch(() => null);
+  const usage = membership ? await seatUsage(membership.organizationId).catch(() => null) : null;
 
   return (
     <AccountShell>
       <div className="s-page-head">
         <h1 className="s-h1">账户</h1>
-        <p className="s-lede">管理套餐、Pro 访问令牌与团队席位。</p>
+        <p className="s-lede">查看账户信息、团队席位与安全状态。</p>
       </div>
 
       {params.forbidden === "admin" ? (
@@ -45,40 +41,36 @@ export default async function AccountPage({
       ) : null}
 
       <section className="s-section">
-        <h2 className="s-h3">当前套餐</h2>
+        <h2 className="s-h3">账户概览</h2>
         <div className="s-metrics">
           <div className="s-metric">
-            <p className="s-metric-label">套餐</p>
-            <p className="s-metric-value">{active ? "Pro" : "免费"}</p>
+            <p className="s-metric-label">邮箱</p>
+            <p className="s-metric-value">{session.user.email}</p>
           </div>
           <div className="s-metric">
-            <p className="s-metric-label">有效期</p>
-            <p className="s-metric-value">
-              {active ? (lifetime ? "永久" : active.expiresAt?.toLocaleDateString("zh-CN")) : "—"}
-            </p>
+            <p className="s-metric-label">团队</p>
+            <p className="s-metric-value">{membership ? membership.organizationName : "未加入"}</p>
+          </div>
+          <div className="s-metric">
+            <p className="s-metric-label">两步验证</p>
+            <p className="s-metric-value">{session.user.twoFactorEnabled ? "已启用" : "未启用"}</p>
           </div>
         </div>
-        <p className="s-small">
-买断版不显示到期日。退款后 Pro 访问与令牌会失效，但已下载源码仍归你所有。
-        </p>
+        {membership ? (
+          <p className="s-small">
+            {membership.role === "owner" ? "所有者" : membership.role === "admin" ? "管理员" : "成员"} ·{" "}
+            {usage ? `${usage.members} / ${membership.seatLimit} 席已使用` : `上限 ${membership.seatLimit} 席`}
+          </p>
+        ) : null}
       </section>
 
-      {!active && purchaseEnabled ? (
-        <section className="s-section">
-          <h2 className="s-h3">升级 Pro</h2>
-          <p className="s-body">
-            一次性买断，永久可用。支付成功后 Pro 访问权限会自动开通，无需等待人工处理。
-          </p>
-          <p className="s-small">{priceLabel()}</p>
-          <UpgradeButton />
-        </section>
-      ) : null}
-
       <section className="s-section">
-        <h2 className="s-h3">下一步</h2>
+        <h2 className="s-h3">管理与安全</h2>
         <p className="s-body">
-          在 Pro 访问页创建令牌，把它写进 components.json 的 `@uiora-pro` 配置或 MCP 客户端。
-          每个账户最多 3 个有效令牌。
+          团队管理邀请、角色与席位；账户安全用于绑定两步验证、查看登录设备与管理密码。
+        </p>
+        <p className="s-small">
+          <Link href="/account/team">团队管理</Link> · <Link href="/account/security">账户安全</Link>
         </p>
       </section>
     </AccountShell>

@@ -12,7 +12,7 @@ export default async function OpenGraphImage({
 }) {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  const visible = item?.type === "registry:ui" && item.tier === "free" ? item : undefined;
+  const visible = item?.type === "registry:ui" ? item : undefined;
   const title = visible?.title ?? "uiora";
   const description =
     visible?.description ?? "React components distributed as a shadcn registry.";

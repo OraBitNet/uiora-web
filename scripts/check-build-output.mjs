@@ -1,9 +1,8 @@
 /**
  * 构建产物断言
  * ---------------------------------------------------------------------------
- * 构建完成后确认产物中没有旧的 registry 源码路径、没有 Pro 源码标记，
+ * 构建完成后确认产物中没有旧的 registry 源码路径与私有仓库标记，
  * 并且 /docs/ai 确实生成了多客户端 MCP 与迁移 Skill 入口。
- * Pro 条目只以公开元数据与独立预览产物出现；站点构建产物仍不得携带 Pro 源码。
  *
  * 运行：npm run check:build-output（需先 npm run build）
  */
@@ -44,8 +43,8 @@ for (const file of await walk(SERVER)) {
   if (source.includes("registry/uiora")) {
     problems.push(`${relative} 出现旧的 registry/uiora 路径`);
   }
-  if (source.includes("UIORA_PRO_SOURCE_MARKER")) {
-    problems.push(`${relative} 出现 Pro 源码标记`);
+  if (source.includes("uiora-pro")) {
+    problems.push(`${relative} 出现已下线的 uiora-pro 引用`);
   }
 }
 
@@ -84,4 +83,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log("构建产物 OK：无 registry/uiora 旧路径，无 Pro 源码标记，MCP 与迁移 Skill 入口完整。");
+console.log("构建产物 OK：无 registry/uiora 旧路径，无 uiora-pro 引用，MCP 与迁移 Skill 入口完整。");

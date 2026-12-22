@@ -224,6 +224,21 @@ export const detailsD: Record<string, ComponentDetail> = {
     notesForAi:
       "use client 组件，title 必填。传入 details 才启用快速查看，open 与 defaultOpen 等属性与 Radix Dialog 一致。",
   },
+  "spotlight-card": {
+    whenNotToUse: [
+      "静态内容、列表或大量重复卡片中，用普通 card，不要把聚光当作默认装饰。",
+      "内容本身需要强对比插图或媒体焦点时，用 card 的 media 区域，而不是额外叠加高光。",
+      "需要展示指标数值与变化趋势时，用 metric-card。",
+    ],
+    motion:
+      "指针移动时柔和光斑跟随坐标，离开后淡出；只在非触控指针设备上启用。reduced motion 下移除透明度过渡，传 spotlight={false} 可完全关闭。",
+    responsive:
+      "卡片宽度跟随容器，内边距使用全局间距令牌；390px 窄屏下按单列铺满，光斑尺寸固定、不参与布局。",
+    performance:
+      "指针位置直接写入 CSS 变量，不触发 React 重渲染；光斑用模糊的单个伪元素实现，避免为每张卡片挂载额外的动画库。",
+    notesForAi:
+      "use client 组件且 forwardRef；tone 默认 accent，spotlight 默认 true。聚光层 aria-hidden，触摸设备不跟踪指针；组件没有业务回调，children 与其余 div 属性原样透传。",
+  },
   "metric-card": {
     whenNotToUse: [
       "需要多条指标横向滚动或带趋势折线时，用 metric-ticker。",
