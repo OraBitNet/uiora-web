@@ -10,7 +10,7 @@ import { libraryItems } from "@/content/generated/registry";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { prefetchPreview } from "./remote-preview";
 
-const KIND_ORDER = ["component", "special", "block", "screen"];
+const KIND_ORDER = ["component", "block", "screen", "ai"];
 
 const options = libraryItems
   .map((item) => ({

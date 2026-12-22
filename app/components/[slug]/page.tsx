@@ -36,7 +36,7 @@ type PropRow = (typeof props)[string][number];
 /** registry 的 kind 只用来分组，这里换成读者能直接看懂的中文。 */
 const KIND_LABELS: Record<string, string> = {
   component: "组件",
-  special: "特殊组件",
+  ai: "AI",
   block: "区块",
   screen: "屏幕",
 };

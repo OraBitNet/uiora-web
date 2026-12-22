@@ -25,13 +25,13 @@ type DocLink = {
   owns: (pathname: string) => boolean;
 };
 
-type LibraryKind = "component" | "block" | "screen" | "special";
+type LibraryKind = "component" | "ai" | "block" | "screen";
 
-const KIND_ORDER: LibraryKind[] = ["component", "special", "block", "screen"];
+const KIND_ORDER: LibraryKind[] = ["component", "block", "screen", "ai"];
 
 const KIND_META = {
   component: { label: "组件", icon: Component },
-  special: { label: "特殊组件", icon: Sparkles },
+  ai: { label: "AI", icon: Sparkles },
   block: { label: "区块", icon: Blocks },
   screen: { label: "屏幕", icon: AppWindow },
 } as const;

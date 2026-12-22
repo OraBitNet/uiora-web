@@ -45,7 +45,7 @@ export const TYPE_LABEL: Record<string, string> = {
 
 export const KIND_LABEL: Record<string, string> = {
   component: "组件",
-  special: "特殊组件",
+  ai: "AI",
   block: "区块",
   screen: "屏幕",
 };
