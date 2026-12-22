@@ -29,7 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...pages,
-    ...releases.map((release) => `/changelog/${release.version}`),
+    ...releases.map((release) => `/changelog/${release.id}`),
     ...items,
   ].map((path) => ({
     url: `${SITE}${path}`,

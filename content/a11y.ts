@@ -543,6 +543,13 @@ export const a11y: Record<string, string[]> = {
     "status 位于 role=\"status\" 的礼貌区域，变化时读屏念出完整状态；逐词上浮只是视觉表现，reduced motion 下直接替换。",
     "悬停抬升与图片放大只响应指针，键盘聚焦用描边提示；reduced motion 下不位移、不缩放，显隐即时完成。",
   ],
+  "spotlight-card": [
+    "根节点是普通 div，不改变内部标题、链接与按钮的语义；需要分组或命名时由使用方在外层补充 section 或 aria-label。",
+    "聚光层是纯装饰元素，aria-hidden 且 pointer-events: none，不参与可访问树，也不阻挡内容点击与文本选择。",
+    "指针移动只更新装饰高光，不触发焦点变化或播报；键盘与读屏用户看到的始终是完整静态表面。",
+    "tone 只影响装饰色，不承载信息；两种语气下正文都继承页面前景色，保持对比度。",
+    "reduced motion 下只关闭高光透明度过渡；需要完全静止时传 spotlight={false}，不渲染聚光层。",
+  ],
   "metric-card": [
     "整张卡片是一个 article，标签、数值与对照说明都以文本给出；滚动的数字层对读屏隐藏，只念一次完整数值与后缀。",
     "变化量同时用正负号、箭头与颜色表达，不只依赖颜色；没有 change 时不渲染该位置。",

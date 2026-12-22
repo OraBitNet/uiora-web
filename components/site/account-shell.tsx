@@ -6,10 +6,7 @@ import { getAuth } from "@/lib/auth";
 import { staffRoleFor } from "@/lib/auth/staff";
 
 const NAV = [
-  { href: "/account", label: "套餐" },
-  { href: "/account/billing", label: "账单与收据" },
-  { href: "/account/pro-access", label: "Pro 访问" },
-  { href: "/account/downloads", label: "下载中心" },
+  { href: "/account", label: "账户概览" },
   { href: "/account/team", label: "团队" },
   { href: "/account/security", label: "账户安全" },
 ];

@@ -41,7 +41,6 @@ export interface CatalogEntry {
   title: string;
   type: RegistryItem["type"];
   kind: RegistryItem["kind"];
-  tier: RegistryItem["tier"];
   description: string;
   category: string;
   keywords: string[];
@@ -82,7 +81,6 @@ export function buildCatalog() {
     title: item.title,
     type: item.type,
     kind: item.kind,
-    tier: item.tier,
     description: item.description,
     category: CATEGORY_EN[item.category] ?? item.category,
     keywords: keywordsFor(item),

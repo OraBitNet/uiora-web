@@ -1,5 +1,4 @@
 {
-  "version": "0.1.0",
   "items": {
     "accordion": {
       "typeName": "AccordionProps",
@@ -11206,6 +11205,11 @@
         }
       }
     },
+    "media-player": {
+      "typeName": null,
+      "props": [],
+      "interfaces": {}
+    },
     "mega-menu-morph": {
       "typeName": "MegaMenuMorphProps",
       "props": [
@@ -16584,6 +16588,171 @@
         }
       }
     },
+    "search-results": {
+      "typeName": "SearchResultsProps",
+      "props": [
+        {
+          "name": "results",
+          "type": "SearchResult[]",
+          "required": false,
+          "defaultValue": "sampleSearchResults",
+          "description": "Everything that can be found in the workspace index."
+        },
+        {
+          "name": "teams",
+          "type": "SearchTeam[]",
+          "required": false,
+          "defaultValue": "sampleSearchTeams",
+          "description": "Team facet options in display order."
+        },
+        {
+          "name": "recentSearches",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "searchRecentSearches",
+          "description": "Recent queries shown first in the suggestions."
+        },
+        {
+          "name": "suggestedSearches",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "searchSuggestedSearches",
+          "description": "Suggested queries shown under recent ones."
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"onboarding\"",
+          "description": "Query shown and run on first render."
+        },
+        {
+          "name": "defaultSort",
+          "type": "\"relevance\" | \"newest\" | \"title\"",
+          "required": false,
+          "defaultValue": "\"relevance\"",
+          "description": "Initial sort order."
+        },
+        {
+          "name": "today",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"2026-09-24\"",
+          "description": "ISO day used for relative dates and the edited range."
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Northwind\"",
+          "description": "Workspace name used in the placeholder and region label."
+        },
+        {
+          "name": "latency",
+          "type": "number",
+          "required": false,
+          "defaultValue": "650",
+          "description": "Simulated query time in milliseconds while skeletons show. Set 0 to skip."
+        },
+        {
+          "name": "onSearch",
+          "type": "(query: string) => void",
+          "required": false,
+          "description": "Called each time a query runs."
+        },
+        {
+          "name": "onOpen",
+          "type": "(result: SearchResult) => void",
+          "required": false,
+          "description": "Called when the preview's primary action is taken."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SearchResultsProps": {
+          "members": [
+            {
+              "name": "results",
+              "type": "SearchResult[]",
+              "optional": true,
+              "description": "Everything that can be found in the workspace index."
+            },
+            {
+              "name": "teams",
+              "type": "SearchTeam[]",
+              "optional": true,
+              "description": "Team facet options in display order."
+            },
+            {
+              "name": "recentSearches",
+              "type": "string[]",
+              "optional": true,
+              "description": "Recent queries shown first in the suggestions."
+            },
+            {
+              "name": "suggestedSearches",
+              "type": "string[]",
+              "optional": true,
+              "description": "Suggested queries shown under recent ones."
+            },
+            {
+              "name": "defaultQuery",
+              "type": "string",
+              "optional": true,
+              "description": "Query shown and run on first render."
+            },
+            {
+              "name": "defaultSort",
+              "type": "\"relevance\" | \"newest\" | \"title\"",
+              "optional": true,
+              "description": "Initial sort order."
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "optional": true,
+              "description": "ISO day used for relative dates and the edited range."
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "optional": true,
+              "description": "Workspace name used in the placeholder and region label."
+            },
+            {
+              "name": "latency",
+              "type": "number",
+              "optional": true,
+              "description": "Simulated query time in milliseconds while skeletons show. Set 0 to skip."
+            },
+            {
+              "name": "onSearch",
+              "type": "(query: string) => void",
+              "optional": true,
+              "description": "Called each time a query runs."
+            },
+            {
+              "name": "onOpen",
+              "type": "(result: SearchResult) => void",
+              "optional": true,
+              "description": "Called when the preview's primary action is taken."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "security-settings": {
       "typeName": null,
       "props": [],
@@ -16775,6 +16944,79 @@
           "heritage": [
             "Omit<ComponentPropsWithoutRef<typeof SelectPrimitive.Root>, \"children\">"
           ]
+        }
+      }
+    },
+    "selection-toolbar": {
+      "typeName": "SelectionToolbarProps",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": true,
+          "description": "Number of selected items. The bar mounts above 0 and leaves at 0."
+        },
+        {
+          "name": "actions",
+          "type": "SelectionAction[]",
+          "required": true,
+          "description": "Bulk actions rendered after the count. Keep labels unique."
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "required": true,
+          "description": "Called by the clear button. Reset your selection here."
+        },
+        {
+          "name": "noun",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"item\"",
+          "description": "Singular noun; an s is added when count is not 1."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SelectionToolbarProps": {
+          "members": [
+            {
+              "name": "count",
+              "type": "number",
+              "optional": false,
+              "description": "Number of selected items. The bar mounts above 0 and leaves at 0."
+            },
+            {
+              "name": "actions",
+              "type": "SelectionAction[]",
+              "optional": false,
+              "description": "Bulk actions rendered after the count. Keep labels unique."
+            },
+            {
+              "name": "onClear",
+              "type": "() => void",
+              "optional": false,
+              "description": "Called by the clear button. Reset your selection here."
+            },
+            {
+              "name": "noun",
+              "type": "string",
+              "optional": true,
+              "description": "Singular noun; an s is added when count is not 1."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
         }
       }
     },
@@ -17473,6 +17715,11 @@
           "heritage": []
         }
       }
+    },
+    "sidebar": {
+      "typeName": null,
+      "props": [],
+      "interfaces": {}
     },
     "sign-in": {
       "typeName": "SignInProps",
@@ -19429,6 +19676,52 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "spotlight-card": {
+      "typeName": "SpotlightCardProps",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"accent\"",
+          "required": false,
+          "defaultValue": "\"accent\"",
+          "description": "Accent tint of the spotlight; neutral keeps the surface monochrome."
+        },
+        {
+          "name": "spotlight",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Turn pointer tracking off for static or reduced-motion contexts."
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SpotlightCardProps": {
+          "members": [
+            {
+              "name": "tone",
+              "type": "\"neutral\" | \"accent\"",
+              "optional": true,
+              "description": "Accent tint of the spotlight; neutral keeps the surface monochrome."
+            },
+            {
+              "name": "spotlight",
+              "type": "boolean",
+              "optional": true,
+              "description": "Turn pointer tracking off for static or reduced-motion contexts."
+            }
+          ],
+          "heritage": [
+            "React.HTMLAttributes<HTMLDivElement>"
+          ]
         }
       }
     },

@@ -21,7 +21,6 @@ const TOC = [
   { id: "install", label: "安装组件（CLI / Manual）" },
   { id: "theme", label: "切换主题" },
   { id: "fonts", label: "字体（可选）" },
-  { id: "pro", label: "Pro 组件" },
   { id: "conventions", label: "约定" },
 ];
 
@@ -186,36 +185,6 @@ export default function DocsPage() {
           @fontsource 或在全局 CSS 里声明同名的字体变量。
         </p>
         <CodeBlock code={fontSnippet} language="tsx" />
-      </DocSection>
-
-      <DocSection id="pro" title="Pro 组件">
-        <p className="s-body">
-          免费组件无需登录即可检索、阅读与安装。Pro 条目通过私有 registry
-          <code>@uiora-pro</code> 发放：页面的预览与文档对所有人开放，登录并持有
-          Pro entitlement 后才会返回源码。
-        </p>
-        <ul className="s-list">
-          <li>
-            在 <Link href="/account/pro-access">Pro 访问</Link> 创建令牌，或使用 MCP
-            OAuth 登录；每个账户最多 3 个令牌。
-          </li>
-          <li>
-            Pro 组件的安装命令是 <code>npx shadcn@latest add @uiora-pro/&lt;name&gt;</code>，
-            需要先在 components.json 配置 <code>@uiora-pro</code>。
-          </li>
-          <li>
-            下载中心会标注每个 Pro 条目的成熟度（stable / beta / experimental），
-            并在下载前展示接入契约：回调签名、状态归属与失败默认行为。
-          </li>
-          <li>
-            退款或撤销授权后，该账户的令牌会失效，后续升级与 MCP 访问停止；
-            已下载到仓库的源码不受影响。重新获取请回到账户页。
-          </li>
-        </ul>
-        <p className="s-small">
-          CLI 使用 Bearer 令牌，AI 客户端可走 OAuth 2.1 或 PAT，详见
-          <Link href="/docs/ai"> AI 与 MCP</Link>。
-        </p>
       </DocSection>
 
       <DocSection id="conventions" title="约定">

@@ -21,7 +21,7 @@ export default async function TeamPage() {
       <div className="s-page-head">
         <h1 className="s-h1">团队</h1>
         <p className="s-lede">
-          席位上限来自购买订单。成员加入后通过组织获得 Pro，无需单独购买。
+          团队用于协作管理站点账户。每个团队固定 10 个席位，可邀请成员并分配角色。
         </p>
       </div>
 

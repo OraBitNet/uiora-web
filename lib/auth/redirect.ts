@@ -1,6 +1,6 @@
 /**
  * 登录后的回跳目标只允许同源地址。
- * 登录表单与 OAuth 入口共享这段判断，避免 `redirect` 参数被用来做站外跳转。
+ * 登录表单使用这段判断，避免 `redirect` 参数被用来做站外跳转。
  */
 export function safeRedirectPath(raw: string | null | undefined, origin: string): string | null {
   if (!raw) return null;

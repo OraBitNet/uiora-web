@@ -1,5 +1,4 @@
 {
-  "version": "0.1.0",
   "items": {
     "accordion": {
       "typeName": "AccordionProps",
@@ -4043,6 +4042,10 @@
         }
       ]
     },
+    "media-player": {
+      "typeName": null,
+      "props": []
+    },
     "mega-menu-morph": {
       "typeName": "MegaMenuMorphProps",
       "props": [
@@ -6060,6 +6063,71 @@
         }
       ]
     },
+    "search-results": {
+      "typeName": "SearchResultsProps",
+      "props": [
+        {
+          "name": "results",
+          "type": "SearchResult[]",
+          "required": false
+        },
+        {
+          "name": "teams",
+          "type": "SearchTeam[]",
+          "required": false
+        },
+        {
+          "name": "recentSearches",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "suggestedSearches",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultSort",
+          "type": "\"relevance\" | \"newest\" | \"title\"",
+          "required": false
+        },
+        {
+          "name": "today",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "latency",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onSearch",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "onOpen",
+          "type": "(result: SearchResult) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "security-settings": {
       "typeName": null,
       "props": []
@@ -6136,6 +6204,36 @@
           "name": "options",
           "type": "{ value: string; label: string; disabled?: boolean }[]",
           "required": true
+        }
+      ]
+    },
+    "selection-toolbar": {
+      "typeName": "SelectionToolbarProps",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "SelectionAction[]",
+          "required": true
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "required": true
+        },
+        {
+          "name": "noun",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
         }
       ]
     },
@@ -6367,6 +6465,10 @@
           "required": false
         }
       ]
+    },
+    "sidebar": {
+      "typeName": null,
+      "props": []
     },
     "sign-in": {
       "typeName": "SignInProps",
@@ -7089,6 +7191,21 @@
         {
           "name": "variant",
           "type": "\"primary\" | \"secondary\"",
+          "required": false
+        }
+      ]
+    },
+    "spotlight-card": {
+      "typeName": "SpotlightCardProps",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"accent\"",
+          "required": false
+        },
+        {
+          "name": "spotlight",
+          "type": "boolean",
           "required": false
         }
       ]

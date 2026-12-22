@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const TOC = [
   { id: "mcp", label: "MCP 服务器" },
   { id: "mcp-install", label: "安装 MCP" },
-  { id: "pro-access", label: "Pro 访问" },
+  { id: "access", label: "公开访问" },
   { id: "skill", label: "Agent Skill" },
   { id: "migration-skill", label: "迁移 Skill" },
   { id: "context", label: "可读上下文" },
@@ -55,7 +55,7 @@ export default function AiDocsPage() {
         </p>
         <p className="s-body">
           MCP 仍处于 Beta：工具与响应字段会持续演进，重要集成请以
-          <code> get_changelog </code> 的版本与 <code>contentHash</code> 为准。
+          <code> get_changelog </code> 的 <code>contentHash</code> 为准。
         </p>
 
         <h3 className="s-example-title s-mcp-install-title" id="mcp-install">
@@ -85,46 +85,35 @@ export default function AiDocsPage() {
           <li>
             <code>get_skill</code>：读取 Skill 的任意分册，<code>skill</code> 参数支持
             <code> uiora </code> 与 <code>migrate-from-shadcn</code>。已安装本地
-            Skill 时先读本地文件；未安装或怀疑过期时再调用，返回内容带版本号与哈希。
+            Skill 时先读本地文件；未安装或怀疑过期时再调用，返回内容带内容哈希。
           </li>
           <li>
-            <code>get_changelog</code>：返回结构化发布数据，包含
-            <code> version </code>、<code>contentHash</code>、<code>changedFiles</code>、
+            <code>get_changelog</code>：返回结构化更新记录，包含
+            <code> id </code>（日期）、<code>contentHash</code>、<code>changedFiles</code>、
             <code>summary</code> 与逐条 changes。
           </li>
         </ul>
       </DocSection>
 
-      <DocSection id="pro-access" title="Pro 访问">
+      <DocSection id="access" title="公开访问">
         <p className="s-body">
-          免费组件无需登录即可检索与阅读。请求 Pro 组件时，服务器返回 401，并在
-          WWW-Authenticate 中指向上面的 OAuth 元数据地址；支持 MCP OAuth 的客户端
-          会打开站内登录并自动换取访问令牌。也可以使用账户页创建的
-          <code> uiora_pro_ </code> 令牌直接作为 Bearer。
+          全部组件、区块与整屏都无需登录即可检索、阅读与安装。MCP 服务器无需登录，
+          也没有访问令牌，直接连接即可使用全部工具。
         </p>
         <CodeBlock
-          code={`GET /.well-known/oauth-protected-resource
-GET /.well-known/oauth-authorization-server
-
-# 1. 先初始化（无令牌也可）
+          code={`# 初始化并直接调用，无需任何 Authorization 头
 curl -X POST https://ui.orabit.net/api/mcp \\
   -H "Content-Type: application/json" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"uiora-check","version":"1.0.0"}}}'
 
-# 2. 再带 PAT 重试 Pro 工具
 curl -X POST https://ui.orabit.net/api/mcp \\
   -H "Content-Type: application/json" \\
-  -H "Authorization: Bearer $UIORA_PRO_TOKEN" \\
   -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_component","arguments":{"name":"spotlight-card"}}}'`}
         />
-        <p className="s-small">
-          MCP 访问令牌有效期 30 天；账户 PAT 在退款或撤销后失效，约束的是后续升级
-          与 MCP 访问，已经下载进仓库的源码仍归用户所有。
-        </p>
         <p className="s-body">
-          Pro 条目的 <code>get_component</code> 还会返回成熟度（stable / beta /
-          experimental）与接入契约：回调签名、状态归属、失败默认行为和必须替换的
-          演示数据。文档站与 Skill 读取的是同一份契约，不要从截图或相似组件推断 API。
+          条目若发布接入契约，<code>get_component</code> 会一并返回回调签名、状态归属、
+          失败默认行为与必须替换的演示数据。文档站与 Skill 读取的是同一份契约，
+          不要从截图或相似组件推断 API。
         </p>
       </DocSection>
 
@@ -144,7 +133,7 @@ curl -X POST https://ui.orabit.net/api/mcp \\
         <CodeBlock code={skillReadSnippet} />
         <p className="s-small">
           Skill 包含 SKILL.md（入口）、INSTRUCTIONS.md、checklist.md、components.md、
-          design.md、motion.md、accessibility.md、responsive.md、copy.md 与 pro.md。
+          design.md、motion.md、accessibility.md、responsive.md 与 copy.md。
           SKILL.md 按任务给出阅读路由，只加载当前任务需要的分册。
         </p>
       </DocSection>

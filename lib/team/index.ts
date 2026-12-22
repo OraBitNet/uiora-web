@@ -1,14 +1,10 @@
 import { randomBytes } from "node:crypto";
 import { and, count, eq, gt, isNull } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import {
-  entitlement,
-  invitation,
-  member,
-  order,
-  organization,
-} from "@/lib/db/schema";
+import { invitation, member, organization } from "@/lib/db/schema";
 import type { Role } from "@/lib/auth/roles";
+
+const DEFAULT_TEAM_SEAT_LIMIT = 10;
 
 export interface TeamMembership {
   organizationId: string;
@@ -61,32 +57,7 @@ export async function createOrganizationForUser(userId: string, name: string) {
     return { error: "你已经属于一个团队。" as const, status: 409 };
   }
 
-  const entitlements = await db
-    .select({
-      id: entitlement.id,
-      source: entitlement.source,
-      orderId: entitlement.orderId,
-    })
-    .from(entitlement)
-    .where(
-      and(
-        eq(entitlement.userId, userId),
-        eq(entitlement.scope, "pro"),
-        isNull(entitlement.revokedAt),
-      ),
-    )
-    .limit(1);
-  const active = entitlements[0];
-  if (!active?.orderId) {
-    return { error: "创建团队需要一个已购买的 Pro 订单。" as const, status: 403 };
-  }
-
-  const orderRows = await db
-    .select({ seatLimit: order.seatLimit })
-    .from(order)
-    .where(eq(order.id, active.orderId))
-    .limit(1);
-  const seatLimit = Math.max(1, orderRows[0]?.seatLimit ?? 1);
+  const seatLimit = DEFAULT_TEAM_SEAT_LIMIT;
 
   const slug = `${name
     .toLowerCase()
@@ -105,13 +76,6 @@ export async function createOrganizationForUser(userId: string, name: string) {
       userId,
       role: "owner",
     });
-    // 团队授权与订单绑定：成员通过组织获得 Pro。
-    await tx.insert(entitlement).values({
-      organizationId: org.id,
-      scope: "pro",
-      source: active.source,
-      orderId: active.orderId,
-    });
     return org;
   });
 
@@ -129,7 +93,7 @@ export async function inviteMember(
     .from(organization)
     .where(eq(organization.id, organizationId))
     .limit(1);
-  const seatLimit = orgRows[0]?.seatLimit ?? 1;
+  const seatLimit = orgRows[0]?.seatLimit ?? DEFAULT_TEAM_SEAT_LIMIT;
   const usage = await seatUsage(organizationId);
   if (usage.members + usage.pendingInvites >= seatLimit) {
     return { error: `席位已满（${seatLimit}），请先移除成员或撤销邀请。` as const, status: 409 };
@@ -172,7 +136,7 @@ export async function acceptInvitation(token: string, userId: string) {
       .from(organization)
       .where(eq(organization.id, invite.organizationId))
       .limit(1);
-    if (usage.members >= (orgRows[0]?.seatLimit ?? 1)) {
+    if (usage.members >= (orgRows[0]?.seatLimit ?? DEFAULT_TEAM_SEAT_LIMIT)) {
       return { error: "团队席位已满。" as const, status: 409 };
     }
     await db.insert(member).values({

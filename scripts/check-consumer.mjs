@@ -31,7 +31,23 @@ if (!(await exists(path.join(ROOT, "content", "generated", "registry.ts")))) {
   problems.push("content/generated/registry.ts 缺失，请运行 npm run generate:registry。");
 }
 if (await exists(path.join(ROOT, "app", "r", "[name]", "route.ts"))) {
-  problems.push("app/r/[name]/route.ts 仍然存在：free 分发已交给 registry.orabit.net，应用内只保留 Skill 安装包路由。");
+  problems.push("app/r/[name]/route.ts 仍然存在：registry 分发已交给 registry.orabit.net，应用内只保留 Skill 安装包路由。");
+}
+for (const retired of [
+  "app/r/pro",
+  "app/api/deploy/pro",
+  "app/api/checkout",
+  "app/api/webhooks/payment",
+  "app/oauth",
+  "lib/pro",
+  "lib/payments",
+  "lib/billing",
+  "lib/entitlements",
+  "lib/downloads",
+]) {
+  if (await exists(path.join(ROOT, ...retired.split("/")))) {
+    problems.push(`${retired}/ 仍然存在：Pro 与收费链路必须下线。`);
+  }
 }
 if (!(await exists(path.join(ROOT, "app", "r", "uiora-skill.json", "route.ts")))) {
   problems.push("app/r/uiora-skill.json/route.ts 缺失：uiora Skill 安装入口必须保留。");

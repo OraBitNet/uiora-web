@@ -19,7 +19,7 @@ export function PreviewHints({
   if (!preview) return null;
 
   for (const file of preview.css) {
-    const href = previewUrl(file, preview.revision, preview.base);
+    const href = previewUrl(file, preview.revision);
     if (frame) {
       ReactDOM.preload(href, { as: "style", fetchPriority: "high" });
     } else {
@@ -27,7 +27,7 @@ export function PreviewHints({
     }
   }
 
-  const entry = previewUrl(preview.entry, preview.revision, preview.base);
+  const entry = previewUrl(preview.entry, preview.revision);
   if (frame) {
     ReactDOM.preloadModule(entry, { as: "script" });
   } else {

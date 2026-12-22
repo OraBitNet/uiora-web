@@ -93,13 +93,8 @@ export function SideNav() {
         ? pathname.slice("/screens/".length)
         : null;
   const [expanded, setExpanded] = useState(false);
-  const [tier, setTier] = useState<"all" | "free" | "pro">("all");
   const [kind, setKind] = useState<LibraryKind>(
     pathname.startsWith("/blocks/") ? "block" : pathname.startsWith("/screens/") ? "screen" : "component",
-  );
-
-  const visibleItems = libraryItems.filter(
-    (item) => tier === "all" || item.tier === tier,
   );
 
   useEffect(() => {
@@ -119,7 +114,7 @@ export function SideNav() {
   function renderLibrarySection(value: LibraryKind) {
     const meta = KIND_META[value];
     const Icon = meta.icon;
-    const items = visibleItems.filter((item) => item.kind === value);
+    const items = libraryItems.filter((item) => item.kind === value);
 
     return (
       <section
@@ -142,9 +137,6 @@ export function SideNav() {
                   aria-current={current === item.name ? "page" : undefined}
                 >
                   <span className="s-side-link-label">{item.title}</span>
-                  {item.tier === "pro" ? (
-                    <span className="s-side-pro">Pro</span>
-                  ) : null}
                 </Link>
               </li>
             ))}
@@ -167,27 +159,6 @@ export function SideNav() {
           <div className="s-side-search">
             <CommandMenu className="s-side-search-trigger" hotkey={false} />
           </div>
-
-          <fieldset className="s-side-filters" aria-label="按授权筛选">
-            {(
-              [
-                ["all", "全部"],
-                ["free", "免费"],
-                ["pro", "Pro"],
-              ] as const
-            ).map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                className="s-side-filter"
-                data-active={tier === value ? "" : undefined}
-                aria-pressed={tier === value}
-                onClick={() => setTier(value)}
-              >
-                {label}
-              </button>
-            ))}
-          </fieldset>
 
           <div className="s-side-kind-tabs">
             <TabsList aria-label="内容类型">

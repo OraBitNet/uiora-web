@@ -20,7 +20,7 @@ function buildDocument(entry: PreviewEntry, demo: string | undefined) {
   const styles = ["foundation.css", ...entry.css]
     .map(
       (file) =>
-        `<link rel="stylesheet" href="${previewUrl(file, entry.revision, entry.base)}">`,
+        `<link rel="stylesheet" href="${previewUrl(file, entry.revision)}">`,
     )
     .join("");
   const mount = demo
@@ -40,7 +40,7 @@ function buildDocument(entry: PreviewEntry, demo: string | undefined) {
   } catch (error) {}
 </script>
 ${styles}
-<link rel="modulepreload" href="${previewUrl(entry.entry, entry.revision, entry.base)}">
+<link rel="modulepreload" href="${previewUrl(entry.entry, entry.revision)}">
 <style>
   html, body { margin: 0; min-height: 100%; background: var(--background); color: var(--foreground); }
   body { font-family: var(--font-body); }
@@ -63,7 +63,7 @@ ${styles}
             }),
       ),
     );
-    const mod = await import(${JSON.stringify(previewUrl(entry.entry, entry.revision, entry.base))});
+    const mod = await import(${JSON.stringify(previewUrl(entry.entry, entry.revision))});
     await stylesReady;
     ${mount}
   } catch (error) {
@@ -81,7 +81,6 @@ export function IframePreview({ entry, demo, preview, title }: IframePreviewProp
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const base = preview?.base ?? "free";
     if (preview) {
       setResolved(preview);
       setError(null);
@@ -90,7 +89,7 @@ export function IframePreview({ entry, demo, preview, title }: IframePreviewProp
     let alive = true;
     setResolved(null);
     setError(null);
-    getPreviewEntry(entry, base)
+    getPreviewEntry(entry)
       .then((next) => {
         if (!alive) return;
         setResolved(next);
@@ -102,7 +101,7 @@ export function IframePreview({ entry, demo, preview, title }: IframePreviewProp
     return () => {
       alive = false;
     };
-  }, [entry, preview, preview?.base]);
+  }, [entry, preview]);
 
   useEffect(() => {
     if (!frame) return;

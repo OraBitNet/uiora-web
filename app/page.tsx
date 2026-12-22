@@ -62,9 +62,9 @@ const FAQ = [
       "可以。升级是重新执行安装命令并手动合并差异，不会在构建时覆盖你的修改。每个组件的依赖与文件清单都写在 registry 里，先看清楚再合并。",
   },
   {
-    question: "免费和 Pro 有什么区别？",
+    question: "这些组件真的全部免费吗？",
     answer:
-      "免费组件以 MIT 许可发布，不需要账号。Pro 组件通过授权令牌按需发放源码，覆盖更复杂的图表、区块与整屏场景；已下载的源码永久可用，退款后停止后续升级与 MCP 访问。",
+      "全部组件都以 MIT 许可发布，不需要账号，也没有付费层级。组件、区块与整屏的源码都可以通过 shadcn CLI 直接安装，安装后归你所有，可以任意修改与再分发。",
   },
   {
     question: "为什么不用 Tailwind？",
@@ -209,13 +209,14 @@ export default function HomePage() {
         </section>
 
         <section className="s-home-section">
-          <h2 className="s-h2">免费核心，Pro 按需</h2>
+          <h2 className="s-h2">所有组件，全部公开</h2>
           <p className="s-body">
-            日常界面需要的组件保持免费与 MIT 许可；更复杂的图表、区块与整屏场景放在 Pro，授权后按令牌发放源码。
+            没有付费层级，也没有授权令牌。组件、区块与整屏的源码统一通过公开 registry
+            分发，安装后代码归你所有。
           </p>
           <div className="s-home-duo">
             <div className="s-home-panel">
-              <span className="s-home-card-tag">免费</span>
+              <span className="s-home-card-tag">MIT</span>
               <h3 className="s-h3">{componentItems.length} 个组件</h3>
               <p className="s-small">
                 MIT 许可，不需要账号。安装后代码归你所有，可以任意修改与再分发。
@@ -226,14 +227,13 @@ export default function HomePage() {
               </Link>
             </div>
             <div className="s-home-panel">
-              <span className="s-home-card-tag">Pro</span>
-              <h3 className="s-h3">一次性买断</h3>
+              <span className="s-home-card-tag">公开</span>
+              <h3 className="s-h3">完整源码与文档</h3>
               <p className="s-small">
-                按账户或团队授权，令牌换取源码；退款后停止后续升级与 MCP 访问，
-                已下载的源码仍归你所有。
+                预览、Props、可访问性说明与接入契约全部公开；MCP 与 llms.txt 无需登录即可读取。
               </p>
-              <Link href="/account" className="s-home-link">
-                查看套餐与购买
+              <Link href="/docs/ai" className="s-home-link">
+                交给 AI 使用
                 <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
               </Link>
             </div>

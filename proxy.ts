@@ -8,13 +8,11 @@ import { isInstalled } from "@/lib/config";
  * ---------------------------------------------------------------------------
  * 1. 未完成安装时，把页面访问统一引导到 /setup；接口、静态资源与分发路径放行。
  * 2. 安装完成后，/admin 与 /account 只做轻量会话门槛：没有会话 cookie 就回登录页。
- *    真正的角色、席位与 entitlement 校验仍在各 layout / route handler 内完成。
+ *    真正的角色与会话校验仍在各 layout / route handler 内完成。
  */
 const ALLOWED = [
   "/setup",
   "/api",
-  "/oauth",
-  "/.well-known",
   "/r",
   "/presets",
   "/skills",

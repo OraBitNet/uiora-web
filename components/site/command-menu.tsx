@@ -22,7 +22,6 @@ const options = libraryItems
           ? `/screens/${item.name}`
           : `/components/${item.name}`,
     title: item.title,
-    tier: item.tier,
     kind: item.kind,
     description: item.descriptionZh ?? item.description,
     preview: item.preview,
@@ -240,9 +239,6 @@ export function CommandMenu({
               >
                 <span className="s-cmdk-option-title">
                   {option.title}
-                  {option.tier === "pro" ? (
-                    <span className="s-cmdk-option-pro">Pro</span>
-                  ) : null}
                 </span>
                 <span className="s-cmdk-option-desc">{option.description}</span>
               </button>

@@ -2,16 +2,122 @@
   "name": "uiora",
   "releases": [
     {
-      "version": "0.1.0",
+      "id": "2026-12-22",
+      "date": "2026-12-22",
+      "summary": "全部组件并入公开仓库：原先的 Pro 组件统一以免费、公开、可直接安装的方式分发。",
+      "contentHash": "e6b8ff110ed775d5514584d83925232b8de31d30cda4f98dacb04984877af4f3",
+      "changes": [
+        {
+          "item": "distribution",
+          "kind": "platform",
+          "type": "changed",
+          "title": "统一为公开 registry",
+          "body": "移除 tier 与私有 Pro 分发链路。所有条目都通过 @uiora 安装，源码、文档与预览公开可见。",
+          "action": "none",
+          "files": []
+        },
+        {
+          "item": "spotlight-card",
+          "kind": "component",
+          "type": "added",
+          "title": "新增 Spotlight Card",
+          "body": "带跟随指针高光效果的卡片容器，支持 neutral / accent 语气与可关闭的 spotlight。",
+          "action": "none",
+          "files": [
+            "components/uiora/spotlight-card/spotlight-card.tsx",
+            "components/uiora/spotlight-card/spotlight-card.module.css"
+          ]
+        },
+        {
+          "item": "media-player",
+          "kind": "block",
+          "type": "added",
+          "title": "新增 Media Player",
+          "body": "包含播放控制、进度与媒体信息展示的完整媒体播放区块。",
+          "action": "none",
+          "files": [
+            "components/uiora/blocks/media-player/media-player.tsx",
+            "components/uiora/blocks/media-player/media-player.module.css",
+            "components/uiora/blocks/media-player/media-player.data.ts"
+          ]
+        },
+        {
+          "item": "sidebar",
+          "kind": "block",
+          "type": "added",
+          "title": "新增 Sidebar",
+          "body": "工作台、收件箱与文档三种形态的应用侧栏区块，包含可复用的 sidebar primitives。",
+          "action": "none",
+          "files": [
+            "components/uiora/blocks/sidebar/sidebar.tsx",
+            "components/uiora/blocks/sidebar/sidebar.module.css",
+            "components/uiora/blocks/sidebar/sidebar.data.ts",
+            "components/uiora/blocks/sidebar/sidebar-primitives.tsx",
+            "components/uiora/blocks/sidebar/sidebar-rail.tsx",
+            "components/uiora/blocks/sidebar/workspace-sidebar.tsx",
+            "components/uiora/blocks/sidebar/inbox-sidebar.tsx",
+            "components/uiora/blocks/sidebar/docs-sidebar.tsx"
+          ]
+        },
+        {
+          "item": "search-results",
+          "kind": "block",
+          "type": "added",
+          "title": "新增 Search Results",
+          "body": "带筛选、分组与空状态的搜索结果页区块。",
+          "action": "none",
+          "files": [
+            "components/uiora/blocks/search-results/search-results.tsx",
+            "components/uiora/blocks/search-results/search-results.module.css",
+            "components/uiora/blocks/search-results/search-results.data.ts"
+          ]
+        },
+        {
+          "item": "selection-toolbar",
+          "kind": "block",
+          "type": "added",
+          "title": "新增 Selection Toolbar",
+          "body": "跟随文本选择出现、带常用批量操作的浮动工具栏区块。",
+          "action": "none",
+          "files": [
+            "components/uiora/blocks/selection-toolbar/selection-toolbar.tsx",
+            "components/uiora/blocks/selection-toolbar/selection-toolbar.module.css",
+            "components/uiora/blocks/selection-toolbar/selection-toolbar.data.ts"
+          ]
+        }
+      ],
+      "changedFiles": [
+        "components/uiora/blocks/media-player/media-player.data.ts",
+        "components/uiora/blocks/media-player/media-player.module.css",
+        "components/uiora/blocks/media-player/media-player.tsx",
+        "components/uiora/blocks/search-results/search-results.data.ts",
+        "components/uiora/blocks/search-results/search-results.module.css",
+        "components/uiora/blocks/search-results/search-results.tsx",
+        "components/uiora/blocks/selection-toolbar/selection-toolbar.data.ts",
+        "components/uiora/blocks/selection-toolbar/selection-toolbar.module.css",
+        "components/uiora/blocks/selection-toolbar/selection-toolbar.tsx",
+        "components/uiora/blocks/sidebar/docs-sidebar.tsx",
+        "components/uiora/blocks/sidebar/inbox-sidebar.tsx",
+        "components/uiora/blocks/sidebar/sidebar-primitives.tsx",
+        "components/uiora/blocks/sidebar/sidebar-rail.tsx",
+        "components/uiora/blocks/sidebar/sidebar.data.ts",
+        "components/uiora/blocks/sidebar/sidebar.module.css",
+        "components/uiora/blocks/sidebar/sidebar.tsx",
+        "components/uiora/blocks/sidebar/workspace-sidebar.tsx",
+        "components/uiora/spotlight-card/spotlight-card.module.css",
+        "components/uiora/spotlight-card/spotlight-card.tsx"
+      ]
+    },
+    {
+      "id": "2026-12-13",
       "date": "2026-12-13",
-      "summary": "平台化改造的基线版本：注册表引入 kind 与 tier，产物支持版本钉定。",
+      "summary": "平台化改造的基线：注册表引入 kind 与 tier 字段。",
       "contentHash": null,
       "contentHashNote": "legacy：本版本早于内容哈希机制，未固化可验证的 manifest 哈希。",
       "changes": [
         {
           "item": "foundation",
           "kind": "component",
-          "tier": "free",
           "type": "changed",
           "title": "注册表新增 kind 与 tier 字段",
           "body": "条目现在声明交付形态与授权层级；公开产物只允许 free。",
@@ -21,7 +127,6 @@
         {
           "item": "form-field",
           "kind": "component",
-          "tier": "free",
           "type": "added",
           "title": "新增 Form field 组件",
           "body": "带标签、描述与错误提示的表单字段外壳。",
@@ -31,7 +136,6 @@
         {
           "item": "text-shimmer",
           "kind": "component",
-          "tier": "free",
           "type": "added",
           "title": "新增文本效果组件族",
           "body": "包含 in-view-title、text-reveal、text-morph、text-shimmer 与 wave-text。",

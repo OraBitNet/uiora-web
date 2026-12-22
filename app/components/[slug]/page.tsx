@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 
 import { InstallCommand } from "@/components/site/code-block";
+import { ContractDetails } from "@/components/site/contract-details";
 import {
   ComponentCode,
   ComponentPreview,
@@ -61,7 +62,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  if (item?.type !== "registry:ui" || item.tier !== "free") return {};
+  if (item?.type !== "registry:ui") return {};
 
   return {
     title: item.title,
@@ -85,7 +86,7 @@ export default async function ComponentPage({
   const { slug } = await params;
   const item = getRegistryItem(slug);
 
-  if (item?.type !== "registry:ui" || item.tier !== "free") {
+  if (item?.type !== "registry:ui") {
     notFound();
   }
   const component = item;
@@ -119,6 +120,7 @@ export default async function ComponentPage({
   const blocks = docBlocksFor(context);
 
   const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
+  if (item.contract) toc.push({ id: "contract", label: "接入契约" });
   if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
   if (related.length > 0) toc.push({ id: "related", label: "相关组件" });
 
@@ -331,6 +333,15 @@ export default async function ComponentPage({
           {blockBody(block.id)}
         </DocSection>
       ))}
+
+      {item.contract ? (
+        <DocSection id="contract" title="接入契约">
+          <p className="s-body">
+            契约说明回调签名、状态归属与失败默认行为；接入前按这里的约定实现，不要从截图推断。
+          </p>
+          <ContractDetails contract={item.contract} />
+        </DocSection>
+      ) : null}
 
       {changeCount > 0 ? (
         <DocSection id="history" title="更新历史">

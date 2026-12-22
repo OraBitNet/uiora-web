@@ -2,7 +2,7 @@
  * 检索评测（进 CI 的质量闸门）
  * ---------------------------------------------------------------------------
  * 读取 content/search-eval.json 的意图 → 组件样本，用与 MCP search_components
- * 相同的 free 检索链路排序，统计 Hit@3 与 MRR。默认本地哈希向量，CI 无需
+ * 相同的检索链路排序，统计 Hit@3 与 MRR。默认本地哈希向量，CI 无需
  * 数据库或外部 API；低于阈值直接失败。
  *
  *   npm run check:search
@@ -10,7 +10,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { registry } from "../content/generated/registry.ts";
-import { searchFreeItems } from "../lib/search/free.ts";
+import { searchItems } from "../lib/search/items.ts";
 
 // 评测必须离线且可复现：即使 shell 里配置了远程 embedding，也强制走本地哈希向量。
 process.env.EMBEDDING_PROVIDER = "";
@@ -57,7 +57,7 @@ let reciprocalRank = 0;
 const misses = [];
 
 for (const entry of cases) {
-  const results = await searchFreeItems(registry, entry.query, 8);
+  const results = await searchItems(registry, entry.query, 8);
   const rank = results.findIndex((result) => entry.expect.includes(result.item.name));
   if (rank >= 0 && rank < HIT_AT) {
     hits += 1;

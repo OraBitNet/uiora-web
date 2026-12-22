@@ -11,7 +11,7 @@ import {
   uuid,
   vector,
 } from "drizzle-orm/pg-core";
-import type { ProContract } from "../pro/contract";
+import type { RegistryContract } from "../contract";
 
 /**
  * 数据模型分六组：认证与组织、商业、产品与版本、内容、AI、事件。
@@ -273,7 +273,7 @@ export const item = pgTable(
     kind: kindEnum("kind").notNull().default("component"),
     tier: tierEnum("tier").notNull().default("free"),
     status: registryStatusEnum("status").notNull().default("beta"),
-    contract: jsonb("contract").$type<ProContract | null>(),
+    contract: jsonb("contract").$type<RegistryContract | null>(),
     category: text("category").notNull(),
     title: text("title").notNull(),
     description: text("description").notNull(),
