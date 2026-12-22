@@ -27,6 +27,14 @@ import { spendAlertExample } from "./spend-alert.ts";
 import { sidebarExample } from "./sidebar.ts";
 import { twoFactorSetupExample } from "./two-factor-setup.ts";
 import { usageBillingExample } from "./usage-billing.ts";
+import { siteFooterExample } from "./site-footer.ts";
+import { statsBandExample } from "./stats-band.ts";
+import { planComparisonExample } from "./plan-comparison.ts";
+import { logoMarqueeExample } from "./logo-marquee.ts";
+import { ctaSectionExample } from "./cta-section.ts";
+import { faqSectionExample } from "./faq-section.ts";
+import { contactSectionExample } from "./contact-section.ts";
+import { comparisonTableExample } from "./comparison-table.ts";
 
 export type { BlockCodeExample } from "./types.ts";
 
@@ -60,6 +68,14 @@ export const blockCodeExamples: Record<string, BlockCodeExample> = {
   "usage-billing": usageBillingExample,
   "onboarding-survey": onboardingSurveyExample,
   "notification-preferences": notificationPreferencesExample,
+  "site-footer": siteFooterExample,
+  "stats-band": statsBandExample,
+  "plan-comparison": planComparisonExample,
+  "logo-marquee": logoMarqueeExample,
+  "cta-section": ctaSectionExample,
+  "faq-section": faqSectionExample,
+  "contact-section": contactSectionExample,
+  "comparison-table": comparisonTableExample,
 };
 
 export function blockCodeExampleFor(name: string): BlockCodeExample | undefined {
