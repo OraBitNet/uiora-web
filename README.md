@@ -45,7 +45,7 @@ npx shadcn@latest add @uiora/button
 组件发布后，用已发布的 `registry.json` 与 `catalog.json` 重新生成站点消费的元数据：
 
 ```bash
-# 默认读取 ../uiaro/public/r
+# 默认读取 ../uiora/public/r
 npm run generate:registry
 
 # 或从线上产物生成
@@ -65,7 +65,7 @@ UIORA_REGISTRY_URL=http://127.0.0.1:8081
 
 ```bash
 # 终端 1：构建产物并静态托管
-cd ../uiaro
+cd ../uiora
 npm run registry:build
 npm run preview:build
 python -m http.server 8081 --directory public

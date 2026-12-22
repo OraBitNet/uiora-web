@@ -5,15 +5,15 @@
  * catalog.json，合并成 content/generated/registry.ts。生成物提交进仓库，
  * 组件发布后重新运行一次即可。
  *
- *   node scripts/generate-registry.mjs                     # 读 ../uiaro/public/r
+ *   node scripts/generate-registry.mjs                     # 读 ../uiora/public/r
  *   UIORA_REGISTRY_URL=https://registry.orabit.net node scripts/generate-registry.mjs
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const LOCAL_DIR = path.resolve(ROOT, "..", "uiaro", "public", "r");
-const LOCAL_PREVIEW = path.resolve(ROOT, "..", "uiaro", "public", "preview", "index.json");
+const LOCAL_DIR = path.resolve(ROOT, "..", "uiora", "public", "r");
+const LOCAL_PREVIEW = path.resolve(ROOT, "..", "uiora", "public", "preview", "index.json");
 const BASE = (process.env.UIORA_REGISTRY_URL ?? "").replace(/\/+$/, "");
 
 async function readJson(name) {
@@ -106,7 +106,7 @@ const categories = [...new Set(items.map((item) => item.category))];
 
 const header = `/**
  * 本文件由 scripts/generate-registry.mjs 生成，请勿手工修改。
- * 数据来源：${BASE ? BASE : "../uiaro/public"}（registry.json + catalog.json + preview/index.json）。
+ * 数据来源：${BASE ? BASE : "../uiora/public"}（registry.json + catalog.json + preview/index.json）。
  */
 `;
 

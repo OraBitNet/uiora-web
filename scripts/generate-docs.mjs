@@ -2,13 +2,13 @@
  * 生成文档数据（Props、签名快照、示例代码）
  * ---------------------------------------------------------------------------
  * 数据源是已发布的 registry 产物：`/r/<name>.json` 内含组件源码。Props 与签名
- * 由 TypeScript Compiler API 提取；示例代码从 `uiaro/preview/demos/<name>.tsx`
+ * 由 TypeScript Compiler API 提取；示例代码从 `uiora/preview/demos/<name>.tsx`
  * 的渲染树序列化，站点不再手写示例代码。
  *
  *   npm run generate:docs
  *   npm run generate:docs -- --check   # 只校验生成物是否最新，不写盘
  *
- * 本地默认读 ../uiaro/public/r；可用 UIORA_REGISTRY_URL 指向线上产物。
+ * 本地默认读 ../uiora/public/r；可用 UIORA_REGISTRY_URL 指向线上产物。
  */
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,8 +17,8 @@ import { buildComponentExamples } from "./lib/component-examples.mjs";
 import { extractDocs } from "./lib/props-extractor.mjs";
 
 const ROOT = process.cwd();
-const LOCAL_DIR = path.resolve(ROOT, "..", "uiaro", "public", "r");
-const DEMO_DIR = path.resolve(ROOT, "..", "uiaro", "preview", "demos");
+const LOCAL_DIR = path.resolve(ROOT, "..", "uiora", "public", "r");
+const DEMO_DIR = path.resolve(ROOT, "..", "uiora", "preview", "demos");
 const BASE = (process.env.UIORA_REGISTRY_URL ?? "").replace(/\/+$/, "");
 const CHECK = process.argv.includes("--check");
 const GENERATED = path.join(ROOT, "content", "generated");
@@ -123,7 +123,7 @@ async function loadDemoCodes(index) {
         }),
     );
     const items = Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b)));
-    return { source: "uiaro/preview/demos", items };
+    return { source: "uiora/preview/demos", items };
   } catch (error) {
     if (error.code === "ENOENT") return null;
     throw error;
@@ -147,7 +147,7 @@ async function loadComponentExamples(index) {
         }),
     );
     const items = Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b)));
-    return { source: "uiaro/preview/demos", items };
+    return { source: "uiora/preview/demos", items };
   } catch (error) {
     if (error.code === "ENOENT") return null;
     throw error;
@@ -159,8 +159,8 @@ try {
   index = await readJson("registry.json");
 } catch (error) {
   if (CHECK && !BASE) {
-    // 单独检出 uiora-web 时没有 uiaro 产物；此时只做已提交生成物的覆盖校验。
-    console.log("未找到 ../uiaro/public/r，跳过生成物新鲜度校验。");
+    // 单独检出 uiora-web 时没有 uiora 产物；此时只做已提交生成物的覆盖校验。
+    console.log("未找到 ../uiora/public/r，跳过生成物新鲜度校验。");
     process.exit(0);
   }
   throw error;

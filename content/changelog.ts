@@ -1,7 +1,7 @@
 /**
  * Changelog 数据访问
  * ---------------------------------------------------------------------------
- * 唯一事实来源是 `uiaro/releases/<date>.json`，经产物链同步到
+ * 唯一事实来源是 `uiora/releases/<date>.json`，经产物链同步到
  * `content/generated/changelog.json`。页面、RSS、Markdown 与 MCP 都从这里读，
  * 避免各自维护一套解析逻辑。
  */

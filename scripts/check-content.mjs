@@ -172,7 +172,7 @@ for (const file of exampleFiles) {
     const codes = generatedExamples.items?.[reference.component];
     if (!codes?.[reference.demo]) {
       fail(
-        `${reference.component}: 示例「${reference.demo}」缺少生成代码，请确认 uiaro/preview/demos/${reference.component}.tsx 导出了同名演示并重新运行 npm run generate:docs。`,
+        `${reference.component}: 示例「${reference.demo}」缺少生成代码，请确认 uiora/preview/demos/${reference.component}.tsx 导出了同名演示并重新运行 npm run generate:docs。`,
       );
     }
   }
