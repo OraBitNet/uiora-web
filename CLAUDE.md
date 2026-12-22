@@ -43,7 +43,7 @@ npm run db:migrate      # 应用迁移
 
 部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。`DATABASE_URL` 与 `BETTER_AUTH_SECRET` 都可以留空。若已配置 `DATABASE_URL`，`/setup` 只检测连通性并完成建表与 owner 创建，不再要求填写连接串；未配置时可在向导中一次性填写。完成安装后配置写入 `uiora-config` 卷（容器内 `/app/config/setup.json`）。默认对接外部 Postgres（需能创建 `vector` 与 `pgcrypto`）；compose 内的 `db` 服务在 `local-db` profile 下，仅用于单机演练，镜像必须是 `pgvector/pgvector:pg17`。环境变量优先级高于向导写入的配置。
 
-调试 registry 输出：直接访问 `https://registry.orabit.net/r/registry.json`（索引）与 `/r/button.json`（单项）。本地联调时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081` 指向 `uiaro/public` 的静态服务，`npm run generate:registry` 会从该地址读取产物；站点本身不再代理 registry 条目。
+调试 registry 输出：直接访问 `https://registry.orabit.net/r/registry.json`（索引）与 `/r/button.json`（单项）。本地联调时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081` 指向 `uiora/public` 的静态服务，`npm run generate:registry` 会从该地址读取产物；站点本身不再代理 registry 条目。
 
 ## 目录结构
 
@@ -98,7 +98,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 1. **组件源码是已安装的消费端代码。** `components/uiora/` 由 shadcn CLI 从 `@uiora` 安装并随仓库提交；需要改组件行为、样式、API 时，先改 uiora 仓库，再重新安装或同步，不在这里凭空修改。
 2. **`content/generated/registry.ts` 是组件清单的唯一来源。** 侧边栏、组件总览、详情页、Skill 与 MCP 都从它派生；它由 `npm run generate:registry` 从发布产物生成，不要手写第二份清单。
 3. **站点与库严格分离。** `components/site/**` 与 `app/site.css` 只服务站点；它们永远不会被用户安装，因此可以自由使用 `@/` 别名与站点类名。反过来，不要假设库源码能引用站点代码。
-4. **Props 与示例代码由构建期生成。** 组件 API 变化后运行 `npm run generate:docs`：Props 来自源码签名，示例代码来自 `uiaro/preview/demos` 的渲染树；人工只维护 `content/props.data.ts` 的说明与 `content/a11y.ts`。`check:content` 会校验生成物是否过期。
+4. **Props 与示例代码由构建期生成。** 组件 API 变化后运行 `npm run generate:docs`：Props 来自源码签名，示例代码来自 `uiora/preview/demos` 的渲染树；人工只维护 `content/props.data.ts` 的说明与 `content/a11y.ts`。`check:content` 会校验生成物是否过期。
 
 ## Next.js 16 与 React 19 注意事项
 

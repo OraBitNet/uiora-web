@@ -1,5 +1,5 @@
 {
-  "source": "uiaro/preview/demos",
+  "source": "uiora/preview/demos",
   "items": {
     "accordion": {
       "Faq": "<div className=\"s-expand-narrow\">\n  <Accordion items={faqItems} defaultOpen={0} size=\"lg\" />\n</div>"

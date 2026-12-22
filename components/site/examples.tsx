@@ -55,7 +55,7 @@ const EXAMPLE_CODE = (generatedExamples as {
 
 /**
  * 示例代码以预览包的渲染树为准：`content/generated/examples.json` 由
- * scripts/generate-docs.mjs 从 `uiaro/preview/demos/<name>.tsx` 序列化生成，
+ * scripts/generate-docs.mjs 从 `uiora/preview/demos/<name>.tsx` 序列化生成，
  * 这里只按 demo 名取用，避免代码块与真实渲染节点漂移。
  */
 export function getExamples(slug: string): Example[] | undefined {

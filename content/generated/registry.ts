@@ -1,6 +1,6 @@
 /**
  * 本文件由 scripts/generate-registry.mjs 生成，请勿手工修改。
- * 数据来源：../uiaro/public（registry.json + catalog.json + preview/index.json）。
+ * 数据来源：../uiora/public（registry.json + catalog.json + preview/index.json）。
  */
 
 import type { RegistryContract } from "@/lib/contract";

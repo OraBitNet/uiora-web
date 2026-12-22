@@ -6,7 +6,7 @@ import path from "node:path";
  * ---------------------------------------------------------------------------
  * 站点不持有组件源码，预览改为加载已发布的 ESM 包。这里把产物以同源路径暴露
  * 给浏览器，避免动态 import 跨域与 CSP 问题：
- *   - /preview/* 本地读 ../uiaro/public/preview；
+ *   - /preview/* 本地读 ../uiora/public/preview；
  *   - 容器或 CI 没有同级产物时回源到 registry.orabit.net/preview。
  */
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ const REMOTE_REGISTRY = (process.env.UIORA_REGISTRY_URL ?? "https://registry.ora
   "",
 );
 const LOCAL_PREVIEW_DIR =
-  process.env.UIORA_PREVIEW_DIR ?? path.join(process.cwd(), "..", "uiaro", "public", "preview");
+  process.env.UIORA_PREVIEW_DIR ?? path.join(process.cwd(), "..", "uiora", "public", "preview");
 
 const TYPES: Record<string, string> = {
   ".js": "text/javascript; charset=utf-8",

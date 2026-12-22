@@ -4,7 +4,7 @@ export interface Example {
   title: string;
   /** 站点内直接渲染的演示；与 demo 二选一。 */
   node?: ReactNode;
-  /** 预编译预览包里的演示名；源码在 uiaro 的 preview/demos。 */
+  /** 预编译预览包里的演示名；源码在 uiora 的 preview/demos。 */
   demo?: string;
   code: string;
   /** 完整示例的文件名，供 CodeBlock 展示。 */
