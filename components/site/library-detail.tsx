@@ -36,7 +36,7 @@ type LibraryKind = "block" | "screen";
 
 const KIND_LABEL: Record<LibraryKind, string> = {
   block: "区块",
-  screen: "整屏",
+  screen: "屏幕",
 };
 
 function pascalCase(name: string) {
@@ -270,7 +270,6 @@ export function LibraryDetail({
           <h1 className="s-h1">{item.title}</h1>
           <p className="s-lede">{item.descriptionZh ?? item.description}</p>
           <p className="s-page-meta">
-            <Badge size="sm" pill>{item.category}</Badge>
             <Badge size="sm" pill>{KIND_LABEL[kind]}</Badge>
             <Badge
               size="sm"

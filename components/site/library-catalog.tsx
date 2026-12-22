@@ -25,13 +25,13 @@ export function LibraryCatalog({
           <h1 className="s-h1">{title}</h1>
           <p className="s-lede">{lede}</p>
           <p className="s-catalog-meta">
-            <span className="s-catalog-meta-item">{items.length} 个{kind === "block" ? "区块" : "整屏"}</span>
+            <span className="s-catalog-meta-item">{items.length} 个{kind === "block" ? "区块" : "屏幕"}</span>
           </p>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <p className="s-body">第一批{kind === "block" ? "区块" : "整屏"}正在整理中。</p>
+        <p className="s-body">第一批{kind === "block" ? "区块" : "屏幕"}正在整理中。</p>
       ) : (
         <div className="s-catalog-grid">
           {items.map((item) => (

@@ -808,6 +808,12 @@
   display: none;
 }
 
+/* 平铺列表：不再挂在分类折叠组里，取消左缩进、留一点顶部间距 */
+.s-side-links.s-side-flat {
+  padding-left: var(--space-2);
+  padding-top: 2px;
+}
+
 .s-side-links a {
   display: flex;
   align-items: center;

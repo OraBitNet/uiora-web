@@ -19,34 +19,6 @@ import { CommandMenu } from "./command-menu";
 
 const LATEST_CHANGES = changelog.releases[0]?.changes.length ?? 0;
 
-const CATEGORIES = [
-  "基础",
-  "文本输入",
-  "编辑",
-  "选择",
-  "选择器",
-  "滑块",
-  "开关",
-  "按钮",
-  "手势",
-  "菜单",
-  "导航",
-    "应用外壳",
-  "展开",
-  "卡片",
-  "表格",
-  "活动",
-  "媒体",
-  "浮层",
-  "消息",
-  "进度",
-  "图表",
-  "头像",
-  "文本效果",
-  "认证",
-  "设置",
-] as const;
-
 type DocLink = {
   href: string;
   label: string;
@@ -55,13 +27,13 @@ type DocLink = {
 
 type LibraryKind = "component" | "block" | "screen" | "special";
 
-const KIND_ORDER: LibraryKind[] = ["component", "block", "screen", "special"];
+const KIND_ORDER: LibraryKind[] = ["component", "special", "block", "screen"];
 
 const KIND_META = {
   component: { label: "组件", icon: Component },
+  special: { label: "特殊组件", icon: Sparkles },
   block: { label: "区块", icon: Blocks },
-  screen: { label: "整屏", icon: AppWindow },
-  special: { label: "Special 组件", icon: Sparkles },
+  screen: { label: "屏幕", icon: AppWindow },
 } as const;
 
 /** 详情页按 kind 落在不同目录：组件 /components，区块 /blocks，整屏 /screens。 */
@@ -120,13 +92,6 @@ export function SideNav() {
       : pathname.startsWith("/screens/")
         ? pathname.slice("/screens/".length)
         : null;
-  const activeCategory = libraryItems.find(
-    (item) => item.name === current,
-  )?.category;
-
-  const [openCategories, setOpenCategories] = useState<Set<string>>(
-    () => new Set(activeCategory ? [activeCategory] : []),
-  );
   const [expanded, setExpanded] = useState(false);
   const [tier, setTier] = useState<"all" | "free" | "pro">("all");
   const [kind, setKind] = useState<LibraryKind>(
@@ -136,17 +101,6 @@ export function SideNav() {
   const visibleItems = libraryItems.filter(
     (item) => tier === "all" || item.tier === tier,
   );
-
-  // 站内跳转时把新页面的分类自动展开，并把当前项滚进侧栏可视区。
-  useEffect(() => {
-    if (!activeCategory) return;
-    setOpenCategories((previous) => {
-      if (previous.has(activeCategory)) return previous;
-      const next = new Set(previous);
-      next.add(activeCategory);
-      return next;
-    });
-  }, [activeCategory]);
 
   useEffect(() => {
     if (pathname.startsWith("/blocks")) setKind("block");
@@ -162,23 +116,10 @@ export function SideNav() {
     active?.scrollIntoView({ block: "nearest" });
   }, [pathname]);
 
-  function toggleCategory(category: string) {
-    setOpenCategories((previous) => {
-      const next = new Set(previous);
-      if (next.has(category)) next.delete(category);
-      else next.add(category);
-      return next;
-    });
-  }
-
   function renderLibrarySection(value: LibraryKind) {
     const meta = KIND_META[value];
     const Icon = meta.icon;
     const items = visibleItems.filter((item) => item.kind === value);
-    const groups = CATEGORIES.map((category) => ({
-      category,
-      items: items.filter((item) => item.category === category),
-    })).filter((group) => group.items.length > 0);
 
     return (
       <section
@@ -190,53 +131,24 @@ export function SideNav() {
           <span>{meta.label}</span>
           <span className="s-side-count">{items.length}</span>
         </h2>
-        {groups.length > 0 ? (
-          <div className="s-side-groups">
-            {groups.map((group) => {
-              const open = openCategories.has(group.category);
-              return (
-                <div key={group.category} className="s-side-group">
-                  <button
-                    type="button"
-                    className="s-side-cat"
-                    aria-expanded={open}
-                    aria-controls={`s-side-${value}-${group.category}`}
-                    onClick={() => toggleCategory(group.category)}
-                  >
-                    <ChevronRight
-                      className="s-side-chevron"
-                      aria-hidden="true"
-                      size={13}
-                      strokeWidth={2}
-                    />
-                    <span>{group.category}</span>
-                    <span className="s-side-count">{group.items.length}</span>
-                  </button>
-                  <ul
-                    id={`s-side-${value}-${group.category}`}
-                    className="s-side-links"
-                    hidden={!open}
-                  >
-                    {group.items.map((item) => (
-                      <li key={item.name}>
-                        <Link
-                          href={itemHref(item)}
-                          className="s-side-link"
-                          data-active={current === item.name ? "" : undefined}
-                          aria-current={current === item.name ? "page" : undefined}
-                        >
-                          <span className="s-side-link-label">{item.title}</span>
-                          {item.tier === "pro" ? (
-                            <span className="s-side-pro">Pro</span>
-                          ) : null}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
+        {items.length > 0 ? (
+          <ul className="s-side-links s-side-flat">
+            {items.map((item) => (
+              <li key={item.name}>
+                <Link
+                  href={itemHref(item)}
+                  className="s-side-link"
+                  data-active={current === item.name ? "" : undefined}
+                  aria-current={current === item.name ? "page" : undefined}
+                >
+                  <span className="s-side-link-label">{item.title}</span>
+                  {item.tier === "pro" ? (
+                    <span className="s-side-pro">Pro</span>
+                  ) : null}
+                </Link>
+              </li>
+            ))}
+          </ul>
         ) : (
           <p className="s-side-empty">暂无{meta.label}。</p>
         )}

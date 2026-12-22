@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/uiora/button/button";
 import { InstallCommand } from "@/components/site/code-block";
-import { componentItems } from "@/content/generated/registry";
+import { componentItems, libraryItems } from "@/content/generated/registry";
 import { siteUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -106,7 +106,6 @@ function Showcase({
             href={`/components/${item.name}`}
             className="s-home-card"
           >
-            <span className="s-home-card-tag">{item.category}</span>
             <span className="s-home-card-title">{item.title}</span>
             <span className="s-home-card-desc">
               {item.descriptionZh ?? item.description}
@@ -119,7 +118,7 @@ function Showcase({
 }
 
 export default function HomePage() {
-  const categoryCount = new Set(componentItems.map((item) => item.category)).size;
+  const blockCount = libraryItems.filter((item) => item.kind === "block").length;
 
   return (
     <>
@@ -136,8 +135,8 @@ export default function HomePage() {
             AI 与团队都能直接改
           </h1>
           <p className="s-lede">
-            {componentItems.length} 个组件、{categoryCount} 个分类，源码通过 shadcn CLI
-            落到项目里。语义 token 决定外观，键盘与减弱动效从一开始就写在组件里。
+            {componentItems.length} 个组件，源码通过 shadcn CLI 落到项目里。语义 token
+            决定外观，键盘与减弱动效从一开始就写在组件里。
           </p>
           <InstallCommand command="npx shadcn@latest add @uiora/button" />
           <div className="s-home-actions">
@@ -154,8 +153,8 @@ export default function HomePage() {
               <dd>{componentItems.length}</dd>
             </div>
             <div>
-              <dt>分类</dt>
-              <dd>{categoryCount}</dd>
+              <dt>区块</dt>
+              <dd>{blockCount}</dd>
             </div>
             <div>
               <dt>许可</dt>
