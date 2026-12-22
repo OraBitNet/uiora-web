@@ -62,7 +62,6 @@
   padding-top: var(--space-1);
 }
 
-/* 命令本身在窄屏内部横向滚动，不把标题区撑出视口。 */
 .s-page-install .s-install {
   max-width: 100%;
 }
@@ -778,9 +777,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-height: calc(100dvh - 108px);
+  max-height: calc(100dvh - var(--site-anchor-offset) - var(--space-8));
   overflow-y: auto;
   overscroll-behavior: contain;
+  scroll-padding-top: var(--site-toc-active-line);
   scrollbar-width: none;
   /* 滚动容器会裁切横向溢出，这里留出余量，让焦点环完整可见。 */
   padding-inline: var(--space-1);
@@ -956,7 +956,7 @@
 
 .s-account-nav {
   position: sticky;
-  top: calc(var(--space-16) + 56px);
+  top: var(--site-anchor-offset);
   display: grid;
   gap: var(--space-1);
   padding: var(--space-4);

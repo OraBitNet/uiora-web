@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `try{var t=localStorage.getItem("uiora-theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t}var a=localStorage.getItem("uiora-accent");if(a){document.documentElement.dataset.accent=a}}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("uiora-theme");var d=t==="dark"||t==="light"?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=d?"dark":"light";var a=localStorage.getItem("uiora-accent");if(a){document.documentElement.dataset.accent=a}}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -53,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
-      data-accent="neutral"
+      data-accent="blue"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
       className={`${geist.variable} ${inter.variable}`}

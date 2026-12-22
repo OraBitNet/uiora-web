@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FileText } from "lucide-react";
 import type { TocItem } from "./docs-shell";
 
@@ -16,6 +16,7 @@ export function TableOfContents({
   markdownHref?: string;
 }) {
   const [active, setActive] = useState(items[0]?.id ?? "");
+  const tocRef = useRef<HTMLElement>(null);
   const signature = items.map((item) => item.id).join("|");
 
   useEffect(() => {
@@ -26,9 +27,20 @@ export function TableOfContents({
     if (headings.length === 0) return;
 
     let frame = 0;
+    const readActiveLine = () => {
+      if (!tocRef.current) return 148;
+      const styles = window.getComputedStyle(tocRef.current);
+      const token = Number.parseFloat(
+        styles.getPropertyValue("--site-toc-active-line"),
+      );
+      if (Number.isFinite(token)) return token;
+      // 自定义属性可能以 calc() 形式返回；scroll-padding-top 会被浏览器解析为像素。
+      const resolved = Number.parseFloat(styles.scrollPaddingTop);
+      return Number.isFinite(resolved) ? resolved : 148;
+    };
+    let line = readActiveLine();
     const update = () => {
       frame = 0;
-      const line = 148;
       let current = headings[0]?.id.replace(/-title$/, "") ?? "";
       for (const heading of headings) {
         if (heading.getBoundingClientRect().top <= line) {
@@ -40,19 +52,23 @@ export function TableOfContents({
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
+    const onResize = () => {
+      line = readActiveLine();
+      schedule();
+    };
 
     update();
     window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", onResize);
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", onResize);
     };
   }, [signature]);
 
   return (
-    <aside className="s-toc" aria-label="本页目录">
+    <aside ref={tocRef} className="s-toc" aria-label="本页目录">
       <p className="s-toc-title">本页目录</p>
       <ul className="s-toc-list">
         {items.map((item) => (

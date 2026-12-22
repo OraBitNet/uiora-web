@@ -1,13 +1,18 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, MessageSquareText } from "lucide-react";
 import { Button } from "@/components/uiora/button/button";
-import { InstallCommand } from "@/components/site/code-block";
+import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { HomePlayground } from "@/components/site/home-playground";
+import { HomeLibrary } from "@/components/site/home-library";
+import { McpInstall } from "@/components/site/mcp-install";
 import { componentItems, libraryItems } from "@/content/generated/registry";
 import { siteUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
+  description:
+    "uiora 是一套通过 shadcn CLI 分发的 React 组件与区块。接上 MCP 后，AI 可以先检索组件、阅读契约，再把源码直接装进你的项目。",
 };
 
 const SITE = siteUrl();
@@ -19,42 +24,55 @@ const SOFTWARE_JSON_LD = {
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Web",
   description:
-    "一套语义化 token、CSS Modules 与可复制的 React 组件，通过 shadcn registry 分发。",
+    "一套语义化 token、CSS Modules 与可复制的 React 组件，通过 shadcn registry 分发。AI 可通过 MCP 检索、阅读并安装。",
   url: SITE,
   offers: { "@type": "Offer", price: "0", priceCurrency: "CNY" },
 };
 
 const byName = new Map(componentItems.map((item) => [item.name, item]));
 
-function pick(names: string[]) {
-  return names
-    .map((name) => byName.get(name))
-    .filter((item): item is (typeof componentItems)[number] => Boolean(item));
+type ComponentItem = (typeof componentItems)[number];
+
+function requireItem(name: string): ComponentItem {
+  const item = byName.get(name);
+  if (!item) {
+    throw new Error(`首页引用了不存在的组件：${name}`);
+  }
+  return item;
 }
 
-const FEATURED = pick([
-  "button",
-  "dialog",
-  "select",
-  "date-picker",
-  "toast-stack",
-  "sortable-data-table",
-]);
+const featured = requireItem("line-chart");
 
-const DATA_ITEMS = pick([
-  "line-chart",
-  "bar-chart",
-  "donut-chart",
-  "sparkline",
-  "activity-heatmap",
-  "usage-meter",
-]);
+const gallery = [
+  ["slider", "controls"],
+  ["rating", "controls"],
+  ["number-field", "controls"],
+  ["sparkline", "data"],
+  ["donut-chart", "data"],
+  ["bar-chart", "data"],
+  ["image-compare", "composition"],
+  ["reactions", "composition"],
+  ["carousel", "composition"],
+] as const;
+
+const galleryItems = gallery.map(([name, group]) => {
+  const item = requireItem(name);
+  return { name, group, title: item.title };
+});
+
+const MCP_PROMPT =
+  "用 uiora 做一张访问量折线图，能切换近 7 天和 30 天。请推荐组件并给出安装命令。";
 
 const FAQ = [
   {
     question: "怎么添加一个组件？",
     answer:
       "在组件页复制安装命令，或在 components.json 里登记 registry 后运行 npx shadcn@latest add @uiora/<name>。源码会落到 components/uiora/ 对应目录，随你的仓库一起提交。",
+  },
+  {
+    question: "AI 能直接找到并安装吗？",
+    answer:
+      "可以。接上 MCP 后，agent 会先检索组件，再读取 Props、可访问性和安装契约，最后生成一条安装命令。MCP、llms.txt 与组件 Markdown 都不需要账号。",
   },
   {
     question: "安装之后还能升级吗？",
@@ -64,61 +82,18 @@ const FAQ = [
   {
     question: "这些组件真的全部免费吗？",
     answer:
-      "全部组件都以 MIT 许可发布，不需要账号，也没有付费层级。组件、区块与整屏的源码都可以通过 shadcn CLI 直接安装，安装后归你所有，可以任意修改与再分发。",
+      "全部组件与区块都以 MIT 许可发布，无需账号。你可以修改源码，保留许可声明后再分发。",
   },
   {
     question: "为什么不用 Tailwind？",
     answer:
       "组件只消费 foundation.css 里的语义 token，样式用 CSS Modules 表达。主题切换只改 html 上的一个属性，深色与八种强调色都不需要在组件里写分支。",
   },
-  {
-    question: "AI 工具能直接用吗？",
-    answer:
-      "可以。站点提供 MCP 服务器（Beta）、llms.txt 索引，以及每个组件页的 Markdown 版本；Claude Code、Cursor、VS Code、Codex 等客户端都能先检索、再阅读、最后一条命令安装。",
-  },
 ];
-
-function Showcase({
-  title,
-  description,
-  items,
-}: {
-  title: string;
-  description: string;
-  items: (typeof componentItems)[number][];
-}) {
-  return (
-    <section className="s-home-section">
-      <div className="s-home-section-head">
-        <div>
-          <h2 className="s-h2">{title}</h2>
-          <p className="s-body">{description}</p>
-        </div>
-        <Link href="/components" className="s-home-link">
-          全部组件
-          <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
-        </Link>
-      </div>
-      <div className="s-home-grid">
-        {items.map((item) => (
-          <Link
-            key={item.name}
-            href={`/components/${item.name}`}
-            className="s-home-card"
-          >
-            <span className="s-home-card-title">{item.title}</span>
-            <span className="s-home-card-desc">
-              {item.descriptionZh ?? item.description}
-            </span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 export default function HomePage() {
   const blockCount = libraryItems.filter((item) => item.kind === "block").length;
+  const componentCount = componentItems.length;
 
   return (
     <>
@@ -126,153 +101,136 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SOFTWARE_JSON_LD) }}
       />
-      <div className="s-wrap">
-        <section className="s-home-hero">
-          <p className="s-home-eyebrow">React 组件库 · shadcn registry</p>
-          <h1 className="s-display s-home-title">
-            组件装进你的仓库，
-            <br />
-            AI 与团队都能直接改
-          </h1>
-          <p className="s-lede">
-            {componentItems.length} 个组件，源码通过 shadcn CLI 落到项目里。语义 token
-            决定外观，键盘与减弱动效从一开始就写在组件里。
-          </p>
-          <InstallCommand command="npx shadcn@latest add @uiora/button" />
-          <div className="s-home-actions">
-            <Button asChild>
-              <Link href="/components">浏览组件</Link>
-            </Button>
-            <Button asChild variant="secondary">
-              <Link href="/docs">阅读文档</Link>
-            </Button>
+      <main id="home-main" className="s-home" tabIndex={-1}>
+        <section className="s-home-stage" aria-labelledby="home-title">
+          <div className="s-home-hero">
+            <h1 id="home-title" className="s-home-title">
+              让 AI 把界面写进
+              <br />
+              你的 React 项目
+            </h1>
+            <p className="s-home-lede">
+              {componentCount} 个组件与 {blockCount} 个区块，全部采用 MIT 许可。
+              <br />
+              用 shadcn CLI 安装，或用 MCP 让 AI 选组件。
+            </p>
+            <div className="s-home-actions">
+              <Button asChild>
+                <Link href="/components">浏览组件</Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <a href="#mcp-install">接入 MCP</a>
+              </Button>
+            </div>
           </div>
-          <dl className="s-home-stats">
-            <div>
-              <dt>组件</dt>
-              <dd>{componentItems.length}</dd>
-            </div>
-            <div>
-              <dt>区块</dt>
-              <dd>{blockCount}</dd>
-            </div>
-            <div>
-              <dt>许可</dt>
-              <dd>MIT</dd>
-            </div>
-          </dl>
+          <HomePlayground
+            title={featured.title}
+            href={`/components/${featured.name}`}
+            command={`npx shadcn@latest add https://registry.orabit.net/r/${featured.name}.json`}
+          />
         </section>
 
-        <Showcase
-          title="常用组件，已经打磨完"
-          description="按钮、弹层、选择与表格都带完整的键盘行为、加载态与空状态，拿来就能放进真实产品。"
-          items={FEATURED}
-        />
-
-        <Showcase
-          title="图表与数据"
-          description="从折线、柱状到热力图与用量表，共享同一套坐标、图例与提示规则，细节不会各自为政。"
-          items={DATA_ITEMS}
-        />
-
-        <section className="s-home-section">
-          <div className="s-home-section-head">
-            <div>
-              <h2 className="s-h2">从终端，或交给 AI</h2>
-              <p className="s-body">
-                一条命令把源码装进项目；连上 MCP 服务器后，编码 agent 会先检索、再阅读、最后自己安装。
-              </p>
-            </div>
-            <Link href="/docs/ai" className="s-home-link">
-              AI 与 MCP
-              <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
-            </Link>
-          </div>
-          <div className="s-home-duo">
-            <div className="s-home-panel">
-              <h3 className="s-h3">shadcn CLI</h3>
-              <p className="s-small">一条命令，源码落在你的仓库。</p>
-              <InstallCommand command="npx shadcn@latest add @uiora/button" />
-            </div>
-            <div className="s-home-panel">
-              <h3 className="s-h3">MCP 服务器（Beta）</h3>
-              <p className="s-small">
-                Cursor 与 VS Code 可一键安装；Claude Code、Codex 用一条命令接入。
-              </p>
-              <InstallCommand command="claude mcp add --transport http uiora https://ui.orabit.net/api/mcp" />
-              <Link href="/docs/ai#mcp-install" className="s-home-link">
-                查看全部安装方式
-                <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="s-home-section">
-          <h2 className="s-h2">所有组件，全部公开</h2>
-          <p className="s-body">
-            没有付费层级，也没有授权令牌。组件、区块与整屏的源码统一通过公开 registry
-            分发，安装后代码归你所有。
-          </p>
-          <div className="s-home-duo">
-            <div className="s-home-panel">
-              <span className="s-home-card-tag">MIT</span>
-              <h3 className="s-h3">{componentItems.length} 个组件</h3>
-              <p className="s-small">
-                MIT 许可，不需要账号。安装后代码归你所有，可以任意修改与再分发。
-              </p>
+        <div className="s-home-content">
+          <section className="s-home-section">
+            <div className="s-home-section-head">
+              <h2 className="s-home-h2">精选组件</h2>
               <Link href="/components" className="s-home-link">
-                浏览组件
+                全部 {componentCount} 个组件
                 <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
               </Link>
             </div>
-            <div className="s-home-panel">
-              <span className="s-home-card-tag">公开</span>
-              <h3 className="s-h3">完整源码与文档</h3>
-              <p className="s-small">
-                预览、Props、可访问性说明与接入契约全部公开；MCP 与 llms.txt 无需登录即可读取。
+            <HomeLibrary items={galleryItems} />
+          </section>
+
+          <section id="mcp-install" className="s-home-mcp" aria-labelledby="home-mcp-title">
+            <div className="s-home-mcp-copy">
+              <h2 id="home-mcp-title" className="s-home-h2">
+                让 AI 帮你选组件
+              </h2>
+              <p className="s-home-body">
+                接入 uiora MCP 后，AI 可以按需求搜索组件、查阅用法，并生成安装命令。
               </p>
-              <Link href="/docs/ai" className="s-home-link">
-                交给 AI 使用
+              <Link href="/docs/ai#mcp-install" className="s-home-link">
+                查看 MCP 文档
                 <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
               </Link>
             </div>
-          </div>
-        </section>
+            <McpInstall variant="home" />
+            <div className="s-home-prompt">
+              <div className="s-home-prompt-label">
+                <MessageSquareText aria-hidden="true" size={16} strokeWidth={1.8} />
+                接入后，试着问 AI
+                <CopyButton value={MCP_PROMPT} label="复制提示词" iconOnly variant="plain" />
+              </div>
+              <p>{MCP_PROMPT}</p>
+            </div>
+          </section>
 
-        <section className="s-home-section">
-          <h2 className="s-h2">常见问题</h2>
-          <div className="s-home-faq">
-            {FAQ.map((item) => (
-              <details key={item.question} className="s-home-faq-item">
-                <summary>
-                  {item.question}
-                  <ChevronDown
-                    className="s-home-faq-chevron"
-                    aria-hidden="true"
-                    size={16}
-                    strokeWidth={1.8}
-                  />
-                </summary>
-                <p className="s-small">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+          <section className="s-home-public" aria-labelledby="home-public-title">
+            <div className="s-home-public-copy">
+              <h2 id="home-public-title" className="s-home-h2">
+                源码随项目一起维护
+              </h2>
+              <p className="s-home-body">
+                组件、区块、Skill 与 MCP 都无需账号。所有内容以 MIT
+                许可发布，安装后可以修改，也可以再分发。
+              </p>
+            </div>
+            <dl className="s-home-public-stats">
+              <div>
+                <dt>组件</dt>
+                <dd>{componentCount}</dd>
+              </div>
+              <div>
+                <dt>区块</dt>
+                <dd>{blockCount}</dd>
+              </div>
+              <div>
+                <dt>许可</dt>
+                <dd>MIT</dd>
+              </div>
+            </dl>
+          </section>
 
-        <section className="s-home-cta">
-          <h2 className="s-h2">从一个组件开始</h2>
-          <p className="s-body">在组件页试用，然后一条命令装进项目。</p>
-          <div className="s-home-actions">
-            <Button asChild>
-              <Link href="/components">浏览组件</Link>
-            </Button>
-            <Button asChild variant="secondary">
-              <Link href="/changelog">查看更新日志</Link>
-            </Button>
-          </div>
-        </section>
-      </div>
+          <section className="s-home-faq-section" aria-labelledby="home-faq-title">
+            <h2 id="home-faq-title" className="s-home-h2">常见问题</h2>
+            <div className="s-home-faq">
+              {FAQ.map((item) => (
+                <details key={item.question} className="s-home-faq-item">
+                  <summary>
+                    {item.question}
+                    <ChevronDown
+                      className="s-home-faq-chevron"
+                      aria-hidden="true"
+                      size={16}
+                      strokeWidth={1.8}
+                    />
+                  </summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section className="s-home-final" aria-labelledby="home-final-title">
+            <div className="s-home-final-glow" aria-hidden="true" />
+            <h2 id="home-final-title" className="s-home-final-title">
+              选一个组件开始
+            </h2>
+            <p className="s-home-body">
+              浏览预览，复制安装命令，然后在你的项目里继续改。
+            </p>
+            <div className="s-home-actions">
+              <Button asChild>
+                <Link href="/components">浏览组件</Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <a href="#mcp-install">接入 MCP</a>
+              </Button>
+            </div>
+          </section>
+        </div>
+      </main>
     </>
   );
 }

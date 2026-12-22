@@ -16,6 +16,31 @@
   }
 }
 
+/* 搜索保留图标与可访问名称，标签和快捷键提示只做视觉隐藏，不能从无障碍树移除。 */
+@media (max-width: 1130px) {
+  .s-header .s-search-trigger {
+    width: 34px;
+    min-width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .s-header .s-search-trigger-label,
+  .s-header .s-search-hint {
+    position: absolute;
+    display: block;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
+    white-space: nowrap;
+  }
+}
+
 /* 右栏「本页目录」先退场，左导航保留到 900px。 */
 @media (max-width: 1023px) {
   .s-docs {
@@ -28,6 +53,26 @@
 
   .s-toc {
     display: none;
+  }
+}
+
+/* 主导航放入胶囊下方的浮动面板；绝对定位不参与顶栏高度计算。 */
+@media (max-width: 860px) {
+  .s-header-inner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .s-nav {
+    display: none;
+  }
+
+  .s-nav-toggle {
+    display: inline-flex;
+  }
+
+  .s-nav-panel[data-open="true"] {
+    display: block;
   }
 }
 
@@ -114,32 +159,25 @@
 }
 
 @media (max-width: 640px) {
-  .s-header-inner,
+  :root {
+    --site-header-inset: 8px;
+    --site-header-pill-height: 52px;
+  }
+
   .s-wrap {
     padding-inline: var(--space-5);
   }
 
-  /* 主导航收进「打开导航」面板，搜索缩成图标，主操作让位给折叠入口。 */
-  .s-nav {
-    display: none;
+  .s-header-inner {
+    padding-inline: var(--space-2);
   }
 
-  .s-header .s-search-trigger {
-    width: 34px;
-    min-width: 34px;
+  .s-header-actions {
+    gap: var(--space-1);
   }
 
-  /* Button 自带的模块类在级联里更靠后，这里提高一级选择器才压得住。 */
   .s-header .s-header-cta {
     display: none;
-  }
-
-  .s-nav-toggle {
-    display: inline-flex;
-  }
-
-  .s-nav-panel[data-open="true"] {
-    display: block;
   }
 
   .s-display {

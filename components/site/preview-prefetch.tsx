@@ -16,6 +16,7 @@ for (const item of libraryItems) {
 
 function previewFor(target: EventTarget | null) {
   if (!(target instanceof Element)) return undefined;
+  if (target.closest('[data-preview-prefetch="off"]')) return undefined;
   const anchor = target.closest("a[href]");
   if (!(anchor instanceof HTMLAnchorElement)) return undefined;
   const url = new URL(anchor.getAttribute("href") ?? "", window.location.href);

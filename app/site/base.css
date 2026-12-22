@@ -16,10 +16,15 @@
   /* 文档正文的阅读宽度：跟随主栏，宽屏下不再在右侧留下大块空白。 */
   --site-prose-width: 54rem;
 
-  /* 吸顶栏高度与它下方留白。粘性侧栏与锚点偏移都从这里派生，
-     这样跳转锚点、侧栏 top 与侧栏高度预算永远是同一套数值。 */
-  --site-header-height: 64px;
+  /* 浮动胶囊顶栏：上下各留一段透明视口，胶囊本体居中。
+     粘性侧栏、锚点与目录高亮线都从同一组数值派生。 */
+  --site-header-inset: 10px;
+  --site-header-pill-height: 60px;
+  --site-header-height: calc(
+    var(--site-header-inset) * 2 + var(--site-header-pill-height)
+  );
   --site-anchor-offset: calc(var(--site-header-height) + var(--space-8));
+  --site-toc-active-line: calc(var(--site-anchor-offset) + var(--space-12));
 }
 
 *,
@@ -59,18 +64,52 @@ button {
   letter-spacing: inherit;
 }
 
+.s-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  border: 0;
+  white-space: nowrap;
+}
+
 /* Layout ------------------------------------------------------------------ */
 
 .s-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  border-bottom: 1px solid var(--border);
-  background-color: color-mix(in oklab, var(--background) 82%, transparent);
-  backdrop-filter: blur(12px) saturate(140%);
+  height: var(--site-header-height);
+  padding: var(--site-header-inset);
+  border: 0;
+  background-color: transparent;
+  pointer-events: none;
 }
 
-.s-header-inner,
+.s-header-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 1280px;
+  height: var(--site-header-pill-height);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  box-shadow:
+    var(--shadow-raised),
+    inset 0 1px 0 color-mix(in oklab, var(--surface-raised) 82%, transparent);
+  pointer-events: auto;
+}
+
 .s-wrap {
   width: 100%;
   max-width: 1600px;
@@ -78,22 +117,18 @@ button {
   padding-inline: var(--space-8);
 }
 
-.s-header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: var(--space-8);
-  height: var(--site-header-height);
-}
-
 .s-brand {
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: var(--control-height-sm);
+  padding-inline: var(--space-2);
   font-size: var(--text-base);
   font-weight: 500;
   letter-spacing: var(--tracking-body);
   color: var(--foreground);
+  white-space: nowrap;
 }
 
 .s-mark {
@@ -118,19 +153,27 @@ button {
 }
 
 .s-nav {
+  justify-self: center;
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  padding: 4px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background-color: color-mix(in oklab, var(--surface-muted) 72%, transparent);
 }
 
 .s-nav a,
 .s-nav-panel a {
-  padding: 6px var(--space-3);
-  border-radius: var(--radius-sm);
+  padding: 7px var(--space-3);
+  border-radius: var(--radius-pill);
   font-size: var(--text-sm);
   color: var(--text-secondary);
   white-space: nowrap;
-  transition: background-color var(--duration-fast) var(--ease-out);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 }
 
 .s-nav a:hover,
@@ -139,7 +182,13 @@ button {
   color: var(--foreground);
 }
 
-.s-nav a[data-active],
+.s-nav a[data-active] {
+  background-color: var(--surface-raised);
+  color: var(--foreground);
+  font-weight: 500;
+  box-shadow: var(--shadow-resting);
+}
+
 .s-nav-panel a[data-active] {
   background-color: var(--surface-muted);
   color: var(--foreground);
@@ -147,11 +196,12 @@ button {
 }
 
 .s-header-actions {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
-  margin-left: auto;
+  max-width: 100%;
 }
 
 .s-icon-button {
@@ -176,12 +226,15 @@ button {
   color: var(--foreground);
 }
 
-/* 顶栏右组把搜索当成输入框：固定宽度、图标在左、快捷键贴右。
+/* 顶栏右组把搜索当成输入框：弹性宽度、图标在左、快捷键贴右。
    空间不够时先压缩标签，而不是把导航挤出行外。 */
 .s-header .s-search-trigger {
-  width: 232px;
+  width: clamp(148px, 16vw, 232px);
   min-width: 34px;
-  flex-shrink: 1;
+  flex: 0 1 auto;
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
 }
 
 .s-header .s-search-trigger-label {
@@ -191,23 +244,69 @@ button {
   white-space: nowrap;
 }
 
+.s-header .s-icon-button {
+  border-color: transparent;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+}
+
+.s-github {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 34px;
+  flex: none;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.s-github:hover {
+  background-color: var(--surface-muted);
+}
+
+.s-github svg + svg {
+  margin-inline-start: var(--space-1);
+  color: var(--text-secondary);
+}
+
 .s-header-cta {
   flex: 0 0 auto;
 }
 
-/* 640px 以下的折叠入口与面板，显示规则在 responsive.css。 */
+/* 860px 以下的折叠入口与面板，显示规则在 responsive.css。 */
 .s-nav-toggle {
   display: none;
 }
 
 .s-nav-panel {
   display: none;
-  border-top: 1px solid var(--border);
-  background-color: var(--background);
+  position: absolute;
+  top: calc(
+    var(--site-header-inset) + var(--site-header-pill-height) + var(--space-1)
+  );
+  right: var(--site-header-inset);
+  left: var(--site-header-inset);
+  z-index: 1;
+  max-height: calc(100dvh - var(--site-header-height) - var(--space-4));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  background-color: color-mix(in oklab, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow-floating);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  pointer-events: auto;
 }
 
 .s-nav-panel-inner {
-  padding-block: var(--space-2) var(--space-3);
+  padding: var(--space-1);
 }
 
 .s-nav-panel-links {
@@ -221,6 +320,29 @@ button {
   align-items: center;
   min-height: var(--control-height-md);
   padding-block: var(--space-2);
+}
+
+.s-skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: 50%;
+  z-index: 70;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-raised);
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: var(--shadow-floating);
+  transform: translate(-50%, calc(-100% - var(--space-5)));
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.s-skip-link:focus {
+  transform: translate(-50%, 0);
 }
 
 /* 容器本身不留下边距：粘性侧栏的限制范围要一直延伸到页面底部，

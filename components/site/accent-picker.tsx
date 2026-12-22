@@ -13,15 +13,19 @@ const ACCENTS = [
   { id: "rose", label: "玫瑰", swatch: "#ed4e9d" },
 ];
 
-export function AccentPicker() {
-  const [accent, setAccent] = React.useState("neutral");
+export function AccentPicker({ compact = false }: { compact?: boolean }) {
+  const [accent, setAccent] = React.useState("blue");
 
   React.useEffect(() => {
+    const current = document.documentElement.dataset.accent;
     const stored = localStorage.getItem("uiora-accent");
-    if (stored) {
-      setAccent(stored);
-      document.documentElement.dataset.accent = stored;
-    }
+    const next = [current, stored].find(
+      (value): value is string =>
+        Boolean(value) && ACCENTS.some((item) => item.id === value),
+    );
+    const resolved = next ?? "blue";
+    setAccent(resolved);
+    document.documentElement.dataset.accent = resolved;
   }, []);
 
   function select(id: string) {
@@ -31,13 +35,14 @@ export function AccentPicker() {
   }
 
   return (
-    <fieldset className="s-accent-row" aria-label="强调色">
+    <fieldset className="s-accent-row" data-compact={compact || undefined} aria-label="强调色">
       {ACCENTS.map((item) => (
         <button
           key={item.id}
           type="button"
           className="s-accent"
           data-selected={accent === item.id ? "" : undefined}
+          title={compact ? item.label : undefined}
           aria-pressed={accent === item.id}
           onClick={() => select(item.id)}
         >
@@ -46,7 +51,7 @@ export function AccentPicker() {
             className="s-accent-dot"
             style={{ backgroundColor: item.swatch }}
           />
-          {item.label}
+          <span className={compact ? "s-sr-only" : undefined}>{item.label}</span>
         </button>
       ))}
     </fieldset>

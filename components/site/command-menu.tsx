@@ -168,11 +168,11 @@ export function CommandMenu({
         <button
           type="button"
           className={className ? `s-search-trigger ${className}` : "s-search-trigger"}
-          aria-label="搜索组件"
+          aria-keyshortcuts="Meta+K Control+K"
         >
           <Search size={15} strokeWidth={1.75} aria-hidden="true" />
           <span className="s-search-trigger-label">搜索组件</span>
-          <span className="s-search-hint" aria-hidden="true">
+          <span className="s-search-hint">
             <Kbd keys="mod+k" size="sm" />
           </span>
         </button>
@@ -206,7 +206,7 @@ export function CommandMenu({
               }}
               onKeyDown={onInputKeyDown}
               role="combobox"
-              aria-expanded="true"
+              aria-expanded={matches.length > 0}
               aria-controls="s-cmdk-list"
               aria-activedescendant={
                 matches.length > 0 ? `s-cmdk-option-${active}` : undefined
@@ -243,10 +243,22 @@ export function CommandMenu({
                 <span className="s-cmdk-option-desc">{option.description}</span>
               </button>
             ))}
-            {matches.length === 0 ? (
-              <p className="s-cmdk-empty">没有匹配的组件</p>
-            ) : null}
           </div>
+          <p
+            className={
+              query.trim() && matches.length === 0
+                ? "s-cmdk-empty"
+                : "s-sr-only"
+            }
+            role="status"
+            aria-live="polite"
+          >
+            {query.trim()
+              ? matches.length > 0
+                ? `找到 ${matches.length} 个组件`
+                : "没有匹配的组件"
+              : ""}
+          </p>
           <div className="s-cmdk-hint" aria-hidden="true">
             <span>↑↓ 选择</span>
             <span>Enter 打开</span>
