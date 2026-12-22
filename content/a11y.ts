@@ -937,4 +937,28 @@ export const a11y: Record<string, string[]> = {
     "每个批量操作都是原生按钮，破坏性操作同时有颜色与文字；清除按钮提供可读名称并把焦点交回集合。",
     "reduced motion 下数字滚动、单复数宽度与工具条升降即时完成。",
   ],
+  "status-dot": [
+    "状态不能只靠颜色：每种状态都有独立形状与文字标签。",
+    "label 始终在可访问树中：showLabel 为 false 时以视觉隐藏方式保留。",
+    "标签切换时，退役文案设 aria-hidden，只播报新文案。",
+    "announce 为 true 时使用 role=\"status\" 与 aria-live=\"polite\"，仅用于需要被听到变化的重要状态，不要用在列表每一行。",
+  ],
+  "theme-switch": [
+    "使用 Button 承载，天然可聚焦、可用键盘触发，aria-pressed 表达当前是否为深色。",
+    "始终提供可访问名称：iconOnly 时必须传 label，避免出现只有图标的按钮。",
+    "主题的实际变化由页面负责；读屏器通过可访问名称与 aria-pressed 感知状态。",
+  ],
+  "theme-switch-rise": [
+    "继承主题切换的可访问性：Button 可聚焦，aria-pressed 表达深色状态。",
+    "iconOnly 时必须传 label 作为可访问名称。",
+  ],
+  "theme-switch-split": [
+    "继承主题切换的可访问性：Button 可聚焦，aria-pressed 表达深色状态。",
+    "iconOnly 时必须传 label 作为可访问名称。",
+  ],
+  "slot-text": [
+    "视觉滚动层 aria-hidden，真实文本放在带 aria-live 的隐藏节点中，读屏器读到的是最终值。",
+    "announce 为 true 时新值礼貌播报；频繁变化的指标不要开启，避免播报噪音。",
+    "颜色不是唯一信息载体，数值本身即文本。",
+  ],
 };

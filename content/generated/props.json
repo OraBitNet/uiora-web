@@ -17529,6 +17529,183 @@
         }
       }
     },
+    "slot-text": {
+      "typeName": "SlotTextProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true,
+          "description": "The value to show. Numbers pass through format; strings render as they are."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": "Formats a number value. Defaults to en-US grouping, so 12480 reads 12,480."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.9",
+          "description": "Seconds the first reel spins. Later reels add stagger."
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.07",
+          "description": "Seconds between reels stopping, left to right."
+        },
+        {
+          "name": "spins",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Extra full turns a digit makes before it lands. 0 rolls straight to the new digit."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "description": "Which end reels are matched from when the length changes. Numbers default to end, so 999 to 1,000 grows on the left."
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Announce new values politely to screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SlotTextProps": {
+          "members": [
+            {
+              "name": "value",
+              "type": "string | number",
+              "optional": false,
+              "description": "The value to show. Numbers pass through format; strings render as they are."
+            },
+            {
+              "name": "format",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": "Formats a number value. Defaults to en-US grouping, so 12480 reads 12,480."
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "optional": true,
+              "description": "Seconds the first reel spins. Later reels add stagger."
+            },
+            {
+              "name": "stagger",
+              "type": "number",
+              "optional": true,
+              "description": "Seconds between reels stopping, left to right."
+            },
+            {
+              "name": "spins",
+              "type": "number",
+              "optional": true,
+              "description": "Extra full turns a digit makes before it lands. 0 rolls straight to the new digit."
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"end\"",
+              "optional": true,
+              "description": "Which end reels are matched from when the length changes. Numbers default to end, so 999 to 1,000 grows on the left."
+            },
+            {
+              "name": "announce",
+              "type": "boolean",
+              "optional": true,
+              "description": "Announce new values politely to screen readers."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "ReelProps": {
+          "members": [
+            {
+              "name": "char",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "order",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "entering",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "rising",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "stagger",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "spins",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "sortable-data-table": {
       "typeName": "SortableDataTableProps",
       "props": [
@@ -18318,6 +18495,137 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "status-dot": {
+      "typeName": "StatusDotProps",
+      "props": [
+        {
+          "name": "status",
+          "type": "StatusDotStatus | (string & {})",
+          "required": true,
+          "description": "A preset, or any string for a custom status (set label, tone and shape for it)."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Text for the status. Defaults to the preset's label, or the status string with a capital first letter."
+        },
+        {
+          "name": "showLabel",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Show the label beside the dot. When false the label is still read by assistive technology."
+        },
+        {
+          "name": "tone",
+          "type": "\"success\" | \"info\" | \"warning\" | \"danger\" | \"neutral\"",
+          "required": false,
+          "description": "Tone drives the color; each preset already maps to one."
+        },
+        {
+          "name": "shape",
+          "type": "\"dot\" | \"ring\" | \"bar\" | \"moon\" | \"diamond\"",
+          "required": false,
+          "description": "The mark's silhouette. Presets provide their own shape; every shape is one element so a change morphs in place."
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "required": false,
+          "description": "A slow halo that says the status is live. On by default for online only."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": "Dot and stroke size, 8 / 10 / 12px."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Any CSS color instead of the tone color."
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Announce changes politely to screen readers. Use it for one status that matters, not every row of a list."
+        },
+        {
+          "name": "...props",
+          "type": "HTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "StatusDotProps": {
+          "members": [
+            {
+              "name": "status",
+              "type": "StatusDotStatus | (string & {})",
+              "optional": false,
+              "description": "A preset, or any string for a custom status (set label, tone and shape for it)."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Text for the status. Defaults to the preset's label, or the status string with a capital first letter."
+            },
+            {
+              "name": "showLabel",
+              "type": "boolean",
+              "optional": true,
+              "description": "Show the label beside the dot. When false the label is still read by assistive technology."
+            },
+            {
+              "name": "tone",
+              "type": "\"success\" | \"info\" | \"warning\" | \"danger\" | \"neutral\"",
+              "optional": true,
+              "description": "Tone drives the color; each preset already maps to one."
+            },
+            {
+              "name": "shape",
+              "type": "\"dot\" | \"ring\" | \"bar\" | \"moon\" | \"diamond\"",
+              "optional": true,
+              "description": "The mark's silhouette. Presets provide their own shape; every shape is one element so a change morphs in place."
+            },
+            {
+              "name": "pulse",
+              "type": "boolean",
+              "optional": true,
+              "description": "A slow halo that says the status is live. On by default for online only."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\"",
+              "optional": true,
+              "description": "Dot and stroke size, 8 / 10 / 12px."
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "optional": true,
+              "description": "Any CSS color instead of the tone color."
+            },
+            {
+              "name": "announce",
+              "type": "boolean",
+              "optional": true,
+              "description": "Announce changes politely to screen readers. Use it for one status that matters, not every row of a list."
+            }
+          ],
+          "heritage": [
+            "Omit<HTMLAttributes<HTMLSpanElement>, \"children\">"
+          ]
         }
       }
     },
@@ -19253,6 +19561,200 @@
           "heritage": [
             "TextareaHTMLAttributes<HTMLTextAreaElement>"
           ]
+        }
+      }
+    },
+    "theme-switch": {
+      "typeName": "ThemeSwitchProps",
+      "props": [
+        {
+          "name": "theme",
+          "type": "\"light\" | \"dark\"",
+          "required": true,
+          "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
+        },
+        {
+          "name": "variant",
+          "type": "\"reveal\" | \"eclipse\" | \"split\" | \"rise\"",
+          "required": false,
+          "defaultValue": "\"reveal\"",
+          "description": "How the incoming face enters. reveal turns it in, eclipse slides it, split opens it from a seam, rise lifts it up."
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "required": true,
+          "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Collapse to a square icon-only button. Pair with an aria-label or visible label elsewhere."
+        }
+      ],
+      "interfaces": {
+        "ThemeSwitchProps": {
+          "members": [
+            {
+              "name": "theme",
+              "type": "\"light\" | \"dark\"",
+              "optional": false,
+              "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
+            },
+            {
+              "name": "variant",
+              "type": "\"reveal\" | \"eclipse\" | \"split\" | \"rise\"",
+              "optional": true,
+              "description": "How the incoming face enters. reveal turns it in, eclipse slides it, split opens it from a seam, rise lifts it up."
+            },
+            {
+              "name": "onThemeChange",
+              "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+              "optional": false,
+              "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
+            },
+            {
+              "name": "iconOnly",
+              "type": "boolean",
+              "optional": true,
+              "description": "Collapse to a square icon-only button. Pair with an aria-label or visible label elsewhere."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "theme-switch-rise": {
+      "typeName": "ThemeSwitchRiseProps",
+      "props": [
+        {
+          "name": "theme",
+          "type": "Theme",
+          "required": true,
+          "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "required": true,
+          "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Collapse to a square icon-only button."
+        }
+      ],
+      "interfaces": {
+        "ThemeSwitchRiseProps": {
+          "members": [
+            {
+              "name": "theme",
+              "type": "Theme",
+              "optional": false,
+              "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
+            },
+            {
+              "name": "onThemeChange",
+              "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+              "optional": false,
+              "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
+            },
+            {
+              "name": "iconOnly",
+              "type": "boolean",
+              "optional": true,
+              "description": "Collapse to a square icon-only button."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "theme-switch-split": {
+      "typeName": "ThemeSwitchSplitProps",
+      "props": [
+        {
+          "name": "theme",
+          "type": "Theme",
+          "required": true,
+          "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "required": true,
+          "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Collapse to a square icon-only button."
+        }
+      ],
+      "interfaces": {
+        "ThemeSwitchSplitProps": {
+          "members": [
+            {
+              "name": "theme",
+              "type": "Theme",
+              "optional": false,
+              "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
+            },
+            {
+              "name": "onThemeChange",
+              "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+              "optional": false,
+              "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
+            },
+            {
+              "name": "iconOnly",
+              "type": "boolean",
+              "optional": true,
+              "description": "Collapse to a square icon-only button."
+            }
+          ],
+          "heritage": []
         }
       }
     },

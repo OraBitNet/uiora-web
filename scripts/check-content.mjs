@@ -421,8 +421,12 @@ for (const item of components) {
     if (!example.code?.startsWith('"use client";')) {
       fail(`${prefix}: 完整示例必须以 "use client"; 开头。`);
     }
-    if (!example.code?.includes(`@/components/uiora/${item.name}/`)) {
-      fail(`${prefix}: 完整示例必须从 @/components/uiora/${item.name}/ 导入组件。`);
+    const installBase =
+      item.kind && item.kind !== "component"
+        ? `@/components/uiora/${item.kind}/${item.name}/`
+        : `@/components/uiora/${item.name}/`;
+    if (!example.code?.includes(installBase)) {
+      fail(`${prefix}: 完整示例必须从 ${installBase} 导入组件。`);
     }
     if (example.code.split("\n").length < 8) {
       fail(`${prefix}: 完整示例至少需要 8 行，确保包含 import 与默认导出。`);
