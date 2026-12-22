@@ -1,4 +1,4 @@
-/* 组件示例外壳：与参考演示一致的卡片、指标头、分段切换与注释行 */
+/* 组件示例外壳：统一的卡片、指标头、分段切换与注释行 */
 .s-demo { display: grid; width: min(100%, 800px); margin-inline: auto; }
 .s-demo-narrow { width: min(100%, 480px); }
 .s-demo-card { display: grid; gap: var(--space-5); padding: var(--space-6) var(--space-5) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--surface); }

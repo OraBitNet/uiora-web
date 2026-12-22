@@ -18,7 +18,7 @@ export const props: Record<string, PropRow[]> = {
       name: "size",
       type: '"sm" | "md" | "lg"',
       defaultValue: '"md"',
-      description: "控件高度：32 / 40 / 44。触屏主操作优先用 lg。",
+      description: "控件高度：32 / 38 / 42。触屏主操作优先用 lg。",
     },
     {
       name: "loading",

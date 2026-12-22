@@ -101,7 +101,8 @@ export default function ThemingPage() {
       <DocSection id="switches" title="两个开关">
         <p className="s-body">
           data-theme 控制浅色与深色，data-accent 控制强调色。八个强调色：
-          neutral、violet、blue、green、amber、orange、coral、rose。
+          neutral、violet、blue、green、amber、orange、coral、rose；不设置
+          data-accent 时默认使用 blue。
         </p>
         <CodeBlock code={themeSnippet} />
         <p className="s-small">
@@ -178,8 +179,8 @@ export default function ThemingPage() {
       <DocSection id="scale" title="间距、圆角与动效">
         <div className="s-stack">
           <p className="s-body">
-            间距是 4px 网格：--space-1 到 --space-16。控件高度只有
-            --control-height-sm / md / lg 三档。
+            间距是 4px 网格：--space-1 到 --space-16。控件高度分
+            --control-height-xs / sm / md / lg 四档。
           </p>
           <p className="s-body">
             圆角按同心关系分四档：--radius-sm、--radius-control、--radius-panel、
