@@ -35,9 +35,9 @@ type PropRow = (typeof props)[string][number];
 /** registry 的 kind 只用来分组，这里换成读者能直接看懂的中文。 */
 const KIND_LABELS: Record<string, string> = {
   component: "组件",
-  special: "Special",
+  special: "特殊组件",
   block: "区块",
-  screen: "整屏",
+  screen: "屏幕",
 };
 
 function kindLabel(kind: string): string {
@@ -98,7 +98,7 @@ export default async function ComponentPage({
   const changeCount = getItemChangeCount(slug);
 
   const related = componentItems
-    .filter((entry) => entry.category === item.category && entry.name !== item.name)
+    .filter((entry) => entry.kind === item.kind && entry.name !== item.name)
     .slice(0, 6);
 
   const jsonHref = `${registryUrl()}/r/${item.name}.json`;
@@ -290,9 +290,6 @@ export default async function ComponentPage({
           <h1 className="s-h1">{item.title}</h1>
           <p className="s-lede">{item.descriptionZh ?? item.description}</p>
           <p className="s-page-meta">
-            <Badge size="sm" pill>
-              {item.category}
-            </Badge>
             <Badge size="sm" pill>
               {kindLabel(item.kind)}
             </Badge>

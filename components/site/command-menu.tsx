@@ -10,33 +10,7 @@ import { libraryItems } from "@/content/generated/registry";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { prefetchPreview } from "./remote-preview";
 
-const CATEGORY_ORDER = [
-  "基础",
-  "文本输入",
-  "编辑",
-  "选择",
-  "选择器",
-  "滑块",
-  "开关",
-  "按钮",
-  "手势",
-  "菜单",
-  "导航",
-    "应用外壳",
-  "展开",
-  "卡片",
-  "表格",
-  "活动",
-  "媒体",
-  "浮层",
-  "消息",
-  "进度",
-  "图表",
-  "头像",
-  "文本效果",
-  "认证",
-  "设置",
-] as const;
+const KIND_ORDER = ["component", "special", "block", "screen"];
 
 const options = libraryItems
   .map((item) => ({
@@ -49,7 +23,7 @@ const options = libraryItems
           : `/components/${item.name}`,
     title: item.title,
     tier: item.tier,
-    category: item.category,
+    kind: item.kind,
     description: item.descriptionZh ?? item.description,
     preview: item.preview,
     search: [
@@ -65,7 +39,8 @@ const options = libraryItems
   }))
   .sort(
     (a, b) =>
-      CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category),
+      KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
+      a.title.localeCompare(b.title),
   );
 
 export function CommandMenu({
@@ -268,9 +243,6 @@ export function CommandMenu({
                   {option.tier === "pro" ? (
                     <span className="s-cmdk-option-pro">Pro</span>
                   ) : null}
-                </span>
-                <span className="s-cmdk-option-category">
-                  {option.category}
                 </span>
                 <span className="s-cmdk-option-desc">{option.description}</span>
               </button>
