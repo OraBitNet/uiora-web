@@ -1464,6 +1464,81 @@
         }
       ]
     },
+    "comparison-table": {
+      "typeName": "ComparisonTableProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "columns",
+          "type": "ComparisonColumn[]",
+          "required": false
+        },
+        {
+          "name": "sections",
+          "type": "ComparisonSection[]",
+          "required": false
+        },
+        {
+          "name": "differencesOnly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultDifferencesOnly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onDifferencesOnlyChange",
+          "type": "(value: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "compareWith",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onCompareWithChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "cta",
+          "type": "{ label: string; href?: string; onClick?: () => void; doneLabel?: string }",
+          "required": false
+        },
+        {
+          "name": "stickyTop",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "required": false
+        },
+        {
+          "name": "stackBelow",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "confirm-morph": {
       "typeName": "ConfirmMorphProps",
       "props": [
@@ -1749,6 +1824,66 @@
         }
       ]
     },
+    "contact-section": {
+      "typeName": "ContactSectionProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "ContactSectionVariant",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "topics",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "(message: ContactMessage) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "channels",
+          "type": "ContactChannel[]",
+          "required": false
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultChannel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onChannelChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "offices",
+          "type": "ContactOffice[]",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "context-menu": {
       "typeName": "ContextMenuProps",
       "props": [
@@ -1940,6 +2075,66 @@
         {
           "name": "ref",
           "type": "Ref<HTMLDivElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "cta-section": {
+      "typeName": "CtaSectionProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"centered\" | \"split\" | \"banner\"",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "primaryAction",
+          "type": "CtaAction",
+          "required": false
+        },
+        {
+          "name": "secondaryAction",
+          "type": "CtaAction | null",
+          "required": false
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "faces",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "points",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "visual",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
           "required": false
         },
         {
@@ -2634,6 +2829,81 @@
         {
           "name": "emptyHint",
           "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "faq-section": {
+      "typeName": "FaqSectionProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "FaqSectionVariant",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "FaqItem[]",
+          "required": false
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onCategoryChange",
+          "type": "(category: string) => void",
+          "required": false
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "contact",
+          "type": "{ label: string; description?: string; /** Button label. Defaults to \"Contact us\". */ action?: string; href?: string; onClick?: () => void } | null",
           "required": false
         },
         {
@@ -3664,6 +3934,31 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "logo-marquee": {
+      "typeName": "LogoMarqueeProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "brands",
+          "type": "LogoMarqueeBrand[]",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "LogoMarqueeTone",
           "required": false
         }
       ]
@@ -4881,6 +5176,10 @@
           "required": false
         }
       ]
+    },
+    "plan-comparison": {
+      "typeName": null,
+      "props": []
     },
     "popover": {
       "typeName": "PopoverTriggerProps",
@@ -6149,6 +6448,71 @@
         }
       ]
     },
+    "site-footer": {
+      "typeName": "SiteFooterProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "SiteFooterVariant",
+          "required": false
+        },
+        {
+          "name": "brand",
+          "type": "{ name: string; href?: string; mark?: ReactNode }",
+          "required": false
+        },
+        {
+          "name": "tagline",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "columns",
+          "type": "SiteFooterColumn[]",
+          "required": false
+        },
+        {
+          "name": "links",
+          "type": "SiteFooterLink[]",
+          "required": false
+        },
+        {
+          "name": "legal",
+          "type": "SiteFooterLink[]",
+          "required": false
+        },
+        {
+          "name": "socials",
+          "type": "SiteFooterLink[]",
+          "required": false
+        },
+        {
+          "name": "newsletter",
+          "type": "SiteFooterNewsletter | null",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "{ label: string; tone?: \"success\" | \"warning\" | \"danger\"; href?: string } | null",
+          "required": false
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onNavigate",
+          "type": "(link: SiteFooterLink) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "skeleton": {
       "typeName": "SkeletonProps",
       "props": [
@@ -6725,6 +7089,46 @@
         {
           "name": "variant",
           "type": "\"primary\" | \"secondary\"",
+          "required": false
+        }
+      ]
+    },
+    "stats-band": {
+      "typeName": "StatsBandProps",
+      "props": [
+        {
+          "name": "stats",
+          "type": "Stat[]",
+          "required": false
+        },
+        {
+          "name": "layout",
+          "type": "\"plain\" | \"divided\"",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
           "required": false
         }
       ]

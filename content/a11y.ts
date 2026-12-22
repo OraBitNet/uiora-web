@@ -953,4 +953,44 @@ export const a11y: Record<string, string[]> = {
     "announce 为 true 时新值礼貌播报；频繁变化的指标不要开启，避免播报噪音。",
     "颜色不是唯一信息载体，数值本身即文本。",
   ],
+  "site-footer": [
+    "页脚是带 aria-label 的导航，分栏、法务与社交链接分别成组；纯装饰的品牌标记 aria-hidden。",
+    "订阅表单用一个 label 关联输入框，错误用 aria-invalid 与 aria-describedby 指向提示，成功与错误都写入礼貌实时区域。",
+    "状态徽章同时用圆点与文字表达，不只靠颜色；外链带 target=_blank 时补充 rel=noopener noreferrer。",
+  ],
+  "stats-band": [
+    "每个数字是文本，滚动动画只改变显示值，最终值与读屏内容一致；reduced motion 下直接显示终值。",
+    "小图表是装饰，放在 aria-hidden 的 SVG 中；数字本身承载信息，不依赖图形。",
+    "分栏只是布局，语义上仍是列表；标题用 heading 组织。",
+  ],
+  "plan-comparison": [
+    "计费周期是带 label 的分段控件，左右方向键切换；仅看差异开关是原生 switch，可用 Space 切换。",
+    "对比矩阵使用 table、row、columnheader 与 cell 角色并带 aria-label；价格为等宽数字，变化时礼貌播报。",
+    "选择套餐按钮用 aria-pressed 表示选中，选中状态同时改变背景与底部指示条；展开按钮用 aria-expanded 与 aria-controls。",
+  ],
+  "logo-marquee": [
+    "走马灯是带 label 的列表，重复的一组对读屏器 aria-hidden，避免重复朗读。",
+    "播放/暂停按钮有可读名称并在两种状态间切换；指针悬停暂停不影响键盘操作。",
+    "品牌标记是装饰 SVG，名称以文本呈现。",
+  ],
+  "cta-section": [
+    "行动按钮或链接都有可读文字；横幅关闭按钮有 aria-label。",
+    "演示态按钮在原地确认时用 aria-live 播报结果，不依赖颜色。",
+    "横幅是带 aria-label 的 region，关闭后从可访问树移除。",
+  ],
+  "faq-section": [
+    "手风琴触发器用 aria-expanded 与 aria-controls 关联答案面板，答案面板用 region 命名。",
+    "搜索变体的输入框有 label，结果数量写入礼貌实时区域；分类是带 aria-pressed 的按钮。",
+    "展开状态与筛选结果的变化不移动键盘焦点，Tab 顺序保持稳定。",
+  ],
+  "contact-section": [
+    "表单每个字段都有 label，错误用 aria-invalid 与 aria-describedby 指向错误文本，提交失败写入 alert 区域。",
+    "主题是 radiogroup，方向键在选项间移动；渠道是纵向 tablist，上下方向键与 Home/End 切换。",
+    "成功态标题获得焦点，重置换回表单后焦点回到姓名字段；办公室开放状态同时用圆点与文字。",
+  ],
+  "comparison-table": [
+    "表格使用 table、row、columnheader 与 cell 角色；自己的列高亮同时用背景与标题说明，不只靠颜色。",
+    "仅看差异开关与显示列的选择是原生可聚焦控件；对比列选择用 aria-pressed 表达。",
+    "横向滚动容器在有最大高度时是带名称的 region 且可聚焦，方向键可滚动。",
+  ],
 };
