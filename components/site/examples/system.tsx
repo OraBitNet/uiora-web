@@ -23,52 +23,36 @@ export const systemExamples: Record<string, Example[]> = {
       code: `<StatusDot status={status} announce />`,
     },
   ],
-  "theme-switch": [
+  "theme-switcher": [
     {
       title: "Reveal：旋转进入",
       demo: "Reveal",
       shell: true,
-      code: `<ThemeSwitch theme={theme} variant="reveal" onThemeChange={onChange} />`,
+      code: `<ThemeSwitcher theme={theme} variant="reveal" onThemeChange={onChange} />`,
     },
     {
       title: "Eclipse：滑动进入",
       demo: "Eclipse",
       shell: true,
-      code: `<ThemeSwitch theme={theme} variant="eclipse" onThemeChange={onChange} />`,
+      code: `<ThemeSwitcher theme={theme} variant="eclipse" onThemeChange={onChange} />`,
     },
     {
       title: "Split：中缝展开",
       demo: "Split",
       shell: true,
-      code: `<ThemeSwitch theme={theme} variant="split" onThemeChange={onChange} />`,
+      code: `<ThemeSwitcher theme={theme} variant="split" onThemeChange={onChange} />`,
     },
     {
       title: "Rise：升起就位",
       demo: "Rise",
       shell: true,
-      code: `<ThemeSwitch theme={theme} variant="rise" onThemeChange={onChange} />`,
+      code: `<ThemeSwitcher theme={theme} variant="rise" onThemeChange={onChange} />`,
     },
     {
       title: "仅图标",
       demo: "IconOnly",
       shell: true,
-      code: `<ThemeSwitch theme={theme} variant="reveal" iconOnly label="Toggle appearance" onThemeChange={onChange} />`,
-    },
-  ],
-  "theme-switch-rise": [
-    {
-      title: "升起就位",
-      demo: "Rise",
-      shell: true,
-      code: `<ThemeSwitchRise theme={theme} onThemeChange={onChange} />`,
-    },
-  ],
-  "theme-switch-split": [
-    {
-      title: "中缝展开",
-      demo: "Split",
-      shell: true,
-      code: `<ThemeSwitchSplit theme={theme} onThemeChange={onChange} />`,
+      code: `<ThemeSwitcher theme={theme} variant="reveal" iconOnly label="Toggle appearance" onThemeChange={onChange} />`,
     },
   ],
   "slot-text": [

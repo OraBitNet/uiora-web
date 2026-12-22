@@ -19564,8 +19564,8 @@
         }
       }
     },
-    "theme-switch": {
-      "typeName": "ThemeSwitchProps",
+    "theme-switcher": {
+      "typeName": "ThemeSwitcherProps",
       "props": [
         {
           "name": "theme",
@@ -19582,7 +19582,7 @@
         },
         {
           "name": "onThemeChange",
-          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "type": "(next: Theme, variant: ThemeSwitcherVariant, trigger: HTMLElement) => void",
           "required": true,
           "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
         },
@@ -19601,7 +19601,7 @@
         }
       ],
       "interfaces": {
-        "ThemeSwitchProps": {
+        "ThemeSwitcherProps": {
           "members": [
             {
               "name": "theme",
@@ -19617,7 +19617,7 @@
             },
             {
               "name": "onThemeChange",
-              "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+              "type": "(next: Theme, variant: ThemeSwitcherVariant, trigger: HTMLElement) => void",
               "optional": false,
               "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
             },
@@ -19632,126 +19632,6 @@
               "type": "boolean",
               "optional": true,
               "description": "Collapse to a square icon-only button. Pair with an aria-label or visible label elsewhere."
-            }
-          ],
-          "heritage": []
-        }
-      }
-    },
-    "theme-switch-rise": {
-      "typeName": "ThemeSwitchRiseProps",
-      "props": [
-        {
-          "name": "theme",
-          "type": "Theme",
-          "required": true,
-          "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
-        },
-        {
-          "name": "onThemeChange",
-          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-          "required": true,
-          "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": false,
-          "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
-        },
-        {
-          "name": "iconOnly",
-          "type": "boolean",
-          "required": false,
-          "description": "Collapse to a square icon-only button."
-        }
-      ],
-      "interfaces": {
-        "ThemeSwitchRiseProps": {
-          "members": [
-            {
-              "name": "theme",
-              "type": "Theme",
-              "optional": false,
-              "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
-            },
-            {
-              "name": "onThemeChange",
-              "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-              "optional": false,
-              "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
-            },
-            {
-              "name": "label",
-              "type": "string",
-              "optional": true,
-              "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
-            },
-            {
-              "name": "iconOnly",
-              "type": "boolean",
-              "optional": true,
-              "description": "Collapse to a square icon-only button."
-            }
-          ],
-          "heritage": []
-        }
-      }
-    },
-    "theme-switch-split": {
-      "typeName": "ThemeSwitchSplitProps",
-      "props": [
-        {
-          "name": "theme",
-          "type": "Theme",
-          "required": true,
-          "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
-        },
-        {
-          "name": "onThemeChange",
-          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-          "required": true,
-          "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": false,
-          "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
-        },
-        {
-          "name": "iconOnly",
-          "type": "boolean",
-          "required": false,
-          "description": "Collapse to a square icon-only button."
-        }
-      ],
-      "interfaces": {
-        "ThemeSwitchSplitProps": {
-          "members": [
-            {
-              "name": "theme",
-              "type": "Theme",
-              "optional": false,
-              "description": "Current appearance. The control is controlled: pass the live theme and handle changes in onThemeChange."
-            },
-            {
-              "name": "onThemeChange",
-              "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-              "optional": false,
-              "description": "Called with the next theme, the active variant and the trigger element, so the page can run its own view transition."
-            },
-            {
-              "name": "label",
-              "type": "string",
-              "optional": true,
-              "description": "Accessible name. Defaults to \"Switch to <next> mode\"."
-            },
-            {
-              "name": "iconOnly",
-              "type": "boolean",
-              "optional": true,
-              "description": "Collapse to a square icon-only button."
             }
           ],
           "heritage": []

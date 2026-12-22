@@ -7103,8 +7103,8 @@
         }
       ]
     },
-    "theme-switch": {
-      "typeName": "ThemeSwitchProps",
+    "theme-switcher": {
+      "typeName": "ThemeSwitcherProps",
       "props": [
         {
           "name": "theme",
@@ -7118,57 +7118,7 @@
         },
         {
           "name": "onThemeChange",
-          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-          "required": true
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": false
-        },
-        {
-          "name": "iconOnly",
-          "type": "boolean",
-          "required": false
-        }
-      ]
-    },
-    "theme-switch-rise": {
-      "typeName": "ThemeSwitchRiseProps",
-      "props": [
-        {
-          "name": "theme",
-          "type": "Theme",
-          "required": true
-        },
-        {
-          "name": "onThemeChange",
-          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-          "required": true
-        },
-        {
-          "name": "label",
-          "type": "string",
-          "required": false
-        },
-        {
-          "name": "iconOnly",
-          "type": "boolean",
-          "required": false
-        }
-      ]
-    },
-    "theme-switch-split": {
-      "typeName": "ThemeSwitchSplitProps",
-      "props": [
-        {
-          "name": "theme",
-          "type": "Theme",
-          "required": true
-        },
-        {
-          "name": "onThemeChange",
-          "type": "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+          "type": "(next: Theme, variant: ThemeSwitcherVariant, trigger: HTMLElement) => void",
           "required": true
         },
         {
