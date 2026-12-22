@@ -43,7 +43,7 @@ function itemHref(item: (typeof libraryItems)[number]) {
   return `/components/${item.name}`;
 }
 
-/** Arc 的侧栏先给文档入口，再进组件目录；这里保持同样的阅读顺序。 */
+/** 侧栏先给文档入口，再进组件目录；这里保持同样的阅读顺序。 */
 const DOC_LINKS: DocLink[] = [
   {
     href: "/docs/introduction",

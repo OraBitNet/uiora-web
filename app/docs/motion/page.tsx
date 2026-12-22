@@ -22,6 +22,7 @@ const TOC = [
 
 const CSS_TOKENS = [
   { name: "duration-fast", usage: "hover、颜色与小状态变化" },
+  { name: "duration-exit", usage: "退出比进入更快" },
   { name: "duration-standard", usage: "面板与菜单" },
   { name: "duration-considered", usage: "少见的入场揭示" },
   { name: "ease-standard", usage: "默认的界面过渡" },
@@ -82,6 +83,9 @@ const SPRING_USAGE: Record<string, string> = {
   morph: "共享高亮、形状变化与跟随内容的宽度",
   responsive: "必须紧跟指针的直接操作",
   gentle: "更大的布局变化，节奏平缓",
+  resize: "实测尺寸收敛后的控件，约四分之一秒归位",
+  collapse: "高度的展开与收起，临界阻尼不过冲",
+  roll: "滚动数字与计数器，较长且平滑落位",
 };
 
 export default function MotionPage() {

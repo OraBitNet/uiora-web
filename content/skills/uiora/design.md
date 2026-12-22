@@ -23,7 +23,7 @@ semantic tokens only; they never define their own palette, type scale, or radii.
 ## Spacing and layout
 
 - Spacing uses `--space-*` on a 4px grid.
-- Control heights use `--control-height-*` (32 / 40 / 44). Prefer `lg` for
+- Control heights use `--control-height-*` (28 / 32 / 38 / 42). Prefer `lg` for
   primary touch actions.
 - Use a consistent gap token rather than ad-hoc margins.
 

@@ -11,7 +11,7 @@
   text-align: center;
 }
 
-/* In-view title 演示：标题、说明与控件自上而下左对齐，和 Arc 的预览一致。 */
+/* In-view title 演示：标题、说明与控件自上而下左对齐，和预览一致。 */
 .s-text-demo-inview {
   container-type: inline-size;
   justify-items: stretch;
@@ -74,7 +74,7 @@
   }
 }
 
-/* 控件与 Arc 一致排在左上角，按钮之间的间距也是 10px。 */
+/* 控件排在左上角，按钮之间的间距也是 10px。 */
 .s-text-demo-controls.s-text-demo-inview-controls {
   justify-content: flex-start;
   gap: 10px;
@@ -115,7 +115,7 @@
   gap: 16px;
 }
 
-/* 组件本身把量宽限在 24ch，这里按 Arc 分成标题 17ch、导语 44ch 两级。 */
+/* 组件本身把量宽限在 24ch，这里分成标题 17ch、导语 44ch 两级。 */
 .s-text-demo-reveal .s-text-demo-reveal-title {
   max-width: 17ch;
   font-family: var(--font-display);
@@ -141,7 +141,7 @@
   gap: var(--space-2);
 }
 
-/* 操作按钮沿用 Arc 的次级小按钮：surface 底、细边框、sm 字号；hover 提亮并浮起一层静置阴影。 */
+/* 操作按钮沿用次级小按钮：surface 底、细边框、sm 字号；hover 提亮并浮起一层静置阴影。 */
 .s-text-demo-action {
   display: inline-flex;
   flex: none;
@@ -179,7 +179,7 @@
   height: 15px;
 }
 
-/* Text morph 演示：居中的状态大字与一行控件，和 Arc 的预览一致。 */
+/* Text morph 演示：居中的状态大字与一行控件，和预览一致。 */
 .s-text-demo-morph {
   gap: 28px;
   width: min(100%, 560px);
@@ -257,7 +257,7 @@
 }
 
 /* Text shimmer 演示：状态卡片在上、操作按钮在下，卡片内两行分别承载扫光标题与同步进度。
-   卡片按 Arc 撑满可用宽度，只留基础演示的 560px 上限。 */
+   卡片撑满可用宽度，只留基础演示的 560px 上限。 */
 .s-text-demo-shimmer {
   justify-items: center;
   gap: 20px;
@@ -359,7 +359,7 @@
   }
 }
 
-/* 波浪文字：标题与分段控件上下相距 40px，没有额外说明，和 Arc 的预览结构一致。 */
+/* 波浪文字：标题与分段控件上下相距 40px，没有额外说明，和预览结构一致。 */
 .s-text-demo-wave {
   gap: var(--space-12);
 }
@@ -377,7 +377,7 @@
   user-select: none;
 }
 
-/* 分段控件沿用可滑动的 selection，只把外框与滑块改成 Arc 的胶囊形，三段等宽。 */
+/* 分段控件沿用可滑动的 selection，只把外框与滑块改成胶囊形，三段等宽。 */
 .s-text-demo .s-text-demo-wave-seg {
   width: 260px;
   border-radius: var(--radius-pill);

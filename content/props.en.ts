@@ -8,7 +8,7 @@
 export const propsEn: Record<string, Record<string, string>> = {
   "button": {
     "variant": "Visual weight. primary fills with the foreground color, secondary and danger use surface and border, ghost is fully transparent.",
-    "size": "Control height: 32 / 40 / 44. Prefer lg for primary touch actions.",
+    "size": "Control height: 32 / 38 / 42. Prefer lg for primary touch actions.",
     "loading": "Shows a spinner and marks the button with aria-busy / aria-disabled; keeps keyboard focus and prevents duplicate submits.",
     "asChild": "Merges styles and press scale into the single child, for links or Radix triggers; this mode renders no loading indicator.",
     "...props": "Remaining attributes pass through to the underlying element, including disabled and onClick."

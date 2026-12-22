@@ -5,7 +5,7 @@
    ========================================================================== */
 
 :root {
-  /* Site display scale, 64 / 40 / 32 / 22 / 15 / 15 / 13. Arc 的正文更紧凑。 */
+  /* Site display scale, 64 / 40 / 32 / 22 / 15 / 15 / 13. 正文更紧凑。 */
   --site-text-display: 4rem;
   --site-text-h1: 2.5rem;
   --site-text-h2: 2rem;
@@ -231,7 +231,7 @@ button {
   gap: 0;
 }
 
-/* 文档内容区承担 Arc 的正文与目录两列，左右内边距与顶栏对齐，
+/* 文档内容区承担正文与目录两列，左右内边距与顶栏对齐，
    让正文尽量宽，而不是靠大内边距把内容挤到中间。 */
 .s-docs-content {
   display: grid;
@@ -257,7 +257,7 @@ button {
   height: calc(100dvh - var(--site-anchor-offset) - var(--space-8));
   max-height: calc(100dvh - var(--site-anchor-offset) - var(--space-8));
   overflow: hidden;
-  /* Arc 的侧栏不使用整块底色，只有控件和交互行着色。 */
+  /* 侧栏不使用整块底色，只有控件和交互行着色。 */
   margin-right: var(--space-4);
   padding: var(--space-3) var(--space-2) 0;
   background-color: transparent;
@@ -293,7 +293,7 @@ button {
     color var(--duration-fast) var(--ease-out);
 }
 
-/* Arc 的悬停是浅白浮层，选中是更深的灰色实底，两者不共享同一种背景。 */
+/* 悬停是浅白浮层，选中是更深的灰色实底，两者不共享同一种背景。 */
 .s-side a:hover {
   background-color: var(--surface-muted);
   color: var(--foreground);

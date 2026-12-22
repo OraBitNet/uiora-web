@@ -124,7 +124,7 @@ function PreviewShell({
               role="radiogroup"
               aria-label="Preview size"
             >
-              {/* biome-ignore lint/a11y/useSemanticElements: 预览尺寸切换保持 ARIA radio 语义，与 Arc 控件一致 */}
+              {/* biome-ignore lint/a11y/useSemanticElements: 预览尺寸切换保持 ARIA radio 语义，与控件一致 */}
               <button
                 type="button"
                 role="radio"
@@ -137,7 +137,7 @@ function PreviewShell({
                 {mode === "fit" ? <span className="s-shell-highlight" /> : null}
                 <Scan aria-hidden="true" size={14} strokeWidth={1.8} />
               </button>
-              {/* biome-ignore lint/a11y/useSemanticElements: 预览尺寸切换保持 ARIA radio 语义，与 Arc 控件一致 */}
+              {/* biome-ignore lint/a11y/useSemanticElements: 预览尺寸切换保持 ARIA radio 语义，与控件一致 */}
               <button
                 type="button"
                 role="radio"
