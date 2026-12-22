@@ -7723,7 +7723,7 @@ export const props: Record<string, PropRow[]> = {
       description: "其余属性透传给外层 span，包括 className 与 style。",
     },
   ],
-  "theme-switch": [
+  "theme-switcher": [
     {
       name: "theme",
       type: '"light" | "dark"',
@@ -7737,54 +7737,8 @@ export const props: Record<string, PropRow[]> = {
     },
     {
       name: "onThemeChange",
-      type: "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
+      type: "(next: Theme, variant: ThemeSwitcherVariant, trigger: HTMLElement) => void",
       description: "切换回调，带回下一个主题、当前变体与触发元素，便于运行页面自己的视图过渡。",
-    },
-    {
-      name: "label",
-      type: "string",
-      description: "可访问名称；缺省为 Switch to <下一主题> mode。",
-    },
-    {
-      name: "iconOnly",
-      type: "boolean",
-      defaultValue: "false",
-      description: "折叠为方形图标按钮，需要外部提供可访问名称。",
-    },
-  ],
-  "theme-switch-rise": [
-    {
-      name: "theme",
-      type: '"light" | "dark"',
-      description: "当前外观。组件受控：由页面持有主题，并在 onThemeChange 中更新。",
-    },
-    {
-      name: "onThemeChange",
-      type: "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-      description: "切换回调，带回下一个主题、当前变体与触发元素。",
-    },
-    {
-      name: "label",
-      type: "string",
-      description: "可访问名称；缺省为 Switch to <下一主题> mode。",
-    },
-    {
-      name: "iconOnly",
-      type: "boolean",
-      defaultValue: "false",
-      description: "折叠为方形图标按钮，需要外部提供可访问名称。",
-    },
-  ],
-  "theme-switch-split": [
-    {
-      name: "theme",
-      type: '"light" | "dark"',
-      description: "当前外观。组件受控：由页面持有主题，并在 onThemeChange 中更新。",
-    },
-    {
-      name: "onThemeChange",
-      type: "(next: Theme, variant: ThemeSwitchVariant, trigger: HTMLElement) => void",
-      description: "切换回调，带回下一个主题、当前变体与触发元素。",
     },
     {
       name: "label",

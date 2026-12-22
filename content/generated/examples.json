@@ -397,7 +397,7 @@
       "Merge": "<SplitButton label=\"合并\" actions={splitActions} onClick={() => {}} />"
     },
     "status-dot": {
-      "Presence": "<div style={{ display: \"grid\", width: \"100%\", maxWidth: 360, marginInline: \"auto\", gap: \"var(--space-4)\" }}>\n  <section\n    aria-label=\"Presence\"\n    style={{\n      display: \"grid\",\n      gap: \"var(--space-4)\",\n      border: \"1px solid var(--border)\",\n      borderRadius: \"var(--radius-panel)\",\n      padding: 12,\n      background: \"var(--surface)\",\n    }}\n  >\n    <div style={{ display: \"flex\", alignItems: \"center\", gap: \"var(--space-3)\" }}>\n      <span style={{ position: \"relative\", display: \"inline-flex\", width: 40, height: 40, flex: \"none\" }}>\n        <img\n          src=\"/media/people/chloe-nguyen.svg\"\n          alt=\"\"\n          width={40}\n          height={40}\n          style={{ width: \"100%\", height: \"100%\", borderRadius: \"50%\", objectFit: \"cover\" }}\n        />\n        <StatusDot\n          status={status}\n          showLabel={false}\n          style={{\n            position: \"absolute\",\n            right: -1,\n            bottom: -1,\n            padding: 2,\n            borderRadius: \"50%\",\n            background: \"var(--surface)\",\n          }}\n        />\n      </span>\n      <span style={{ display: \"grid\", minWidth: 0, gap: 2, justifyItems: \"start\" }}>\n        <span style={{ color: \"var(--foreground)\", fontSize: \"var(--text-sm)\", fontWeight: 500 }}>\n          Chloe Nguyen\n        </span>\n        <StatusDot status={status} size=\"sm\" announce />\n      </span>\n    </div>\n    <SegmentedControl\n      options={statusOptions}\n      value={status}\n      onValueChange={(value) => setStatus(value as StatusDotStatus)}\n      label=\"Set status\"\n      fullWidth\n    />\n  </section>\n</div>",
+      "Presence": "<div style={{ display: \"grid\", width: \"100%\", maxWidth: 360, marginInline: \"auto\", gap: \"var(--space-4)\" }}>\n  <section\n    aria-label=\"Presence\"\n    style={{\n      display: \"grid\",\n      gap: \"var(--space-4)\",\n      border: \"1px solid var(--border)\",\n      borderRadius: \"var(--radius-panel)\",\n      padding: 12,\n      background: \"var(--surface)\",\n    }}\n  >\n    <div style={{ display: \"flex\", alignItems: \"center\", gap: \"var(--space-3)\" }}>\n      <span style={{ position: \"relative\", display: \"inline-flex\", width: 40, height: 40, flex: \"none\" }}>\n        <img\n          src=\"/media/people/chloe-nguyen.svg\"\n          alt=\"\"\n          width={40}\n          height={40}\n          style={{ width: \"100%\", height: \"100%\", borderRadius: \"50%\", objectFit: \"cover\" }}\n        />\n        <StatusDot\n          status={status}\n          showLabel={false}\n          style={{\n            position: \"absolute\",\n            right: -1,\n            bottom: -1,\n            padding: 2,\n            borderRadius: \"50%\",\n            background: \"var(--surface)\",\n          }}\n        />\n      </span>\n      <span style={{ display: \"grid\", minWidth: 0, gap: 2, justifyItems: \"start\" }}>\n        <span style={{ color: \"var(--foreground)\", fontSize: \"0.875rem\", fontWeight: 500 }}>\n          Chloe Nguyen\n        </span>\n        <StatusDot status={status} size=\"sm\" announce />\n      </span>\n    </div>\n    <SegmentedControl\n      options={statusOptions}\n      value={status}\n      onValueChange={(value) => setStatus(value as StatusDotStatus)}\n      label=\"Set status\"\n      fullWidth\n    />\n  </section>\n</div>",
       "ServiceHealth": "<ul style={{ display: \"grid\", gap: 10, margin: 0, padding: 0, listStyle: \"none\" }}>\n  {rows.map((row) => (\n    <li\n      key={row.name}\n      style={{ display: \"flex\", justifyContent: \"space-between\", gap: 24, alignItems: \"center\" }}\n    >\n      <span>{row.name}</span>\n      <StatusDot status={row.status} label={row.label} announce />\n    </li>\n  ))}\n</ul>",
       "Switching": "<div style={{ display: \"grid\", gap: 14, justifyItems: \"start\" }}>\n  <StatusDot status={presence[index]!} announce />\n  <button type=\"button\" onClick={next}>\n    Next status\n  </button>\n</div>"
     },
@@ -431,18 +431,12 @@
     "textarea": {
       "Bio": "<div style={{ width: \"100%\", maxWidth: 420 }}>\n  <Textarea\n    label=\"项目简介\"\n    rows={3}\n    value={bio}\n    maxLength={280}\n    onChange={(event) => setBio(event.target.value)}\n    description={`还可以写 ${280 - bio.length} 个字符`}\n  />\n</div>"
     },
-    "theme-switch": {
-      "Reveal": "<ThemeSwitch theme={theme} variant=\"reveal\" onThemeChange={onChange} />",
-      "Eclipse": "<ThemeSwitch theme={theme} variant=\"eclipse\" onThemeChange={onChange} />",
-      "Split": "<ThemeSwitch theme={theme} variant=\"split\" onThemeChange={onChange} />",
-      "Rise": "<ThemeSwitch theme={theme} variant=\"rise\" onThemeChange={onChange} />",
-      "IconOnly": "<ThemeSwitch theme={theme} variant=\"reveal\" iconOnly label=\"Toggle appearance\" onThemeChange={onChange} />"
-    },
-    "theme-switch-rise": {
-      "Rise": "<ThemeSwitchRise theme={theme} onThemeChange={onChange} />"
-    },
-    "theme-switch-split": {
-      "Split": "<ThemeSwitchSplit theme={theme} onThemeChange={onChange} />"
+    "theme-switcher": {
+      "Reveal": "<ThemeSwitcher theme={theme} variant=\"reveal\" onThemeChange={onChange} />",
+      "Eclipse": "<ThemeSwitcher theme={theme} variant=\"eclipse\" onThemeChange={onChange} />",
+      "Split": "<ThemeSwitcher theme={theme} variant=\"split\" onThemeChange={onChange} />",
+      "Rise": "<ThemeSwitcher theme={theme} variant=\"rise\" onThemeChange={onChange} />",
+      "IconOnly": "<ThemeSwitcher theme={theme} variant=\"reveal\" iconOnly label=\"Toggle appearance\" onThemeChange={onChange} />"
     },
     "time-picker": {
       "ReminderTimes": "<div style={{ display: \"grid\", width: 360, gap: 16 }}>\n  <TimePicker\n    label=\"提醒时间\"\n    value={time}\n    onChange={setTime}\n    minuteStep={15}\n  />\n  <TimePicker\n    label=\"值班开始\"\n    value={evening}\n    onChange={setEvening}\n    minuteStep={30}\n    format=\"24h\"\n  />\n</div>"

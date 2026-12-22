@@ -184,43 +184,19 @@ export const detailsI: Record<string, ComponentDetail> = {
     notesForAi:
       "presence 用 online / away / busy / offline；服务健康用 online 配 label=Operational、degraded、offline 配 label=Down。自定义状态同时传 status、label、tone、shape。pulse 只给真正实时的状态，列表行关闭 pulse、摘要保留。头像上使用 showLabel={false} 并通过圆点自带的留白与背景形成挖空。",
   },
-  "theme-switch": {
+  "theme-switcher": {
     whenNotToUse: [
       "只需要一个普通图标按钮、不需要外观双面时，用更轻的图标切换。",
       "需要三态（浅色 / 深色 / 跟随系统）时应在页面层扩展，不要塞进单个开关。",
       "品牌主题设置需要更完整的选择时，用设置类组件承载。",
     ],
     motion:
-      "两枚图标常驻同一网格，切换时按变体进入：reveal 旋转 -30°、eclipse 平移 5px、split 水平压缩、rise 上移 6px，并配合不透明度过渡，均走 --duration-spring 与 --ease-spring；首次水合后的校正直接换图标、不播放。reduced motion 下不做位移，仅即时切换。",
+      "两枚图标常驻同一网格，切换时按 variant 进入：reveal 旋转 -30°、eclipse 平移 5px、split 水平压缩、rise 上移 6px，并配合不透明度过渡，均走 --duration-spring 与 --ease-spring；首次水合后的校正直接换图标、不播放。reduced motion 下不做位移，仅即时切换。",
     responsive:
       "非 iconOnly 时宽度贴合内容并隐藏溢出；iconOnly 固定 38×38，在窄屏页头可只用图标。",
     performance: "仅两枚图标常驻切换，成本极低；切换后的主题与视图过渡由页面负责。",
     notesForAi:
-      "受控组件：必须传 theme 与 onThemeChange；variant 决定图标进入方式。可在 onThemeChange 里用 document.startViewTransition 包裹主题变更以获得整页过渡；iconOnly 时必须提供 label。",
-  },
-  "theme-switch-rise": {
-    whenNotToUse: [
-      "需要让用户在所有过渡方式中选择时，用完整的 theme-switch。",
-      "只需要一个普通图标按钮时，用更轻的图标切换。",
-    ],
-    motion:
-      "固定为 rise 变体：新图标自下方向上位移 6px 并淡入，旧图标淡出，走 --duration-spring 与 --ease-spring。reduced motion 下不做位移，仅即时切换。",
-    responsive: "与主题切换一致：非 iconOnly 时贴合内容，iconOnly 固定 38×38。",
-    performance: "仅两枚图标常驻切换，成本极低；主题与视图过渡由页面负责。",
-    notesForAi:
-      "ThemeSwitch 的 rise 预设：theme 与 onThemeChange 必填，不接受 variant。其余说明同 theme-switch。",
-  },
-  "theme-switch-split": {
-    whenNotToUse: [
-      "需要让用户在所有过渡方式中选择时，用完整的 theme-switch。",
-      "只需要一个普通图标按钮时，用更轻的图标切换。",
-    ],
-    motion:
-      "固定为 split 变体：新图标沿水平方向从中央细缝展开（scaleX 由 0.75 到 1）并淡入，旧图标淡出，走 --duration-spring 与 --ease-spring。reduced motion 下不做位移，仅即时切换。",
-    responsive: "与主题切换一致：非 iconOnly 时贴合内容，iconOnly 固定 38×38。",
-    performance: "仅两枚图标常驻切换，成本极低；主题与视图过渡由页面负责。",
-    notesForAi:
-      "ThemeSwitch 的 split 预设：theme 与 onThemeChange 必填，不接受 variant。其余说明同 theme-switch。",
+      "受控组件：必须传 theme 与 onThemeChange；variant 决定图标进入方式（reveal / eclipse / split / rise，默认 reveal）。可在 onThemeChange 里用 document.startViewTransition 包裹主题变更以获得整页过渡；iconOnly 时必须提供 label。",
   },
   "slot-text": {
     whenNotToUse: [
