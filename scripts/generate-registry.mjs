@@ -115,7 +115,7 @@ import type { RegistryContract } from "@/lib/contract";
 
 export type RegistryFileType = "registry:ui" | "registry:file" | "registry:lib";
 
-export type RegistryKind = "component" | "special" | "block" | "screen";
+export type RegistryKind = "component" | "ai" | "block" | "screen";
 
 export type RegistryStatus = "stable" | "beta" | "experimental";
 

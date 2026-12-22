@@ -28,7 +28,7 @@ export const registryStatusEnum = pgEnum("registry_status", [
   "beta",
   "experimental",
 ]);
-export const kindEnum = pgEnum("kind", ["component", "special", "block", "screen"]);
+export const kindEnum = pgEnum("kind", ["component", "ai", "block", "screen"]);
 export const changeTypeEnum = pgEnum("change_type", [
   "added",
   "fixed",

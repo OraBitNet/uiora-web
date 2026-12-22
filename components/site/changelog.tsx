@@ -11,7 +11,7 @@ export function installCommand(change: ReleaseChange): string {
   return `npx shadcn@latest add @uiora/${change.item}`;
 }
 
-/** 组件与 special 落在 /components，block / screen 落在 /blocks。 */
+/** 组件与 AI 落在 /components，block / screen 落在 /blocks。 */
 function itemHref(change: ReleaseChange): string {
   return change.kind === "block" || change.kind === "screen"
     ? `/blocks/${change.item}`
