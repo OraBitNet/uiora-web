@@ -354,7 +354,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
     // Autofill and dropped text arrive as a change: an international number chooses its own country.
     if (raw.includes("+") || (/^\s*00/.test(raw) && onlyDigits(raw).length > 6)) {
       const parsed = parsePhoneNumber(raw.slice(Math.max(0, raw.indexOf("+"))), pool);
-      if (parsed && parsed.national) {
+      if (parsed?.national) {
         if (parsed.country.iso !== current.iso) setAnnouncement(`Country set to ${parsed.country.name}`);
         setNumber(parsed.national, parsed.national.length, parsed.country);
         return;
