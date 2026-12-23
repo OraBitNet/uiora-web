@@ -1,5 +1,3 @@
-"use client";
-
 import generatedExamples from "@/content/generated/examples.json";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { componentCodeExamplesFor } from "@/content/component-examples";
@@ -128,10 +126,15 @@ export function Examples({ slug, preview }: { slug: string; preview?: RegistryPr
             <Preview
               block={example.block}
               canvas={example.canvas}
-              shell={example.shell}
+              definition={example.shell && example.demo ? {
+                slug, title: example.title, demo: example.demo, preview, canvas: example.canvas,
+                strategy: preview?.strategy ?? "inline",
+              } : undefined}
               code={example.code}
+              filename={example.filename}
+              note={example.note}
             >
-              <ExampleBody slug={slug} example={example} preview={preview} />
+              {example.shell ? example.node : <ExampleBody slug={slug} example={example} preview={preview} />}
             </Preview>
             {example.shell ? null : <CodeBlock code={example.code} />}
           </div>

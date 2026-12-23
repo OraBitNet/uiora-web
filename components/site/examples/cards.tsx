@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const cardCode = `const [saved, setSaved] = React.useState(false);

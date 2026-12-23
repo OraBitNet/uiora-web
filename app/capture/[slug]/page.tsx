@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ExampleBody, getExamples } from "@/components/site/examples";
 import { CaptureStage } from "./stage";
 
 export const metadata: Metadata = {
@@ -15,5 +16,10 @@ export default async function CapturePage({
   const { slug } = await params;
   const { wide } = await searchParams;
 
-  return <CaptureStage slug={slug} wide={wide === "1"} />;
+  const example = getExamples(slug)?.[0];
+  return (
+    <CaptureStage wide={wide === "1"}>
+      {example ? <ExampleBody slug={slug} example={example} /> : <p>missing: {slug}</p>}
+    </CaptureStage>
+  );
 }

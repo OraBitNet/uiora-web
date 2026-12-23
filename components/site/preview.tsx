@@ -1,13 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { CodeXml, Eye, Maximize2, Scan, Smartphone, X } from "lucide-react";
+import { Maximize2, Monitor, Scan, Smartphone, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { motionTokens } from "@/components/uiora/lib/motion-tokens";
-import { IframePreview, type IframePreviewProps } from "./iframe-preview";
+import type { PreviewDefinition } from "@/lib/preview";
+import { RemotePreview } from "./remote-preview";
+import { IframePreview } from "./iframe-preview";
 
 type PreviewMode = "fit" | "mobile";
 type PreviewTab = "preview" | "code";
@@ -19,24 +21,18 @@ export function Preview({
   note,
   block = false,
   canvas = false,
-  shell = false,
-  frame,
+  definition,
 }: {
-  children: ReactNode;
+  children?: ReactNode;
   code?: string;
   filename?: string;
   note?: string;
   block?: boolean;
   canvas?: boolean;
-  shell?: boolean;
-  frame?: IframePreviewProps;
+  definition?: PreviewDefinition;
 }) {
-  if (shell) {
-    return (
-      <PreviewShell code={code} filename={filename} note={note} canvas={canvas} frame={frame}>
-        {children}
-      </PreviewShell>
-    );
+  if (definition) {
+    return <PreviewShell key={definition.slug + "/" + definition.demo} code={code} filename={filename} note={note} definition={definition} />;
   }
 
   if (canvas) {
@@ -69,81 +65,98 @@ function selectByKey(event: React.KeyboardEvent<HTMLDivElement>) {
   buttons[target].click();
 }
 
-function PhonePreview({ frame }: { frame: IframePreviewProps }) {
+function ScreenStage({ definition, mobile }: { definition: PreviewDefinition; mobile: boolean }) {
+  const viewport = React.useRef<HTMLDivElement>(null);
+  const width = mobile ? 390 : 1440;
+  const height = mobile ? 844 : 900;
+  React.useLayoutEffect(() => {
+    const node = viewport.current;
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const scale = Math.min(1, entry.contentRect.width / width, entry.contentRect.height / height);
+      node.style.setProperty("--device-scale", String(scale));
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [width, height]);
+
   return (
-    <div className="s-preview-phone">
-      <div className="s-preview-phone-screen">
-        <IframePreview {...frame} standalone />
+    <div className={mobile ? "s-preview-phone" : "s-preview-desktop"}>
+      <div className="s-device-viewport" ref={viewport} style={{ aspectRatio: width + " / " + height }}>
+        <div className="s-device-content" style={{ width, height }}>
+          <IframePreview definition={definition} />
+        </div>
       </div>
     </div>
   );
 }
 
-function FullscreenPreview({ frame, mode, onClose }: {
-  frame: IframePreviewProps;
+function PreviewContent({ definition, mode, fullscreen = false }: {
+  definition: PreviewDefinition;
+  mode: PreviewMode;
+  fullscreen?: boolean;
+}) {
+  const { strategy, slug, demo, preview, canvas } = definition;
+  if (mode === "mobile" || (!fullscreen && strategy === "screen")) {
+    return <ScreenStage key={mode} definition={definition} mobile={mode === "mobile"} />;
+  }
+  if (fullscreen || strategy === "isolated") return <IframePreview definition={definition} />;
+  return (
+    <div className={canvas ? "s-preview-fit s-chart-canvas" : "s-preview-fit"}>
+      <RemotePreview entry={slug} demo={demo} preview={preview} />
+    </div>
+  );
+}
+
+function FullscreenPreview({ definition, mode, onClose }: {
+  definition: PreviewDefinition;
   mode: PreviewMode;
   onClose: () => void;
 }) {
   const dialog = React.useRef<HTMLDialogElement>(null);
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     dialog.current?.showModal();
   }, []);
 
   return (
-    <dialog ref={dialog} aria-label={`${frame.title} fullscreen preview`} className="s-preview-dialog" onClose={onClose}>
+    <dialog ref={dialog} aria-label={definition.title + " 全屏预览"} className="s-preview-dialog" onClose={onClose}>
       <div className="s-preview-panel-head">
-        <span className="s-preview-panel-title">{frame.title}</span>
+        <span className="s-preview-panel-title">{definition.title}</span>
         <button type="button" className="s-preview-close" aria-label="Close fullscreen" onClick={() => dialog.current?.close()}>
           <X aria-hidden="true" size={16} strokeWidth={1.8} />
         </button>
       </div>
       <div className="s-preview-dialog-body">
-        {mode === "mobile" ? <PhonePreview frame={frame} /> : <IframePreview {...frame} standalone />}
+        <PreviewContent definition={definition} mode={mode} fullscreen />
       </div>
     </dialog>
   );
 }
 
-// 外骨骼：Preview/Code 标签栏 + 尺寸切换 + 全屏，内容居中于大画布。
-function PreviewShell({
-  children,
-  code,
-  filename,
-  note,
-  canvas,
-  frame,
-}: {
-  children: ReactNode;
+function PreviewShell({ code, filename, note, definition }: {
   code?: string;
   filename?: string;
   note?: string;
-  canvas?: boolean;
-  frame?: IframePreviewProps;
+  definition: PreviewDefinition;
 }) {
+  const expand = React.useRef<HTMLButtonElement>(null);
+  const desktop = definition.strategy === "screen";
+  const FitIcon = desktop ? Monitor : Scan;
   const panelId = React.useId();
   const reduced = useReducedMotion();
   const transition = reduced ? { duration: 0 } : motionTokens.spring.morph;
-  const tabIndicator = frame ? (
+  const tabIndicator = (
     <motion.i className="s-view-indicator" layoutId={`${panelId}-tab`} transition={transition} />
-  ) : <i className="s-view-indicator" />;
-  const modeIndicator = frame ? (
+  );
+  const modeIndicator = (
     <motion.span className="s-shell-highlight" layoutId={`${panelId}-mode`} transition={transition} />
-  ) : <span className="s-shell-highlight" />;
+  );
   const [tab, setTab] = React.useState<PreviewTab>("preview");
   const [mode, setMode] = React.useState<PreviewMode>("fit");
   const [fullscreen, setFullscreen] = React.useState(false);
 
-  React.useEffect(() => {
-    if (!fullscreen || frame) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFullscreen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [fullscreen, frame]);
-
   return (
-    <section className="s-preview-section" data-standalone={frame ? true : undefined} aria-label="Preview">
+    <section className="s-preview-section" data-strategy={definition.strategy} aria-label="Preview">
       <div className="s-view-bar">
         <div
           className="s-view-tabs"
@@ -161,7 +174,6 @@ function PreviewShell({
             onClick={() => setTab("preview")}
           >
             <span>
-              {!frame && <Eye aria-hidden="true" size={14} strokeWidth={1.8} />}
               Preview
             </span>
             {tab === "preview" ? tabIndicator : null}
@@ -176,16 +188,14 @@ function PreviewShell({
             onClick={() => setTab("code")}
           >
             <span>
-              {!frame && <CodeXml aria-hidden="true" size={14} strokeWidth={1.8} />}
               Code
             </span>
             {tab === "code" ? tabIndicator : null}
           </button>
         </div>
 
-        {(!frame || tab === "preview") && (
+        {tab === "preview" && (
           <div className="s-view-tools">
-            {!frame && <span className="s-view-hint">Live · keyboard ready</span>}
             <div className="s-shell-tools">
               <div
                 className="s-shell-switch"
@@ -199,13 +209,13 @@ function PreviewShell({
                   role="radio"
                   tabIndex={mode === "fit" ? 0 : -1}
                   aria-checked={mode === "fit"}
-                  aria-label="Fit"
-                  title="Fit"
+                  aria-label={desktop ? "Desktop" : "Fit"}
+                  title={desktop ? "Desktop" : "Fit"}
                   className="s-shell-option"
                   onClick={() => setMode("fit")}
                 >
                   {mode === "fit" ? modeIndicator : null}
-                  <Scan aria-hidden="true" size={14} strokeWidth={1.8} />
+                  <FitIcon aria-hidden="true" size={14} strokeWidth={1.8} />
                 </button>
                 {/* biome-ignore lint/a11y/useSemanticElements: 预览尺寸切换保持 ARIA radio 语义，与控件一致 */}
                 <button
@@ -224,6 +234,8 @@ function PreviewShell({
               </div>
               <button
                 type="button"
+                ref={expand}
+                aria-haspopup="dialog"
                 className="s-shell-expand"
                 aria-label="Fullscreen preview"
                 title="Fullscreen"
@@ -243,59 +255,17 @@ function PreviewShell({
             {note ? <p className="s-small">{note}</p> : null}
           </div>
         )}
-        {frame ? (
-          <div hidden={tab !== "preview"}>
-            <div className="s-preview-canvas">
-              {mode === "mobile" ? <PhonePreview frame={frame} /> : <div className="s-preview-fit">{children}</div>}
-            </div>
+        <div hidden={tab !== "preview"}>
+          <div className="s-preview-canvas" data-mode={mode}>
+            <PreviewContent definition={definition} mode={mode} />
           </div>
-        ) : tab === "preview" && (
-          <div className={`s-preview-stage${fullscreen ? " is-fullscreen" : ""}`}>
-            {fullscreen ? (
-              <div
-                className="s-preview-backdrop"
-                aria-hidden="true"
-                onClick={() => setFullscreen(false)}
-              />
-            ) : null}
-            <div className="s-preview-panel">
-              {fullscreen ? (
-                <div className="s-preview-panel-head">
-                  <span className="s-preview-panel-title">Preview</span>
-                  <button
-                    type="button"
-                    className="s-preview-close"
-                    aria-label="Close fullscreen"
-                    onClick={() => setFullscreen(false)}
-                  >
-                    <X aria-hidden="true" size={16} strokeWidth={1.8} />
-                  </button>
-                </div>
-              ) : null}
-              <div className="s-preview-canvas">
-                <div className="s-preview-shell" data-mode={mode}>
-                  <div className="s-preview-bezel" aria-hidden="true" />
-                  {mode === "mobile" ? (
-                    <div className="s-preview-phone">
-                      <div className="s-preview-phone-screen">
-                        <div className={canvas ? "s-preview-screen s-chart-canvas" : "s-preview-screen"}>
-                          {children}
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className={canvas ? "s-preview-fit s-chart-canvas" : "s-preview-fit"}>
-                      {children}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+        </div>
       </div>
-      {frame && fullscreen && (
-        <FullscreenPreview frame={frame} mode={mode} onClose={() => setFullscreen(false)} />
+      {fullscreen && (
+        <FullscreenPreview definition={definition} mode={mode} onClose={() => {
+          setFullscreen(false);
+          expand.current?.focus({ preventScroll: true });
+        }} />
       )}
     </section>
   );

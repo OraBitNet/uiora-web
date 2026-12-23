@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const accordionFaqCode = `<Accordion items={faqItems} defaultOpen={0} size="lg" />`;

@@ -1,9 +1,7 @@
-"use client";
-
 import { CopyButton } from "@/components/uiora/copy-button/copy-button";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import type { RegistryPreview } from "@/content/generated/registry";
-import { ExampleBody, getExamples } from "./examples";
+import { getExamples } from "./examples";
 import { Preview } from "./preview";
 
 /** 预览：首个演示放进带 Preview/Code 标签栏的外骨骼画布。 */
@@ -21,14 +19,17 @@ export function ComponentPreview({
 
   return (
     <Preview
-      shell
+      block={first.block}
       canvas={first.canvas}
+      definition={first.demo ? {
+        slug, title, demo: first.demo, preview, canvas: first.canvas,
+        strategy: preview?.strategy ?? "inline",
+      } : undefined}
       code={first.code}
       filename={first.filename}
       note={first.note}
-      frame={first.standalone && first.demo ? { entry: slug, title, demo: first.demo, preview } : undefined}
     >
-      <ExampleBody slug={slug} example={first} preview={preview} />
+      {first.node}
     </Preview>
   );
 }

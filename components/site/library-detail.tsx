@@ -7,7 +7,6 @@ import { ComponentUsage } from "@/components/site/component-sections";
 import { ContractDetails } from "@/components/site/contract-details";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
-import { IframePreview } from "@/components/site/iframe-preview";
 import { ItemHistory } from "@/components/site/changelog";
 import { Preview } from "@/components/site/preview";
 import { PreviewHints } from "@/components/site/preview-hints";
@@ -71,6 +70,7 @@ export function LibraryDetail({
   const firstCode = codes ? (codes.Default ?? Object.values(codes)[0] ?? "") : "";
   const blockExample = blockCodeExampleFor(item.name);
   const previewCode = blockExample?.code || firstCode || `<${pascalCase(item.name)} />`;
+  const strategy = item.preview?.strategy ?? (kind === "screen" ? "screen" : "isolated");
   const changeCount = getItemChangeCount(item.name);
   const related = libraryItems
     .filter((entry) => entry.kind === kind && entry.name !== item.name)
@@ -106,20 +106,13 @@ export function LibraryDetail({
       case "preview":
         return (
           <>
-            <PreviewHints preview={item.preview} frame />
+            <PreviewHints preview={item.preview} frame={strategy !== "inline"} />
             <Preview
-              shell
+              definition={{ slug: item.name, title: item.title, demo: "Default", strategy, preview: item.preview }}
               code={previewCode}
               filename={blockExample?.filename}
               note={blockExample?.note}
-            >
-              <IframePreview
-                entry={item.name}
-                demo="Default"
-                preview={item.preview}
-                title={`${item.title} 预览`}
-              />
-            </Preview>
+            />
           </>
         );
       case "when-to-use":
@@ -276,11 +269,7 @@ export function LibraryDetail({
           key={block.id}
           id={block.id}
           title={block.label}
-          description={
-            block.id === "preview"
-              ? "在独立 iframe 中渲染，组件样式与脚本不会影响站点。"
-              : block.description
-          }
+          description={block.description}
         >
           {blockBody(block.id)}
         </DocSection>

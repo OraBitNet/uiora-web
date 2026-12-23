@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { preload, preloadModule } from "react-dom";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { previewUrl, type PreviewEntry } from "@/lib/preview";
 
@@ -36,6 +37,7 @@ type PreviewBundle = {
     root: HTMLElement,
     name: string,
     props: Record<string, unknown>,
+    events: { onReady(): void; onError(error: unknown): void },
   ) => PreviewHandle;
   names?: string[];
   demoNames?: string[];
@@ -69,13 +71,15 @@ function loadIndex(): Promise<PreviewIndex> {
 
 const bundles = new Map<string, Promise<{ bundle: PreviewBundle; entry: PreviewEntry }>>();
 
-/** 供 iframe 预览读取同一份索引，避免两套加载逻辑。 */
-export async function getPreviewEntry(
+async function getPreviewEntry(
   item: string,
 ): Promise<PreviewEntry> {
   const index = await loadIndex();
   const entry = index.items[item];
-  if (!entry) throw new Error(`预览产物缺少 ${item}`);
+  if (!entry) {
+    indexPromise = null;
+    throw new Error(`预览产物缺少 ${item}`);
+  }
   return { ...entry, revision: index.generatedAt ?? "" };
 }
 
@@ -83,16 +87,16 @@ function previewKey(entry: PreviewEntry) {
   return `${entry.entry}@${entry.revision ?? ""}`;
 }
 
-function loadPreview(entry: PreviewEntry) {
+function loadPreview(entry: PreviewEntry, retry = false) {
   const key = previewKey(entry);
   const cached = bundles.get(key);
   if (cached) return cached;
 
   const next = (async () => {
     // 样式与脚本并行加载；挂载前等样式表真正生效，避免先出现无样式骨架。
-    const stylesReady = ensureStyles(entry);
-    const bundle = await runImport(previewUrl(entry.entry, entry.revision));
-    await stylesReady;
+    const url = new URL(previewUrl(entry.entry, entry.revision), location.href);
+    if (retry) url.searchParams.set("retry", String(Date.now()));
+    const [bundle] = await Promise.all([runImport(url.href), ensureStyles(entry)]);
     return { bundle, entry };
   })();
   bundles.set(key, next);
@@ -102,53 +106,48 @@ function loadPreview(entry: PreviewEntry) {
   return next;
 }
 
-function loadBundle(item: string, preview?: PreviewEntry) {
-  if (preview) return loadPreview(preview);
-  return getPreviewEntry(item).then(loadPreview);
-}
-
-/** 侧栏、搜索与关联链接在指针悬停时提前拉取目标组件的预览包。 */
+/** 隔离预览只预热网络缓存，避免在文档页执行模块或应用样式。 */
 export function prefetchPreview(preview?: PreviewEntry) {
-  if (preview) void loadPreview(preview).catch(() => undefined);
+  if (!preview) return;
+  if (preview.strategy === "inline") {
+    void loadPreview(preview).catch(() => undefined);
+    return;
+  }
+  for (const file of preview.css) preload(previewUrl(file, preview.revision), { as: "style" });
+  preloadModule(previewUrl(preview.entry, preview.revision), { as: "script" });
 }
 
 const styles = new Map<string, Promise<void>>();
 
-function ensureStyles(entry: PreviewEntry): Promise<void> {
-  const pending: Promise<void>[] = [];
-  for (const file of entry.css) {
-    const key = `${file}@${entry.revision ?? ""}`;
-    let ready = styles.get(key);
-    if (!ready) {
-      const href = previewUrl(file, entry.revision);
-      const existing = [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].find(
-        (link) => link.href === new URL(href, window.location.href).href,
-      );
-      if (existing) {
-        ready = existing.sheet
-          ? Promise.resolve()
-          : new Promise<void>((resolve) => {
-              const done = () => resolve();
-              existing.addEventListener("load", done, { once: true });
-              existing.addEventListener("error", done, { once: true });
-            });
-      } else {
-        ready = new Promise<void>((resolve) => {
-          const link = document.createElement("link");
-          link.rel = "stylesheet";
-          link.href = href;
-          link.dataset.uioraPreview = file;
-          const done = () => resolve();
-          link.addEventListener("load", done, { once: true });
-          link.addEventListener("error", done, { once: true });
-          document.head.appendChild(link);
-        });
+function ensureStyles(entry: PreviewEntry) {
+  return Promise.all(entry.css.map((file) => {
+    const href = new URL(previewUrl(file, entry.revision), location.href).href;
+    const cached = styles.get(href);
+    if (cached) return cached;
+    const existing = Array.from(document.styleSheets).some((sheet) => sheet.href === href);
+    if (existing) return Promise.resolve();
+    // A preinit link may already have failed before hydration. Own the retry's events.
+    const link = document.createElement("link");
+    const ready = new Promise<void>((resolve, reject) => {
+      link.rel = "stylesheet";
+      link.href = href;
+      const timer = window.setTimeout(failed, 15000);
+      function failed() {
+        clearTimeout(timer);
+        link.remove();
+        styles.delete(href);
+        reject(new Error("样式加载失败，请重试。"));
       }
-      styles.set(key, ready);
-    }
-    pending.push(ready);
-  }
-  return Promise.all(pending).then(() => undefined);
+      link.onerror = failed;
+      link.onload = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      document.head.appendChild(link);
+    });
+    styles.set(href, ready);
+    return ready;
+  }));
 }
 
 export interface RemotePreviewProps {
@@ -165,7 +164,11 @@ export interface RemotePreviewProps {
   [key: string]: unknown;
 }
 
-export class RemotePreview extends React.Component<RemotePreviewProps> {
+type PreviewState = { status: "loading" | "ready" | "error"; message?: string };
+
+export class RemotePreview extends React.Component<RemotePreviewProps, PreviewState> {
+  state: PreviewState = { status: "loading" };
+  private cleanup?: () => void;
   private host: HTMLDivElement | null = null;
   private handle: PreviewHandle | null = null;
   private token = 0;
@@ -179,6 +182,7 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
   }
 
   componentDidUpdate(previous: RemotePreviewProps) {
+    if (previous === this.props) return;
     if (
       previous.entry !== this.props.entry ||
       previous.demo !== this.props.demo ||
@@ -186,8 +190,7 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
       previous.preview?.entry !== this.props.preview?.entry ||
       previous.preview?.revision !== this.props.preview?.revision
     ) {
-      this.handle?.unmount();
-      this.handle = null;
+      this.detach();
       void this.attach();
       return;
     }
@@ -195,8 +198,14 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
   }
 
   componentWillUnmount() {
+    this.detach();
+  }
+
+  private detach() {
     this.token += 1;
-    this.handle?.unmount();
+    this.cleanup?.();
+    const handle = this.handle;
+    if (handle) queueMicrotask(() => handle.unmount());
     this.handle = null;
   }
 
@@ -212,40 +221,65 @@ export class RemotePreview extends React.Component<RemotePreviewProps> {
     return forwardedRef ? { ...rest, ref: forwardedRef } : rest;
   }
 
-  private async attach() {
+  private async attach(retry = false) {
     const token = ++this.token;
-    try {
-      const { bundle } = await loadBundle(this.props.entry, this.props.preview);
-      if (token !== this.token || !this.host) return;
-
-      if (this.props.demo) {
-        if (!bundle.mountDemo) {
-          throw new Error(`预览包 ${this.props.entry} 没有演示 ${this.props.demo}`);
-        }
-        this.handle = bundle.mountDemo(this.host, this.props.demo, this.collectProps());
-        return;
-      }
-
-      if (!bundle.mountNamed || !this.props.exportName) {
-        throw new Error(`预览包 ${this.props.entry} 缺少 mountNamed 或 exportName`);
-      }
-      this.handle = bundle.mountNamed(this.host, this.props.exportName, this.collectProps());
-    } catch (error) {
+    const { entry, preview, demo, exportName } = this.props;
+    let observer: MutationObserver | undefined;
+    const onError = (error: unknown) => {
       if (token !== this.token) return;
-      if (this.host) this.host.dataset.state = "error";
-      console.error("[uiora preview]", error);
+      this.detach();
+      const message = error instanceof Error && error.message.startsWith("找不到演示")
+        ? error.message : "预览加载失败，请重试。";
+      this.setState({ status: "error", message });
+    };
+    const timeout = window.setTimeout(() => onError(new Error("预览超时")), 25000);
+    this.cleanup = () => {
+      clearTimeout(timeout);
+      observer?.disconnect();
+    };
+    const onReady = () => {
+      if (token !== this.token) return;
+      this.cleanup?.();
+      this.setState({ status: "ready" });
+    };
+    this.setState({ status: "loading" });
+    try {
+      const resolved = preview ?? await getPreviewEntry(entry);
+      if (retry) bundles.delete(previewKey(resolved));
+      const { bundle } = await loadPreview(resolved, retry);
+      if (token !== this.token || !this.host) return;
+      // Older bundles don't notify on commit. Their first DOM insertion signals readiness.
+      observer = new MutationObserver(onReady);
+      observer.observe(this.host, { childList: true });
+      if (demo !== undefined) {
+        if (!bundle.mountDemo || !bundle.demoNames?.includes(demo)) {
+          throw new Error("找不到演示 “" + demo + "”，请检查链接。");
+        }
+        this.handle = bundle.mountDemo(this.host, demo, this.collectProps(), { onReady, onError });
+      } else if (bundle.mountNamed && exportName) {
+        this.handle = bundle.mountNamed(this.host, exportName, this.collectProps());
+      } else {
+        throw new Error("缺少预览入口");
+      }
+    } catch (error) {
+      onError(error);
     }
   }
 
   render() {
-    // display:contents 让宿主不产生盒子，演示组件的根节点直接参与外层布局。
+    const { status, message } = this.state;
     return (
-      <div
-        ref={this.setHost}
-        data-preview={this.props.entry}
-        data-demo={this.props.demo}
-        style={{ display: "contents" }}
-      />
+      <>
+        <div ref={this.setHost} data-preview={this.props.entry} data-demo={this.props.demo}
+          data-state={status} aria-busy={status === "loading"} style={{ display: "contents" }} />
+        {status === "loading" && <p className="s-preview-status" role="status">正在加载预览…</p>}
+        {status === "error" && (
+          <div role="alert" className="s-preview-status">
+            {message}
+            <button type="button" onClick={() => void this.attach(true)}>重试</button>
+          </div>
+        )}
+      </>
     );
   }
 }

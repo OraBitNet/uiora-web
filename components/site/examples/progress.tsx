@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const progressCode = `const [value, setValue] = React.useState(68);

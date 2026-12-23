@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getExamples } from "@/components/site/examples";
+import type { ReactNode } from "react";
 
 function ResetBoundary({ children }: { children: React.ReactNode }) {
   const [nonce, setNonce] = useState(0);
@@ -15,8 +15,7 @@ function ResetBoundary({ children }: { children: React.ReactNode }) {
   return <div key={nonce}>{children}</div>;
 }
 
-export function CaptureStage({ slug, wide }: { slug: string; wide: boolean }) {
-  const example = getExamples(slug)?.[0];
+export function CaptureStage({ children, wide }: { children: ReactNode; wide: boolean }) {
 
   return (
     <>
@@ -83,7 +82,7 @@ export function CaptureStage({ slug, wide }: { slug: string; wide: boolean }) {
       `}</style>
       <div id="showcase-stage">
         <div id="showcase-frame">
-          {example ? <ResetBoundary>{example.node}</ResetBoundary> : <p>missing: {slug}</p>}
+          <ResetBoundary>{children}</ResetBoundary>
         </div>
       </div>
     </>

@@ -1,5 +1,3 @@
-"use client";
-
 import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
@@ -398,7 +396,6 @@ export const selectorsExamples: Record<string, Example[]> = {
       title: "菜单加购数量",
       code: demos.items["quantity-morph"].TonightsMenu,
       canvas: true,
-      standalone: true,
       demo: "TonightsMenu",
     },
   ],

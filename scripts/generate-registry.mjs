@@ -87,6 +87,7 @@ const items = index.items.map((item) => {
           css: previewEntry.css ?? [],
           exportName: previewEntry.exportName,
           demo: Boolean(previewEntry.demo),
+          strategy: previewEntry.strategy ?? (item.kind === "screen" ? "screen" : item.kind === "block" ? "isolated" : "inline"),
           revision: previewRevision,
         }
       : undefined,
@@ -127,7 +128,10 @@ export interface RegistryFile {
   type: RegistryFileType;
 }
 
+export type PreviewStrategy = "inline" | "isolated" | "screen";
+
 export interface RegistryPreview {
+  strategy?: PreviewStrategy;
   entry: string;
   css: string[];
   exportName: string;
@@ -161,13 +165,13 @@ export function getRegistryItem(name: string): RegistryItem | undefined {
 }
 
 export const componentItems = registry.filter(
-  (item) => item.type === "registry:ui",
+  (item) => item.type === "registry:ui" && item.kind !== "screen",
 );
 
 /** 侧栏与目录使用的全部可浏览条目，包含组件、区块与整屏。 */
 export const libraryItems = registry.filter(
   (item) =>
-    item.type === "registry:ui" || item.type === "registry:block",
+    item.type === "registry:ui" || item.type === "registry:block" || item.kind === "screen",
 );
 `;
 

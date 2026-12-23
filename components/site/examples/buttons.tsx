@@ -1,5 +1,3 @@
-"use client";
-
 import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
@@ -306,7 +304,6 @@ export const buttonsExamples: Record<string, Example[]> = {
       title: "商品飞入购物车",
       code: demos.items["cart-fly"].StudioObjects,
       canvas: true,
-      standalone: true,
       demo: "StudioObjects",
     },
   ],

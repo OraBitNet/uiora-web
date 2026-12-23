@@ -1,175 +1,87 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { RegistryPreview } from "@/content/generated/registry";
-import { previewUrl, type PreviewEntry } from "@/lib/preview";
-import { getPreviewEntry } from "./remote-preview";
+import type { PreviewDefinition } from "@/lib/preview";
 
-export interface IframePreviewProps {
-  /** registry 条目名，用来定位预览包。 */
-  entry: string;
-  /** 演示名；区块与整屏约定导出 Default。 */
-  demo?: string;
-  /** 生成期固化的预览元数据；传入后首屏直接渲染 iframe，不再等待索引请求。 */
-  preview?: RegistryPreview;
-  /** iframe 的可访问名称。 */
-  title: string;
-  standalone?: boolean;
-}
-
-function buildDocument(entry: PreviewEntry, demo: string | undefined, standalone: boolean) {
-  const styles = ["foundation.css", ...entry.css]
-    .map(
-      (file) =>
-        `<link rel="stylesheet" href="${previewUrl(file, entry.revision)}">`,
-    )
-    .join("");
-  const mount = demo
-    ? `const mount = mod.mountDemo; if (!mount) throw new Error("Missing mountDemo"); root.replaceChildren(); mount(root, ${JSON.stringify(demo)}, {});`
-    : `const mount = mod.mountNamed; if (!mount) throw new Error("Missing mountNamed"); root.replaceChildren(); mount(root, ${JSON.stringify(entry.exportName)}, {});`;
-
-  return `<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-  try {
-    var source = parent.document.documentElement;
-    if (source.dataset.theme) document.documentElement.dataset.theme = source.dataset.theme;
-    if (source.dataset.accent) document.documentElement.dataset.accent = source.dataset.accent;
-    if (${standalone}) {
-      window.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !event.defaultPrevented && !event.isComposing) {
-          window.frameElement?.closest("dialog[open]")?.close();
-        }
-      });
-      for (const face of parent.document.fonts) document.fonts.add(face);
-      for (const token of ["--font-inter", "--font-geist"]) {
-        const family = parent.getComputedStyle(source).getPropertyValue(token);
-        if (family) document.documentElement.style.setProperty(token, family);
-      }
-    }
-  } catch (error) {}
-</script>
-${styles}
-<link rel="modulepreload" href="${previewUrl(entry.entry, entry.revision)}">
-<style>
-  html, body { margin: 0; min-height: 100%; background: var(--background); color: var(--foreground); }
-  body { font-family: var(--font-body); }
-  #root { min-height: 100vh; }
-  ${standalone ? `
-    h1, h2, h3, h4, p, figure, pre { margin: 0; }
-    button { font: inherit; letter-spacing: inherit; }
-    #root { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: var(--space-8); }
-  ` : ""}
-  .s-preview-loading { padding: 24px; color: var(--text-secondary); font-size: var(--text-sm); }
-</style>
-</head>
-<body>
-<div id="root"><p class="s-preview-loading">正在加载预览…</p></div>
-<script type="module">
-  const root = document.getElementById("root");
-  try {
-    const stylesReady = Promise.all(
-      [...document.querySelectorAll('link[rel="stylesheet"]')].map((link) =>
-        link.sheet
-          ? Promise.resolve()
-          : new Promise((resolve) => {
-              link.addEventListener("load", resolve, { once: true });
-              link.addEventListener("error", resolve, { once: true });
-            }),
-      ),
-    );
-    const mod = await import(${JSON.stringify(previewUrl(entry.entry, entry.revision))});
-    await stylesReady;
-    ${mount}
-  } catch (error) {
-    console.error("[uiora iframe preview]", error);
-    root.textContent = "预览加载失败";
-  }
-</script>
-</body>
-</html>`;
-}
-
-export function IframePreview({ entry, demo, preview, title, standalone = false }: IframePreviewProps) {
+export function IframePreview({ definition }: { definition: PreviewDefinition }) {
+  const { slug, demo, title } = definition;
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
-  const [resolved, setResolved] = useState<PreviewEntry | null>(preview ?? null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const screen = frame?.parentElement;
-    if (!standalone || !frame || !screen) return;
-    const resize = new ResizeObserver(([entry]) => {
-      frame.style.transform = `scale(${entry.contentRect.width / frame.offsetWidth})`;
-    });
-    resize.observe(screen);
-    return () => resize.disconnect();
-  }, [frame, standalone]);
-
-  useEffect(() => {
-    if (preview) {
-      setResolved(preview);
-      setError(null);
-      return;
-    }
-    let alive = true;
-    setResolved(null);
-    setError(null);
-    getPreviewEntry(entry)
-      .then((next) => {
-        if (!alive) return;
-        setResolved(next);
-      })
-      .catch((cause: unknown) => {
-        if (!alive) return;
-        setError(cause instanceof Error ? cause.message : "预览加载失败");
-      });
-    return () => {
-      alive = false;
-    };
-  }, [entry, preview]);
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<"loading" | "ready" | "error" | "unavailable">("loading");
+  const src = `/frame/${slug}?demo=${encodeURIComponent(demo)}`;
 
   useEffect(() => {
     if (!frame) return;
-    const sync = () => {
-      const doc = frame.contentDocument;
-      if (!doc) return;
-      const root = document.documentElement;
-      if (root.dataset.theme) doc.documentElement.dataset.theme = root.dataset.theme;
-      else delete doc.documentElement.dataset.theme;
-      if (root.dataset.accent) doc.documentElement.dataset.accent = root.dataset.accent;
-      else delete doc.documentElement.dataset.accent;
-    };
-    frame.addEventListener("load", sync);
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme", "data-accent"],
-    });
-    sync();
+    const parent = document.documentElement;
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => setState("unavailable"), 30000);
+    const observer = new MutationObserver(syncTheme);
+    function syncTheme() {
+      const root = frame?.contentDocument?.documentElement;
+      if (!root) return;
+      for (const key of ["theme", "accent"]) {
+        if (parent.dataset[key]) root.dataset[key] = parent.dataset[key];
+        else delete root.dataset[key];
+      }
+    }
+    const status = new MutationObserver(checkState);
+    function checkState() {
+      const host = frame?.contentDocument?.querySelector<HTMLElement>("[data-preview]");
+      const next = host?.dataset.state;
+      if (next === "ready" || next === "error" || next === "loading") {
+        if (next !== "loading") window.clearTimeout(timeout);
+        setState(next);
+      }
+    }
+    let connected: Document | undefined;
+    function connect() {
+      const doc = frame?.contentDocument;
+      if (!doc || doc.URL === "about:blank" || doc === connected) return;
+      connected = doc;
+      const host = doc.querySelector("[data-preview]");
+      if (!host) {
+        setState("unavailable");
+        return;
+      }
+      syncTheme();
+      status.disconnect();
+      status.observe(host, { attributes: true, attributeFilter: ["data-state"] });
+      checkState();
+      const dialog = frame?.closest("dialog");
+      if (dialog) {
+        doc.defaultView?.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !event.defaultPrevented && !event.isComposing) {
+            event.preventDefault();
+            dialog.close();
+          }
+        }, { signal: controller.signal });
+      }
+    }
+    observer.observe(parent, { attributes: true, attributeFilter: ["data-theme", "data-accent"] });
+    frame.addEventListener("load", connect, { signal: controller.signal });
+    if (frame.contentDocument?.readyState === "complete") connect();
     return () => {
-      frame.removeEventListener("load", sync);
+      window.clearTimeout(timeout);
+      controller.abort();
       observer.disconnect();
+      status.disconnect();
     };
   }, [frame]);
 
-  if (error) {
-    return <p className="s-small">预览不可用：{error}</p>;
-  }
-
-  if (!resolved) {
-    return <p className="s-small">正在加载预览…</p>;
-  }
-
   return (
-    <iframe
-      ref={setFrame}
-      className="s-preview-iframe"
-      title={title}
-      srcDoc={buildDocument(resolved, demo, standalone)}
-      sandbox="allow-scripts allow-same-origin allow-forms"
-    />
+    <div className="s-frame-host" data-frame-state={state} aria-busy={state === "loading"}>
+      <iframe key={attempt} ref={setFrame} className="s-preview-iframe" title={title} src={src}
+        sandbox="allow-scripts allow-same-origin allow-forms" />
+      {state === "loading" && <div className="s-preview-status" role="status">正在加载预览…</div>}
+      {state === "unavailable" && (
+        <div className="s-preview-status" role="alert">
+          预览页面加载失败
+          <button type="button" onClick={() => {
+            setState("loading");
+            setAttempt((value) => value + 1);
+          }}>重试</button>
+        </div>
+      )}
+    </div>
   );
 }

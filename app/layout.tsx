@@ -45,7 +45,22 @@ export const metadata: Metadata = {
   },
 };
 
-const themeScript = `try{var t=localStorage.getItem("uiora-theme");var d=t==="dark"||t==="light"?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=d?"dark":"light";var a=localStorage.getItem("uiora-accent");if(a){document.documentElement.dataset.accent=a}}catch(e){}`;
+const themeScript = `try {
+  var root = document.documentElement;
+  if (location.pathname.startsWith("/frame/") && parent !== window && parent.location.origin === location.origin) {
+    for (var key of ["theme", "accent"]) {
+      var value = parent.document.documentElement.dataset[key];
+      if (value) root.dataset[key] = value;
+      else delete root.dataset[key];
+    }
+  } else {
+    var theme = localStorage.getItem("uiora-theme");
+    var dark = theme === "dark" || theme === "light" ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "dark" : "light";
+    var accent = localStorage.getItem("uiora-accent");
+    if (accent) root.dataset.accent = accent;
+  }
+} catch {}`;
 
 export default function RootLayout({
   children,
