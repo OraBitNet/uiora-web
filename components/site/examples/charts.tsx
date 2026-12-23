@@ -1,5 +1,6 @@
 "use client";
 
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const lineChartCode = `<section className="s-demo-card" aria-labelledby={labelId}>
@@ -334,217 +335,6 @@ const treemapCode = `<section className="s-demo-card s-demo-card-treemap" aria-l
   />
 </section>`;
 
-const beeswarmCode = `<section className="s-demo-card s-demo-card-beeswarm" aria-labelledby={titleId}>
-  <div className="s-demo-heading">
-    <h3 id={titleId} className="s-demo-title">Customers</h3>
-    <p className="s-demo-meta">Every active account, grouped by plan or region.</p>
-  </div>
-  <div className="s-demo-controls">
-    <SegmentedControl label="Metric" options={metricOptions} value={metric} onValueChange={setMetric} />
-    <SegmentedControl label="Grouping" options={groupOptions} value={group} onValueChange={setGroup} />
-  </div>
-  <Beeswarm
-    data={customers}
-    metrics={metrics}
-    metric={metric}
-    categories={categories}
-    groupBy={group === "all" ? null : group}
-    groupOrder={{
-      plan: ["Starter", "Growth", "Scale"],
-      region: ["North America", "Europe", "Asia Pacific"],
-    }}
-    label={\`Customers by \${metricDefinition?.label ?? "MRR"}\`}
-    summarize={(items, brushed) =>
-      brushed
-        ? \`\${items.length} accounts selected · \${usd.format(items.reduce((sum, item) => sum + item.values.mrr, 0))} MRR\`
-        : \`\${items.length} accounts · \${usd.format(items.reduce((sum, item) => sum + item.values.mrr, 0))} MRR\`
-    }
-  />
-</section>`;
-
-const chordDiagramCode = `<section className="s-demo-card s-demo-card-chord" aria-labelledby={titleId}>
-  <div className="s-demo-top">
-    <div className="s-demo-heading">
-      <h3 id={titleId} className="s-demo-title">Team handoffs</h3>
-      <p className="s-demo-meta">Cross-team work routed through the quarter.</p>
-    </div>
-    <SegmentedControl
-      label="Quarter"
-      options={periodOptions}
-      value={period}
-      onValueChange={(value) => setPeriod(value as "q2" | "q3")}
-    />
-  </div>
-  <ChordDiagram
-    groups={groups}
-    matrix={matrices[period]}
-    categories={categories}
-    label={\`Team handoffs, \${period.toUpperCase()}\`}
-    formatValue={(value) => \`\${handoffs.format(value)} handoffs\`}
-    defaultActive="product"
-    legend
-  />
-</section>`;
-
-const funnelChartCode = `<section className="s-demo-card s-demo-card-funnel" aria-labelledby={titleId}>
-  <div className="s-demo-top">
-    <div className="s-demo-heading">
-      <h3 id={titleId} className="s-demo-title">Checkout funnel</h3>
-      <p className="s-demo-meta">
-        {number.format(totalPurchased)} purchases · {conversion.toFixed(1)}% conversion
-      </p>
-    </div>
-    <SegmentedControl
-      label="Audience"
-      options={audienceOptions}
-      value={audience}
-      onValueChange={setAudience}
-    />
-  </div>
-  <div className="s-demo-controls s-demo-controls-tight">
-    <div className="s-demo-seg">
-      <button type="button" aria-pressed={flow} onClick={() => setFlow((value) => !value)}>
-        Flow
-      </button>
-    </div>
-  </div>
-  <FunnelChart
-    stages={stages}
-    segments={segments}
-    label="Checkout funnel"
-    unit="sessions"
-    view={view}
-    flow={flow}
-    formatValue={(value) => number.format(value)}
-  />
-</section>`;
-
-const raceBarChartCode = `<section className="s-demo-card s-demo-card-race" aria-labelledby={titleId}>
-  <div className="s-demo-heading">
-    <h3 id={titleId} className="s-demo-title">Revenue by product</h3>
-    <p className="s-demo-meta">Monthly recurring revenue · January to August</p>
-  </div>
-  <RaceBarChart
-    items={items}
-    frames={frames}
-    groups={groups}
-    label="Revenue by product"
-    formatValue={(value) => usd.format(value)}
-    formatTick={(value) => usd.format(value)}
-    bars={6}
-    defaultFrame={6}
-    frameDuration={1500}
-    autoPlay
-    loop
-  />
-</section>`;
-
-const radarChartCode = `<section className="s-demo-card s-demo-card-radar" aria-labelledby={titleId}>
-  <div className="s-demo-top">
-    <div className="s-demo-heading">
-      <h3 id={titleId} className="s-demo-title">Compare Lisbon with</h3>
-      <p className="s-demo-meta">Normalized livability scores, 0–100</p>
-    </div>
-    <SegmentedControl
-      label="Comparison city"
-      options={comparisonOptions}
-      value={comparison}
-      onValueChange={setComparison}
-    />
-  </div>
-  <RadarChart
-    axes={axes}
-    series={series}
-    label={\`Lisbon compared with \${series[1]?.label ?? "another city"}\`}
-    max={100}
-    legend
-    formatValue={(value) => \`\${Math.round(value)} / 100\`}
-  />
-</section>`;
-
-const realtimeStreamCode = `<section className="s-demo-card s-demo-card-realtime" aria-labelledby={titleId}>
-  <div className="s-demo-top">
-    <div className="s-demo-heading">
-      <h3 id={titleId} className="s-demo-title">Checkout API</h3>
-      <p className="s-demo-meta">p95 latency · production</p>
-    </div>
-    <div className="s-demo-readout">
-      <strong>{latest ? \`\${Math.round(latest.value)} ms\` : "—"}</strong>
-      <span>{latest?.anomaly ? "Spike detected" : "Within range"}</span>
-    </div>
-  </div>
-  <RealtimeStream
-    points={points}
-    label="Checkout API p95 latency"
-    unit="ms"
-    windowMs={60000}
-    interval={INTERVAL}
-    height={196}
-    min={80}
-    max={420}
-    pauseOnHover
-    formatValue={(value) => \`\${Math.round(value)} ms\`}
-    formatTime={(timestamp) =>
-      new Intl.DateTimeFormat("en-US", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(timestamp)
-    }
-  />
-</section>`;
-
-const sankeyFlowCode = `<section className="s-demo-card s-demo-card-sankey" aria-labelledby={titleId}>
-  <div className="s-demo-top">
-    <div className="s-demo-heading">
-      <h3 id={titleId} className="s-demo-title">Signup journey</h3>
-      <p className="s-demo-meta">{visitors} visitors · {period.toUpperCase()}</p>
-    </div>
-    <SegmentedControl
-      label="Quarter"
-      options={periodOptions}
-      value={period}
-      onValueChange={(value) => setPeriod(value as "q2" | "q3")}
-    />
-  </div>
-  <SankeyFlow
-    nodes={journey.nodes}
-    links={journey.links}
-    columns={columns}
-    label={\`Signup journey, \${period.toUpperCase()}\`}
-    unit="visitors"
-    totalLabel="all visitors"
-    height={390}
-    formatValue={(value) => number.format(value)}
-    particleToggle
-  />
-</section>`;
-
-const sunburstCode = `<section className="s-demo-card s-demo-card-sunburst" aria-labelledby={titleId}>
-  <div className="s-demo-top">
-    <div className="s-demo-heading">
-      <h3 id={titleId} className="s-demo-title">Cloud spend</h3>
-      <p className="s-demo-meta">By service and account · {period.toUpperCase()}</p>
-    </div>
-    <SegmentedControl
-      label="Month"
-      options={periodOptions}
-      value={period}
-      onValueChange={(value) => setPeriod(value as "aug" | "sep")}
-    />
-  </div>
-  <Sunburst
-    data={spend[period]}
-    label={\`Cloud spend, \${period.toUpperCase()}\`}
-    depth={3}
-    size={380}
-    defaultFocus="cloud"
-    formatValue={(value) => currency.format(value)}
-    legend
-  />
-</section>`;
-
 export const chartsExamples: Record<string, Example[]> = {
   "line-chart": [
     { title: "注册趋势", code: lineChartCode, demo: "TrialSignups", canvas: true },
@@ -604,27 +394,27 @@ export const chartsExamples: Record<string, Example[]> = {
     { title: "流量来源", code: splitBarCode, demo: "TrafficSources", canvas: true },
   ],
   beeswarm: [
-    { title: "客户分布", code: beeswarmCode, demo: "CustomerSpread", canvas: true },
+    { title: "客户分布", code: demos.items["beeswarm"].CustomerSpread, standalone: true, demo: "CustomerSpread", canvas: true },
   ],
   "chord-diagram": [
-    { title: "团队协作流向", code: chordDiagramCode, demo: "TeamHandoffs", canvas: true },
+    { title: "团队协作流向", code: demos.items["chord-diagram"].TeamHandoffs, standalone: true, demo: "TeamHandoffs", canvas: true },
   ],
   "funnel-chart": [
-    { title: "结账漏斗", code: funnelChartCode, demo: "CheckoutFunnel", canvas: true },
+    { title: "结账漏斗", code: demos.items["funnel-chart"].CheckoutFunnel, standalone: true, demo: "CheckoutFunnel", canvas: true },
   ],
   "race-bar-chart": [
-    { title: "产品收入排名", code: raceBarChartCode, demo: "RevenueByProduct", canvas: true },
+    { title: "产品收入排名", code: demos.items["race-bar-chart"].RevenueByProduct, standalone: true, demo: "RevenueByProduct", canvas: true },
   ],
   "radar-chart": [
-    { title: "城市宜居对比", code: radarChartCode, demo: "CityCompare", canvas: true },
+    { title: "城市宜居对比", code: demos.items["radar-chart"].CityCompare, standalone: true, demo: "CityCompare", canvas: true },
   ],
   "realtime-stream": [
-    { title: "结账接口延迟", code: realtimeStreamCode, demo: "CheckoutApi", canvas: true },
+    { title: "结账接口延迟", code: demos.items["realtime-stream"].CheckoutApi, standalone: true, demo: "CheckoutApi", canvas: true },
   ],
   "sankey-flow": [
-    { title: "注册旅程", code: sankeyFlowCode, demo: "SignupJourney", canvas: true },
+    { title: "注册旅程", code: demos.items["sankey-flow"].SignupJourney, standalone: true, demo: "SignupJourney", canvas: true },
   ],
   sunburst: [
-    { title: "云支出结构", code: sunburstCode, demo: "CloudSpend", canvas: true },
+    { title: "云支出结构", code: demos.items["sunburst"].CloudSpend, standalone: true, demo: "CloudSpend", canvas: true },
   ],
 };

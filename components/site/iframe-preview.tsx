@@ -5,7 +5,7 @@ import type { RegistryPreview } from "@/content/generated/registry";
 import { previewUrl, type PreviewEntry } from "@/lib/preview";
 import { getPreviewEntry } from "./remote-preview";
 
-interface IframePreviewProps {
+export interface IframePreviewProps {
   /** registry 条目名，用来定位预览包。 */
   entry: string;
   /** 演示名；区块与整屏约定导出 Default。 */
@@ -14,9 +14,10 @@ interface IframePreviewProps {
   preview?: RegistryPreview;
   /** iframe 的可访问名称。 */
   title: string;
+  standalone?: boolean;
 }
 
-function buildDocument(entry: PreviewEntry, demo: string | undefined) {
+function buildDocument(entry: PreviewEntry, demo: string | undefined, standalone: boolean) {
   const styles = ["foundation.css", ...entry.css]
     .map(
       (file) =>
@@ -37,6 +38,18 @@ function buildDocument(entry: PreviewEntry, demo: string | undefined) {
     var source = parent.document.documentElement;
     if (source.dataset.theme) document.documentElement.dataset.theme = source.dataset.theme;
     if (source.dataset.accent) document.documentElement.dataset.accent = source.dataset.accent;
+    if (${standalone}) {
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !event.defaultPrevented && !event.isComposing) {
+          window.frameElement?.closest("dialog[open]")?.close();
+        }
+      });
+      for (const face of parent.document.fonts) document.fonts.add(face);
+      for (const token of ["--font-inter", "--font-geist"]) {
+        const family = parent.getComputedStyle(source).getPropertyValue(token);
+        if (family) document.documentElement.style.setProperty(token, family);
+      }
+    }
   } catch (error) {}
 </script>
 ${styles}
@@ -45,6 +58,11 @@ ${styles}
   html, body { margin: 0; min-height: 100%; background: var(--background); color: var(--foreground); }
   body { font-family: var(--font-body); }
   #root { min-height: 100vh; }
+  ${standalone ? `
+    h1, h2, h3, h4, p, figure, pre { margin: 0; }
+    button { font: inherit; letter-spacing: inherit; }
+    #root { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: var(--space-8); }
+  ` : ""}
   .s-preview-loading { padding: 24px; color: var(--text-secondary); font-size: var(--text-sm); }
 </style>
 </head>
@@ -75,10 +93,20 @@ ${styles}
 </html>`;
 }
 
-export function IframePreview({ entry, demo, preview, title }: IframePreviewProps) {
+export function IframePreview({ entry, demo, preview, title, standalone = false }: IframePreviewProps) {
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const [resolved, setResolved] = useState<PreviewEntry | null>(preview ?? null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const screen = frame?.parentElement;
+    if (!standalone || !frame || !screen) return;
+    const resize = new ResizeObserver(([entry]) => {
+      frame.style.transform = `scale(${entry.contentRect.width / frame.offsetWidth})`;
+    });
+    resize.observe(screen);
+    return () => resize.disconnect();
+  }, [frame, standalone]);
 
   useEffect(() => {
     if (preview) {
@@ -140,7 +168,7 @@ export function IframePreview({ entry, demo, preview, title }: IframePreviewProp
       ref={setFrame}
       className="s-preview-iframe"
       title={title}
-      srcDoc={buildDocument(resolved, demo)}
+      srcDoc={buildDocument(resolved, demo, standalone)}
       sandbox="allow-scripts allow-same-origin allow-forms"
     />
   );

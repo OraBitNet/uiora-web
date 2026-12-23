@@ -1,5 +1,6 @@
 "use client";
 
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const selectCode = `<Select
@@ -287,41 +288,6 @@ const billingToggleCode = `<div className="s-billing-card">
   </ul>
 </div>`;
 
-const quantityMorphCode = `<section className="s-demo-card s-demo-card-menu" aria-labelledby={titleId}>
-  <div className="s-demo-top">
-    <div className="s-demo-heading">
-      <h3 id={titleId} className="s-demo-title">Tonight’s menu</h3>
-      <p className="s-demo-meta">Table 12 · service until 10:30</p>
-    </div>
-    <span className="s-demo-menu-count">
-      {Object.values(quantities).reduce((sum, value) => sum + value, 0)} items
-    </span>
-  </div>
-  <div className="s-demo-menu">
-    {dishes.map((dish) => (
-      <article className="s-demo-menu-row" key={dish.id}>
-        <img className="s-demo-menu-photo" src={dish.image} alt="" />
-        <div className="s-demo-menu-copy">
-          <div className="s-demo-menu-title">
-            <h4>{dish.name}</h4>
-            <span>{dish.price}</span>
-          </div>
-          <p>{dish.detail}</p>
-        </div>
-        <QuantityMorph
-          value={quantities[dish.id] ?? 0}
-          onValueChange={(value) => setQuantity(dish.id, value)}
-          min={1}
-          max={8}
-          addLabel="Add"
-          label={\`\${dish.name} quantity\`}
-          size="sm"
-        />
-      </article>
-    ))}
-  </div>
-</section>`;
-
 export const selectorsExamples: Record<string, Example[]> = {
   select: [
     {
@@ -430,7 +396,9 @@ export const selectorsExamples: Record<string, Example[]> = {
   "quantity-morph": [
     {
       title: "菜单加购数量",
-      code: quantityMorphCode,
+      code: demos.items["quantity-morph"].TonightsMenu,
+      canvas: true,
+      standalone: true,
       demo: "TonightsMenu",
     },
   ],

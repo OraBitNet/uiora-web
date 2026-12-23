@@ -131,6 +131,16 @@ async function loadDemoCodes(index) {
 }
 
 async function loadComponentExamples(index) {
+  const styles = new Map();
+  const readStyles = (file) => {
+    if (!styles.has(file)) {
+      const css = readFile(path.join(DEMO_DIR, file), "utf8").catch((cause) => {
+        throw new Error(`无法读取演示样式：${file}`, { cause });
+      });
+      styles.set(file, css);
+    }
+    return styles.get(file);
+  };
   try {
     const files = (await readdir(DEMO_DIR)).filter((file) => file.endsWith(".tsx"));
     const wanted = new Set(
@@ -143,7 +153,7 @@ async function loadComponentExamples(index) {
           const slug = file.replace(/\.tsx$/, "");
           const item = index.items.find((entry) => entry.name === slug);
           const source = await readFile(path.join(DEMO_DIR, file), "utf8");
-          return [slug, buildComponentExamples(source, file, item)];
+          return [slug, await buildComponentExamples(source, file, item, readStyles)];
         }),
     );
     const items = Object.fromEntries(entries.sort(([a], [b]) => a.localeCompare(b)));

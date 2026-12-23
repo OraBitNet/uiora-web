@@ -160,7 +160,7 @@ export default async function ComponentPage({
         return (
           <>
             <PreviewHints preview={component.preview} />
-            <ComponentPreview slug={component.name} preview={component.preview} />
+            <ComponentPreview slug={component.name} title={component.title} preview={component.preview} />
           </>
         );
       case "when-to-use":

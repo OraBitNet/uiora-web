@@ -1,5 +1,6 @@
 "use client";
 
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const sortableDataTableCode = `const projects = [
@@ -173,25 +174,6 @@ const jsonViewerCode = `const event = {
   maxHeight={360}
 />`;
 
-const dataGridCode = `<section className="s-demo-card s-demo-card-grid" aria-labelledby={titleId}>
-  <div className="s-demo-heading">
-    <h3 id={titleId} className="s-demo-title">Renewals</h3>
-    <p className="s-demo-meta">
-      Edit cells, drag the fill handle, or paste a range from a spreadsheet.
-    </p>
-  </div>
-  <DataGrid
-    columns={columns}
-    defaultRows={rows}
-    label="Renewal pipeline"
-    defaultGroupBy="stage"
-    defaultSort={[{ key: "renewal", direction: "asc" }]}
-    defaultSelectedIds={["northstar", "orbit"]}
-    exportFileName="renewal-pipeline"
-    maxHeight={430}
-  />
-</section>`;
-
 export const tablesExamples: Record<string, Example[]> = {
   "sortable-data-table": [
     { title: "项目表格", code: sortableDataTableCode, demo: "ProjectTable", block: true },
@@ -206,5 +188,5 @@ export const tablesExamples: Record<string, Example[]> = {
   ],
   "code-block": [{ title: "代码块", code: codeBlockCode, demo: "RetryCodeBlock", block: true }],
   "json-viewer": [{ title: "事件负载", code: jsonViewerCode, demo: "EventPayload" }],
-  "data-grid": [{ title: "续约管道", code: dataGridCode, demo: "Renewals", canvas: true }],
+  "data-grid": [{ title: "续约管道", code: demos.items["data-grid"].Renewals, standalone: true, demo: "Renewals", canvas: true }],
 };

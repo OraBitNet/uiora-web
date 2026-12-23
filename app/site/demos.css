@@ -152,41 +152,4 @@
   .s-toc-content { padding: 24px 20px 40px; }
 }
 
-/* 商品演示：两列商品卡，加入时由组件把照片副本送进右上角购物车。 */
 .s-demo-heading { display: grid; min-width: 0; gap: 2px; }
-.s-demo-cartfly { display: grid; width: min(100%, 760px); gap: var(--space-5); }
-.s-demo-cartfly-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
-.s-demo-cartfly-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.s-demo-cartfly-card { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-panel); background: var(--surface); box-shadow: var(--shadow-resting); }
-.s-demo-cartfly-card > :last-child { justify-self: start; }
-.s-demo-cartfly-photo { aspect-ratio: 4 / 3; overflow: hidden; border-radius: calc(var(--radius-panel) - 6px); background: var(--surface-muted); }
-.s-demo-cartfly-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.s-demo-cartfly-copy { display: flex; min-width: 0; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
-.s-demo-cartfly-copy h4 { margin: 0; color: var(--foreground); font-size: var(--text-sm); font-weight: 500; line-height: var(--leading-body); }
-.s-demo-cartfly-copy p { margin: 2px 0 0; color: var(--text-muted); font-size: var(--text-xs); line-height: var(--leading-body); }
-.s-demo-cartfly-copy > span { flex: none; color: var(--text-secondary); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-
-/* 菜单演示：菜品行与数量形变控件并排，窄屏收紧照片与标题。 */
-.s-demo-card-menu { width: min(100%, 580px); }
-.s-demo-card-menu .s-demo-top { display: flex; min-width: 0; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.s-demo-menu-count { color: var(--text-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.s-demo-menu { display: grid; margin: 0; padding: 0; list-style: none; }
-.s-demo-menu-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--border-subtle); }
-.s-demo-menu-row:first-child { padding-top: 0; border-top: 0; }
-.s-demo-menu-photo { display: block; width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius-control); background: var(--surface-muted); }
-.s-demo-menu-copy { display: grid; min-width: 0; gap: 2px; }
-.s-demo-menu-title { display: flex; min-width: 0; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
-.s-demo-menu-title h4 { margin: 0; color: var(--foreground); font-size: var(--text-sm); font-weight: 500; line-height: var(--leading-body); }
-.s-demo-menu-title span { flex: none; color: var(--text-secondary); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
-.s-demo-menu-copy p { margin: 0; color: var(--text-muted); font-size: var(--text-xs); line-height: var(--leading-body); }
-@media (max-width: 560px) {
-  .s-demo-cartfly-grid { grid-template-columns: minmax(0, 1fr); }
-  .s-demo-cartfly-head { align-items: flex-start; }
-}
-@media (max-width: 430px) {
-  .s-demo-card-menu { padding: var(--space-5) var(--space-4); }
-  .s-demo-menu-row { grid-template-columns: 52px minmax(0, 1fr) auto; gap: var(--space-2); }
-  .s-demo-menu-photo { width: 52px; height: 52px; }
-  .s-demo-menu-title { flex-direction: column; align-items: flex-start; gap: 1px; }
-}
-
