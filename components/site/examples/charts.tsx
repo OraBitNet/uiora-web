@@ -392,7 +392,7 @@ export const chartsExamples: Record<string, Example[]> = {
     { title: "流量来源", code: splitBarCode, demo: "TrafficSources", canvas: true },
   ],
   beeswarm: [
-    { title: "客户分布", code: demos.items["beeswarm"].CustomerSpread, demo: "CustomerSpread", canvas: true },
+    { title: "客户分布", code: demos.items.beeswarm.CustomerSpread, demo: "CustomerSpread", canvas: true },
   ],
   "chord-diagram": [
     { title: "团队协作流向", code: demos.items["chord-diagram"].TeamHandoffs, demo: "TeamHandoffs", canvas: true },
@@ -413,6 +413,6 @@ export const chartsExamples: Record<string, Example[]> = {
     { title: "注册旅程", code: demos.items["sankey-flow"].SignupJourney, demo: "SignupJourney", canvas: true },
   ],
   sunburst: [
-    { title: "云支出结构", code: demos.items["sunburst"].CloudSpend, demo: "CloudSpend", canvas: true },
+    { title: "云支出结构", code: demos.items.sunburst.CloudSpend, demo: "CloudSpend", canvas: true },
   ],
 };
