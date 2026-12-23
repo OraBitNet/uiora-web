@@ -27,7 +27,6 @@ import { statusMeta } from "@/content/status";
 import { registryUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
-import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { Kbd } from "@/components/uiora/kbd/kbd";
 
 const EXAMPLE_CODE = (generatedExamples as { items: Record<string, Record<string, string>> }).items;
@@ -87,7 +86,6 @@ export function LibraryDetail({
     hasWhenToUse: Boolean(whenToUse),
     hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
     hasUsage: Boolean(importSnippet),
-    hasCode: kind === "screen" && Boolean(firstCode),
     hasApi: rows.length > 0,
     hasKeyboard: Boolean(detail?.keyboard?.length),
     hasAccessibility: notes.length > 0,
@@ -113,6 +111,7 @@ export function LibraryDetail({
               shell
               code={previewCode}
               filename={blockExample?.filename}
+              note={blockExample?.note}
             >
               <IframePreview
                 entry={item.name}
@@ -163,26 +162,7 @@ export function LibraryDetail({
           </>
         );
       case "usage":
-        return (
-          <ComponentUsage
-            slug={item.name}
-            importSnippet={importSnippet}
-            code={blockExample?.usage}
-            codeInPreview={kind === "block"}
-          />
-        );
-      case "code":
-        return (
-          <>
-            {blockExample ? <p className="s-body">{blockExample.summary}</p> : null}
-            <CodeBlock
-              code={blockExample?.code ?? firstCode}
-              language="tsx"
-              filename={blockExample?.filename ?? "example.tsx"}
-            />
-            {blockExample?.note ? <p className="s-small">{blockExample.note}</p> : null}
-          </>
-        );
+        return <ComponentUsage importSnippet={importSnippet} usage={blockExample?.usage} />;
       case "api":
         return (
           <div className="s-table-wrap">
