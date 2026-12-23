@@ -156,7 +156,7 @@ export default async function ComponentPage({
       case "preview":
         return (
           <>
-            <PreviewHints preview={component.preview} />
+            <PreviewHints preview={component.preview} frame={(component.preview?.strategy ?? "inline") !== "inline"} />
             <ComponentPreview slug={component.name} title={component.title} preview={component.preview} />
           </>
         );

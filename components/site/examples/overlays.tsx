@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const dialogCode = `<div className="s-anchor-row">

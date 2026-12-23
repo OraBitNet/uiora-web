@@ -1,5 +1,3 @@
-"use client";
-
 import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
@@ -188,5 +186,5 @@ export const tablesExamples: Record<string, Example[]> = {
   ],
   "code-block": [{ title: "代码块", code: codeBlockCode, demo: "RetryCodeBlock", block: true }],
   "json-viewer": [{ title: "事件负载", code: jsonViewerCode, demo: "EventPayload" }],
-  "data-grid": [{ title: "续约管道", code: demos.items["data-grid"].Renewals, standalone: true, demo: "Renewals", canvas: true }],
+  "data-grid": [{ title: "续约管道", code: demos.items["data-grid"].Renewals, demo: "Renewals", canvas: true }],
 };

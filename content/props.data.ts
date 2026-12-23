@@ -6,6 +6,11 @@ export interface PropRow {
 }
 
 export const props: Record<string, PropRow[]> = {
+  "crm-contacts": [{ name: "contacts", type: "CrmContact[]", defaultValue: "内置示例数据", description: "联系人记录。" }, { name: "onChange", type: "(state) => void", description: "工作区状态变化回调。" }],
+  "crm-companies": [{ name: "companies", type: "CrmCompany[]", defaultValue: "内置示例数据", description: "公司记录。" }, { name: "onChange", type: "(state) => void", description: "工作区状态变化回调。" }],
+  "crm-company-record": [{ name: "companies", type: "CrmCompany[]", defaultValue: "内置示例数据", description: "公司记录。" }, { name: "contacts", type: "CrmContact[]", defaultValue: "内置示例数据", description: "关联联系人记录。" }],
+  "crm-deals": [{ name: "deals", type: "CrmDeal[]", defaultValue: "内置示例数据", description: "交易记录。" }, { name: "onChange", type: "(state) => void", description: "阶段变化回调。" }],
+  "crm-inbox": [{ name: "threads", type: "CrmInboxThread[]", defaultValue: "内置示例数据", description: "客户会话。" }, { name: "onChange", type: "(state) => void", description: "回复和会话状态变化回调。" }],
   button: [
     {
       name: "variant",

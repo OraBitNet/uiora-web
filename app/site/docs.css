@@ -213,6 +213,10 @@
   color: var(--text-muted);
 }
 
+.s-doc-section-body :is(.s-body, .s-path, .s-download-contract-body) {
+  overflow-wrap: anywhere;
+}
+
 .s-doc-section-title {
   display: flex;
   align-items: center;

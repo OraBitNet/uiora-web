@@ -2278,6 +2278,81 @@
         }
       ]
     },
+    "crm-companies": {
+      "typeName": "CrmCompaniesProps",
+      "props": [
+        {
+          "name": "companies",
+          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false
+        }
+      ]
+    },
+    "crm-company-record": {
+      "typeName": "CrmCompanyRecordProps",
+      "props": [
+        {
+          "name": "companies",
+          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
+          "required": false
+        },
+        {
+          "name": "contacts",
+          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+          "required": false
+        }
+      ]
+    },
+    "crm-contacts": {
+      "typeName": "CrmContactsProps",
+      "props": [
+        {
+          "name": "contacts",
+          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false
+        }
+      ]
+    },
+    "crm-deals": {
+      "typeName": "CrmDealsProps",
+      "props": [
+        {
+          "name": "deals",
+          "type": "import(\"../../screens/crm/crm.data\").CrmDeal[]",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false
+        }
+      ]
+    },
+    "crm-inbox": {
+      "typeName": "CrmInboxProps",
+      "props": [
+        {
+          "name": "threads",
+          "type": "import(\"../../screens/crm/crm.data\").CrmInboxThread[]",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false
+        }
+      ]
+    },
     "cta-section": {
       "typeName": "CtaSectionProps",
       "props": [

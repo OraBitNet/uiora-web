@@ -110,7 +110,7 @@ export function SiteHeader() {
 
   // 安装向导是首次启动页，此时站点还没有可访问的内容；保留导航只会把用户
   // 引回同一个安装页，因此 /setup 使用独立的无导航布局。
-  if (pathname === "/setup" || pathname.startsWith("/setup/")) {
+  if (pathname.startsWith("/frame/") || pathname === "/setup" || pathname.startsWith("/setup/")) {
     return null;
   }
 

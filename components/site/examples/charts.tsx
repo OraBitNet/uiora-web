@@ -1,5 +1,3 @@
-"use client";
-
 import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
@@ -394,27 +392,27 @@ export const chartsExamples: Record<string, Example[]> = {
     { title: "流量来源", code: splitBarCode, demo: "TrafficSources", canvas: true },
   ],
   beeswarm: [
-    { title: "客户分布", code: demos.items["beeswarm"].CustomerSpread, standalone: true, demo: "CustomerSpread", canvas: true },
+    { title: "客户分布", code: demos.items["beeswarm"].CustomerSpread, demo: "CustomerSpread", canvas: true },
   ],
   "chord-diagram": [
-    { title: "团队协作流向", code: demos.items["chord-diagram"].TeamHandoffs, standalone: true, demo: "TeamHandoffs", canvas: true },
+    { title: "团队协作流向", code: demos.items["chord-diagram"].TeamHandoffs, demo: "TeamHandoffs", canvas: true },
   ],
   "funnel-chart": [
-    { title: "结账漏斗", code: demos.items["funnel-chart"].CheckoutFunnel, standalone: true, demo: "CheckoutFunnel", canvas: true },
+    { title: "结账漏斗", code: demos.items["funnel-chart"].CheckoutFunnel, demo: "CheckoutFunnel", canvas: true },
   ],
   "race-bar-chart": [
-    { title: "产品收入排名", code: demos.items["race-bar-chart"].RevenueByProduct, standalone: true, demo: "RevenueByProduct", canvas: true },
+    { title: "产品收入排名", code: demos.items["race-bar-chart"].RevenueByProduct, demo: "RevenueByProduct", canvas: true },
   ],
   "radar-chart": [
-    { title: "城市宜居对比", code: demos.items["radar-chart"].CityCompare, standalone: true, demo: "CityCompare", canvas: true },
+    { title: "城市宜居对比", code: demos.items["radar-chart"].CityCompare, demo: "CityCompare", canvas: true },
   ],
   "realtime-stream": [
-    { title: "结账接口延迟", code: demos.items["realtime-stream"].CheckoutApi, standalone: true, demo: "CheckoutApi", canvas: true },
+    { title: "结账接口延迟", code: demos.items["realtime-stream"].CheckoutApi, demo: "CheckoutApi", canvas: true },
   ],
   "sankey-flow": [
-    { title: "注册旅程", code: demos.items["sankey-flow"].SignupJourney, standalone: true, demo: "SignupJourney", canvas: true },
+    { title: "注册旅程", code: demos.items["sankey-flow"].SignupJourney, demo: "SignupJourney", canvas: true },
   ],
   sunburst: [
-    { title: "云支出结构", code: demos.items["sunburst"].CloudSpend, standalone: true, demo: "CloudSpend", canvas: true },
+    { title: "云支出结构", code: demos.items["sunburst"].CloudSpend, demo: "CloudSpend", canvas: true },
   ],
 };

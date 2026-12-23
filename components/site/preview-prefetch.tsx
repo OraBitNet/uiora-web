@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { prefetchPreview } from "./remote-preview";
@@ -29,10 +30,12 @@ function previewFor(target: EventTarget | null) {
  * 拉进内存。放在布局层可以同时覆盖侧栏、搜索结果、相关组件与首页目录。
  */
 export function PreviewPrefetch() {
+  const isFrame = usePathname().startsWith("/frame/");
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const pending = useRef<RegistryPreview | undefined>(undefined);
 
   useEffect(() => {
+    if (isFrame) return;
     const clear = () => {
       if (timer.current) clearTimeout(timer.current);
       timer.current = undefined;
@@ -80,7 +83,7 @@ export function PreviewPrefetch() {
       document.removeEventListener("focusin", immediate);
       document.removeEventListener("click", immediate);
     };
-  }, []);
+  }, [isFrame]);
 
   return null;
 }

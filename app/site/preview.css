@@ -185,340 +185,8 @@
   line-height: 1;
 }
 
-/* 预览外骨骼：标签栏 + 尺寸切换 + 全屏 + 大画布 ------------------- */
-
-.s-preview-section {
-  margin-top: var(--space-1);
-}
-
-.s-view-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 12px;
-}
-
-.s-view-tabs {
-  display: inline-flex;
-  gap: 18px;
-}
-
-.s-view-tabs button {
-  position: relative;
-  min-height: 34px;
-  border: 0;
-  padding: 0 1px;
-  background: transparent;
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.16s var(--ease-standard);
-}
-
-.s-view-tabs button > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.s-view-tabs button:hover,
-.s-view-tabs button[aria-selected="true"] {
-  color: var(--foreground);
-}
-
-.s-view-indicator {
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--foreground);
-}
-
-.s-view-tools {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 14px;
-}
-
-.s-view-hint {
-  color: var(--text-muted);
-  font-size: 12px;
-}
-
-.s-shell-tools {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: 4px;
-}
-
-.s-shell-switch {
-  display: inline-flex;
-  gap: 1px;
-  padding: 2px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-muted);
-}
-
-.s-shell-option,
-.s-shell-expand {
-  position: relative;
-  display: grid;
-  width: 30px;
-  height: 26px;
-  place-items: center;
-  border: 0;
-  border-radius: 7px;
-  padding: 0;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition:
-    color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
-}
-
-.s-shell-option > svg,
-.s-shell-expand > svg {
-  position: relative;
-  z-index: 1;
-}
-
-.s-shell-option:hover,
-.s-shell-expand:hover,
-.s-shell-expand:active {
-  color: var(--foreground);
-  background: var(--surface-muted);
-}
-
-.s-shell-option[aria-checked="true"] {
-  color: var(--foreground);
-}
-
-.s-shell-highlight {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: var(--surface);
-  box-shadow: var(--shadow-resting);
-}
-
-.s-shell-expand {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-}
-
-/* 画布：内容居中于大留白，浅色底与圆角边框。 */
-.s-preview-canvas {
-  display: grid;
-  min-height: 520px;
-  place-items: center;
-  min-width: 0;
-  overflow: visible;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  padding: clamp(18px, 3.5vw, 44px);
-  background: var(--surface-muted);
-}
-
-.s-preview-canvas > * {
-  max-width: 100%;
-  min-width: 0;
-}
-
-.s-preview-shell {
-  position: relative;
-  box-sizing: border-box;
-  display: grid;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  place-items: center;
-}
-
-.s-preview-shell[data-mode="mobile"] {
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.s-preview-bezel {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  box-sizing: border-box;
-  border: 1px solid var(--border-strong);
-  border-radius: inherit;
-  background: var(--surface-raised, var(--surface));
-  box-shadow: var(--shadow-floating);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.s-preview-fit {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 100%;
-  min-width: 0;
-  place-items: center;
-}
-
-.s-preview-fit > * {
-  max-width: 100%;
-  min-width: 0;
-}
-
-/* Mobile 尺寸：把演示收进手机机身，模拟窄屏视口。 */
-.s-preview-phone {
-  position: relative;
-  z-index: 1;
-  width: min(360px, 100%);
-  aspect-ratio: 360 / 740;
-  margin-inline: auto;
-  padding: 10px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: 44px;
-  background: var(--surface-raised, var(--surface));
-  box-shadow: var(--shadow-floating);
-}
-
-.s-preview-phone-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 36px;
-  background: var(--background);
-  box-shadow: 0 0 0 1px var(--border);
-}
-
-.s-preview-screen {
-  position: relative;
-  display: grid;
-  width: 100%;
-  height: 100%;
-  place-items: center;
-  padding: var(--space-4);
-  overflow: auto;
-  background: var(--background);
-}
-
-/* 区块/整屏预览：iframe 自带文档与样式，外层只负责视口尺寸。 */
-.s-preview-iframe {
-  display: block;
-  width: 100%;
-  height: 760px;
-  border: 0;
-  border-radius: var(--radius-panel);
-  background: var(--background);
-}
-
-.s-preview-phone-screen .s-preview-iframe {
-  height: 100%;
-  border-radius: 36px;
-}
-
-@media (max-width: 640px) {
-  .s-preview-iframe {
-    height: 640px;
-  }
-}
-
-/* Code 标签页：与画布同高，避免切换时跳动。 */
-.s-preview-code .s-code {
-  min-height: 520px;
-  border-radius: var(--radius-panel);
-}
-
-/* 全屏：遮罩 + 悬浮面板。 */
-.s-preview-stage.is-fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-  padding: clamp(16px, 4vw, 48px);
-}
-
-.s-preview-backdrop {
-  position: absolute;
-  inset: 0;
-  background: oklch(0% 0 0 / 0.42);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.s-preview-stage.is-fullscreen .s-preview-panel {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  width: min(1100px, 100%);
-  max-height: 100%;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  background: var(--background);
-  box-shadow: var(--shadow-floating);
-}
-
-.s-preview-panel-head {
-  display: flex;
-  height: 48px;
-  flex: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 8px 0 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.s-preview-panel-title {
-  color: var(--text-secondary);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.s-preview-close {
-  display: grid;
-  width: 32px;
-  height: 32px;
-  place-items: center;
-  border: 0;
-  border-radius: 9px;
-  padding: 0;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-.s-preview-close:hover {
-  background: var(--surface-muted);
-  color: var(--foreground);
-}
-
-.s-preview-stage.is-fullscreen .s-preview-canvas {
-  min-height: min(66vh, 620px);
-  flex: 1;
-  border: 0;
-  border-radius: 0;
-}
-
-.s-doc-section:has(.s-preview-section[data-standalone]) > .s-doc-section-title {
+/* Shared preview toolbar and canvas */
+.s-doc-section:has(.s-preview-section) > .s-doc-section-title {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -526,140 +194,202 @@
   clip-path: inset(50%);
 }
 
-.s-preview-section[data-standalone] {
+.s-preview-section {
   width: 100%;
-  max-width: 880px;
-  align-self: center;
   min-width: 0;
+  --canvas-height: 520px;
 }
 
-@media (min-width: 1250px) {
-  .s-preview-section[data-standalone] {
-    width: min(100%, calc(92vw - 565px));
-  }
-}
-
-@media (min-width: 1024px) and (max-width: 1249px) {
-  .s-docs-content:has(.s-preview-section[data-standalone]) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .s-docs-content:has(.s-preview-section[data-standalone]) > .s-toc {
-    display: none;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1249px) {
-  .s-preview-section[data-standalone] {
-    width: min(100%, max(679px, calc(92vw - 309px)));
-  }
-}
-
-@media (min-width: 641px) and (max-width: 900px) {
-  .s-preview-section[data-standalone] {
-    width: calc(100% - 282px);
-    min-width: min(400px, 100%);
-  }
-}
-
-@media (max-width: 640px) {
-  html:has(.s-preview-section[data-standalone]) {
-    scrollbar-gutter: auto;
-  }
-}
-
-.s-preview-section[data-standalone] .s-view-bar {
+.s-view-bar {
   position: sticky;
   top: var(--site-header-height);
   z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   padding-block: var(--space-2);
-  margin-bottom: 10px;
+  margin-bottom: var(--space-2);
   background: var(--background);
 }
 
-.s-preview-section[data-standalone] .s-view-tabs {
+.s-view-tabs, .s-shell-tools, .s-shell-switch {
+  display: inline-flex;
+  align-items: center;
   gap: 2px;
+}
+
+.s-view-tabs {
   padding: 3px;
-  border-radius: 12px;
+  border-radius: calc(var(--radius-sm) + 3px);
   background: color-mix(in oklab, var(--foreground) 5.5%, var(--background));
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
 }
 
-.s-preview-section[data-standalone] .s-view-tabs button {
+.s-view-tabs button, .s-shell-option, .s-shell-expand, .s-preview-close {
+  position: relative;
   isolation: isolate;
-  min-height: 30px;
-  padding-inline: 14px;
-  border-radius: 9px;
-  font-size: var(--text-sm);
-}
-
-.s-preview-section[data-standalone] .s-view-tabs button:not([aria-selected="true"]):not(:hover),
-.s-preview-section[data-standalone] :is(.s-shell-option, .s-shell-expand):not(:hover) {
+  display: grid;
+  place-items: center;
+  height: var(--control-height-sm);
+  min-width: var(--control-height-sm);
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0;
+  background: transparent;
   color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 }
 
-.s-preview-section[data-standalone] .s-view-indicator {
+.s-view-tabs button {
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.s-view-tabs button:is(:hover, [aria-selected="true"]), .s-shell-option[aria-checked="true"] {
+  color: var(--foreground);
+}
+
+.s-view-indicator, .s-shell-highlight {
+  position: absolute;
   inset: 0;
-  height: auto;
   z-index: -1;
   border-radius: inherit;
+}
+
+.s-view-indicator {
   background: var(--surface);
   box-shadow: var(--shadow-resting), 0 0 0 1px var(--border);
 }
 
-.s-preview-section[data-standalone] :is(.s-shell-tools, .s-shell-switch) {
-  gap: 2px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-}
-
-.s-preview-section[data-standalone] :is(.s-shell-option, .s-shell-expand) {
-  width: var(--control-height-xs);
-  height: var(--control-height-xs);
-  border-radius: 7px;
-}
-
-.s-preview-section[data-standalone] .s-shell-highlight {
+.s-shell-highlight, .s-shell-option:hover, .s-shell-expand:hover, .s-preview-close:hover {
+  color: var(--foreground);
   background: var(--surface-muted);
-  box-shadow: none;
 }
 
-.s-preview-section[data-standalone] .s-preview-canvas {
+.s-preview-canvas, .s-preview-fit, .s-frame-page, .s-preview-dialog-body {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  width: 100%;
+}
+
+.s-preview-canvas {
+  min-height: var(--canvas-height);
+  border: 1px solid var(--border);
   border-radius: var(--radius-surface);
+  padding: clamp(var(--space-4), 3.5vw, var(--space-12));
+  background: var(--surface-muted);
 }
 
-.s-preview-section[data-standalone] .s-preview-fit {
-  grid-template-columns: minmax(0, 1fr);
-  padding: var(--space-2);
+.s-preview-fit {
+  --preview-min-height: 0px;
+  --preview-padding: 0px;
 }
 
-.s-preview-section[data-standalone] .s-preview-code pre {
+.s-preview-fit > *, .s-frame-page > *, [data-preview] > * {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.s-preview-code pre {
   max-height: min(70dvh, 720px);
   overflow: auto;
 }
 
-.s-preview-section[data-standalone] .s-preview-phone {
-  width: min(100%, 332px);
-  aspect-ratio: auto;
+.s-preview-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.s-preview-status button {
+  padding: var(--space-1) var(--space-3);
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* The frame owns viewport units and scrolling. Only its outer display is scaled. */
+html:has(.s-frame-page) {
+  scrollbar-gutter: auto;
+}
+
+.s-frame-page {
+  min-height: 100dvh;
+  background: var(--background);
+}
+
+.s-frame-page:is([data-kind="component"], [data-kind="ai"]) {
+  padding: var(--space-4);
+  --preview-min-height: calc(100dvh - 2 * var(--space-4));
+  --preview-padding: 0px;
+}
+
+.s-frame-host, .s-preview-iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
   border: 0;
+  background: var(--background);
+}
+
+.s-frame-host > .s-preview-status {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+}
+
+.s-preview-canvas:has(> .s-frame-host), .s-preview-canvas:has(> .s-preview-desktop) {
+  padding: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.s-preview-canvas > .s-frame-host {
+  height: clamp(var(--canvas-height), 75dvh, 760px);
+}
+
+.s-preview-phone {
+  width: min(100%, 410px);
+  padding: 10px;
   border-radius: 46px;
+  background: var(--surface-raised, var(--surface));
   box-shadow: var(--shadow-floating), 0 0 0 1px var(--border-strong);
 }
 
-.s-preview-section[data-standalone] .s-preview-phone-screen {
-  height: auto;
-  aspect-ratio: 390 / 844;
+.s-preview-desktop {
+  width: min(100%, 1440px);
 }
 
-.s-preview-section[data-standalone] .s-preview-phone-screen .s-preview-iframe {
+.s-device-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: var(--background);
+}
+
+.s-preview-phone .s-device-viewport {
+  border-radius: 36px;
+}
+
+.s-device-content {
   position: absolute;
   inset: 0;
-  width: 390px;
-  height: 844px;
   transform-origin: top left;
-  border-radius: 0;
+  transform: scale(var(--device-scale, 0));
 }
 
 html:has(.s-preview-dialog[open]) {
@@ -680,22 +410,55 @@ html:has(.s-preview-dialog[open]) {
   color: var(--foreground);
 }
 
-.s-preview-dialog-body {
-  display: grid;
-  place-items: center;
-  min-height: 0;
-  flex: 1;
-  overflow: auto;
+.s-preview-panel-head {
+  display: flex;
+  height: var(--space-16);
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-inline: var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
 }
 
-.s-preview-dialog-body > .s-preview-iframe {
-  height: 100%;
-  border-radius: 0;
+.s-preview-dialog-body {
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  container-type: size;
+}
+
+.s-preview-dialog-body > .s-preview-phone {
+  width: min(100%, calc((100cqh - 20px) * 390 / 844 + 20px), 410px);
+}
+
+@media (min-width: 1024px) and (max-width: 1249px) {
+  .s-docs-content:has(.s-preview-section) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s-docs-content:has(.s-preview-section) > .s-toc {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .s-preview-section { --canvas-height: 480px; }
+  .s-preview-canvas { padding: var(--space-4); }
+}
+
+@media (pointer: coarse) {
+  .s-view-tabs button, .s-shell-option, .s-shell-expand, .s-preview-close {
+    height: 44px;
+    min-width: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .s-preview-section[data-standalone] .s-preview-phone,
-  .s-preview-dialog[open] {
+  .s-preview-phone, .s-preview-dialog[open] {
     animation: s-preview-enter var(--duration-considered) var(--ease-enter);
   }
 }
@@ -705,36 +468,8 @@ html:has(.s-preview-dialog[open]) {
   to { opacity: 1; transform: scale(1); }
 }
 
-.s-preview-section[data-standalone] .s-preview-dialog-body > .s-preview-phone {
-  width: min(calc(100% - var(--space-12)), calc((100dvh - 108px) * 390 / 844 + 20px), 410px);
-  min-width: min(250px, 100%);
-  margin-block: var(--space-6);
-}
-
-@media (max-width: 900px) {
-  .s-view-hint {
-    display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .s-preview-canvas {
-    min-height: 480px;
-    padding: 16px;
-  }
-
-  .s-preview-code .s-code {
-    min-height: 480px;
-  }
-
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .s-view-tabs button,
-  .s-shell-option,
-  .s-shell-expand,
-  .s-preview-close {
+  .s-view-tabs button, .s-shell-option, .s-shell-expand, .s-preview-close {
     transition: none;
   }
 }
-

@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const richTextDemoCode = `<div className="s-editor-demo">

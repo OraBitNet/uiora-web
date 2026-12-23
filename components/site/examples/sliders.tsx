@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const sliderCode = `<Slider

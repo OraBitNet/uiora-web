@@ -6266,6 +6266,186 @@
         }
       }
     },
+    "crm-companies": {
+      "typeName": "CrmCompaniesProps",
+      "props": [
+        {
+          "name": "companies",
+          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CrmCompaniesProps": {
+          "members": [
+            {
+              "name": "companies",
+              "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "CrmWorkspaceProps[\"onChange\"]",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "crm-company-record": {
+      "typeName": "CrmCompanyRecordProps",
+      "props": [
+        {
+          "name": "companies",
+          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "contacts",
+          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CrmCompanyRecordProps": {
+          "members": [
+            {
+              "name": "companies",
+              "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "contacts",
+              "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "crm-contacts": {
+      "typeName": "CrmContactsProps",
+      "props": [
+        {
+          "name": "contacts",
+          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CrmContactsProps": {
+          "members": [
+            {
+              "name": "contacts",
+              "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "CrmWorkspaceProps[\"onChange\"]",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "crm-deals": {
+      "typeName": "CrmDealsProps",
+      "props": [
+        {
+          "name": "deals",
+          "type": "import(\"../../screens/crm/crm.data\").CrmDeal[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CrmDealsProps": {
+          "members": [
+            {
+              "name": "deals",
+              "type": "import(\"../../screens/crm/crm.data\").CrmDeal[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "CrmWorkspaceProps[\"onChange\"]",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "crm-inbox": {
+      "typeName": "CrmInboxProps",
+      "props": [
+        {
+          "name": "threads",
+          "type": "import(\"../../screens/crm/crm.data\").CrmInboxThread[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CrmInboxProps": {
+          "members": [
+            {
+              "name": "threads",
+              "type": "import(\"../../screens/crm/crm.data\").CrmInboxThread[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "CrmWorkspaceProps[\"onChange\"]",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "cta-section": {
       "typeName": "CtaSectionProps",
       "props": [

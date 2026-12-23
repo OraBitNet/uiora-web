@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const pickerCalendarCode = `<Calendar value={date} onChange={setDate} showToday />`;

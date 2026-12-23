@@ -1,5 +1,3 @@
-"use client";
-
 import type { Example } from "./types";
 
 const timelineCode = `<div className="s-activity-timeline">

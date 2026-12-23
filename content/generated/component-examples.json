@@ -323,6 +323,46 @@
         "code": "\"use client\";\n\nimport * as React from \"react\";\nimport { Button } from \"@/components/uiora/button/button\";\nimport { Countdown, toEpoch } from \"@/components/uiora/countdown/countdown\";\n\nconst PACIFIC = \"America/Los_Angeles\";\n\nconst keynoteMeta = new Intl.DateTimeFormat(\"en-US\", {\n  timeZone: PACIFIC,\n  weekday: \"short\",\n  month: \"short\",\n  day: \"numeric\",\n});\n\nconst keynoteDay = new Intl.DateTimeFormat(\"en-US\", {\n  timeZone: PACIFIC,\n  year: \"numeric\",\n  month: \"2-digit\",\n  day: \"2-digit\",\n  weekday: \"short\",\n});\n\nlet keynoteCache: string | null = null;\n\nfunction nextKeynote() {\n  if (keynoteCache) return keynoteCache;\n  const now = Date.now();\n  for (let day = 2; day < 10; day += 1) {\n    const parts = Object.fromEntries(\n      keynoteDay.formatToParts(new Date(now + 86_400_000 * day)).map((part) => [part.type, part.value]),\n    );\n    if (parts.weekday === \"Tue\") {\n      keynoteCache = `${parts.year}-${parts.month}-${parts.day}T10:00:00`;\n      break;\n    }\n  }\n  return keynoteCache ?? new Date(now + 432_000_000).toISOString();\n}\n\nconst noSubscribe = () => () => {};\n\nfunction useKeynote() {\n  return React.useSyncExternalStore(noSubscribe, nextKeynote, () => null);\n}\n\nconst keynoteSessions = [\n  { title: \"Keynote\", offset: 0 },\n  { title: \"Design systems deep dive\", offset: 54e5 },\n  { title: \"Live Q&A with the team\", offset: 117e5 },\n];\n\nexport default function CountdownExample() {\n  const keynote = useKeynote();\n  const [override, setOverride] = React.useState<number | null>(null);\n  const [live, setLive] = React.useState(false);\n  const base = keynote === null ? null : toEpoch(keynote, PACIFIC);\n  const target = override ?? base;\n\n  return (\n    <div>\n      <section>\n        <div>\n          <h3>Fieldwork 2.0 keynote</h3>\n          <p>\n            {base === null\n              ? \"\\u00a0\"\n              : `${keynoteMeta.format(new Date(base))} · 10:00 AM PT · Streamed online`}\n          </p>\n        </div>\n        <div>\n          {target !== null && (\n            <Countdown\n              target={target}\n              label=\"Keynote starts in\"\n              completeLabel=\"Live now\"\n              onComplete={() => setLive(true)}\n            />\n          )}\n        </div>\n        <ul>\n          {keynoteSessions.map((session) => (\n            <li key={session.title} >\n              <span>{session.title}</span>\n              {target !== null && (\n                <Countdown\n                  variant=\"compact\"\n                  target={target + session.offset}\n                  label={`${session.title} starts in`}\n                  completeLabel=\"Live\"\n                />\n              )}\n            </li>\n          ))}\n        </ul>\n        <div>\n          <p  aria-live=\"polite\">\n            {live ? \"The keynote is live.\" : override !== null ? \"Schedule moved ten seconds ahead\" : \"\"}\n          </p>\n          {override === null ? (\n            <Button\n              variant=\"secondary\"\n              size=\"sm\"\n              onClick={() => {\n                setOverride(Date.now() + 10_500);\n                setLive(false);\n              }}\n            >\n              Skip to final 10 seconds\n            </Button>\n          ) : (\n            <Button\n              variant=\"ghost\"\n              size=\"sm\"\n              onClick={() => {\n                setOverride(null);\n                setLive(false);\n              }}\n            >\n              Reset\n            </Button>\n          )}\n        </div>\n      </section>\n    </div>\n  );\n}"
       }
     },
+    "crm-companies": {
+      "Default": {
+        "filename": "components/examples/crm-companies/default.tsx",
+        "summary": "CRM Companies 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport CrmCompanies from \"@/components/uiora/screen/crm-companies/crm-companies\";\n\nexport default function CrmCompaniesExample() {\n  return (\n    <CrmCompanies />\n  );\n}"
+      }
+    },
+    "crm-company-record": {
+      "Default": {
+        "filename": "components/examples/crm-company-record/default.tsx",
+        "summary": "CRM Company Record 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport CrmCompanyRecord from \"@/components/uiora/screen/crm-company-record/crm-company-record\";\n\nexport default function CrmCompanyRecordExample() {\n  return (\n    <CrmCompanyRecord />\n  );\n}"
+      }
+    },
+    "crm-contacts": {
+      "Default": {
+        "filename": "components/examples/crm-contacts/default.tsx",
+        "summary": "CRM Contacts 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport CrmContacts from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\n\nexport default function CrmContactsExample() {\n  return (\n    <CrmContacts />\n  );\n}"
+      }
+    },
+    "crm-deals": {
+      "Default": {
+        "filename": "components/examples/crm-deals/default.tsx",
+        "summary": "CRM Deals 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport CrmDeals from \"@/components/uiora/screen/crm-deals/crm-deals\";\n\nexport default function CrmDealsExample() {\n  return (\n    <CrmDeals />\n  );\n}"
+      }
+    },
+    "crm-inbox": {
+      "Default": {
+        "filename": "components/examples/crm-inbox/default.tsx",
+        "summary": "CRM Inbox 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport CrmInbox from \"@/components/uiora/screen/crm-inbox/crm-inbox\";\n\nexport default function CrmInboxExample() {\n  return (\n    <CrmInbox />\n  );\n}"
+      }
+    },
     "data-grid": {
       "Renewals": {
         "filename": "components/examples/data-grid/renewals.tsx",
@@ -1000,7 +1040,7 @@
         "filename": "components/examples/spotlight-card/default.tsx",
         "summary": "Spotlight Card 完整代码",
         "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        "code": "\"use client\";\n\nimport { ArrowUpRight } from \"lucide-react\";\nimport { SpotlightCard } from \"@/components/uiora/spotlight-card/spotlight-card\";\n\n\"use client\";\n\nconst cards = [\n  {\n    eyebrow: \"Case study\",\n    title: \"A calmer workspace for Northwind\",\n    description:\n      \"How a distributed product team replaced twelve disconnected tools with one shared surface.\",\n    tone: \"accent\" as const,\n  },\n  {\n    eyebrow: \"Release\",\n    title: \"Spring collection\",\n    description:\n      \"A focused set of surfaces for teams that want the details to feel considered, not loud.\",\n    tone: \"neutral\" as const,\n  },\n];\n\nexport default function SpotlightCardExample() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        minHeight: \"100vh\",\n        placeItems: \"center\",\n        padding: 24,\n        boxSizing: \"border-box\",\n      }}\n    >\n      <div\n        style={{\n          display: \"grid\",\n          width: \"min(760px, 100%)\",\n          gap: 16,\n          gridTemplateColumns: \"repeat(auto-fit, minmax(260px, 1fr))\",\n        }}\n      >\n        {cards.map((card) => (\n          <SpotlightCard key={card.title} tone={card.tone}>\n            <div style={{ display: \"grid\", gap: 12 }}>\n              <span style={{ color: \"var(--text-secondary)\", fontSize: \"var(--text-xs)\" }}>\n                {card.eyebrow}\n              </span>\n              <strong style={{ fontSize: \"var(--text-lg)\" }}>{card.title}</strong>\n              <p style={{ color: \"var(--text-secondary)\", margin: 0 }}>{card.description}</p>\n              <span\n                style={{\n                  alignItems: \"center\",\n                  display: \"inline-flex\",\n                  gap: 6,\n                  marginTop: 4,\n                }}\n              >\n                Read the story\n                <ArrowUpRight aria-hidden=\"true\" size={14} strokeWidth={1.75} />\n              </span>\n            </div>\n          </SpotlightCard>\n        ))}\n      </div>\n    </div>\n  );\n}"
+        "code": "\"use client\";\n\nimport { ArrowUpRight } from \"lucide-react\";\nimport { SpotlightCard } from \"@/components/uiora/spotlight-card/spotlight-card\";\n\n\"use client\";\n\nconst cards = [\n  {\n    eyebrow: \"Case study\",\n    title: \"A calmer workspace for Northwind\",\n    description:\n      \"How a distributed product team replaced twelve disconnected tools with one shared surface.\",\n    tone: \"accent\" as const,\n  },\n  {\n    eyebrow: \"Release\",\n    title: \"Spring collection\",\n    description:\n      \"A focused set of surfaces for teams that want the details to feel considered, not loud.\",\n    tone: \"neutral\" as const,\n  },\n];\n\nexport default function SpotlightCardExample() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        width: \"100%\",\n        gridTemplateColumns: \"minmax(0, 1fr)\",\n        minHeight: \"var(--preview-min-height, 100vh)\",\n        placeItems: \"center\",\n        padding: \"var(--preview-padding, 24px)\",\n        boxSizing: \"border-box\",\n      }}\n    >\n      <div\n        style={{\n          display: \"grid\",\n          width: \"min(760px, 100%)\",\n          gap: 16,\n          gridTemplateColumns: \"repeat(auto-fit, minmax(260px, 1fr))\",\n        }}\n      >\n        {cards.map((card) => (\n          <SpotlightCard key={card.title} tone={card.tone}>\n            <div style={{ display: \"grid\", gap: 12 }}>\n              <span style={{ color: \"var(--text-secondary)\", fontSize: \"var(--text-xs)\" }}>\n                {card.eyebrow}\n              </span>\n              <strong style={{ fontSize: \"var(--text-lg)\" }}>{card.title}</strong>\n              <p style={{ color: \"var(--text-secondary)\", margin: 0 }}>{card.description}</p>\n              <span\n                style={{\n                  alignItems: \"center\",\n                  display: \"inline-flex\",\n                  gap: 6,\n                  marginTop: 4,\n                }}\n              >\n                Read the story\n                <ArrowUpRight aria-hidden=\"true\" size={14} strokeWidth={1.75} />\n              </span>\n            </div>\n          </SpotlightCard>\n        ))}\n      </div>\n    </div>\n  );\n}"
       }
     },
     "status-dot": {
