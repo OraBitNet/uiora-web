@@ -6266,92 +6266,134 @@
         }
       }
     },
-    "crm-companies": {
-      "typeName": "CrmCompaniesProps",
-      "props": [
-        {
-          "name": "companies",
-          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
-          "required": false,
-          "description": ""
-        }
-      ],
-      "interfaces": {
-        "CrmCompaniesProps": {
-          "members": [
-            {
-              "name": "companies",
-              "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
-              "optional": true,
-              "description": ""
-            },
-            {
-              "name": "onChange",
-              "type": "CrmWorkspaceProps[\"onChange\"]",
-              "optional": true,
-              "description": ""
-            }
-          ],
-          "heritage": []
-        }
-      }
-    },
-    "crm-company-record": {
-      "typeName": "CrmCompanyRecordProps",
-      "props": [
-        {
-          "name": "companies",
-          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "contacts",
-          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
-          "required": false,
-          "description": ""
-        }
-      ],
-      "interfaces": {
-        "CrmCompanyRecordProps": {
-          "members": [
-            {
-              "name": "companies",
-              "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
-              "optional": true,
-              "description": ""
-            },
-            {
-              "name": "contacts",
-              "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
-              "optional": true,
-              "description": ""
-            }
-          ],
-          "heritage": []
-        }
-      }
-    },
     "crm-contacts": {
       "typeName": "CrmContactsProps",
       "props": [
         {
           "name": "contacts",
-          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+          "type": "CrmContact[]",
           "required": false,
-          "description": ""
+          "description": "Controlled contacts. Pair with onContactsChange."
         },
         {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "name": "defaultContacts",
+          "type": "CrmContact[]",
           "required": false,
-          "description": ""
+          "description": "Initial contacts when uncontrolled."
+        },
+        {
+          "name": "onContactsChange",
+          "type": "(contacts: CrmContact[]) => void",
+          "required": false,
+          "description": "Called with the full list after any contact change."
+        },
+        {
+          "name": "stages",
+          "type": "string[]",
+          "required": false,
+          "description": "Deal stages in order. The last stage counts as won."
+        },
+        {
+          "name": "selectedId",
+          "type": "string",
+          "required": false,
+          "description": "Controlled id of the person shown in the record panel."
+        },
+        {
+          "name": "defaultSelectedId",
+          "type": "string",
+          "required": false,
+          "description": "Initial selection when uncontrolled. Defaults to the first contact."
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(id: string) => void",
+          "required": false,
+          "description": "Called when the selected record changes."
+        },
+        {
+          "name": "currentUser",
+          "type": "string",
+          "required": false,
+          "description": "Signed in user, used for notes, calls and the My contacts view."
+        },
+        {
+          "name": "currentUserEmail",
+          "type": "string",
+          "required": false,
+          "description": "Second line of the account row."
+        },
+        {
+          "name": "owners",
+          "type": "CrmOwner[]",
+          "required": false,
+          "description": "Owners used by filters, menus and record fields."
+        },
+        {
+          "name": "defaultTasks",
+          "type": "CrmTask[]",
+          "required": false,
+          "description": "Initial tasks for the Tasks page and sidebar follow ups."
+        },
+        {
+          "name": "onTasksChange",
+          "type": "(tasks: CrmTask[]) => void",
+          "required": false,
+          "description": "Called when a task is added or checked off."
+        },
+        {
+          "name": "today",
+          "type": "string",
+          "required": false,
+          "description": "ISO day used to measure relative dates, Going cold and overdue tasks."
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false,
+          "description": "Workspace name in the sidebar and breadcrumbs."
+        },
+        {
+          "name": "monthlyTarget",
+          "type": "number",
+          "required": false,
+          "description": "Closed-won target shown on the Deals page."
+        },
+        {
+          "name": "defaultView",
+          "type": "\"all\" | \"mine\" | \"starred\" | \"cold\"",
+          "required": false,
+          "description": "Saved view the people table opens on."
+        },
+        {
+          "name": "defaultPage",
+          "type": "\"people\" | \"companies\" | \"deals\" | \"tasks\"",
+          "required": false,
+          "description": "Page the screen opens on."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "description": "ISO currency for deal amounts and totals."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "description": "Locale used for number and date formatting."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Name of the contacts page and its nav item."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Extra class on the root."
         }
       ],
       "interfaces": {
@@ -6359,87 +6401,129 @@
           "members": [
             {
               "name": "contacts",
-              "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+              "type": "CrmContact[]",
               "optional": true,
-              "description": ""
+              "description": "Controlled contacts. Pair with onContactsChange."
             },
             {
-              "name": "onChange",
-              "type": "CrmWorkspaceProps[\"onChange\"]",
+              "name": "defaultContacts",
+              "type": "CrmContact[]",
               "optional": true,
-              "description": ""
-            }
-          ],
-          "heritage": []
-        }
-      }
-    },
-    "crm-deals": {
-      "typeName": "CrmDealsProps",
-      "props": [
-        {
-          "name": "deals",
-          "type": "import(\"../../screens/crm/crm.data\").CrmDeal[]",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
-          "required": false,
-          "description": ""
-        }
-      ],
-      "interfaces": {
-        "CrmDealsProps": {
-          "members": [
-            {
-              "name": "deals",
-              "type": "import(\"../../screens/crm/crm.data\").CrmDeal[]",
-              "optional": true,
-              "description": ""
+              "description": "Initial contacts when uncontrolled."
             },
             {
-              "name": "onChange",
-              "type": "CrmWorkspaceProps[\"onChange\"]",
+              "name": "onContactsChange",
+              "type": "(contacts: CrmContact[]) => void",
               "optional": true,
-              "description": ""
-            }
-          ],
-          "heritage": []
-        }
-      }
-    },
-    "crm-inbox": {
-      "typeName": "CrmInboxProps",
-      "props": [
-        {
-          "name": "threads",
-          "type": "import(\"../../screens/crm/crm.data\").CrmInboxThread[]",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
-          "required": false,
-          "description": ""
-        }
-      ],
-      "interfaces": {
-        "CrmInboxProps": {
-          "members": [
-            {
-              "name": "threads",
-              "type": "import(\"../../screens/crm/crm.data\").CrmInboxThread[]",
-              "optional": true,
-              "description": ""
+              "description": "Called with the full list after any contact change."
             },
             {
-              "name": "onChange",
-              "type": "CrmWorkspaceProps[\"onChange\"]",
+              "name": "stages",
+              "type": "string[]",
               "optional": true,
-              "description": ""
+              "description": "Deal stages in order. The last stage counts as won."
+            },
+            {
+              "name": "selectedId",
+              "type": "string",
+              "optional": true,
+              "description": "Controlled id of the person shown in the record panel."
+            },
+            {
+              "name": "defaultSelectedId",
+              "type": "string",
+              "optional": true,
+              "description": "Initial selection when uncontrolled. Defaults to the first contact."
+            },
+            {
+              "name": "onSelectedChange",
+              "type": "(id: string) => void",
+              "optional": true,
+              "description": "Called when the selected record changes."
+            },
+            {
+              "name": "currentUser",
+              "type": "string",
+              "optional": true,
+              "description": "Signed in user, used for notes, calls and the My contacts view."
+            },
+            {
+              "name": "currentUserEmail",
+              "type": "string",
+              "optional": true,
+              "description": "Second line of the account row."
+            },
+            {
+              "name": "owners",
+              "type": "CrmOwner[]",
+              "optional": true,
+              "description": "Owners used by filters, menus and record fields."
+            },
+            {
+              "name": "defaultTasks",
+              "type": "CrmTask[]",
+              "optional": true,
+              "description": "Initial tasks for the Tasks page and sidebar follow ups."
+            },
+            {
+              "name": "onTasksChange",
+              "type": "(tasks: CrmTask[]) => void",
+              "optional": true,
+              "description": "Called when a task is added or checked off."
+            },
+            {
+              "name": "today",
+              "type": "string",
+              "optional": true,
+              "description": "ISO day used to measure relative dates, Going cold and overdue tasks."
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "optional": true,
+              "description": "Workspace name in the sidebar and breadcrumbs."
+            },
+            {
+              "name": "monthlyTarget",
+              "type": "number",
+              "optional": true,
+              "description": "Closed-won target shown on the Deals page."
+            },
+            {
+              "name": "defaultView",
+              "type": "\"all\" | \"mine\" | \"starred\" | \"cold\"",
+              "optional": true,
+              "description": "Saved view the people table opens on."
+            },
+            {
+              "name": "defaultPage",
+              "type": "\"people\" | \"companies\" | \"deals\" | \"tasks\"",
+              "optional": true,
+              "description": "Page the screen opens on."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "optional": true,
+              "description": "ISO currency for deal amounts and totals."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": true,
+              "description": "Locale used for number and date formatting."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Name of the contacts page and its nav item."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Extra class on the root."
             }
           ],
           "heritage": []

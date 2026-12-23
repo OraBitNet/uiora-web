@@ -6,6 +6,10 @@
  * 覆盖层为空时行为与迁移前完全一致；按组件逐步补充。
  */
 export const a11yEn: Record<string, string[]> = {
+  "crm-contacts": [
+    "Contacts, companies, deals, and tasks use semantic grids, checkboxes, and keyboard-focusable rows.",
+    "Search, filters, the record panel, and task editor expose readable names and state feedback."
+  ],
   "button": [
     "Icon-only buttons must provide an aria-label; decorative icons get aria-hidden.",
     "During loading, keep keyboard focus, mark unavailable with aria-disabled, and block duplicate submits.",

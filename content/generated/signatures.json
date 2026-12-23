@@ -2278,77 +2278,112 @@
         }
       ]
     },
-    "crm-companies": {
-      "typeName": "CrmCompaniesProps",
-      "props": [
-        {
-          "name": "companies",
-          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
-          "required": false
-        },
-        {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
-          "required": false
-        }
-      ]
-    },
-    "crm-company-record": {
-      "typeName": "CrmCompanyRecordProps",
-      "props": [
-        {
-          "name": "companies",
-          "type": "import(\"../../screens/crm/crm.data\").CrmCompany[]",
-          "required": false
-        },
-        {
-          "name": "contacts",
-          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
-          "required": false
-        }
-      ]
-    },
     "crm-contacts": {
       "typeName": "CrmContactsProps",
       "props": [
         {
           "name": "contacts",
-          "type": "import(\"../../screens/crm/crm.data\").CrmContact[]",
+          "type": "CrmContact[]",
           "required": false
         },
         {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
-          "required": false
-        }
-      ]
-    },
-    "crm-deals": {
-      "typeName": "CrmDealsProps",
-      "props": [
-        {
-          "name": "deals",
-          "type": "import(\"../../screens/crm/crm.data\").CrmDeal[]",
+          "name": "defaultContacts",
+          "type": "CrmContact[]",
           "required": false
         },
         {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
-          "required": false
-        }
-      ]
-    },
-    "crm-inbox": {
-      "typeName": "CrmInboxProps",
-      "props": [
-        {
-          "name": "threads",
-          "type": "import(\"../../screens/crm/crm.data\").CrmInboxThread[]",
+          "name": "onContactsChange",
+          "type": "(contacts: CrmContact[]) => void",
           "required": false
         },
         {
-          "name": "onChange",
-          "type": "CrmWorkspaceProps[\"onChange\"]",
+          "name": "stages",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "selectedId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultSelectedId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "currentUser",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "currentUserEmail",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "owners",
+          "type": "CrmOwner[]",
+          "required": false
+        },
+        {
+          "name": "defaultTasks",
+          "type": "CrmTask[]",
+          "required": false
+        },
+        {
+          "name": "onTasksChange",
+          "type": "(tasks: CrmTask[]) => void",
+          "required": false
+        },
+        {
+          "name": "today",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "monthlyTarget",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultView",
+          "type": "\"all\" | \"mine\" | \"starred\" | \"cold\"",
+          "required": false
+        },
+        {
+          "name": "defaultPage",
+          "type": "\"people\" | \"companies\" | \"deals\" | \"tasks\"",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
           "required": false
         }
       ]

@@ -6,11 +6,29 @@ export interface PropRow {
 }
 
 export const props: Record<string, PropRow[]> = {
-  "crm-contacts": [{ name: "contacts", type: "CrmContact[]", defaultValue: "内置示例数据", description: "联系人记录。" }, { name: "onChange", type: "(state) => void", description: "工作区状态变化回调。" }],
-  "crm-companies": [{ name: "companies", type: "CrmCompany[]", defaultValue: "内置示例数据", description: "公司记录。" }, { name: "onChange", type: "(state) => void", description: "工作区状态变化回调。" }],
-  "crm-company-record": [{ name: "companies", type: "CrmCompany[]", defaultValue: "内置示例数据", description: "公司记录。" }, { name: "contacts", type: "CrmContact[]", defaultValue: "内置示例数据", description: "关联联系人记录。" }],
-  "crm-deals": [{ name: "deals", type: "CrmDeal[]", defaultValue: "内置示例数据", description: "交易记录。" }, { name: "onChange", type: "(state) => void", description: "阶段变化回调。" }],
-  "crm-inbox": [{ name: "threads", type: "CrmInboxThread[]", defaultValue: "内置示例数据", description: "客户会话。" }, { name: "onChange", type: "(state) => void", description: "回复和会话状态变化回调。" }],
+  "crm-contacts": [
+    { name: "contacts", type: "CrmContact[]", description: "联系人记录。" },
+    { name: "defaultContacts", type: "CrmContact[]", defaultValue: "内置示例数据", description: "非受控初始联系人。" },
+    { name: "onContactsChange", type: "(contacts) => void", description: "联系人变化回调。" },
+    { name: "stages", type: "string[]", defaultValue: '["Qualified", "Proposal", "Negotiation", "Won"]', description: "交易阶段。" },
+    { name: "selectedId", type: "string", description: "受控记录 ID。" },
+    { name: "defaultSelectedId", type: "string", description: "初始记录 ID。" },
+    { name: "onSelectedChange", type: "(id) => void", description: "记录选择变化回调。" },
+    { name: "currentUser", type: "string", defaultValue: '"Ryan Sullivan"', description: "当前用户名称。" },
+    { name: "currentUserEmail", type: "string", defaultValue: '"ryan@vela.so"', description: "当前用户邮箱。" },
+    { name: "owners", type: "CrmOwner[]", description: "负责人列表。" },
+    { name: "defaultTasks", type: "CrmTask[]", description: "初始跟进任务。" },
+    { name: "onTasksChange", type: "(tasks) => void", description: "任务变化回调。" },
+    { name: "today", type: "string", defaultValue: '"2026-11-12"', description: "相对日期基准。" },
+    { name: "workspace", type: "string", defaultValue: '"Vela"', description: "工作区名称。" },
+    { name: "monthlyTarget", type: "number", defaultValue: "250000", description: "月度成交目标。" },
+    { name: "defaultView", type: '"all" | "mine" | "starred" | "cold"', defaultValue: '"all"', description: "默认联系人视图。" },
+    { name: "defaultPage", type: '"people" | "companies" | "deals" | "tasks"', defaultValue: '"people"', description: "默认页面。" },
+    { name: "currency", type: "string", defaultValue: '"USD"', description: "货币代码。" },
+    { name: "locale", type: "string", defaultValue: '"en-US"', description: "格式化区域。" },
+    { name: "title", type: "string", defaultValue: '"Contacts"', description: "联系人页面标题。" },
+    { name: "className", type: "string", description: "根节点附加 class。" },
+  ],
   button: [
     {
       name: "variant",
