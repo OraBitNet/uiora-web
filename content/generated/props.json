@@ -1389,6 +1389,239 @@
         }
       }
     },
+    "beeswarm": {
+      "typeName": "BeeswarmProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "BeeswarmItem[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "metrics",
+          "type": "BeeswarmMetric[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "categories",
+          "type": "BeeswarmCategory[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "groupBy",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "groupOrder",
+          "type": "Record<string, string[]>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Names the chart for assistive technology."
+        },
+        {
+          "name": "brush",
+          "type": "[number, number] | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultBrush",
+          "type": "[number, number] | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "onBrushChange",
+          "type": "(range: [number, number] | null, selected: BeeswarmItem[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hiddenCategories",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultHiddenCategories",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "onHiddenCategoriesChange",
+          "type": "(hidden: string[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "summarize",
+          "type": "(items: BeeswarmItem[], brushed: boolean) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "defaultValue": "340",
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Nothing to show\"",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "BeeswarmProps": {
+          "members": [
+            {
+              "name": "data",
+              "type": "BeeswarmItem[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "metrics",
+              "type": "BeeswarmMetric[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "metric",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "categories",
+              "type": "BeeswarmCategory[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "groupBy",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "groupOrder",
+              "type": "Record<string, string[]>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "Names the chart for assistive technology."
+            },
+            {
+              "name": "brush",
+              "type": "[number, number] | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultBrush",
+              "type": "[number, number] | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onBrushChange",
+              "type": "(range: [number, number] | null, selected: BeeswarmItem[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "hiddenCategories",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultHiddenCategories",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onHiddenCategoriesChange",
+              "type": "(hidden: string[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "summarize",
+              "type": "(items: BeeswarmItem[], brushed: boolean) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "billing-overview": {
       "typeName": null,
       "props": [],
@@ -2822,6 +3055,143 @@
         }
       }
     },
+    "cart-fly": {
+      "typeName": "CartFlyProps",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "Controlled cart count."
+        },
+        {
+          "name": "defaultCount",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": ""
+        },
+        {
+          "name": "onCountChange",
+          "type": "(count: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onAdd",
+          "type": "(item: CartFlyItem) => void",
+          "required": false,
+          "description": "Called after the flying copy lands and the count changes."
+        },
+        {
+          "name": "countLabel",
+          "type": "(count: number) => string",
+          "required": false,
+          "description": "Reads the count for screen readers."
+        },
+        {
+          "name": "...props",
+          "type": "HTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CartFlyProps": {
+          "members": [
+            {
+              "name": "count",
+              "type": "number",
+              "optional": true,
+              "description": "Controlled cart count."
+            },
+            {
+              "name": "defaultCount",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onCountChange",
+              "type": "(count: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onAdd",
+              "type": "(item: CartFlyItem) => void",
+              "optional": true,
+              "description": "Called after the flying copy lands and the count changes."
+            },
+            {
+              "name": "countLabel",
+              "type": "(count: number) => string",
+              "optional": true,
+              "description": "Reads the count for screen readers."
+            }
+          ],
+          "heritage": [
+            "HTMLAttributes<HTMLDivElement>"
+          ]
+        },
+        "CartFlyCartProps": {
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name for the cart target."
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "optional": true,
+              "description": "Optional custom cart mark."
+            }
+          ],
+          "heritage": [
+            "HTMLAttributes<HTMLDivElement>"
+          ]
+        },
+        "CartFlyButtonProps": {
+          "members": [
+            {
+              "name": "item",
+              "type": "CartFlyItem",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "addLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "addedLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "sourceSelector",
+              "type": "string",
+              "optional": true,
+              "description": "Selector inside the nearest `data-cart-fly-item` card."
+            },
+            {
+              "name": "onClick",
+              "type": "(event: MouseEvent<HTMLButtonElement>) => void",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"onClick\">"
+          ]
+        }
+      }
+    },
     "chat-thread": {
       "typeName": "ChatThreadProps",
       "props": [
@@ -3351,6 +3721,178 @@
             {
               "name": "ref",
               "type": "Ref<HTMLButtonElement>",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "chord-diagram": {
+      "typeName": "ChordDiagramProps",
+      "props": [
+        {
+          "name": "groups",
+          "type": "ChordGroup[]",
+          "required": true,
+          "description": "Groups around the ring, in order."
+        },
+        {
+          "name": "matrix",
+          "type": "number[][]",
+          "required": true,
+          "description": "matrix[i][j] is the flow from groups[i] to groups[j]. The diagonal is ignored."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What flows. Names the chart, summary, and data table."
+        },
+        {
+          "name": "categories",
+          "type": "ChordCategory[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "380",
+          "description": "Largest diameter in pixels."
+        },
+        {
+          "name": "active",
+          "type": "string | null",
+          "required": false,
+          "description": "Controlled isolated group."
+        },
+        {
+          "name": "defaultActive",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(id: string | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Shows groups with what each sends."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"No flows yet\"",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ChordDiagramProps": {
+          "members": [
+            {
+              "name": "groups",
+              "type": "ChordGroup[]",
+              "optional": false,
+              "description": "Groups around the ring, in order."
+            },
+            {
+              "name": "matrix",
+              "type": "number[][]",
+              "optional": false,
+              "description": "matrix[i][j] is the flow from groups[i] to groups[j]. The diagonal is ignored."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "What flows. Names the chart, summary, and data table."
+            },
+            {
+              "name": "categories",
+              "type": "ChordCategory[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "formatValue",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Largest diameter in pixels."
+            },
+            {
+              "name": "active",
+              "type": "string | null",
+              "optional": true,
+              "description": "Controlled isolated group."
+            },
+            {
+              "name": "defaultActive",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onActiveChange",
+              "type": "(id: string | null) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "legend",
+              "type": "boolean",
+              "optional": true,
+              "description": "Shows groups with what each sends."
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
               "optional": true,
               "description": ""
             }
@@ -5858,6 +6400,588 @@
               "type": "() => void",
               "optional": true,
               "description": "Banner only: shows a dismiss button and calls this after it closes."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "data-grid": {
+      "typeName": "DataGridProps",
+      "props": [
+        {
+          "name": "columns",
+          "type": "DataGridColumn[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Names the grid and its export."
+        },
+        {
+          "name": "rows",
+          "type": "DataGridRow[]",
+          "required": false,
+          "description": "Controlled rows. Leave out to let the grid own edits."
+        },
+        {
+          "name": "defaultRows",
+          "type": "DataGridRow[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "onRowsChange",
+          "type": "(rows: DataGridRow[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "dataSource",
+          "type": "DataGridDataSource",
+          "required": false,
+          "description": "Server mode. Rows, sorting, filters, and search are requested in blocks."
+        },
+        {
+          "name": "sort",
+          "type": "DataGridSort[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultSort",
+          "type": "DataGridSort[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: DataGridSort[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "filters",
+          "type": "DataGridFilters",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultFilters",
+          "type": "DataGridFilters",
+          "required": false,
+          "defaultValue": "{}",
+          "description": ""
+        },
+        {
+          "name": "onFiltersChange",
+          "type": "(filters: DataGridFilters) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultSearch",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"\"",
+          "description": ""
+        },
+        {
+          "name": "onSearchChange",
+          "type": "(search: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "selectedIds",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultSelectedIds",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(ids: string[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hiddenColumns",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultHiddenColumns",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "onHiddenColumnsChange",
+          "type": "(keys: string[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "pinnedColumns",
+          "type": "Record<string, DataGridPin>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultPinnedColumns",
+          "type": "Record<string, DataGridPin>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPinnedColumnsChange",
+          "type": "(columns: Record<string, DataGridPin>) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "density",
+          "type": "DataGridDensity",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultDensity",
+          "type": "DataGridDensity",
+          "required": false,
+          "defaultValue": "\"comfortable\"",
+          "description": ""
+        },
+        {
+          "name": "onDensityChange",
+          "type": "(density: DataGridDensity) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "groupBy",
+          "type": "string | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultGroupBy",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "onGroupByChange",
+          "type": "(key: string | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rowNumbers",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "showToolbar",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "maxHeight",
+          "type": "number",
+          "required": false,
+          "defaultValue": "520",
+          "description": ""
+        },
+        {
+          "name": "overscanRows",
+          "type": "number",
+          "required": false,
+          "defaultValue": "6",
+          "description": ""
+        },
+        {
+          "name": "overscanColumns",
+          "type": "number",
+          "required": false,
+          "defaultValue": "240",
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"No rows to show\"",
+          "description": ""
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Loading rows\"",
+          "description": ""
+        },
+        {
+          "name": "error",
+          "type": "string | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "exportFileName",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onDeleteRows",
+          "type": "(ids: string[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onExport",
+          "type": "(format: DataGridExportFormat, rows: DataGridRow[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "rowLabel",
+          "type": "(row: DataGridRow, index: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "DataGridProps": {
+          "members": [
+            {
+              "name": "columns",
+              "type": "DataGridColumn[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "Names the grid and its export."
+            },
+            {
+              "name": "rows",
+              "type": "DataGridRow[]",
+              "optional": true,
+              "description": "Controlled rows. Leave out to let the grid own edits."
+            },
+            {
+              "name": "defaultRows",
+              "type": "DataGridRow[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onRowsChange",
+              "type": "(rows: DataGridRow[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "dataSource",
+              "type": "DataGridDataSource",
+              "optional": true,
+              "description": "Server mode. Rows, sorting, filters, and search are requested in blocks."
+            },
+            {
+              "name": "sort",
+              "type": "DataGridSort[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultSort",
+              "type": "DataGridSort[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSortChange",
+              "type": "(sort: DataGridSort[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "filters",
+              "type": "DataGridFilters",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultFilters",
+              "type": "DataGridFilters",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onFiltersChange",
+              "type": "(filters: DataGridFilters) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultSearch",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSearchChange",
+              "type": "(search: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "selectedIds",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultSelectedIds",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSelectionChange",
+              "type": "(ids: string[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "hiddenColumns",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultHiddenColumns",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onHiddenColumnsChange",
+              "type": "(keys: string[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "pinnedColumns",
+              "type": "Record<string, DataGridPin>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultPinnedColumns",
+              "type": "Record<string, DataGridPin>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPinnedColumnsChange",
+              "type": "(columns: Record<string, DataGridPin>) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "density",
+              "type": "DataGridDensity",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultDensity",
+              "type": "DataGridDensity",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onDensityChange",
+              "type": "(density: DataGridDensity) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "groupBy",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultGroupBy",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onGroupByChange",
+              "type": "(key: string | null) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "rowNumbers",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "selectable",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "editable",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "showToolbar",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "showFooter",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maxHeight",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "overscanRows",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "overscanColumns",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "loadingLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "error",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "exportFileName",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onDeleteRows",
+              "type": "(ids: string[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onExport",
+              "type": "(format: DataGridExportFormat, rows: DataGridRow[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "rowLabel",
+              "type": "(row: DataGridRow, index: number) => string",
+              "optional": true,
+              "description": ""
             },
             {
               "name": "className",
@@ -8881,6 +10005,205 @@
           "heritage": [
             "Omit<HTMLAttributes<HTMLDivElement>, \"children\">"
           ]
+        }
+      }
+    },
+    "funnel-chart": {
+      "typeName": "FunnelChartProps",
+      "props": [
+        {
+          "name": "stages",
+          "type": "FunnelStage[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "segments",
+          "type": "FunnelSegment[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is counted. Names the chart, summary, tooltip, and table."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"\"",
+          "description": ""
+        },
+        {
+          "name": "view",
+          "type": "\"total\" | \"split\" | string",
+          "required": false,
+          "defaultValue": "\"total\"",
+          "description": ""
+        },
+        {
+          "name": "flow",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Streams dots through the funnel."
+        },
+        {
+          "name": "orientation",
+          "type": "\"auto\" | \"horizontal\" | \"vertical\"",
+          "required": false,
+          "defaultValue": "\"auto\"",
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "defaultValue": "200",
+          "description": "Thickness of the funnel area in horizontal mode."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "activeIndex",
+          "type": "number | null",
+          "required": false,
+          "description": "Controlled step in focus."
+        },
+        {
+          "name": "defaultActiveIndex",
+          "type": "number | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(index: number | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"No data\"",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "FunnelChartProps": {
+          "members": [
+            {
+              "name": "stages",
+              "type": "FunnelStage[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "segments",
+              "type": "FunnelSegment[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "What is counted. Names the chart, summary, tooltip, and table."
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "view",
+              "type": "\"total\" | \"split\" | string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "flow",
+              "type": "boolean",
+              "optional": true,
+              "description": "Streams dots through the funnel."
+            },
+            {
+              "name": "orientation",
+              "type": "\"auto\" | \"horizontal\" | \"vertical\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "optional": true,
+              "description": "Thickness of the funnel area in horizontal mode."
+            },
+            {
+              "name": "formatValue",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "activeIndex",
+              "type": "number | null",
+              "optional": true,
+              "description": "Controlled step in focus."
+            },
+            {
+              "name": "defaultActiveIndex",
+              "type": "number | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onActiveChange",
+              "type": "(index: number | null) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
         }
       }
     },
@@ -14378,6 +15701,647 @@
         }
       }
     },
+    "quantity-morph": {
+      "typeName": "QuantityMorphProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Controlled quantity. Zero or a value below the minimum shows the add button."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Starting quantity when uncontrolled. Defaults to zero, which shows the add button."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "defaultValue": "10",
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "removable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "At the minimum, the minus button removes the item instead of refusing."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Form field name. A hidden input carries the quantity while it is above zero."
+        },
+        {
+          "name": "addLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Add\"",
+          "description": ""
+        },
+        {
+          "name": "limitMessage",
+          "type": "string",
+          "required": false,
+          "description": "Announced when a step would pass the minimum or maximum."
+        },
+        {
+          "name": "onRefuse",
+          "type": "(reason: \"min\" | \"max\") => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Quantity\"",
+          "description": "Accessible name for the spinbutton."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false,
+          "defaultValue": "\"md\"",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "HTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "QuantityMorphProps": {
+          "members": [
+            {
+              "name": "value",
+              "type": "number",
+              "optional": true,
+              "description": "Controlled quantity. Zero or a value below the minimum shows the add button."
+            },
+            {
+              "name": "defaultValue",
+              "type": "number",
+              "optional": true,
+              "description": "Starting quantity when uncontrolled. Defaults to zero, which shows the add button."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "removable",
+              "type": "boolean",
+              "optional": true,
+              "description": "At the minimum, the minus button removes the item instead of refusing."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "optional": true,
+              "description": "Form field name. A hidden input carries the quantity while it is above zero."
+            },
+            {
+              "name": "addLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "limitMessage",
+              "type": "string",
+              "optional": true,
+              "description": "Announced when a step would pass the minimum or maximum."
+            },
+            {
+              "name": "onRefuse",
+              "type": "(reason: \"min\" | \"max\") => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name for the spinbutton."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLDivElement>",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit< HTMLAttributes<HTMLDivElement>, | \"onChange\" | \"defaultValue\" | \"onAnimationStart\" | \"onDrag\" | \"onDragEnd\" | \"onDragStart\" >"
+          ]
+        }
+      }
+    },
+    "race-bar-chart": {
+      "typeName": "RaceBarChartProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "RaceBarItem[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "frames",
+          "type": "RaceBarFrame[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is ranked. Names the chart, summary, and data table."
+        },
+        {
+          "name": "groups",
+          "type": "RaceBarGroup[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "formatTick",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "bars",
+          "type": "number",
+          "required": false,
+          "defaultValue": "8",
+          "description": "Bars shown at once."
+        },
+        {
+          "name": "frame",
+          "type": "number",
+          "required": false,
+          "description": "Controlled frame index."
+        },
+        {
+          "name": "defaultFrame",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": ""
+        },
+        {
+          "name": "onFrameChange",
+          "type": "(index: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "playing",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled playback."
+        },
+        {
+          "name": "defaultPlaying",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "(playing: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Starts playing the first time the chart scrolls into view."
+        },
+        {
+          "name": "frameDuration",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1400",
+          "description": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "required": false,
+          "description": "Item id whose label and value are emphasized."
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "RaceBarChartProps": {
+          "members": [
+            {
+              "name": "items",
+              "type": "RaceBarItem[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "frames",
+              "type": "RaceBarFrame[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "What is ranked. Names the chart, summary, and data table."
+            },
+            {
+              "name": "groups",
+              "type": "RaceBarGroup[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "formatValue",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "formatTick",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "bars",
+              "type": "number",
+              "optional": true,
+              "description": "Bars shown at once."
+            },
+            {
+              "name": "frame",
+              "type": "number",
+              "optional": true,
+              "description": "Controlled frame index."
+            },
+            {
+              "name": "defaultFrame",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onFrameChange",
+              "type": "(index: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "playing",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled playback."
+            },
+            {
+              "name": "defaultPlaying",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPlayingChange",
+              "type": "(playing: boolean) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "autoPlay",
+              "type": "boolean",
+              "optional": true,
+              "description": "Starts playing the first time the chart scrolls into view."
+            },
+            {
+              "name": "frameDuration",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "highlight",
+              "type": "string",
+              "optional": true,
+              "description": "Item id whose label and value are emphasized."
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "radar-chart": {
+      "typeName": "RadarChartProps",
+      "props": [
+        {
+          "name": "axes",
+          "type": "RadarAxis[]",
+          "required": true,
+          "description": "Measures around the web, clockwise from the top. Three to eight axes are supported."
+        },
+        {
+          "name": "series",
+          "type": "RadarSeries[]",
+          "required": true,
+          "description": "Up to three profiles. Additional profiles remain readable in the hidden table but are not drawn."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is compared. Names the chart, summary, and data table."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "defaultValue": "100",
+          "description": "Default top of every axis that does not set its own max."
+        },
+        {
+          "name": "rings",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4",
+          "description": "Number of concentric guides."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "DEFAULT_SIZE",
+          "description": "Largest web diameter in pixels. The chart shrinks to fit its container."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, axis: RadarAxis) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "activeAxis",
+          "type": "string | null",
+          "required": false,
+          "description": "Controlled axis in focus."
+        },
+        {
+          "name": "defaultActiveAxis",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "onActiveAxisChange",
+          "type": "(key: string | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Profile names with a line key."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"No data\"",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "RadarChartProps": {
+          "members": [
+            {
+              "name": "axes",
+              "type": "RadarAxis[]",
+              "optional": false,
+              "description": "Measures around the web, clockwise from the top. Three to eight axes are supported."
+            },
+            {
+              "name": "series",
+              "type": "RadarSeries[]",
+              "optional": false,
+              "description": "Up to three profiles. Additional profiles remain readable in the hidden table but are not drawn."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "What is compared. Names the chart, summary, and data table."
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "optional": true,
+              "description": "Default top of every axis that does not set its own max."
+            },
+            {
+              "name": "rings",
+              "type": "number",
+              "optional": true,
+              "description": "Number of concentric guides."
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Largest web diameter in pixels. The chart shrinks to fit its container."
+            },
+            {
+              "name": "formatValue",
+              "type": "(value: number, axis: RadarAxis) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "activeAxis",
+              "type": "string | null",
+              "optional": true,
+              "description": "Controlled axis in focus."
+            },
+            {
+              "name": "defaultActiveAxis",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onActiveAxisChange",
+              "type": "(key: string | null) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "legend",
+              "type": "boolean",
+              "optional": true,
+              "description": "Profile names with a line key."
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "radio-cards": {
       "typeName": "RadioCardsProps",
       "props": [
@@ -15224,6 +17188,229 @@
         }
       }
     },
+    "realtime-stream": {
+      "typeName": "RealtimeStreamProps",
+      "props": [
+        {
+          "name": "points",
+          "type": "RealtimeStreamPoint[]",
+          "required": true,
+          "description": "Readings in chronological order. New readings scroll the window forward."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What is measured. Names the chart, controls, and hidden table."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"\"",
+          "description": ""
+        },
+        {
+          "name": "windowMs",
+          "type": "number",
+          "required": false,
+          "defaultValue": "30000",
+          "description": "Visible time span in milliseconds."
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1000",
+          "description": "Expected milliseconds between readings. Used to pace the scroll and time ticks."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "defaultValue": "200",
+          "description": "Height of the plot in pixels."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "formatTime",
+          "type": "(timestamp: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled pause."
+        },
+        {
+          "name": "defaultPaused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "onPausedChange",
+          "type": "(paused: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Freezes the view while a pointer rests on the plot."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "description": "Fixed bottom of the value axis."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "description": "Fixed top of the value axis."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Waiting for readings\"",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "RealtimeStreamProps": {
+          "members": [
+            {
+              "name": "points",
+              "type": "RealtimeStreamPoint[]",
+              "optional": false,
+              "description": "Readings in chronological order. New readings scroll the window forward."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "What is measured. Names the chart, controls, and hidden table."
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "windowMs",
+              "type": "number",
+              "optional": true,
+              "description": "Visible time span in milliseconds."
+            },
+            {
+              "name": "interval",
+              "type": "number",
+              "optional": true,
+              "description": "Expected milliseconds between readings. Used to pace the scroll and time ticks."
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "optional": true,
+              "description": "Height of the plot in pixels."
+            },
+            {
+              "name": "formatValue",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "formatTime",
+              "type": "(timestamp: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled pause."
+            },
+            {
+              "name": "defaultPaused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPausedChange",
+              "type": "(paused: boolean) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "pauseOnHover",
+              "type": "boolean",
+              "optional": true,
+              "description": "Freezes the view while a pointer rests on the plot."
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "optional": true,
+              "description": "Fixed bottom of the value axis."
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "optional": true,
+              "description": "Fixed top of the value axis."
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "reorderable-list": {
       "typeName": "ReorderableListProps",
       "props": [
@@ -16033,6 +18220,204 @@
             {
               "name": "disabled",
               "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "sankey-flow": {
+      "typeName": "SankeyFlowProps",
+      "props": [
+        {
+          "name": "nodes",
+          "type": "SankeyNode[]",
+          "required": true,
+          "description": "Nodes in the order they stack within a column."
+        },
+        {
+          "name": "links",
+          "type": "SankeyLink[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Names the chart, summary, and hidden table."
+        },
+        {
+          "name": "columns",
+          "type": "string[]",
+          "required": false,
+          "description": "Stage names printed above each column."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"\"",
+          "description": ""
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"the total\"",
+          "description": "What the first column adds up to, used in share labels."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false,
+          "defaultValue": "340",
+          "description": ""
+        },
+        {
+          "name": "particles",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled particles along ribbons."
+        },
+        {
+          "name": "defaultParticles",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "onParticlesChange",
+          "type": "(on: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "particleToggle",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Shows the built-in Flow toggle."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"No flows yet\"",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SankeyFlowProps": {
+          "members": [
+            {
+              "name": "nodes",
+              "type": "SankeyNode[]",
+              "optional": false,
+              "description": "Nodes in the order they stack within a column."
+            },
+            {
+              "name": "links",
+              "type": "SankeyLink[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "Names the chart, summary, and hidden table."
+            },
+            {
+              "name": "columns",
+              "type": "string[]",
+              "optional": true,
+              "description": "Stage names printed above each column."
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "totalLabel",
+              "type": "string",
+              "optional": true,
+              "description": "What the first column adds up to, used in share labels."
+            },
+            {
+              "name": "formatValue",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "particles",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled particles along ribbons."
+            },
+            {
+              "name": "defaultParticles",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onParticlesChange",
+              "type": "(on: boolean) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "particleToggle",
+              "type": "boolean",
+              "optional": true,
+              "description": "Shows the built-in Flow toggle."
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
               "optional": true,
               "description": ""
             },
@@ -20280,6 +22665,166 @@
               "type": "string",
               "optional": true,
               "description": "Header of the first column in the screen reader table."
+            },
+            {
+              "name": "emptyLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<HTMLElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "sunburst": {
+      "typeName": "SunburstProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "SunburstNode",
+          "required": true,
+          "description": "Root node. Branch totals are derived from children."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Names the chart, summary, and hidden table."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": "Number of rings visible around the center at once."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "340",
+          "description": "Largest diameter in pixels."
+        },
+        {
+          "name": "focus",
+          "type": "string",
+          "required": false,
+          "description": "Controlled focused node id."
+        },
+        {
+          "name": "defaultFocus",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onFocusChange",
+          "type": "(id: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"No data yet\"",
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SunburstProps": {
+          "members": [
+            {
+              "name": "data",
+              "type": "SunburstNode",
+              "optional": false,
+              "description": "Root node. Branch totals are derived from children."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "Names the chart, summary, and hidden table."
+            },
+            {
+              "name": "formatValue",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "depth",
+              "type": "number",
+              "optional": true,
+              "description": "Number of rings visible around the center at once."
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Largest diameter in pixels."
+            },
+            {
+              "name": "focus",
+              "type": "string",
+              "optional": true,
+              "description": "Controlled focused node id."
+            },
+            {
+              "name": "defaultFocus",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onFocusChange",
+              "type": "(id: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "legend",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
             },
             {
               "name": "emptyLabel",

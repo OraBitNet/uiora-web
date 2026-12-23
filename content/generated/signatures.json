@@ -535,6 +535,101 @@
         }
       ]
     },
+    "beeswarm": {
+      "typeName": "BeeswarmProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "BeeswarmItem[]",
+          "required": true
+        },
+        {
+          "name": "metrics",
+          "type": "BeeswarmMetric[]",
+          "required": true
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "categories",
+          "type": "BeeswarmCategory[]",
+          "required": true
+        },
+        {
+          "name": "groupBy",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "groupOrder",
+          "type": "Record<string, string[]>",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "brush",
+          "type": "[number, number] | null",
+          "required": false
+        },
+        {
+          "name": "defaultBrush",
+          "type": "[number, number] | null",
+          "required": false
+        },
+        {
+          "name": "onBrushChange",
+          "type": "(range: [number, number] | null, selected: BeeswarmItem[]) => void",
+          "required": false
+        },
+        {
+          "name": "hiddenCategories",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultHiddenCategories",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onHiddenCategoriesChange",
+          "type": "(hidden: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "summarize",
+          "type": "(items: BeeswarmItem[], brushed: boolean) => string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "billing-overview": {
       "typeName": null,
       "props": []
@@ -1058,6 +1153,36 @@
         }
       ]
     },
+    "cart-fly": {
+      "typeName": "CartFlyProps",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultCount",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onCountChange",
+          "type": "(count: number) => void",
+          "required": false
+        },
+        {
+          "name": "onAdd",
+          "type": "(item: CartFlyItem) => void",
+          "required": false
+        },
+        {
+          "name": "countLabel",
+          "type": "(count: number) => string",
+          "required": false
+        }
+      ]
+    },
     "chat-thread": {
       "typeName": "ChatThreadProps",
       "props": [
@@ -1204,6 +1329,76 @@
         {
           "name": "maxVisible",
           "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "chord-diagram": {
+      "typeName": "ChordDiagramProps",
+      "props": [
+        {
+          "name": "groups",
+          "type": "ChordGroup[]",
+          "required": true
+        },
+        {
+          "name": "matrix",
+          "type": "number[][]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "categories",
+          "type": "ChordCategory[]",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "active",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultActive",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(id: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
           "required": false
         },
         {
@@ -2134,6 +2329,241 @@
         {
           "name": "onDismiss",
           "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "data-grid": {
+      "typeName": "DataGridProps",
+      "props": [
+        {
+          "name": "columns",
+          "type": "DataGridColumn[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "rows",
+          "type": "DataGridRow[]",
+          "required": false
+        },
+        {
+          "name": "defaultRows",
+          "type": "DataGridRow[]",
+          "required": false
+        },
+        {
+          "name": "onRowsChange",
+          "type": "(rows: DataGridRow[]) => void",
+          "required": false
+        },
+        {
+          "name": "dataSource",
+          "type": "DataGridDataSource",
+          "required": false
+        },
+        {
+          "name": "sort",
+          "type": "DataGridSort[]",
+          "required": false
+        },
+        {
+          "name": "defaultSort",
+          "type": "DataGridSort[]",
+          "required": false
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: DataGridSort[]) => void",
+          "required": false
+        },
+        {
+          "name": "filters",
+          "type": "DataGridFilters",
+          "required": false
+        },
+        {
+          "name": "defaultFilters",
+          "type": "DataGridFilters",
+          "required": false
+        },
+        {
+          "name": "onFiltersChange",
+          "type": "(filters: DataGridFilters) => void",
+          "required": false
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultSearch",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSearchChange",
+          "type": "(search: string) => void",
+          "required": false
+        },
+        {
+          "name": "selectedIds",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultSelectedIds",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(ids: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "hiddenColumns",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "defaultHiddenColumns",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onHiddenColumnsChange",
+          "type": "(keys: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "pinnedColumns",
+          "type": "Record<string, DataGridPin>",
+          "required": false
+        },
+        {
+          "name": "defaultPinnedColumns",
+          "type": "Record<string, DataGridPin>",
+          "required": false
+        },
+        {
+          "name": "onPinnedColumnsChange",
+          "type": "(columns: Record<string, DataGridPin>) => void",
+          "required": false
+        },
+        {
+          "name": "density",
+          "type": "DataGridDensity",
+          "required": false
+        },
+        {
+          "name": "defaultDensity",
+          "type": "DataGridDensity",
+          "required": false
+        },
+        {
+          "name": "onDensityChange",
+          "type": "(density: DataGridDensity) => void",
+          "required": false
+        },
+        {
+          "name": "groupBy",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultGroupBy",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onGroupByChange",
+          "type": "(key: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "rowNumbers",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "showToolbar",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "maxHeight",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "overscanRows",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "overscanColumns",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "error",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "exportFileName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onDeleteRows",
+          "type": "(ids: string[]) => void",
+          "required": false
+        },
+        {
+          "name": "onExport",
+          "type": "(format: DataGridExportFormat, rows: DataGridRow[]) => void",
+          "required": false
+        },
+        {
+          "name": "rowLabel",
+          "type": "(row: DataGridRow, index: number) => string",
           "required": false
         },
         {
@@ -3183,6 +3613,86 @@
         {
           "name": "disabled",
           "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "funnel-chart": {
+      "typeName": "FunnelChartProps",
+      "props": [
+        {
+          "name": "stages",
+          "type": "FunnelStage[]",
+          "required": true
+        },
+        {
+          "name": "segments",
+          "type": "FunnelSegment[]",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "view",
+          "type": "\"total\" | \"split\" | string",
+          "required": false
+        },
+        {
+          "name": "flow",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "orientation",
+          "type": "\"auto\" | \"horizontal\" | \"vertical\"",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "activeIndex",
+          "type": "number | null",
+          "required": false
+        },
+        {
+          "name": "defaultActiveIndex",
+          "type": "number | null",
+          "required": false
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(index: number | null) => void",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
           "required": false
         }
       ]
@@ -5288,6 +5798,261 @@
         }
       ]
     },
+    "quantity-morph": {
+      "typeName": "QuantityMorphProps",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "removable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "addLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "limitMessage",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onRefuse",
+          "type": "(reason: \"min\" | \"max\") => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "required": false
+        }
+      ]
+    },
+    "race-bar-chart": {
+      "typeName": "RaceBarChartProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "RaceBarItem[]",
+          "required": true
+        },
+        {
+          "name": "frames",
+          "type": "RaceBarFrame[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "groups",
+          "type": "RaceBarGroup[]",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "formatTick",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "bars",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "frame",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultFrame",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onFrameChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "playing",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultPlaying",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "(playing: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "frameDuration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "radar-chart": {
+      "typeName": "RadarChartProps",
+      "props": [
+        {
+          "name": "axes",
+          "type": "RadarAxis[]",
+          "required": true
+        },
+        {
+          "name": "series",
+          "type": "RadarSeries[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "rings",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, axis: RadarAxis) => string",
+          "required": false
+        },
+        {
+          "name": "activeAxis",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultActiveAxis",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onActiveAxisChange",
+          "type": "(key: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "radio-cards": {
       "typeName": "RadioCardsProps",
       "props": [
@@ -5578,6 +6343,96 @@
         }
       ]
     },
+    "realtime-stream": {
+      "typeName": "RealtimeStreamProps",
+      "props": [
+        {
+          "name": "points",
+          "type": "RealtimeStreamPoint[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "windowMs",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "formatTime",
+          "type": "(timestamp: number) => string",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultPaused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onPausedChange",
+          "type": "(paused: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "reorderable-list": {
       "typeName": "ReorderableListProps",
       "props": [
@@ -5844,6 +6699,86 @@
         {
           "name": "disabled",
           "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "sankey-flow": {
+      "typeName": "SankeyFlowProps",
+      "props": [
+        {
+          "name": "nodes",
+          "type": "SankeyNode[]",
+          "required": true
+        },
+        {
+          "name": "links",
+          "type": "SankeyLink[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "columns",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "particles",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultParticles",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onParticlesChange",
+          "type": "(on: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "particleToggle",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
           "required": false
         },
         {
@@ -7421,6 +8356,71 @@
         {
           "name": "categoryLabel",
           "type": "string",
+          "required": false
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "sunburst": {
+      "typeName": "SunburstProps",
+      "props": [
+        {
+          "name": "data",
+          "type": "SunburstNode",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "required": false
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "focus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultFocus",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onFocusChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
           "required": false
         },
         {

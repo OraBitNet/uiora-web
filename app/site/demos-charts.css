@@ -73,6 +73,63 @@
   width: min(100%, 760px);
 }
 
+.s-chart-canvas .s-demo-card-beeswarm {
+  gap: var(--space-4);
+  width: min(100%, 780px);
+}
+
+.s-chart-canvas .s-demo-card-chord {
+  gap: var(--space-5);
+  width: min(100%, 660px);
+}
+
+.s-chart-canvas .s-demo-card-funnel {
+  gap: var(--space-4);
+  width: min(100%, 700px);
+}
+
+.s-chart-canvas .s-demo-card-race {
+  gap: var(--space-5);
+  width: min(100%, 780px);
+}
+
+.s-chart-canvas .s-demo-card-radar {
+  gap: var(--space-5);
+  width: min(100%, 620px);
+}
+
+.s-chart-canvas .s-demo-card-realtime {
+  gap: var(--space-4);
+  width: min(100%, 780px);
+}
+
+.s-chart-canvas .s-demo-card-sankey {
+  gap: var(--space-5);
+  width: min(100%, 840px);
+}
+
+.s-chart-canvas .s-demo-card-sunburst {
+  gap: var(--space-5);
+  width: min(100%, 720px);
+}
+
+.s-chart-canvas .s-demo-card-grid {
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 1040px;
+}
+
+.s-chart-canvas:has(.s-demo-card-grid) .s-demo-canvas {
+  max-width: 1100px;
+}
+
+.s-chart-canvas:has(.s-demo-card-sankey) .s-demo-canvas,
+.s-chart-canvas:has(.s-demo-card-beeswarm) .s-demo-canvas,
+.s-chart-canvas:has(.s-demo-card-race) .s-demo-canvas,
+.s-chart-canvas:has(.s-demo-card-realtime) .s-demo-canvas {
+  max-width: 820px;
+}
+
 .s-chart-canvas .s-demo-top {
   display: flex;
   min-width: 0;

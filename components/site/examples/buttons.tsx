@@ -156,6 +156,50 @@ const userMenuCode = `<UserMenu
   onSignOut={signOut}
 />`;
 
+const cartFlyCode = `<CartFly
+  className="s-demo-cartfly"
+  defaultCount={1}
+  onAdd={(item) => setLastAdded(item.label ?? "Object")}
+>
+  <header className="s-demo-cartfly-head">
+    <div className="s-demo-heading">
+      <h3 id={titleId} className="s-demo-title">Studio objects</h3>
+      <p className="s-demo-meta">
+        {lastAdded ? \`\${lastAdded} added just now\` : "Small runs, made nearby"}
+      </p>
+    </div>
+    <CartFlyCart label="Studio cart" />
+  </header>
+
+  <div className="s-demo-cartfly-grid">
+    {objects.map((object) => (
+      <article
+        key={object.id}
+        className="s-demo-cartfly-card"
+        data-cart-fly-item={object.id}
+        data-cart-fly-label={object.name}
+        data-cart-fly-image={object.image}
+      >
+        <div className="s-demo-cartfly-photo">
+          <img src={object.image} alt="" data-cart-fly-source="" loading="lazy" />
+        </div>
+        <div className="s-demo-cartfly-copy">
+          <div>
+            <h4>{object.name}</h4>
+            <p>{object.detail}</p>
+          </div>
+          <span>{object.price}</span>
+        </div>
+        <CartFlyButton
+          item={{ id: object.id, label: object.name, image: object.image }}
+          addLabel="Add to cart"
+          addedLabel="Added"
+        />
+      </article>
+    ))}
+  </div>
+</CartFly>`;
+
 export const buttonsExamples: Record<string, Example[]> = {
   button: [
     {
@@ -297,6 +341,14 @@ export const buttonsExamples: Record<string, Example[]> = {
       title: "头像后的账户入口",
       code: userMenuCode,
       demo: "Account",
+    },
+  ],
+
+  "cart-fly": [
+    {
+      title: "商品飞入购物车",
+      code: cartFlyCode,
+      demo: "StudioObjects",
     },
   ],
 };
