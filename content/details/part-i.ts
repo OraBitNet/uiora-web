@@ -2,6 +2,22 @@ import type { ComponentDetail } from "./types";
 
 /** 应用外壳：页头、命令面板、通知中心、空状态、侧栏、搜索结果与选择工具条 */
 export const detailsI: Record<string, ComponentDetail> = {
+  "crm-contacts": {
+    whenNotToUse: [
+      "只需要独立联系人表格时使用 data-table。",
+      "只需要导航时使用 sidebar。",
+    ],
+    keyboard: [
+      { keys: "mod+k", action: "聚焦联系人搜索框" },
+      { keys: "tab", action: "在导航、筛选、表格行和记录面板操作之间移动" },
+      { keys: "enter", action: "打开聚焦的联系人、公司或交易记录" },
+      { keys: "esc", action: "关闭移动端导航或记录面板" },
+    ],
+    motion: "行选择、筛选和记录面板切换使用短时过渡；reduced motion 下保留状态更新并移除位移动画。",
+    responsive: "容器低于 600px 时侧栏和记录面板转为抽屉，表格维持横向可滚动布局。",
+    performance: "表格只渲染当前页面数据，联系人、公司、交易和任务共用同一份上下文状态。",
+    notesForAi: "客户端组件。传入 contacts、tasks、owners 和 stages 可接入真实数据，受控选择与变化回调适合连接路由或后端状态。",
+  },
   "page-header": {
     whenNotToUse: [
       "只有标题与返回链接的简单页面用 breadcrumb 或普通页头即可，完整项目页头会显得过重。",
