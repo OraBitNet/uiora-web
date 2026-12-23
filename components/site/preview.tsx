@@ -32,7 +32,7 @@ export function Preview({
   definition?: PreviewDefinition;
 }) {
   if (definition) {
-    return <PreviewShell key={definition.slug + "/" + definition.demo} code={code} filename={filename} note={note} definition={definition} />;
+    return <PreviewShell key={`${definition.slug}/${definition.demo}`} code={code} filename={filename} note={note} definition={definition} />;
   }
 
   if (canvas) {
@@ -82,7 +82,7 @@ function ScreenStage({ definition, mobile }: { definition: PreviewDefinition; mo
 
   return (
     <div className={mobile ? "s-preview-phone" : "s-preview-desktop"}>
-      <div className="s-device-viewport" ref={viewport} style={{ aspectRatio: width + " / " + height }}>
+      <div className="s-device-viewport" ref={viewport} style={{ aspectRatio: `${width} / ${height}` }}>
         <div className="s-device-content" style={{ width, height }}>
           <IframePreview definition={definition} />
         </div>
@@ -119,7 +119,7 @@ function FullscreenPreview({ definition, mode, onClose }: {
   }, []);
 
   return (
-    <dialog ref={dialog} aria-label={definition.title + " 全屏预览"} className="s-preview-dialog" onClose={onClose}>
+    <dialog ref={dialog} aria-label={`${definition.title} 全屏预览`} className="s-preview-dialog" onClose={onClose}>
       <div className="s-preview-panel-head">
         <span className="s-preview-panel-title">{definition.title}</span>
         <button type="button" className="s-preview-close" aria-label="Close fullscreen" onClick={() => dialog.current?.close()}>

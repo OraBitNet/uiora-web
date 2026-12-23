@@ -253,7 +253,7 @@ export class RemotePreview extends React.Component<RemotePreviewProps, PreviewSt
       observer.observe(this.host, { childList: true });
       if (demo !== undefined) {
         if (!bundle.mountDemo || !bundle.demoNames?.includes(demo)) {
-          throw new Error("找不到演示 “" + demo + "”，请检查链接。");
+          throw new Error(`找不到演示 “${demo}”，请检查链接。`);
         }
         this.handle = bundle.mountDemo(this.host, demo, this.collectProps(), { onReady, onError });
       } else if (bundle.mountNamed && exportName) {

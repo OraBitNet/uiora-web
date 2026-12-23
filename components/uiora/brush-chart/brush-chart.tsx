@@ -369,7 +369,7 @@ export function BrushChart({ data, label, unit = "", formatValue = value => grou
   const format = (value: number) => `${formatValue(value)}${unit ? ` ${unit}` : ""}`;
   const reading = index === null ? null : points[index];
   const previous = index !== null && index >= 7 ? points[index - 7] : null;
-  const change = reading && previous && previous.value ? (reading.value - previous.value) / previous.value : null;
+  const change = reading && previous?.value ? (reading.value - previous.value) / previous.value : null;
   const windowText = `${shortDate.format(start)} to ${shortDate.format(end)}`;
   const inWindow = events.filter(event => event.t >= start && event.t <= end);
   // Event labels are placed left to right and skipped when they would collide with the one before.

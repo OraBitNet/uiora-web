@@ -67,7 +67,7 @@ export function TimePicker({ label, value, defaultValue = "09:00", onChange, des
   const choose = (next: string) => { if (value === undefined) setInternal(next); onChange?.(next); setOpen(false); };
   const openMenu = () => {
     const selectedIndex = options.indexOf(selected);
-    setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
+    setActiveIndex(Math.max(0, selectedIndex));
     centerOnOpen.current = true;
     setOpen(true);
   };
@@ -75,7 +75,7 @@ export function TimePicker({ label, value, defaultValue = "09:00", onChange, des
     if (event.key === "Escape") { event.preventDefault(); setOpen(false); return; }
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      if (open && activeIndex >= 0) choose(options[activeIndex]!);
+      if (open && activeIndex >= 0) { const next = options[activeIndex]; if (next !== undefined) choose(next); }
       else openMenu();
       return;
     }
