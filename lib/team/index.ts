@@ -70,7 +70,8 @@ export async function createOrganizationForUser(userId: string, name: string) {
       .insert(organization)
       .values({ name, slug, seatLimit })
       .returning();
-    const org = orgRows[0]!;
+    const org = orgRows[0];
+    if (!org) throw new Error("Failed to create organization.");
     await tx.insert(member).values({
       organizationId: org.id,
       userId,
@@ -105,7 +106,9 @@ export async function inviteMember(
     .insert(invitation)
     .values({ organizationId, email, role, token, expiresAt })
     .returning();
-  return { invitation: rows[0]!, seatLimit, usage };
+  const invitationRow = rows[0];
+  if (!invitationRow) throw new Error("Failed to create invitation.");
+  return { invitation: invitationRow, seatLimit, usage };
 }
 
 export async function acceptInvitation(token: string, userId: string) {

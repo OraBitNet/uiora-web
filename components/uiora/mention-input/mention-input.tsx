@@ -497,7 +497,6 @@ export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(fu
                 <motion.li aria-hidden="true" className={styles.highlight} style={{ y: hy, height: hh }} />
                 {suggestions.map((suggestion, index) => {
                   // biome-ignore lint/a11y/useKeyWithClickEvents: options follow the listbox's aria-activedescendant pattern, so the textarea owns keyboard movement.
-                  // biome-ignore lint/a11y/useFocusableInteractive: options are reached through aria-activedescendant instead of their own tab stop.
                   // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: the option role is what aria-activedescendant targets in this popup.
                   return <li role="option"
                     key={`${suggestion.kind}-${suggestion.item.id}`}
