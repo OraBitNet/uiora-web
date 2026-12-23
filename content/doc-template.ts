@@ -3,13 +3,11 @@
  * ---------------------------------------------------------------------------
  * 四类 kind（component / ai / block / screen）共用同一套区块顺序，
  * 某一块是否有内容由数据决定：有内容才渲染，也才会进入右侧目录。
- * 新增文档区块时只改这里，页面与 Markdown 都按同一顺序输出。
  */
 export interface DocBlockContext {
   hasWhenToUse: boolean;
   hasWhenNotToUse: boolean;
   hasUsage: boolean;
-  hasCode?: boolean;
   hasApi: boolean;
   hasKeyboard: boolean;
   hasAccessibility: boolean;
@@ -51,12 +49,6 @@ const BLOCKS: Array<DocBlock & { show: (context: DocBlockContext) => boolean }> 
     id: "usage",
     label: "用法",
     show: (context) => context.hasUsage,
-  },
-  {
-    id: "code",
-    label: "代码",
-    description: "完整可运行代码，包含数据、状态与事件处理。",
-    show: (context) => Boolean(context.hasCode),
   },
   {
     id: "api",

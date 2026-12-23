@@ -6,7 +6,6 @@ import { ArrowUpRight } from "lucide-react";
 import { InstallCommand } from "@/components/site/code-block";
 import { ContractDetails } from "@/components/site/contract-details";
 import {
-  ComponentCode,
   ComponentPreview,
   ComponentUsage,
   CopyPageButton,
@@ -22,7 +21,6 @@ import { getDetail } from "@/content/details";
 import { docBlocksFor } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
-import { componentCodeExampleFor } from "@/content/component-examples";
 import { props } from "@/content/props";
 import { componentItems, getRegistryItem } from "@/content/generated/registry";
 import { statusMeta } from "@/content/status";
@@ -108,7 +106,6 @@ export default async function ComponentPage({
     hasWhenToUse: Boolean(whenToUse),
     hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
     hasUsage: Boolean(importSnippet),
-    hasCode: Boolean(componentCodeExampleFor(item.name)),
     hasApi: rows.length > 0,
     hasKeyboard: Boolean(detail?.keyboard?.length),
     hasAccessibility: notes.length > 0,
@@ -210,9 +207,7 @@ export default async function ComponentPage({
           </>
         );
       case "usage":
-        return <ComponentUsage slug={component.name} importSnippet={importSnippet} />;
-      case "code":
-        return <ComponentCode slug={component.name} />;
+        return <ComponentUsage importSnippet={importSnippet} />;
       case "api":
         return (
           <div className="s-table-wrap">

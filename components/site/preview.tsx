@@ -16,6 +16,7 @@ export function Preview({
   children,
   code,
   filename,
+  note,
   block = false,
   canvas = false,
   shell = false,
@@ -24,6 +25,7 @@ export function Preview({
   children: ReactNode;
   code?: string;
   filename?: string;
+  note?: string;
   block?: boolean;
   canvas?: boolean;
   shell?: boolean;
@@ -31,7 +33,7 @@ export function Preview({
 }) {
   if (shell) {
     return (
-      <PreviewShell code={code} filename={filename} canvas={canvas} frame={frame}>
+      <PreviewShell code={code} filename={filename} note={note} canvas={canvas} frame={frame}>
         {children}
       </PreviewShell>
     );
@@ -107,12 +109,14 @@ function PreviewShell({
   children,
   code,
   filename,
+  note,
   canvas,
   frame,
 }: {
   children: ReactNode;
   code?: string;
   filename?: string;
+  note?: string;
   canvas?: boolean;
   frame?: IframePreviewProps;
 }) {
@@ -236,6 +240,7 @@ function PreviewShell({
         {tab === "code" && (
           <div className="s-preview-code">
             <CodeBlock code={code ?? ""} language="tsx" filename={filename ?? "usage.tsx"} />
+            {note ? <p className="s-small">{note}</p> : null}
           </div>
         )}
         {frame ? (
