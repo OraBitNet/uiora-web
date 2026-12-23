@@ -71,7 +71,7 @@ function isExportedFunction(statement) {
  * - 剔除站点专用 s-* 样式类，替换站点媒体路径；
  * - 每个导出的 demo 生成一个带默认导出的完整 TSX 文件。
  */
-export function buildComponentExamples(source, fileName, item) {
+export async function buildComponentExamples(source, fileName, item, readStyles) {
   const sourceFile = ts.createSourceFile(
     fileName,
     source,
@@ -82,9 +82,18 @@ export function buildComponentExamples(source, fileName, item) {
   const imports = [];
   const declarations = [];
   const demos = [];
+  const styles = [];
+  const extras = new Set();
 
   for (const statement of sourceFile.statements) {
     if (ts.isImportDeclaration(statement)) {
+      const specifier = statement.moduleSpecifier.text;
+      if (/^\.\/[a-z0-9-]+\.demo\.css$/.test(specifier)) {
+        styles.push((await readStyles(specifier)).trim());
+        continue;
+      }
+      const dependency = specifier.match(/^\.\.\/\.\.\/registry\/uiora\/([^/]+)\//)?.[1];
+      if (dependency && dependency !== item.name) extras.add(dependency);
       imports.push(transformDemoText(statement.getText(sourceFile)));
     } else if (isExportedFunction(statement)) {
       demos.push(statement);
@@ -100,13 +109,27 @@ export function buildComponentExamples(source, fileName, item) {
   for (const [index, demo] of demos.entries()) {
     const demoName = demo.name.text;
     const body = transformDemoText(demo.body.getText(sourceFile));
+    const component = `${pascalCase(item.name)}Example`;
     const code = [
       '"use client";',
       "",
       ...imports,
       "",
       ...declarations.flatMap((declaration) => [declaration, ""]),
-      `export default function ${pascalCase(item.name)}Example() ${body}`,
+      ...(styles.length ? [
+        `function ${demoName}() ${body}`,
+        "",
+        `export default function ${component}() {`,
+        "  return (",
+        "    <>",
+        `      <${demoName} />`,
+        "      <style>{`",
+        styles.join("\n\n").replace(/\\|`|\$\{/g, "\\$&"),
+        "`}</style>",
+        "    </>",
+        "  );",
+        "}",
+      ] : [`export default function ${component}() ${body}`]),
       "",
     ]
       .join("\n")
@@ -119,6 +142,9 @@ export function buildComponentExamples(source, fileName, item) {
         index === 0 ? `${title} 完整代码` : `${title} 完整代码：${demoName}`,
       note: [
         "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        styles.length && extras.size
+          ? `本示例还需安装 ${Array.from(extras, (name) => `@uiora/${name}`).join("、")}。`
+          : "",
         hasMedia ? "演示图片来自 uiora 文档站，生产环境请替换为你自己的图片地址。" : "",
       ]
         .filter(Boolean)

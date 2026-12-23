@@ -7896,7 +7896,7 @@ export const props: Record<string, PropRow[]> = {
     {
       name: "summarize",
       type: "(items: BeeswarmItem[], brushed: boolean) => string",
-      description: "自定义摘要文案，参数为当前可见数据点与是否处于刷选状态。",
+      description: "自定义摘要文案。刷选时传入选中的数据点和 true，否则传入全部可见数据点和 false。",
     },
     {
       name: "height",
@@ -8030,7 +8030,7 @@ export const props: Record<string, PropRow[]> = {
       name: "columns",
       type: "DataGridColumn[]",
       description:
-        "列定义 { key, header, width?, type?, options?, pinned?, editable?, aggregate? 等 }；type 决定单元格编辑器与格式化方式。",
+        "列定义 { key, header, width?, type?, options?, pinned?, editable?, aggregate?, render? 等 }。render(value, row, display) 可在单元格中显示头像等自定义内容；复制和导出仍使用格式化文本。",
     },
     {
       name: "label",
