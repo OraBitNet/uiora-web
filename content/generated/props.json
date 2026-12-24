@@ -6354,6 +6354,30 @@
           "description": "Workspace name in the sidebar and breadcrumbs."
         },
         {
+          "name": "workspaceOptions",
+          "type": "string[]",
+          "required": false,
+          "description": "Workspaces shown in the workspace switcher."
+        },
+        {
+          "name": "onWorkspaceChange",
+          "type": "(workspace: string) => void",
+          "required": false,
+          "description": "Called after the active workspace changes."
+        },
+        {
+          "name": "userOptions",
+          "type": "CrmOwner[]",
+          "required": false,
+          "description": "Users shown in the account switcher. Defaults to owners."
+        },
+        {
+          "name": "onCurrentUserChange",
+          "type": "(user: CrmOwner) => void",
+          "required": false,
+          "description": "Called after the active user changes."
+        },
+        {
           "name": "monthlyTarget",
           "type": "number",
           "required": false,
@@ -6482,6 +6506,30 @@
               "type": "string",
               "optional": true,
               "description": "Workspace name in the sidebar and breadcrumbs."
+            },
+            {
+              "name": "workspaceOptions",
+              "type": "string[]",
+              "optional": true,
+              "description": "Workspaces shown in the workspace switcher."
+            },
+            {
+              "name": "onWorkspaceChange",
+              "type": "(workspace: string) => void",
+              "optional": true,
+              "description": "Called after the active workspace changes."
+            },
+            {
+              "name": "userOptions",
+              "type": "CrmOwner[]",
+              "optional": true,
+              "description": "Users shown in the account switcher. Defaults to owners."
+            },
+            {
+              "name": "onCurrentUserChange",
+              "type": "(user: CrmOwner) => void",
+              "optional": true,
+              "description": "Called after the active user changes."
             },
             {
               "name": "monthlyTarget",
