@@ -2352,6 +2352,26 @@
           "required": false
         },
         {
+          "name": "workspaceOptions",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "onWorkspaceChange",
+          "type": "(workspace: string) => void",
+          "required": false
+        },
+        {
+          "name": "userOptions",
+          "type": "CrmOwner[]",
+          "required": false
+        },
+        {
+          "name": "onCurrentUserChange",
+          "type": "(user: CrmOwner) => void",
+          "required": false
+        },
+        {
           "name": "monthlyTarget",
           "type": "number",
           "required": false
