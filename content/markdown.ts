@@ -91,7 +91,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
       "## Usage",
       "",
       "```tsx",
-      detail?.usage ? `${importSnippet}\n\n${detail.usage}` : importSnippet,
+      detail?.usage ?? importSnippet,
       "```",
       "",
     );

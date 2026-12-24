@@ -328,31 +328,31 @@
         "filename": "components/examples/crm-contacts/default.tsx",
         "summary": "CRM Contacts 完整代码",
         "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        "code": "\"use client\";\n\nimport CrmContacts from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\n\nexport default function CrmContactsExample() {\n  return (\n    <CrmContacts\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
+        "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport CrmContacts, {\n  type CrmContact,\n} from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\nimport {\n  sampleContacts,\n  sampleOwners,\n} from \"@/components/uiora/screen/crm-contacts/crm.data\";\n\nfunction useCrmExampleState() {\n  const [contacts, setContacts] = useState<CrmContact[]>(sampleContacts);\n\n  return {\n    contacts,\n    onContactsChange: setContacts,\n  };\n}\n\nexport default function CrmContactsExample() {\n  const { contacts, onContactsChange } = useCrmExampleState();\n\n  return (\n    <CrmContacts\n      contacts={contacts}\n      onContactsChange={onContactsChange}\n      owners={sampleOwners}\n      currentUser=\"Ryan Sullivan\"\n      currentUserEmail=\"ryan@vela.so\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
       },
       "Companies": {
         "filename": "components/examples/crm-contacts/companies.tsx",
         "summary": "CRM Contacts 完整代码：Companies",
         "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        "code": "\"use client\";\n\nimport CrmContacts from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\n\nexport default function CrmContactsExample() {\n  return (\n    <CrmContacts\n      defaultPage=\"companies\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
+        "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport CrmContacts, {\n  type CrmContact,\n} from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\nimport {\n  sampleContacts,\n  sampleOwners,\n} from \"@/components/uiora/screen/crm-contacts/crm.data\";\n\nfunction useCrmExampleState() {\n  const [contacts, setContacts] = useState<CrmContact[]>(sampleContacts);\n\n  return {\n    contacts,\n    onContactsChange: setContacts,\n  };\n}\n\nexport default function CrmContactsExample() {\n  const { contacts, onContactsChange } = useCrmExampleState();\n\n  return (\n    <CrmContacts\n      contacts={contacts}\n      onContactsChange={onContactsChange}\n      owners={sampleOwners}\n      currentUser=\"Ryan Sullivan\"\n      currentUserEmail=\"ryan@vela.so\"\n      defaultPage=\"companies\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
       },
       "Deals": {
         "filename": "components/examples/crm-contacts/deals.tsx",
         "summary": "CRM Contacts 完整代码：Deals",
         "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        "code": "\"use client\";\n\nimport CrmContacts from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\n\nexport default function CrmContactsExample() {\n  return (\n    <CrmContacts\n      defaultPage=\"deals\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
+        "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport CrmContacts, {\n  type CrmContact,\n} from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\nimport {\n  sampleContacts,\n  sampleOwners,\n} from \"@/components/uiora/screen/crm-contacts/crm.data\";\n\nfunction useCrmExampleState() {\n  const [contacts, setContacts] = useState<CrmContact[]>(sampleContacts);\n\n  return {\n    contacts,\n    onContactsChange: setContacts,\n  };\n}\n\nexport default function CrmContactsExample() {\n  const { contacts, onContactsChange } = useCrmExampleState();\n\n  return (\n    <CrmContacts\n      contacts={contacts}\n      onContactsChange={onContactsChange}\n      owners={sampleOwners}\n      currentUser=\"Ryan Sullivan\"\n      currentUserEmail=\"ryan@vela.so\"\n      defaultPage=\"deals\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
       },
       "Tasks": {
         "filename": "components/examples/crm-contacts/tasks.tsx",
         "summary": "CRM Contacts 完整代码：Tasks",
         "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        "code": "\"use client\";\n\nimport CrmContacts from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\n\nexport default function CrmContactsExample() {\n  return (\n    <CrmContacts\n      defaultPage=\"tasks\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
+        "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport CrmContacts, {\n  type CrmContact,\n} from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\nimport {\n  sampleContacts,\n  sampleOwners,\n} from \"@/components/uiora/screen/crm-contacts/crm.data\";\n\nfunction useCrmExampleState() {\n  const [contacts, setContacts] = useState<CrmContact[]>(sampleContacts);\n\n  return {\n    contacts,\n    onContactsChange: setContacts,\n  };\n}\n\nexport default function CrmContactsExample() {\n  const { contacts, onContactsChange } = useCrmExampleState();\n\n  return (\n    <CrmContacts\n      contacts={contacts}\n      onContactsChange={onContactsChange}\n      owners={sampleOwners}\n      currentUser=\"Ryan Sullivan\"\n      currentUserEmail=\"ryan@vela.so\"\n      defaultPage=\"tasks\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
       },
       "Record": {
         "filename": "components/examples/crm-contacts/record.tsx",
         "summary": "CRM Contacts 完整代码：Record",
         "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        "code": "\"use client\";\n\nimport CrmContacts from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\n\nexport default function CrmContactsExample() {\n  return (\n    <CrmContacts\n      defaultPage=\"people\"\n      defaultSelectedId=\"contact-olivia-bennett\"\n    />\n  );\n}"
+        "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport CrmContacts, {\n  type CrmContact,\n} from \"@/components/uiora/screen/crm-contacts/crm-contacts\";\nimport {\n  sampleContacts,\n  sampleOwners,\n} from \"@/components/uiora/screen/crm-contacts/crm.data\";\n\nfunction useCrmExampleState() {\n  const [contacts, setContacts] = useState<CrmContact[]>(sampleContacts);\n\n  return {\n    contacts,\n    onContactsChange: setContacts,\n  };\n}\n\nexport default function CrmContactsExample() {\n  const { contacts, onContactsChange } = useCrmExampleState();\n\n  return (\n    <CrmContacts\n      contacts={contacts}\n      onContactsChange={onContactsChange}\n      owners={sampleOwners}\n      currentUser=\"Ryan Sullivan\"\n      currentUserEmail=\"ryan@vela.so\"\n      defaultPage=\"people\"\n      defaultSelectedId=\"contact-olivia-bennett\"\n      workspace=\"Arc CRM\"\n    />\n  );\n}"
       }
     },
     "data-grid": {

@@ -3,14 +3,24 @@ import type { ComponentDetail } from "./types";
 /** 应用外壳：页头、命令面板、通知中心、空状态、侧栏、搜索结果与选择工具条 */
 export const detailsI: Record<string, ComponentDetail> = {
   "crm-contacts": {
-    usage: `export default function ContactsPage() {
+    usage: `"use client";
+
+import { useState } from "react";
+import CrmContacts, { type CrmContact } from "@/components/uiora/screen/crm-contacts/crm-contacts";
+import { sampleContacts, sampleOwners } from "@/components/uiora/screen/crm-contacts/crm.data";
+
+export default function ContactsPage() {
+  const [contacts, setContacts] = useState<CrmContact[]>(sampleContacts);
+
   return (
     <div style={{ height: "100dvh" }}>
       <CrmContacts
-        defaultContacts={contacts}
-        owners={owners}
+        contacts={contacts}
+        onContactsChange={setContacts}
+        owners={sampleOwners}
         currentUser="Ryan Sullivan"
-        onContactsChange={(next) => saveContacts(next)}
+        currentUserEmail="ryan@vela.so"
+        workspace="Arc CRM"
       />
     </div>
   );

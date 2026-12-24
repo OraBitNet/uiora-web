@@ -42,7 +42,7 @@ export function ComponentUsage({
   usage?: string;
 }) {
   if (!importSnippet) return null;
-  const code = usage ? `${importSnippet}\n\n${usage}` : importSnippet;
+  const code = usage ?? importSnippet;
   return (
     <>
       <CodeBlock code={code} language="tsx" filename={usage ? "usage.tsx" : "import.tsx"} />
