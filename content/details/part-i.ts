@@ -3,6 +3,18 @@ import type { ComponentDetail } from "./types";
 /** 应用外壳：页头、命令面板、通知中心、空状态、侧栏、搜索结果与选择工具条 */
 export const detailsI: Record<string, ComponentDetail> = {
   "crm-contacts": {
+    usage: `export default function ContactsPage() {
+  return (
+    <div style={{ height: "100dvh" }}>
+      <CrmContacts
+        defaultContacts={contacts}
+        owners={owners}
+        currentUser="Ryan Sullivan"
+        onContactsChange={(next) => saveContacts(next)}
+      />
+    </div>
+  );
+}`,
     whenNotToUse: [
       "只需要独立联系人表格时使用 data-table。",
       "只需要导航时使用 sidebar。",

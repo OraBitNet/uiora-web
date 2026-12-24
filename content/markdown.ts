@@ -87,7 +87,14 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
 
   const importSnippet = importSnippetFor(item);
   if (importSnippet) {
-    lines.push("## Usage", "", "```tsx", importSnippet, "```", "");
+    lines.push(
+      "## Usage",
+      "",
+      "```tsx",
+      detail?.usage ? `${importSnippet}\n\n${detail.usage}` : importSnippet,
+      "```",
+      "",
+    );
   }
 
   const componentExample = item.type === "registry:ui" ? componentCodeExampleFor(item.name) : undefined;
@@ -163,4 +170,12 @@ export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): s
   return index >= 0
     ? `${base.slice(0, index)}\n${section}${base.slice(index + 1)}`
     : `${base}\n${section}`;
+}
+
+/** 屏幕 Markdown：与详情页「复制页面」一致，并把来源路径改为 /screens。 */
+export function buildScreenMarkdown(item: RegistryItem, locale: Locale = "en"): string {
+  return buildComponentMarkdown(item, locale).replace(
+    `来源：uiora 文档站 /components/${item.name}`,
+    `来源：uiora 文档站 /screens/${item.name}`,
+  );
 }

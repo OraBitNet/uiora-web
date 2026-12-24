@@ -8,6 +8,8 @@ export interface KeyboardShortcut {
 }
 
 export interface ComponentDetail {
+  /** 简短 JSX 用法；导入语句由文档页根据 registry 自动补全。 */
+  usage?: string;
   /** 什么时候不该用这个组件，换用什么。 */
   whenNotToUse?: string[];
   /** 组件自身的键盘交互；全局快捷键（如 ⌘K）不写在这里。 */
