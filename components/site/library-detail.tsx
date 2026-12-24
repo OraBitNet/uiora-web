@@ -155,7 +155,7 @@ export function LibraryDetail({
           </>
         );
       case "usage":
-        return <ComponentUsage importSnippet={importSnippet} usage={blockExample?.usage} />;
+        return <ComponentUsage importSnippet={importSnippet} usage={blockExample?.usage ?? detail?.usage} />;
       case "api":
         return (
           <div className="s-table-wrap">
@@ -220,7 +220,13 @@ export function LibraryDetail({
   return (
     <DocsShell
       toc={toc}
-      markdownHref={kind === "block" ? `/blocks/${item.name}/markdown` : undefined}
+      markdownHref={
+        kind === "block"
+          ? `/blocks/${item.name}/markdown`
+          : kind === "screen"
+            ? `/screens/${item.name}/markdown`
+            : undefined
+      }
     >
       <div className="s-breadcrumb">
         <Breadcrumb

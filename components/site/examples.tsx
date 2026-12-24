@@ -89,6 +89,9 @@ export function getExamples(slug: string): Example[] | undefined {
         note: fullExample.note,
       };
     }
+    if (example.shell && example.code) {
+      return example;
+    }
     const code = example.demo ? EXAMPLE_CODE[slug]?.[example.demo] : undefined;
     return code ? { ...example, code } : example;
   });
