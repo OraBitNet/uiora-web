@@ -1,85 +1,87 @@
 import type { Example } from "./types";
 
+function crmExampleCode({
+  defaultPage,
+  defaultSelectedId,
+}: {
+  defaultPage?: string;
+  defaultSelectedId?: string;
+} = {}) {
+  const pageLine = defaultPage ? `      defaultPage="${defaultPage}"\n` : "";
+  const selectedLine = defaultSelectedId
+    ? `      defaultSelectedId="${defaultSelectedId}"\n`
+    : "";
+
+  return `"use client";
+
+import { useState } from "react";
+import CrmContacts, {
+  type CrmContact,
+} from "@/components/uiora/screen/crm-contacts/crm-contacts";
+import {
+  sampleContacts,
+  sampleOwners,
+} from "@/components/uiora/screen/crm-contacts/crm.data";
+
+function useCrmExampleState() {
+  const [contacts, setContacts] = useState<CrmContact[]>(sampleContacts);
+
+  return {
+    contacts,
+    onContactsChange: setContacts,
+  };
+}
+
+export default function CrmContactsExample() {
+  const { contacts, onContactsChange } = useCrmExampleState();
+
+  return (
+    <CrmContacts
+      contacts={contacts}
+      onContactsChange={onContactsChange}
+      owners={sampleOwners}
+      currentUser="Ryan Sullivan"
+      currentUserEmail="ryan@vela.so"
+${pageLine}${selectedLine}      workspace="Arc CRM"
+    />
+  );
+}`;
+}
+
 export const systemExamples: Record<string, Example[]> = {
   "crm-contacts": [
     {
       title: "联系人工作区",
       demo: "Default",
       shell: true,
-      code: `"use client";
-
-import CrmContacts from "@/components/uiora/screen/crm-contacts/crm-contacts";
-
-export default function ContactsPage() {
-  return (
-    <CrmContacts workspace="Arc CRM" />
-  );
-}`,
+      code: crmExampleCode(),
     },
     {
       title: "公司视图",
       demo: "Companies",
       shell: true,
-      code: `"use client";
-
-import CrmContacts from "@/components/uiora/screen/crm-contacts/crm-contacts";
-
-export default function CompaniesPage() {
-  return (
-    <CrmContacts
-      defaultPage="companies"
-      workspace="Arc CRM"
-    />
-  );
-}`,
+      code: crmExampleCode({ defaultPage: "companies" }),
     },
     {
       title: "交易视图",
       demo: "Deals",
       shell: true,
-      code: `"use client";
-
-import CrmContacts from "@/components/uiora/screen/crm-contacts/crm-contacts";
-
-export default function DealsPage() {
-  return (
-    <CrmContacts
-      defaultPage="deals"
-      workspace="Arc CRM"
-    />
-  );
-}`,
+      code: crmExampleCode({ defaultPage: "deals" }),
     },
     {
       title: "任务视图",
       demo: "Tasks",
       shell: true,
-      code: `"use client";
-
-import CrmContacts from "@/components/uiora/screen/crm-contacts/crm-contacts";
-
-export default function TasksPage() {
-  return (
-    <CrmContacts
-      defaultPage="tasks"
-      workspace="Arc CRM"
-    />
-  );
-}`,
+      code: crmExampleCode({ defaultPage: "tasks" }),
     },
     {
       title: "联系人记录",
       demo: "Record",
       shell: true,
-      code: `"use client";
-
-import CrmContacts from "@/components/uiora/screen/crm-contacts/crm-contacts";
-
-export default function ContactPage() {
-  return (
-    <CrmContacts defaultSelectedId="contact-olivia-bennett" />
-  );
-}`,
+      code: crmExampleCode({
+        defaultPage: "people",
+        defaultSelectedId: "contact-olivia-bennett",
+      }),
     },
   ],
   "status-dot": [
