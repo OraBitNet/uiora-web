@@ -123,14 +123,6 @@ export const mediaExamples: Record<string, Example[]> = {
       code: demos.items["card-to-article"].JournalStories,
     },
   ],
-  "black-hole": [
-    {
-      title: "删除邮件",
-      demo: "BlackHoleDemo",
-      canvas: true,
-      code: demos.items["black-hole"].BlackHoleDemo,
-    },
-  ],
   "cursor-trail-draw": [
     {
       title: "评审白板",

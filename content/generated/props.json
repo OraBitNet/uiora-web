@@ -1988,66 +1988,6 @@
         }
       }
     },
-    "black-hole": {
-      "typeName": "BlackHoleProps",
-      "props": [
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "required": true,
-          "description": "The list or grid whose items are removed."
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "style",
-          "type": "CSSProperties",
-          "required": false,
-          "description": ""
-        },
-        {
-          "name": "ref",
-          "type": "Ref<BlackHoleHandle>",
-          "required": false,
-          "description": "Receives `swallow` and `release`."
-        }
-      ],
-      "interfaces": {
-        "BlackHoleProps": {
-          "members": [
-            {
-              "name": "children",
-              "type": "ReactNode",
-              "optional": false,
-              "description": "The list or grid whose items are removed."
-            },
-            {
-              "name": "className",
-              "type": "string",
-              "optional": true,
-              "description": ""
-            },
-            {
-              "name": "style",
-              "type": "CSSProperties",
-              "optional": true,
-              "description": ""
-            },
-            {
-              "name": "ref",
-              "type": "Ref<BlackHoleHandle>",
-              "optional": true,
-              "description": "Receives `swallow` and `release`."
-            }
-          ],
-          "heritage": []
-        }
-      }
-    },
     "booking-pill": {
       "typeName": "BookingPillProps",
       "props": [
