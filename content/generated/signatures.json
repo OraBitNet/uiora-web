@@ -55,6 +55,41 @@
         }
       ]
     },
+    "action-morph": {
+      "typeName": "ActionMorphProps",
+      "props": [
+        {
+          "name": "actions",
+          "type": "ActionMorphAction[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "(submission: ActionMorphSubmission) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "corner",
+          "type": "\"end\" | \"start\"",
+          "required": false
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "action-swap": {
       "typeName": "ActionSwapProps",
       "props": [
@@ -145,6 +180,66 @@
         },
         {
           "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "activity-rings": {
+      "typeName": "ActivityRingsProps",
+      "props": [
+        {
+          "name": "metrics",
+          "type": "ActivityRingMetric[]",
+          "required": true
+        },
+        {
+          "name": "days",
+          "type": "ActivityRingDay[]",
+          "required": true
+        },
+        {
+          "name": "day",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultDay",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onDayChange",
+          "type": "(day: string) => void",
+          "required": false
+        },
+        {
+          "name": "focused",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultFocused",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onFocusedChange",
+          "type": "(metric: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "onRingClose",
+          "type": "(metric: string, day: string) => void",
+          "required": false
+        },
+        {
+          "name": "label",
           "type": "string",
           "required": false
         },
@@ -669,6 +764,121 @@
         }
       ]
     },
+    "black-hole": {
+      "typeName": "BlackHoleProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        },
+        {
+          "name": "ref",
+          "type": "Ref<BlackHoleHandle>",
+          "required": false
+        }
+      ]
+    },
+    "booking-pill": {
+      "typeName": "BookingPillProps",
+      "props": [
+        {
+          "name": "venue",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "venueDetail",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "times",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "isAvailable",
+          "type": "(date: string, time: string, partySize: number) => boolean",
+          "required": false
+        },
+        {
+          "name": "preferredTime",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "minPartySize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxPartySize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultPartySize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultSelectedIndex",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onConfirm",
+          "type": "(booking: Booking) => void",
+          "required": false
+        },
+        {
+          "name": "onStepChange",
+          "type": "(step: BookingStep) => void",
+          "required": false
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "bottom-sheet": {
       "typeName": "BottomSheetProps",
       "props": [
@@ -731,6 +941,96 @@
           "name": "children",
           "type": "ReactNode",
           "required": true
+        }
+      ]
+    },
+    "branch-graph": {
+      "typeName": "BranchGraphProps",
+      "props": [
+        {
+          "name": "commits",
+          "type": "BranchGraphCommit[]",
+          "required": true
+        },
+        {
+          "name": "branches",
+          "type": "BranchGraphBranch[]",
+          "required": true
+        },
+        {
+          "name": "pullRequest",
+          "type": "BranchGraphPullRequest",
+          "required": false
+        },
+        {
+          "name": "strategy",
+          "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+          "required": false
+        },
+        {
+          "name": "defaultStrategy",
+          "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+          "required": false
+        },
+        {
+          "name": "onStrategyChange",
+          "type": "(strategy: BranchGraphStrategy) => void",
+          "required": false
+        },
+        {
+          "name": "strategies",
+          "type": "BranchGraphStrategy[]",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "ahead",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "behind",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "autoplay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
         }
       ]
     },
@@ -1033,6 +1333,91 @@
         }
       ]
     },
+    "card-mirror-form": {
+      "typeName": "CardMirrorFormProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "issuer",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "namePlaceholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValues",
+          "type": "Partial<Record<CardField, string>>",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "(card: CardMirrorSubmit) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onBrandChange",
+          "type": "(brand: CardBrand) => void",
+          "required": false
+        },
+        {
+          "name": "testCards",
+          "type": "CardMirrorTestCard[]",
+          "required": false
+        },
+        {
+          "name": "maskNumber",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "tilt",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
     "card-stack": {
       "typeName": "CardStackProps",
       "props": [
@@ -1089,6 +1474,46 @@
         {
           "name": "renderEmpty",
           "type": "(reset: () => void) => ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "card-to-article": {
+      "typeName": "CardToArticleProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "ArticleItem[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(id: string | null) => void",
+          "required": false
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
           "required": false
         },
         {
@@ -1179,6 +1604,171 @@
         {
           "name": "countLabel",
           "type": "(count: number) => string",
+          "required": false
+        }
+      ]
+    },
+    "celebrate-button": {
+      "typeName": "CelebrateButtonProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true
+        },
+        {
+          "name": "onAction",
+          "type": "() => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"idle\" | \"pending\" | \"success\" | \"error\"",
+          "required": false
+        },
+        {
+          "name": "onStatusChange",
+          "type": "(status: CelebrateStatus) => void",
+          "required": false
+        },
+        {
+          "name": "successLabel",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "pendingLabel",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "errorLabel",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "cooldown",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "particles",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "charge-session": {
+      "typeName": "ChargeSessionProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "capacity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxPower",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "startCharge",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "minLimit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "taperAt",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onStateChange",
+          "type": "(state: ChargeSessionState) => void",
+          "required": false
+        },
+        {
+          "name": "onLimitChange",
+          "type": "(limit: number) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
           "required": false
         }
       ]
@@ -1429,6 +2019,81 @@
         {
           "name": "maxLines",
           "type": "number",
+          "required": false
+        }
+      ]
+    },
+    "code-magic-move": {
+      "typeName": "CodeMagicMoveProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "CodeMagicMoveStep[]",
+          "required": false
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
           "required": false
         }
       ]
@@ -2098,6 +2763,56 @@
         }
       ]
     },
+    "control-center": {
+      "typeName": "ControlCenterProps",
+      "props": [
+        {
+          "name": "focusModes",
+          "type": "FocusMode[]",
+          "required": true
+        },
+        {
+          "name": "channels",
+          "type": "ControlCenterChannel[]",
+          "required": true
+        },
+        {
+          "name": "people",
+          "type": "ControlCenterPerson[]",
+          "required": false
+        },
+        {
+          "name": "defaultVolume",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultTextSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "formatTime",
+          "type": "(date: Date) => string",
+          "required": false
+        },
+        {
+          "name": "onStateChange",
+          "type": "(state: ControlCenterState) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "cookie-consent": {
       "typeName": "CookieConsentProps",
       "props": [
@@ -2269,6 +2984,46 @@
         {
           "name": "ref",
           "type": "Ref<HTMLDivElement>",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "cover-flow": {
+      "typeName": "CoverFlowProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "CoverFlowItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "renderCaption",
+          "type": "(item: CoverFlowItem, index: number) => ReactNode",
           "required": false
         },
         {
@@ -2464,6 +3219,141 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "cursor-trail-draw": {
+      "typeName": "CursorTrailDrawProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "colors",
+          "type": "WhiteboardColor[]",
+          "required": false
+        },
+        {
+          "name": "defaultTool",
+          "type": "\"pen\" | \"laser\"",
+          "required": false
+        },
+        {
+          "name": "defaultSnap",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "smoothing",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "laserFade",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(items: WhiteboardItem[]) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "data-flow": {
+      "typeName": "DataFlowProps",
+      "props": [
+        {
+          "name": "sources",
+          "type": "DataFlowNode[]",
+          "required": true
+        },
+        {
+          "name": "destinations",
+          "type": "DataFlowNode[]",
+          "required": true
+        },
+        {
+          "name": "core",
+          "type": "DataFlowCore",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
           "required": false
         }
       ]
@@ -2829,6 +3719,116 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "date-reel": {
+      "typeName": "DateReelProps",
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"datetime\" | \"date\" | \"time\"",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: Date) => void",
+          "required": false
+        },
+        {
+          "name": "today",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "minuteStep",
+          "type": "1 | 5 | 10 | 15 | 30",
+          "required": false
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "presets",
+          "type": "DateReelPreset[] | false",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onConfirm",
+          "type": "(value: Date) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<DateReelLabels>",
+          "required": false
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
           "required": false
         }
       ]

@@ -415,4 +415,16 @@ export const chartsExamples: Record<string, Example[]> = {
   sunburst: [
     { title: "云支出结构", code: demos.items.sunburst.CloudSpend, demo: "CloudSpend", canvas: true },
   ],
+  "activity-rings": [
+    { title: "本周活动", code: demos.items["activity-rings"].WeeklyActivity, demo: "WeeklyActivity", canvas: true },
+  ],
+  "branch-graph": [
+    { title: "合并策略预览", code: demos.items["branch-graph"].MergePreview, demo: "MergePreview", canvas: true },
+  ],
+  "data-flow": [
+    { title: "数据管道概览", code: demos.items["data-flow"].PipelineOverview, demo: "PipelineOverview", canvas: true },
+  ],
+  "charge-session": [
+    { title: "充电站会话", code: demos.items["charge-session"].DepotCharger, demo: "DepotCharger", canvas: true },
+  ],
 };

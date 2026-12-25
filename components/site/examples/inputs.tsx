@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const inputCode = `<Input
@@ -570,6 +571,14 @@ export const inputsExamples: Record<string, Example[]> = {
       title: "录制组合键与快捷键速查",
       code: shortcutRecorderCode,
       demo: "Settings",
+    },
+  ],
+  "card-mirror-form": [
+    {
+      title: "支付卡片表单",
+      code: demos.items["card-mirror-form"].CardMirrorFormDemo,
+      canvas: true,
+      demo: "CardMirrorFormDemo",
     },
   ],
 };

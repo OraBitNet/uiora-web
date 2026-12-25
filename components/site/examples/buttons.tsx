@@ -307,4 +307,19 @@ export const buttonsExamples: Record<string, Example[]> = {
       demo: "StudioObjects",
     },
   ],
+  "action-morph": [
+    {
+      title: "快捷创建",
+      code: demos.items["action-morph"].TeamQuickCreate,
+      canvas: true,
+      demo: "TeamQuickCreate",
+    },
+  ],
+  "celebrate-button": [
+    {
+      title: "发布成功",
+      code: demos.items["celebrate-button"].PublishArticle,
+      demo: "PublishArticle",
+    },
+  ],
 };

@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const pickerCalendarCode = `<Calendar value={date} onChange={setDate} showToday />`;
@@ -96,6 +97,22 @@ export const pickersExamples: Record<string, Example[]> = {
       title: "聊天输入框",
       code: pickerEmojiCode,
       demo: "ChatComposer",
+    },
+  ],
+  "booking-pill": [
+    {
+      title: "预订桌位",
+      code: demos.items["booking-pill"].ReserveTable,
+      canvas: true,
+      demo: "ReserveTable",
+    },
+  ],
+  "date-reel": [
+    {
+      title: "安排发送时间",
+      code: demos.items["date-reel"].SendLaterScheduler,
+      canvas: true,
+      demo: "SendLaterScheduler",
     },
   ],
 };

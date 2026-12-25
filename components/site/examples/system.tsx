@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 function crmExampleCode({
@@ -148,6 +149,14 @@ export const systemExamples: Record<string, Example[]> = {
       demo: "Label",
       shell: true,
       code: `<SlotText value={live ? 'Live now' : 'Coming soon'} spins={2} announce />`,
+    },
+  ],
+  "control-center": [
+    {
+      title: "工作区快捷设置",
+      demo: "WorkspaceQuickSettings",
+      canvas: true,
+      code: demos.items["control-center"].WorkspaceQuickSettings,
     },
   ],
 };
