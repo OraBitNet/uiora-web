@@ -267,14 +267,6 @@
         "code": "\"use client\";\n\nimport { useState } from \"react\";\nimport { CelebrateButton } from \"@/components/uiora/celebrate-button/celebrate-button\";\n\nfunction PublishArticle() {\n  const [published, setPublished] = useState(false);\n\n  return (\n    <div className=\"uiora-cb-demo-stage\">\n      <CelebrateButton\n        successLabel=\"Published\"\n        pendingLabel=\"Publishing\"\n        errorLabel=\"Try again\"\n        onAction={async () => {\n          await new Promise((resolve) => setTimeout(resolve, 900));\n          setPublished(true);\n        }}\n      >\n        Publish site\n      </CelebrateButton>\n      <span className=\"uiora-cb-demo-note\" aria-live=\"polite\">\n        {published ? \"Live for 2,480 subscribers\" : \"\"}\n      </span>\n    </div>\n  );\n}\n\nexport default function CelebrateButtonExample() {\n  return (\n    <>\n      <PublishArticle />\n      <style>{`\n.uiora-cb-demo-stage {\n  display: grid;\n  width: min(100%, 640px);\n  height: 400px;\n  place-items: center;\n  margin-inline: auto;\n  font-family: var(--font-body);\n  letter-spacing: var(--tracking-body);\n}\n\n.uiora-cb-demo-note {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}\n`}</style>\n    </>\n  );\n}"
       }
     },
-    "charge-session": {
-      "DepotCharger": {
-        "filename": "components/examples/charge-session/depot-charger.tsx",
-        "summary": "Charge Session 完整代码",
-        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
-        "code": "\"use client\";\n\nimport { ChargeSession } from \"@/components/uiora/charge-session/charge-session\";\n\nfunction DepotCharger() {\n  return (\n    <div className=\"charge-session-demo\">\n      <ChargeSession\n        title=\"Fast charger 4\"\n        location=\"Harbor Street hub, 150 kW\"\n        capacity={80}\n        maxPower={150}\n        startCharge={34}\n        defaultLimit={80}\n        taperAt={78}\n        rate={0.42}\n        speed={0.69}\n        currency=\"USD\"\n        locale=\"en-US\"\n        onLimitChange={() => undefined}\n      />\n    </div>\n  );\n}\n\nexport default function ChargeSessionExample() {\n  return (\n    <>\n      <DepotCharger />\n      <style>{`\n.charge-session-demo {\n  width: min(100%, 761px);\n  margin-inline: auto;\n}\n`}</style>\n    </>\n  );\n}"
-      }
-    },
     "chat-thread": {
       "TeamConversation": {
         "filename": "components/examples/chat-thread/team-conversation.tsx",
