@@ -424,7 +424,4 @@ export const chartsExamples: Record<string, Example[]> = {
   "data-flow": [
     { title: "数据管道概览", code: demos.items["data-flow"].PipelineOverview, demo: "PipelineOverview", canvas: true },
   ],
-  "charge-session": [
-    { title: "充电站会话", code: demos.items["charge-session"].DepotCharger, demo: "DepotCharger", canvas: true },
-  ],
 };

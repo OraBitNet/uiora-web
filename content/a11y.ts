@@ -1103,11 +1103,6 @@ export const a11y: Record<string, string[]> = {
     "状态变化通过礼貌播报表达；彩纸是装饰且对读屏器隐藏。",
     "reduced motion 下不播放彩纸与逐字形变，只更新标签与图标。",
   ],
-  "charge-session": [
-    "卡片是带标题的分组；功率、已充能量、到达上限时间与费用组成 description list，名称与数值成对读出。",
-    "充电上限是名为 Charge limit 的 slider，带格式化 aria-valuetext，可用方向键调整。",
-    "reduced motion 下电池静态填充，不播放能量包动画。",
-  ],
   "code-magic-move": [
     "根区域有可读名称；代码区是可聚焦分组，名称包含当前步骤位置，并提供当前步骤完整源码的隐藏 pre。",
     "左右或上下方向键切换版本，Home/End 跳到首尾；上一步、下一步、每个步骤圆点与播放/暂停都是带名称的真实按钮。",
