@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const compareCode = `const [orientation, setOrientation] = React.useState<"horizontal" | "vertical">("horizontal");
@@ -104,6 +105,38 @@ export const mediaExamples: Record<string, Example[]> = {
       title: "Weekend destinations",
       demo: "WeekendDestinations",
       code: stackCode,
+    },
+  ],
+  "cover-flow": [
+    {
+      title: "编辑精选封面",
+      demo: "EditorialCovers",
+      canvas: true,
+      code: demos.items["cover-flow"].EditorialCovers,
+    },
+  ],
+  "card-to-article": [
+    {
+      title: "日志故事",
+      demo: "JournalStories",
+      canvas: true,
+      code: demos.items["card-to-article"].JournalStories,
+    },
+  ],
+  "black-hole": [
+    {
+      title: "删除邮件",
+      demo: "BlackHoleDemo",
+      canvas: true,
+      code: demos.items["black-hole"].BlackHoleDemo,
+    },
+  ],
+  "cursor-trail-draw": [
+    {
+      title: "评审白板",
+      demo: "CursorTrailDrawDemo",
+      canvas: true,
+      code: demos.items["cursor-trail-draw"].CursorTrailDrawDemo,
     },
   ],
 };

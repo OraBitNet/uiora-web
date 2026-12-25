@@ -1066,4 +1066,85 @@ export const a11y: Record<string, string[]> = {
     "图例与扇区共享分类名称，颜色不是唯一信息载体；隐藏数据表保留完整层级。",
     "reduced motion 下旋转与缩放即时完成。",
   ],
+  "action-morph": [
+    "按钮可用 Enter/Space 打开菜单并聚焦第一项；上下方向键在动作间移动，Escape 逐步返回。",
+    "表单字段都有可见标签，提交结果通过 aria-busy 与礼貌播报表达，焦点随形态移动。",
+    "reduced motion 下取消弹簧与滑动，只保留必要的淡入淡出。",
+  ],
+  "activity-rings": [
+    "图表有可读名称；每个环都提供指标名、当前值、目标与百分比的可访问文本。",
+    "周选择器可用左右方向键与 Home/End 切换；悬停或聚焦某个指标会突出它而不隐藏其他信息。",
+    "reduced motion 下直接显示最终数值与圆环，不做扫过动画。",
+  ],
+  "black-hole": [
+    "组件本身没有控件，由页面把 Delete 或 Backspace 接到自己的选择状态上。",
+    "效果层对读屏器隐藏且不阻塞页面指针；请在效果结束后用礼貌播报说明删除数量并提供撤销。",
+    "reduced motion 下项目以 200ms 淡出，恢复时淡入。",
+  ],
+  "booking-pill": [
+    "胶囊是带名称的分组；日期条与时间网格支持方向键移动，Enter 前进，Escape 后退一步。",
+    "人数使用可读的增减按钮并播报当前人数；确认后通过礼貌播报读出日期、时间与人数。",
+    "reduced motion 下不播放形状弹簧与内容滑动，直接切换步骤。",
+  ],
+  "branch-graph": [
+    "策略选择器是真实 radio 组成的 radiogroup，使用 roving tab 与方向键、Home/End 选择。",
+    "提交按视觉顺序组成 listbox，上下方向键、Home/End 移动并使用 aria-activedescendant 报告当前提交。",
+    "分支颜色不是唯一信息：提交行同时给出分支名称，策略结果提供文字说明。",
+    "reduced motion 下图形变化以淡入淡出完成，不做位移动画。",
+  ],
+  "card-mirror-form": [
+    "这是一个真实表单，四个输入分别使用 cc-number、cc-name、cc-exp 与 cc-csc 自动填充令牌及数字键盘。",
+    "卡片只是视觉镜像并对读屏器隐藏；聚焦安全码时翻面，所有信息都能从输入框读取。",
+    "错误在字段所在行显示，使用 aria-invalid 与 aria-describedby；提交时聚焦第一个无效字段。",
+    "卡组织识别、处理中与成功结果通过礼貌播报表达；失败使用 alert。reduced motion 下即时切换状态。",
+  ],
+  "card-to-article": [
+    "卡片是真实按钮，Enter/Space 打开文章；打开后使用 dialog 语义、焦点陷阱并支持 Escape 关闭。",
+    "关闭后焦点回到原来的卡片；正文标题与内容使用真实语义标签。",
+    "reduced motion 下以交叉淡入替代共享元素形变。",
+  ],
+  "celebrate-button": [
+    "按钮保留原生语义，处理中通过 aria-busy 标记并阻止重复提交。",
+    "状态变化通过礼貌播报表达；彩纸是装饰且对读屏器隐藏。",
+    "reduced motion 下不播放彩纸与逐字形变，只更新标签与图标。",
+  ],
+  "charge-session": [
+    "卡片是带标题的分组；功率、已充能量、到达上限时间与费用组成 description list，名称与数值成对读出。",
+    "充电上限是名为 Charge limit 的 slider，带格式化 aria-valuetext，可用方向键调整。",
+    "reduced motion 下电池静态填充，不播放能量包动画。",
+  ],
+  "code-magic-move": [
+    "根区域有可读名称；代码区是可聚焦分组，名称包含当前步骤位置，并提供当前步骤完整源码的隐藏 pre。",
+    "左右或上下方向键切换版本，Home/End 跳到首尾；上一步、下一步、每个步骤圆点与播放/暂停都是带名称的真实按钮。",
+    "步骤切换通过礼貌播报说明标题与增删行数；变更同时用行号带、文字计数与说明表达，不只靠颜色。",
+    "reduced motion 下关闭自动播放并在一帧内完成步骤切换。",
+  ],
+  "control-center": [
+    "磁贴是带 aria-pressed 的切换按钮；带箭头的磁贴使用 aria-haspopup=dialog，打开后焦点被限制在对话框内。",
+    "音量、显示大小与专注时长都是 slider，提供格式化 aria-valuetext；频道开关使用 switch 语义。",
+    "专注模式是 radiogroup；关闭详情后焦点回到对应磁贴。",
+    "reduced motion 下磁贴形变改为淡入淡出，滑杆不再回弹。",
+  ],
+  "cover-flow": [
+    "轨道是带名称的区域，每个封面是按钮并用 aria-current 表示当前项。",
+    "左右方向键、Home/End 可浏览封面；点击两侧封面会选中它。",
+    "reduced motion 下取消惯性、倾斜与景深位移，直接切换选中项。",
+  ],
+  "cursor-trail-draw": [
+    "根是带名称的 section；绘图面是可聚焦的 application，并关联按键说明与白板内容摘要。",
+    "方向键移动光标，Shift 减速；Space 或 Enter 落笔与抬笔，Escape 取消笔画；P、L、S 切换工具与吸附，Control/Command+Z 撤销。",
+    "工具栏是带名称的 toolbar，可用方向键、Home/End 移动；工具、颜色与吸附都是带 aria-pressed 的切换按钮。",
+    "落笔、吸附、撤销、清空与工具变化通过礼貌播报表达；绘图本身对读屏器隐藏，摘要列出每个图形。",
+    "reduced motion 或暂停时吸附即时完成，激光只显示圆点。",
+  ],
+  "data-flow": [
+    "整张图是一个 role=img 的元素，aria-label 由节点标签生成（可用 label 覆盖），完整描述数据流向。",
+    "节点不是控件，不进入 Tab 顺序；悬停详情只是补充信息。",
+    "reduced motion 下隐藏流动数据包，保留静态图示与计数。",
+  ],
+  "date-reel": [
+    "选择器是带名称的分组；每个滚轮是 role=spinbutton，拥有独立名称（日、月、年、时、分、上午/下午）与 aria-valuetext。",
+    "方向键增减一步，PageUp/PageDown 增减五步，Home/End 跳到首尾；滚轮停止后礼貌播报完整时刻。",
+    "预设按钮与确认/取消都是真实按钮；reduced motion 下滚轮即时吸附，不做 3D 位移。",
+  ],
 };

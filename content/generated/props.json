@@ -145,6 +145,93 @@
         }
       }
     },
+    "action-morph": {
+      "typeName": "ActionMorphProps",
+      "props": [
+        {
+          "name": "actions",
+          "type": "ActionMorphAction[]",
+          "required": true,
+          "description": "The actions shown in the quick menu."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"New\"",
+          "description": "Accessible name of the floating button and title of the menu."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(submission: ActionMorphSubmission) => void | Promise<unknown>",
+          "required": false,
+          "description": "Runs when a form is submitted, or when a fieldless action is chosen."
+        },
+        {
+          "name": "corner",
+          "type": "\"end\" | \"start\"",
+          "required": false,
+          "defaultValue": "\"end\"",
+          "description": "Which bottom corner the surface grows from."
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1600",
+          "description": "How long the success check stays visible, in milliseconds."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ActionMorphProps": {
+          "members": [
+            {
+              "name": "actions",
+              "type": "ActionMorphAction[]",
+              "optional": false,
+              "description": "The actions shown in the quick menu."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the floating button and title of the menu."
+            },
+            {
+              "name": "onSubmit",
+              "type": "(submission: ActionMorphSubmission) => void | Promise<unknown>",
+              "optional": true,
+              "description": "Runs when a form is submitted, or when a fieldless action is chosen."
+            },
+            {
+              "name": "corner",
+              "type": "\"end\" | \"start\"",
+              "optional": true,
+              "description": "Which bottom corner the surface grows from."
+            },
+            {
+              "name": "resetAfter",
+              "type": "number",
+              "optional": true,
+              "description": "How long the success check stays visible, in milliseconds."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "action-swap": {
       "typeName": "ActionSwapProps",
       "props": [
@@ -386,6 +473,152 @@
               "type": "string",
               "optional": true,
               "description": "Formatting locale. Fixed by default so server and client render the same labels."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "activity-rings": {
+      "typeName": "ActivityRingsProps",
+      "props": [
+        {
+          "name": "metrics",
+          "type": "ActivityRingMetric[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "days",
+          "type": "ActivityRingDay[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "day",
+          "type": "string",
+          "required": false,
+          "description": "Controlled selected day id."
+        },
+        {
+          "name": "defaultDay",
+          "type": "string",
+          "required": false,
+          "description": "Initial day when uncontrolled. Defaults to the last day."
+        },
+        {
+          "name": "onDayChange",
+          "type": "(day: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "focused",
+          "type": "string | null",
+          "required": false,
+          "description": "Controlled isolated metric id."
+        },
+        {
+          "name": "defaultFocused",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": "Initial isolated metric when uncontrolled."
+        },
+        {
+          "name": "onFocusedChange",
+          "type": "(metric: string | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onRingClose",
+          "type": "(metric: string, day: string) => void",
+          "required": false,
+          "description": "Fires once per day and metric when its value reaches or passes the goal."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Activity\"",
+          "description": "Accessible name of the region."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ActivityRingsProps": {
+          "members": [
+            {
+              "name": "metrics",
+              "type": "ActivityRingMetric[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "days",
+              "type": "ActivityRingDay[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "day",
+              "type": "string",
+              "optional": true,
+              "description": "Controlled selected day id."
+            },
+            {
+              "name": "defaultDay",
+              "type": "string",
+              "optional": true,
+              "description": "Initial day when uncontrolled. Defaults to the last day."
+            },
+            {
+              "name": "onDayChange",
+              "type": "(day: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "focused",
+              "type": "string | null",
+              "optional": true,
+              "description": "Controlled isolated metric id."
+            },
+            {
+              "name": "defaultFocused",
+              "type": "string | null",
+              "optional": true,
+              "description": "Initial isolated metric when uncontrolled."
+            },
+            {
+              "name": "onFocusedChange",
+              "type": "(metric: string | null) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onRingClose",
+              "type": "(metric: string, day: string) => void",
+              "optional": true,
+              "description": "Fires once per day and metric when its value reaches or passes the goal."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the region."
             },
             {
               "name": "className",
@@ -1755,6 +1988,292 @@
         }
       }
     },
+    "black-hole": {
+      "typeName": "BlackHoleProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The list or grid whose items are removed."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<BlackHoleHandle>",
+          "required": false,
+          "description": "Receives `swallow` and `release`."
+        }
+      ],
+      "interfaces": {
+        "BlackHoleProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": false,
+              "description": "The list or grid whose items are removed."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ref",
+              "type": "Ref<BlackHoleHandle>",
+              "optional": true,
+              "description": "Receives `swallow` and `release`."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "booking-pill": {
+      "typeName": "BookingPillProps",
+      "props": [
+        {
+          "name": "venue",
+          "type": "string",
+          "required": true,
+          "description": "Venue name printed on the ticket."
+        },
+        {
+          "name": "venueDetail",
+          "type": "string",
+          "required": false,
+          "description": "Second ticket line, such as the address."
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "required": true,
+          "description": "First day on the strip, as an ISO date."
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "required": false,
+          "defaultValue": "14",
+          "description": "Days shown on the strip."
+        },
+        {
+          "name": "times",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "DEFAULT_TIMES",
+          "description": "Seating times as \"HH:MM\", in order."
+        },
+        {
+          "name": "isAvailable",
+          "type": "(date: string, time: string, partySize: number) => boolean",
+          "required": false,
+          "description": "Whether a time is free. Everything is free by default."
+        },
+        {
+          "name": "preferredTime",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"19:30\"",
+          "description": "Preselected when free, otherwise the nearest free time."
+        },
+        {
+          "name": "minPartySize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "maxPartySize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "8",
+          "description": ""
+        },
+        {
+          "name": "defaultPartySize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2",
+          "description": ""
+        },
+        {
+          "name": "defaultSelectedIndex",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Day selected when the date step opens. Defaults to the first available date."
+        },
+        {
+          "name": "onConfirm",
+          "type": "(booking: Booking) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onStepChange",
+          "type": "(step: BookingStep) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "defaultValue": "12",
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"en-US\"",
+          "description": "Locale used for month, weekday, and date labels."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Book a table\"",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "BookingPillProps": {
+          "members": [
+            {
+              "name": "venue",
+              "type": "string",
+              "optional": false,
+              "description": "Venue name printed on the ticket."
+            },
+            {
+              "name": "venueDetail",
+              "type": "string",
+              "optional": true,
+              "description": "Second ticket line, such as the address."
+            },
+            {
+              "name": "startDate",
+              "type": "string",
+              "optional": false,
+              "description": "First day on the strip, as an ISO date."
+            },
+            {
+              "name": "days",
+              "type": "number",
+              "optional": true,
+              "description": "Days shown on the strip."
+            },
+            {
+              "name": "times",
+              "type": "string[]",
+              "optional": true,
+              "description": "Seating times as \"HH:MM\", in order."
+            },
+            {
+              "name": "isAvailable",
+              "type": "(date: string, time: string, partySize: number) => boolean",
+              "optional": true,
+              "description": "Whether a time is free. Everything is free by default."
+            },
+            {
+              "name": "preferredTime",
+              "type": "string",
+              "optional": true,
+              "description": "Preselected when free, otherwise the nearest free time."
+            },
+            {
+              "name": "minPartySize",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maxPartySize",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultPartySize",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultSelectedIndex",
+              "type": "number",
+              "optional": true,
+              "description": "Day selected when the date step opens. Defaults to the first available date."
+            },
+            {
+              "name": "onConfirm",
+              "type": "(booking: Booking) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onStepChange",
+              "type": "(step: BookingStep) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "hourCycle",
+              "type": "12 | 24",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": true,
+              "description": "Locale used for month, weekday, and date labels."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "bottom-sheet": {
       "typeName": "BottomSheetProps",
       "props": [
@@ -1908,6 +2427,227 @@
               "name": "children",
               "type": "ReactNode",
               "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "branch-graph": {
+      "typeName": "BranchGraphProps",
+      "props": [
+        {
+          "name": "commits",
+          "type": "BranchGraphCommit[]",
+          "required": true,
+          "description": "Commits newest first."
+        },
+        {
+          "name": "branches",
+          "type": "BranchGraphBranch[]",
+          "required": true,
+          "description": "Lanes in display order. The first branch is the merge target."
+        },
+        {
+          "name": "pullRequest",
+          "type": "BranchGraphPullRequest",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "strategy",
+          "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultStrategy",
+          "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+          "required": false,
+          "defaultValue": "\"open\"",
+          "description": ""
+        },
+        {
+          "name": "onStrategyChange",
+          "type": "(strategy: BranchGraphStrategy) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "strategies",
+          "type": "BranchGraphStrategy[]",
+          "required": false,
+          "defaultValue": "ALL_STRATEGIES",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ahead",
+          "type": "number",
+          "required": false,
+          "description": "Overrides the computed number of commits ahead in the footer."
+        },
+        {
+          "name": "behind",
+          "type": "number",
+          "required": false,
+          "description": "Overrides the computed number of commits behind in the footer."
+        },
+        {
+          "name": "autoplay",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "BranchGraphProps": {
+          "members": [
+            {
+              "name": "commits",
+              "type": "BranchGraphCommit[]",
+              "optional": false,
+              "description": "Commits newest first."
+            },
+            {
+              "name": "branches",
+              "type": "BranchGraphBranch[]",
+              "optional": false,
+              "description": "Lanes in display order. The first branch is the merge target."
+            },
+            {
+              "name": "pullRequest",
+              "type": "BranchGraphPullRequest",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "strategy",
+              "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultStrategy",
+              "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onStrategyChange",
+              "type": "(strategy: BranchGraphStrategy) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "strategies",
+              "type": "BranchGraphStrategy[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "ahead",
+              "type": "number",
+              "optional": true,
+              "description": "Overrides the computed number of commits ahead in the footer."
+            },
+            {
+              "name": "behind",
+              "type": "number",
+              "optional": true,
+              "description": "Overrides the computed number of commits behind in the footer."
+            },
+            {
+              "name": "autoplay",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
               "description": ""
             }
           ],
@@ -2666,6 +3406,219 @@
         }
       }
     },
+    "card-mirror-form": {
+      "typeName": "CardMirrorFormProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Pay with card\"",
+          "description": "Heading above the fields. An empty string leaves it out and names the form \"Card details\"."
+        },
+        {
+          "name": "issuer",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Fieldnote\"",
+          "description": "Printed top left on the front and bottom left on the back."
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Pay $48.00\"",
+          "description": ""
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Processing\"",
+          "description": ""
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Paid\"",
+          "description": ""
+        },
+        {
+          "name": "namePlaceholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Your name\"",
+          "description": ""
+        },
+        {
+          "name": "defaultValues",
+          "type": "Partial<Record<CardField, string>>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSubmit",
+          "type": "(card: CardMirrorSubmit) => void | Promise<unknown>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onBrandChange",
+          "type": "(brand: CardBrand) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "testCards",
+          "type": "CardMirrorTestCard[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maskNumber",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "tilt",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CardMirrorFormProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Heading above the fields. An empty string leaves it out and names the form \"Card details\"."
+            },
+            {
+              "name": "issuer",
+              "type": "string",
+              "optional": true,
+              "description": "Printed top left on the front and bottom left on the back."
+            },
+            {
+              "name": "submitLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "pendingLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "successLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "namePlaceholder",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultValues",
+              "type": "Partial<Record<CardField, string>>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSubmit",
+              "type": "(card: CardMirrorSubmit) => void | Promise<unknown>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onBrandChange",
+              "type": "(brand: CardBrand) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "testCards",
+              "type": "CardMirrorTestCard[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maskNumber",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "tilt",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "card-stack": {
       "typeName": "CardStackProps",
       "props": [
@@ -2912,6 +3865,105 @@
               "name": "children",
               "type": "ReactNode",
               "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "card-to-article": {
+      "typeName": "CardToArticleProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "ArticleItem[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false,
+          "description": "Id of the open article. Leave it out for uncontrolled use."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(id: string | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1.33",
+          "description": "Ratio of the card and article hero. Keep source images at the same ratio for a pure scale."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Close\"",
+          "description": "Accessible name of the close button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CardToArticleProps": {
+          "members": [
+            {
+              "name": "items",
+              "type": "ArticleItem[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "optional": true,
+              "description": "Id of the open article. Leave it out for uncontrolled use."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onValueChange",
+              "type": "(id: string | null) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "aspectRatio",
+              "type": "number",
+              "optional": true,
+              "description": "Ratio of the card and article hero. Keep source images at the same ratio for a pure scale."
+            },
+            {
+              "name": "closeLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the close button."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
               "description": ""
             }
           ],
@@ -3189,6 +4241,427 @@
           "heritage": [
             "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"onClick\">"
           ]
+        }
+      }
+    },
+    "celebrate-button": {
+      "typeName": "CelebrateButtonProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The resting label."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void | Promise<unknown>",
+          "required": false,
+          "description": "Runs on press. Return a promise to show the pending state honestly."
+        },
+        {
+          "name": "status",
+          "type": "\"idle\" | \"pending\" | \"success\" | \"error\"",
+          "required": false,
+          "description": "Controlled status. Moving to success plays the burst."
+        },
+        {
+          "name": "onStatusChange",
+          "type": "(status: CelebrateStatus) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "successLabel",
+          "type": "ReactNode",
+          "required": false,
+          "defaultValue": "\"Done\"",
+          "description": "Label after success, shown beside a check."
+        },
+        {
+          "name": "pendingLabel",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Label while the action runs; defaults to the resting label."
+        },
+        {
+          "name": "errorLabel",
+          "type": "ReactNode",
+          "required": false,
+          "defaultValue": "\"Try again\"",
+          "description": "Label after a failure."
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2400",
+          "description": "Milliseconds a result stays before returning to rest. 0 keeps it."
+        },
+        {
+          "name": "cooldown",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1200",
+          "description": "Shortest time between two bursts, in milliseconds."
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "required": false,
+          "description": "Confetti colours. Defaults to theme roles read when the burst starts."
+        },
+        {
+          "name": "particles",
+          "type": "number",
+          "required": false,
+          "defaultValue": "44",
+          "description": "Pieces per burst."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "ButtonHTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CelebrateButtonProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": false,
+              "description": "The resting label."
+            },
+            {
+              "name": "onAction",
+              "type": "() => void | Promise<unknown>",
+              "optional": true,
+              "description": "Runs on press. Return a promise to show the pending state honestly."
+            },
+            {
+              "name": "status",
+              "type": "\"idle\" | \"pending\" | \"success\" | \"error\"",
+              "optional": true,
+              "description": "Controlled status. Moving to success plays the burst."
+            },
+            {
+              "name": "onStatusChange",
+              "type": "(status: CelebrateStatus) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "successLabel",
+              "type": "ReactNode",
+              "optional": true,
+              "description": "Label after success, shown beside a check."
+            },
+            {
+              "name": "pendingLabel",
+              "type": "ReactNode",
+              "optional": true,
+              "description": "Label while the action runs; defaults to the resting label."
+            },
+            {
+              "name": "errorLabel",
+              "type": "ReactNode",
+              "optional": true,
+              "description": "Label after a failure."
+            },
+            {
+              "name": "resetAfter",
+              "type": "number",
+              "optional": true,
+              "description": "Milliseconds a result stays before returning to rest. 0 keeps it."
+            },
+            {
+              "name": "cooldown",
+              "type": "number",
+              "optional": true,
+              "description": "Shortest time between two bursts, in milliseconds."
+            },
+            {
+              "name": "colors",
+              "type": "string[]",
+              "optional": true,
+              "description": "Confetti colours. Defaults to theme roles read when the burst starts."
+            },
+            {
+              "name": "particles",
+              "type": "number",
+              "optional": true,
+              "description": "Pieces per burst."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit< ButtonHTMLAttributes<HTMLButtonElement>, | \"children\" | \"onAnimationStart\" | \"onAnimationEnd\" | \"onAnimationIteration\" | \"onDrag\" | \"onDragStart\" | \"onDragEnd\" >"
+          ]
+        }
+      }
+    },
+    "charge-session": {
+      "typeName": "ChargeSessionProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Charging session\"",
+          "description": ""
+        },
+        {
+          "name": "location",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "capacity",
+          "type": "number",
+          "required": false,
+          "defaultValue": "75",
+          "description": "Usable battery capacity in kWh."
+        },
+        {
+          "name": "maxPower",
+          "type": "number",
+          "required": false,
+          "defaultValue": "150",
+          "description": "Peak charging power in kW."
+        },
+        {
+          "name": "startCharge",
+          "type": "number",
+          "required": false,
+          "defaultValue": "18",
+          "description": "State of charge when the session starts."
+        },
+        {
+          "name": "defaultLimit",
+          "type": "number",
+          "required": false,
+          "defaultValue": "80",
+          "description": ""
+        },
+        {
+          "name": "minLimit",
+          "type": "number",
+          "required": false,
+          "defaultValue": "50",
+          "description": ""
+        },
+        {
+          "name": "taperAt",
+          "type": "number",
+          "required": false,
+          "defaultValue": "80",
+          "description": "State of charge where power starts to taper toward full."
+        },
+        {
+          "name": "rate",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.42",
+          "description": "Price per kWh."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"USD\"",
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"en-US\"",
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onStateChange",
+          "type": "(state: ChargeSessionState) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onLimitChange",
+          "type": "(limit: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ChargeSessionProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "location",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "capacity",
+              "type": "number",
+              "optional": true,
+              "description": "Usable battery capacity in kWh."
+            },
+            {
+              "name": "maxPower",
+              "type": "number",
+              "optional": true,
+              "description": "Peak charging power in kW."
+            },
+            {
+              "name": "startCharge",
+              "type": "number",
+              "optional": true,
+              "description": "State of charge when the session starts."
+            },
+            {
+              "name": "defaultLimit",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "minLimit",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "taperAt",
+              "type": "number",
+              "optional": true,
+              "description": "State of charge where power starts to taper toward full."
+            },
+            {
+              "name": "rate",
+              "type": "number",
+              "optional": true,
+              "description": "Price per kWh."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onStateChange",
+              "type": "(state: ChargeSessionState) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onLimitChange",
+              "type": "(limit: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
         }
       }
     },
@@ -3956,6 +5429,195 @@
               "type": "number",
               "optional": true,
               "description": "超过该行数时折叠，并在原位提供展开其余行的开关。"
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "code-magic-move": {
+      "typeName": "CodeMagicMoveProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "CodeMagicMoveStep[]",
+          "required": false,
+          "defaultValue": "DEFAULT_STEPS",
+          "description": "The versions of the snippet in order."
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"tsx\"",
+          "description": ""
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"save-button.tsx\"",
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(index: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3.2",
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Code walkthrough\"",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CodeMagicMoveProps": {
+          "members": [
+            {
+              "name": "steps",
+              "type": "CodeMagicMoveStep[]",
+              "optional": true,
+              "description": "The versions of the snippet in order."
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "filename",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onValueChange",
+              "type": "(index: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "autoPlay",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "interval",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "description": ""
             }
           ],
           "heritage": []
@@ -5790,6 +7452,278 @@
         }
       }
     },
+    "control-center": {
+      "typeName": "ControlCenterProps",
+      "props": [
+        {
+          "name": "focusModes",
+          "type": "FocusMode[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "channels",
+          "type": "ControlCenterChannel[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "people",
+          "type": "ControlCenterPerson[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "defaultVolume",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.6",
+          "description": "Initial alert volume, where 1 is full."
+        },
+        {
+          "name": "defaultTextSize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.5",
+          "description": "Initial text size, where 0.5 is the default size."
+        },
+        {
+          "name": "formatTime",
+          "type": "(date: Date) => string",
+          "required": false,
+          "defaultValue": "defaultFormatTime",
+          "description": "Formats the end of a focus session."
+        },
+        {
+          "name": "onStateChange",
+          "type": "(state: ControlCenterState) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Quick settings\"",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ControlCenterProps": {
+          "members": [
+            {
+              "name": "focusModes",
+              "type": "FocusMode[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "channels",
+              "type": "ControlCenterChannel[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "people",
+              "type": "ControlCenterPerson[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultVolume",
+              "type": "number",
+              "optional": true,
+              "description": "Initial alert volume, where 1 is full."
+            },
+            {
+              "name": "defaultTextSize",
+              "type": "number",
+              "optional": true,
+              "description": "Initial text size, where 0.5 is the default size."
+            },
+            {
+              "name": "formatTime",
+              "type": "(date: Date) => string",
+              "optional": true,
+              "description": "Formats the end of a focus session."
+            },
+            {
+              "name": "onStateChange",
+              "type": "(state: ControlCenterState) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "MeterProps": {
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "trailing",
+              "type": "ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "format",
+              "type": "(value: number) => string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "formatAria",
+              "type": "(value: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "(value: number) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onCommit",
+              "type": "(value: number) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "pageStep",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "DialProps": {
+          "members": [
+            {
+              "name": "minutes",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "untilText",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "(minutes: number) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onCommit",
+              "type": "(minutes: number) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "DetailFrameProps": {
+          "members": [
+            {
+              "name": "detail",
+              "type": "\"focus\" | \"channels\" | \"sound\" | \"display\"",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "icon",
+              "type": "ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onBack",
+              "type": "() => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "register",
+              "type": "(node: HTMLDivElement | null) => void",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "cookie-consent": {
       "typeName": "CookieConsentProps",
       "props": [
@@ -6266,6 +8200,103 @@
         }
       }
     },
+    "cover-flow": {
+      "typeName": "CoverFlowProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "CoverFlowItem[]",
+          "required": true,
+          "description": "Covers in order."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Accessible name of the rail, such as \"Places to visit this fall\"."
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false,
+          "description": "Controlled front cover. Pair with `onIndexChange`."
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": ""
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "required": false,
+          "description": "Called when a different cover settles in front, and while a drag passes over one."
+        },
+        {
+          "name": "renderCaption",
+          "type": "(item: CoverFlowItem, index: number) => ReactNode",
+          "required": false,
+          "description": "Replaces the caption under the rail. It follows the front cover."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CoverFlowProps": {
+          "members": [
+            {
+              "name": "items",
+              "type": "CoverFlowItem[]",
+              "optional": false,
+              "description": "Covers in order."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "Accessible name of the rail, such as \"Places to visit this fall\"."
+            },
+            {
+              "name": "index",
+              "type": "number",
+              "optional": true,
+              "description": "Controlled front cover. Pair with `onIndexChange`."
+            },
+            {
+              "name": "defaultIndex",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onIndexChange",
+              "type": "(index: number) => void",
+              "optional": true,
+              "description": "Called when a different cover settles in front, and while a drag passes over one."
+            },
+            {
+              "name": "renderCaption",
+              "type": "(item: CoverFlowItem, index: number) => ReactNode",
+              "optional": true,
+              "description": "Replaces the caption under the rail. It follows the front cover."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "crm-contacts": {
       "typeName": "CrmContactsProps",
       "props": [
@@ -6716,6 +8747,343 @@
             {
               "name": "className",
               "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "cursor-trail-draw": {
+      "typeName": "CursorTrailDrawProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Whiteboard\"",
+          "description": "Heading and accessible name of the board."
+        },
+        {
+          "name": "colors",
+          "type": "WhiteboardColor[]",
+          "required": false,
+          "defaultValue": "DEFAULT_COLORS",
+          "description": "Ink colors in the toolbar."
+        },
+        {
+          "name": "defaultTool",
+          "type": "\"pen\" | \"laser\"",
+          "required": false,
+          "defaultValue": "\"pen\"",
+          "description": ""
+        },
+        {
+          "name": "defaultSnap",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4",
+          "description": "Pen size in CSS pixels at half pressure."
+        },
+        {
+          "name": "smoothing",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.5",
+          "description": "0 leaves the ink raw, 1 makes it trail the pointer heavily."
+        },
+        {
+          "name": "laserFade",
+          "type": "number",
+          "required": false,
+          "defaultValue": "700",
+          "description": "Milliseconds a laser trail takes to fade."
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Plays a short sketch the first time the board rests empty."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Multiplies snap, laser and intro speed."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": "Any CSS color for the selected tool, laser and accent ink."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Draw a rough circle, box or line. It snaps clean.\"",
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(items: WhiteboardItem[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "CursorTrailDrawProps": {
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Heading and accessible name of the board."
+            },
+            {
+              "name": "colors",
+              "type": "WhiteboardColor[]",
+              "optional": true,
+              "description": "Ink colors in the toolbar."
+            },
+            {
+              "name": "defaultTool",
+              "type": "\"pen\" | \"laser\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultSnap",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Pen size in CSS pixels at half pressure."
+            },
+            {
+              "name": "smoothing",
+              "type": "number",
+              "optional": true,
+              "description": "0 leaves the ink raw, 1 makes it trail the pointer heavily."
+            },
+            {
+              "name": "laserFade",
+              "type": "number",
+              "optional": true,
+              "description": "Milliseconds a laser trail takes to fade."
+            },
+            {
+              "name": "intro",
+              "type": "boolean",
+              "optional": true,
+              "description": "Plays a short sketch the first time the board rests empty."
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": "Multiplies snap, laser and intro speed."
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": "Any CSS color for the selected tool, laser and accent ink."
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "(items: WhiteboardItem[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "data-flow": {
+      "typeName": "DataFlowProps",
+      "props": [
+        {
+          "name": "sources",
+          "type": "DataFlowNode[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "destinations",
+          "type": "DataFlowNode[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "core",
+          "type": "DataFlowCore",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Multiplies the flow speed. 0 holds the illustration still."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "DataFlowProps": {
+          "members": [
+            {
+              "name": "sources",
+              "type": "DataFlowNode[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "destinations",
+              "type": "DataFlowNode[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "core",
+              "type": "DataFlowCore",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": "Multiplies the flow speed. 0 holds the illustration still."
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "caption",
+              "type": "ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
               "optional": true,
               "description": ""
             }
@@ -7723,6 +10091,385 @@
             {
               "name": "idBase",
               "type": "string",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "date-reel": {
+      "typeName": "DateReelProps",
+      "props": [
+        {
+          "name": "mode",
+          "type": "\"datetime\" | \"date\" | \"time\"",
+          "required": false,
+          "defaultValue": "\"datetime\"",
+          "description": "Which reels to show. `datetime` pairs the calendar reels with the clock reels."
+        },
+        {
+          "name": "value",
+          "type": "Date",
+          "required": false,
+          "description": "Controlled value. External changes make every reel turn to the new moment."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date",
+          "required": false,
+          "description": "Starting value when uncontrolled. A fixed date keeps server and client markup in agreement."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: Date) => void",
+          "required": false,
+          "description": "Fires once when the reels rest on a new moment, never while they move."
+        },
+        {
+          "name": "today",
+          "type": "Date",
+          "required": false,
+          "description": "The day that receives the Today marker and anchors relative words. Defaults to the first value's day."
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "minuteStep",
+          "type": "1 | 5 | 10 | 15 | 30",
+          "required": false,
+          "defaultValue": "5",
+          "description": ""
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "defaultValue": "12",
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"en-US\"",
+          "description": ""
+        },
+        {
+          "name": "presets",
+          "type": "DateReelPreset[] | false",
+          "required": false,
+          "description": "Quick picks under the reels. `false` hides the row."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onConfirm",
+          "type": "(value: Date) => void | Promise<unknown>",
+          "required": false,
+          "description": "Adds a primary button. Return a promise to show pending, success, and failure in place."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<DateReelLabels>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Spins the reels into place the first time they scroll into view."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Multiplies the speed of glides, snaps, and the intro."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Stops automatic motion; a drag still lands on the nearest entry immediately."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": "Any CSS colour for the active reel and chosen quick pick. Defaults to the theme accent."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Date and time\"",
+          "description": "Accessible name of the picker group."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "DateReelProps": {
+          "members": [
+            {
+              "name": "mode",
+              "type": "\"datetime\" | \"date\" | \"time\"",
+              "optional": true,
+              "description": "Which reels to show. `datetime` pairs the calendar reels with the clock reels."
+            },
+            {
+              "name": "value",
+              "type": "Date",
+              "optional": true,
+              "description": "Controlled value. External changes make every reel turn to the new moment."
+            },
+            {
+              "name": "defaultValue",
+              "type": "Date",
+              "optional": true,
+              "description": "Starting value when uncontrolled. A fixed date keeps server and client markup in agreement."
+            },
+            {
+              "name": "onChange",
+              "type": "(value: Date) => void",
+              "optional": true,
+              "description": "Fires once when the reels rest on a new moment, never while they move."
+            },
+            {
+              "name": "today",
+              "type": "Date",
+              "optional": true,
+              "description": "The day that receives the Today marker and anchors relative words. Defaults to the first value's day."
+            },
+            {
+              "name": "minDate",
+              "type": "Date",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maxDate",
+              "type": "Date",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "minuteStep",
+              "type": "1 | 5 | 10 | 15 | 30",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "hourCycle",
+              "type": "12 | 24",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "presets",
+              "type": "DateReelPreset[] | false",
+              "optional": true,
+              "description": "Quick picks under the reels. `false` hides the row."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onConfirm",
+              "type": "(value: Date) => void | Promise<unknown>",
+              "optional": true,
+              "description": "Adds a primary button. Return a promise to show pending, success, and failure in place."
+            },
+            {
+              "name": "labels",
+              "type": "Partial<DateReelLabels>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "intro",
+              "type": "boolean",
+              "optional": true,
+              "description": "Spins the reels into place the first time they scroll into view."
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": "Multiplies the speed of glides, snaps, and the intro."
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": "Stops automatic motion; a drag still lands on the nearest entry immediately."
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": "Any CSS colour for the active reel and chosen quick pick. Defaults to the theme accent."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the picker group."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "ReelProps": {
+          "members": [
+            {
+              "name": "reelKey",
+              "type": "\"date\" | \"month\" | \"day\" | \"year\" | \"hour\" | \"minute\" | \"period\"",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "options",
+              "type": "ReelOption[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "targetIndex",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "cyclic",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "valueText",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "active",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "startIntro",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "introDelay",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "suspended",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onSettle",
+              "type": "(key: ReelKey, value: number) => number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onFocusReel",
+              "type": "(key: ReelKey) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onMoveFocus",
+              "type": "(key: ReelKey, direction: -1 | 1) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "register",
+              "type": "(key: ReelKey, node: HTMLDivElement | null) => void",
               "optional": false,
               "description": ""
             }

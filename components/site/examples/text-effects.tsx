@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const inViewTitleCode = `const [variant, setVariant] = React.useState<InViewTitleVariant>("blur");
@@ -204,6 +205,14 @@ export const textEffectsExamples: Record<string, Example[]> = {
       shell: true,
       demo: "WaveHeading",
       code: waveTextCode,
+    },
+  ],
+  "code-magic-move": [
+    {
+      title: "代码逐步演进",
+      demo: "CodeMagicMoveDemo",
+      canvas: true,
+      code: demos.items["code-magic-move"].CodeMagicMoveDemo,
     },
   ],
 };
