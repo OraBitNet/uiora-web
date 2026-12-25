@@ -8920,16 +8920,6 @@ export const props: Record<string, PropRow[]> = {
     { name: "label", type: "string", defaultValue: '"Activity"', description: "图表可访问名称。" },
     { name: "className", type: "string", description: "根节点附加 class。" },
   ],
-  "black-hole": [
-    { name: "children", type: "ReactNode", description: "包含待删除项的列表或网格。" },
-    { name: "ref", type: "Ref<BlackHoleHandle>", description: "暴露 swallow 与 release 的命令式句柄。" },
-    { name: "className", type: "string", description: "根节点附加 class。" },
-    { name: "style", type: "CSSProperties", description: "根节点内联样式。" },
-    { name: "BlackHoleHandle.swallow", type: "(targets: Element[], options?: BlackHoleOptions) => Promise<void>", description: "把元素拉入奇点；完成后应把数据从列表中移除。" },
-    { name: "BlackHoleHandle.release", type: "(targets: Element[], options?: BlackHoleOptions) => Promise<void>", description: "反向播放，把元素旋转着送回原位。" },
-    { name: "BlackHoleOptions.origin", type: "{ x: number; y: number }", description: "奇点打开的视口坐标，默认取目标中心。" },
-    { name: "BlackHoleOptions.duration", type: "number", defaultValue: "1.5", description: "单次过渡的秒数，反向略快。" },
-  ],
   "booking-pill": [
     { name: "venue", type: "string", description: "场馆或服务名称。" },
     { name: "venueDetail", type: "string", description: "场馆的第二行说明。" },

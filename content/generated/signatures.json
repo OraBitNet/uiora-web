@@ -764,31 +764,6 @@
         }
       ]
     },
-    "black-hole": {
-      "typeName": "BlackHoleProps",
-      "props": [
-        {
-          "name": "children",
-          "type": "ReactNode",
-          "required": true
-        },
-        {
-          "name": "className",
-          "type": "string",
-          "required": false
-        },
-        {
-          "name": "style",
-          "type": "CSSProperties",
-          "required": false
-        },
-        {
-          "name": "ref",
-          "type": "Ref<BlackHoleHandle>",
-          "required": false
-        }
-      ]
-    },
     "booking-pill": {
       "typeName": "BookingPillProps",
       "props": [
