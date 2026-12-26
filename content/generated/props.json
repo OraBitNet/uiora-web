@@ -10498,6 +10498,315 @@
         }
       }
     },
+    "dot-grid": {
+      "typeName": "DotGridProps",
+      "props": [
+        {
+          "name": "gap",
+          "type": "number",
+          "required": false,
+          "defaultValue": "22",
+          "description": "Distance between dots in px. Lower is denser."
+        },
+        {
+          "name": "dotSize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1.4",
+          "description": "Dot radius in px at rest."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "required": false,
+          "defaultValue": "150",
+          "description": "Lens radius around the pointer in px."
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "required": false,
+          "defaultValue": "16",
+          "description": "How far dots are pushed at the strongest point of the lens, in px."
+        },
+        {
+          "name": "ripple",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Clicks and taps send a ripple through the field."
+        },
+        {
+          "name": "fade",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Fades the field toward its edges."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": "Dot color at rest. Defaults to the strong border token."
+        },
+        {
+          "name": "activeColor",
+          "type": "string",
+          "required": false,
+          "description": "Color dots take under the lens and in ripples. Defaults to the accent token."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "DotGridProps": {
+          "members": [
+            {
+              "name": "gap",
+              "type": "number",
+              "optional": true,
+              "description": "Distance between dots in px. Lower is denser."
+            },
+            {
+              "name": "dotSize",
+              "type": "number",
+              "optional": true,
+              "description": "Dot radius in px at rest."
+            },
+            {
+              "name": "radius",
+              "type": "number",
+              "optional": true,
+              "description": "Lens radius around the pointer in px."
+            },
+            {
+              "name": "strength",
+              "type": "number",
+              "optional": true,
+              "description": "How far dots are pushed at the strongest point of the lens, in px."
+            },
+            {
+              "name": "ripple",
+              "type": "boolean",
+              "optional": true,
+              "description": "Clicks and taps send a ripple through the field."
+            },
+            {
+              "name": "fade",
+              "type": "boolean",
+              "optional": true,
+              "description": "Fades the field toward its edges."
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "optional": true,
+              "description": "Dot color at rest. Defaults to the strong border token."
+            },
+            {
+              "name": "activeColor",
+              "type": "string",
+              "optional": true,
+              "description": "Color dots take under the lens and in ripples. Defaults to the accent token."
+            },
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "React.HTMLAttributes<HTMLDivElement>"
+          ]
+        }
+      }
+    },
+    "dot-matrix-loader": {
+      "typeName": "DotMatrixLoaderProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "| \"wave\" | \"spiral\" | \"rain\" | \"ripple\" | \"snake\" | \"scan\" | \"bars\" | \"spin\" | \"orbit\"",
+          "required": false,
+          "defaultValue": "\"wave\"",
+          "description": "Pattern the dots play while loading, and the order they fill in once progress arrives."
+        },
+        {
+          "name": "state",
+          "type": "\"loading\" | \"success\" | \"error\"",
+          "required": false,
+          "defaultValue": "\"loading\"",
+          "description": "\"success\" draws a check, \"error\" draws a cross and gives the grid a short damped shake."
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "required": false,
+          "description": "Progress from 0 to 1. Leave undefined while the amount of work is unknown."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "48",
+          "description": "Rendered width and height in px."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": "Any CSS color for the dots while loading. Defaults to the accent."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Loading\"",
+          "description": "Accessible name of the progress bar while loading."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Done\"",
+          "description": "Announced and used as the accessible name when the state becomes success."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Failed\"",
+          "description": "Announced and used as the accessible name when the state becomes error."
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Hides the loader and its live region from assistive technology."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "DotMatrixLoaderProps": {
+          "members": [
+            {
+              "name": "variant",
+              "type": "| \"wave\" | \"spiral\" | \"rain\" | \"ripple\" | \"snake\" | \"scan\" | \"bars\" | \"spin\" | \"orbit\"",
+              "optional": true,
+              "description": "Pattern the dots play while loading, and the order they fill in once progress arrives."
+            },
+            {
+              "name": "state",
+              "type": "\"loading\" | \"success\" | \"error\"",
+              "optional": true,
+              "description": "\"success\" draws a check, \"error\" draws a cross and gives the grid a short damped shake."
+            },
+            {
+              "name": "progress",
+              "type": "number",
+              "optional": true,
+              "description": "Progress from 0 to 1. Leave undefined while the amount of work is unknown."
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Rendered width and height in px."
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": "Any CSS color for the dots while loading. Defaults to the accent."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the progress bar while loading."
+            },
+            {
+              "name": "successLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Announced and used as the accessible name when the state becomes success."
+            },
+            {
+              "name": "errorLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Announced and used as the accessible name when the state becomes error."
+            },
+            {
+              "name": "decorative",
+              "type": "boolean",
+              "optional": true,
+              "description": "Hides the loader and its live region from assistive technology."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "drawer": {
       "typeName": null,
       "props": [
@@ -11910,6 +12219,159 @@
         }
       }
     },
+    "feedback-morph": {
+      "typeName": "FeedbackMorphProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Send feedback\"",
+          "description": "The pill's label."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"How is it going?\"",
+          "description": "Question at the top of the panel."
+        },
+        {
+          "name": "moods",
+          "type": "FeedbackMood[]",
+          "required": false,
+          "defaultValue": "defaultFeedbackMoods",
+          "description": "Mood faces; five read best, three or more work."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Tell us what you think\"",
+          "description": "Prompt in the empty note before a mood is picked."
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false,
+          "defaultValue": "500",
+          "description": "Character limit of the note."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Thanks, we read every note\"",
+          "description": "Text in the success pill."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(feedback: { mood: string | null; message: string }) => void | Promise<unknown>",
+          "required": false,
+          "description": "Receives the note. Return a promise to hold the sending state."
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3200",
+          "description": "Milliseconds the success pill stays before folding back into the button."
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"top\"",
+          "required": false,
+          "defaultValue": "\"bottom\"",
+          "description": "Whether the panel grows down from the pill or up from it."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "defaultValue": "\"center\"",
+          "description": "Horizontal anchor of the growing panel."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "FeedbackMorphProps": {
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "The pill's label."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Question at the top of the panel."
+            },
+            {
+              "name": "moods",
+              "type": "FeedbackMood[]",
+              "optional": true,
+              "description": "Mood faces; five read best, three or more work."
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "optional": true,
+              "description": "Prompt in the empty note before a mood is picked."
+            },
+            {
+              "name": "maxLength",
+              "type": "number",
+              "optional": true,
+              "description": "Character limit of the note."
+            },
+            {
+              "name": "successLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Text in the success pill."
+            },
+            {
+              "name": "onSubmit",
+              "type": "(feedback: { mood: string | null; message: string }) => void | Promise<unknown>",
+              "optional": true,
+              "description": "Receives the note. Return a promise to hold the sending state."
+            },
+            {
+              "name": "resetAfter",
+              "type": "number",
+              "optional": true,
+              "description": "Milliseconds the success pill stays before folding back into the button."
+            },
+            {
+              "name": "side",
+              "type": "\"bottom\" | \"top\"",
+              "optional": true,
+              "description": "Whether the panel grows down from the pill or up from it."
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\"",
+              "optional": true,
+              "description": "Horizontal anchor of the growing panel."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "file-dropzone": {
       "typeName": "FileDropzoneProps",
       "props": [
@@ -12568,6 +13030,137 @@
         }
       }
     },
+    "folder-stack": {
+      "typeName": "FolderStackProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "FolderStackItem[]",
+          "required": true,
+          "description": "Files in the folder. The first maxVisible are fanned; the label counts all of them."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Folder name, shown under the folder and used for its accessible name."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "Called when hover, click, or Escape asks to open or close."
+        },
+        {
+          "name": "openOnHover",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Opens while a mouse rests on the folder and closes when it leaves, unless clicked open."
+        },
+        {
+          "name": "onPreview",
+          "type": "(item: FolderStackItem | null) => void",
+          "required": false,
+          "description": "Called with the file that opened as a preview, and with null when the preview closes."
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false,
+          "defaultValue": "5",
+          "description": "Most files fanned at once."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "FolderStackProps": {
+          "members": [
+            {
+              "name": "items",
+              "type": "FolderStackItem[]",
+              "optional": false,
+              "description": "Files in the folder. The first maxVisible are fanned; the label counts all of them."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": false,
+              "description": "Folder name, shown under the folder and used for its accessible name."
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled open state."
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true,
+              "description": "Initial open state when uncontrolled."
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "optional": true,
+              "description": "Called when hover, click, or Escape asks to open or close."
+            },
+            {
+              "name": "openOnHover",
+              "type": "boolean",
+              "optional": true,
+              "description": "Opens while a mouse rests on the folder and closes when it leaves, unless clicked open."
+            },
+            {
+              "name": "onPreview",
+              "type": "(item: FolderStackItem | null) => void",
+              "optional": true,
+              "description": "Called with the file that opened as a preview, and with null when the preview closes."
+            },
+            {
+              "name": "maxVisible",
+              "type": "number",
+              "optional": true,
+              "description": "Most files fanned at once."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">"
+          ]
+        }
+      }
+    },
     "form-field": {
       "typeName": "FormFieldProps",
       "props": [
@@ -13053,6 +13646,176 @@
         }
       }
     },
+    "gooey-menu": {
+      "typeName": "GooeyMenuProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "GooeyMenuItem[]",
+          "required": true,
+          "description": "Actions with label, icon, onSelect, and optional disabled. The first sits nearest the button."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "Called when the menu opens or closes."
+        },
+        {
+          "name": "direction",
+          "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+          "required": false,
+          "defaultValue": "\"up\"",
+          "description": "Where the bubbles travel."
+        },
+        {
+          "name": "labelSide",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "defaultValue": "\"start\"",
+          "description": "Side of the labels when bubbles travel up or down."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Create\"",
+          "description": "Accessible name of the trigger and the menu."
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Trigger icon. Turns 45 degrees when open, so a plus becomes a close mark."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "56",
+          "description": "Trigger diameter in px. Items are 80% of it."
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "required": false,
+          "defaultValue": "14",
+          "description": "Space between bubbles in px."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "GooeyMenuProps": {
+          "members": [
+            {
+              "name": "items",
+              "type": "GooeyMenuItem[]",
+              "optional": false,
+              "description": "Actions with label, icon, onSelect, and optional disabled. The first sits nearest the button."
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled open state."
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true,
+              "description": "Initial open state when uncontrolled."
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "optional": true,
+              "description": "Called when the menu opens or closes."
+            },
+            {
+              "name": "direction",
+              "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+              "optional": true,
+              "description": "Where the bubbles travel."
+            },
+            {
+              "name": "labelSide",
+              "type": "\"start\" | \"end\"",
+              "optional": true,
+              "description": "Side of the labels when bubbles travel up or down."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the trigger and the menu."
+            },
+            {
+              "name": "icon",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Trigger icon. Turns 45 degrees when open, so a plus becomes a close mark."
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Trigger diameter in px. Items are 80% of it."
+            },
+            {
+              "name": "gap",
+              "type": "number",
+              "optional": true,
+              "description": "Space between bubbles in px."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+          ]
+        }
+      }
+    },
     "hold-to-confirm": {
       "typeName": "HoldToConfirmProps",
       "props": [
@@ -13206,6 +13969,202 @@
             {
               "name": "measure",
               "type": "(node: HTMLSpanElement | null) => void",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "holo-card": {
+      "typeName": "HoloCardProps",
+      "props": [
+        {
+          "name": "front",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": "The face. Fill the whole card; it is clipped to the rounded shape."
+        },
+        {
+          "name": "back",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "The back. Leave it out for a tilt-only card that is not a button."
+        },
+        {
+          "name": "flipped",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled flipped state."
+        },
+        {
+          "name": "defaultFlipped",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Initial flipped state when uncontrolled."
+        },
+        {
+          "name": "onFlippedChange",
+          "type": "(flipped: boolean) => void",
+          "required": false,
+          "description": "Called when the card is flipped."
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "required": false,
+          "defaultValue": "14",
+          "description": "Largest lean in degrees."
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Strength of foil, glitter, and glare from 0 to 1."
+        },
+        {
+          "name": "gyroscope",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Follows device tilt on touch screens. On iOS permission is asked on the first tap."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "Accessible name. Defaults to the text on the card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPointerMove",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "React.MouseEventHandler<HTMLDivElement>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "React.KeyboardEventHandler<HTMLDivElement>",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "HoloCardProps": {
+          "members": [
+            {
+              "name": "front",
+              "type": "React.ReactNode",
+              "optional": false,
+              "description": "The face. Fill the whole card; it is clipped to the rounded shape."
+            },
+            {
+              "name": "back",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "The back. Leave it out for a tilt-only card that is not a button."
+            },
+            {
+              "name": "flipped",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled flipped state."
+            },
+            {
+              "name": "defaultFlipped",
+              "type": "boolean",
+              "optional": true,
+              "description": "Initial flipped state when uncontrolled."
+            },
+            {
+              "name": "onFlippedChange",
+              "type": "(flipped: boolean) => void",
+              "optional": true,
+              "description": "Called when the card is flipped."
+            },
+            {
+              "name": "maxTilt",
+              "type": "number",
+              "optional": true,
+              "description": "Largest lean in degrees."
+            },
+            {
+              "name": "intensity",
+              "type": "number",
+              "optional": true,
+              "description": "Strength of foil, glitter, and glare from 0 to 1."
+            },
+            {
+              "name": "gyroscope",
+              "type": "boolean",
+              "optional": true,
+              "description": "Follows device tilt on touch screens. On iOS permission is asked on the first tap."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name. Defaults to the text on the card."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPointerMove",
+              "type": "React.PointerEventHandler<HTMLDivElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPointerLeave",
+              "type": "React.PointerEventHandler<HTMLDivElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onClick",
+              "type": "React.MouseEventHandler<HTMLDivElement>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onKeyDown",
+              "type": "React.KeyboardEventHandler<HTMLDivElement>",
               "optional": true,
               "description": ""
             }
@@ -13644,6 +14603,178 @@
         }
       }
     },
+    "image-trail": {
+      "typeName": "ImageTrailProps",
+      "props": [
+        {
+          "name": "images",
+          "type": "ImageTrailImage[]",
+          "required": true,
+          "description": "Photos shown in order along the trail. Pass small renditions."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Content laid over the trail, such as a headline. Links and buttons inside stay clickable."
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "required": false,
+          "defaultValue": "90",
+          "description": "Pointer travel between photos, in px."
+        },
+        {
+          "name": "lifetime",
+          "type": "number",
+          "required": false,
+          "defaultValue": "700",
+          "description": "How long a photo stays before it fades, in ms."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "168",
+          "description": "Photo width in px."
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4 / 5",
+          "description": "Photo width divided by height."
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "required": false,
+          "defaultValue": "10",
+          "description": "Largest lean in degrees at full pointer speed."
+        },
+        {
+          "name": "poolSize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "14",
+          "description": "How many photos can be on screen at once."
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Plays one short S-curve sweep of photos the first time the area scrolls into view."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Stops new photos and gives touch scrolling back to the page."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ImageTrailProps": {
+          "members": [
+            {
+              "name": "images",
+              "type": "ImageTrailImage[]",
+              "optional": false,
+              "description": "Photos shown in order along the trail. Pass small renditions."
+            },
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Content laid over the trail, such as a headline. Links and buttons inside stay clickable."
+            },
+            {
+              "name": "spacing",
+              "type": "number",
+              "optional": true,
+              "description": "Pointer travel between photos, in px."
+            },
+            {
+              "name": "lifetime",
+              "type": "number",
+              "optional": true,
+              "description": "How long a photo stays before it fades, in ms."
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Photo width in px."
+            },
+            {
+              "name": "aspectRatio",
+              "type": "number",
+              "optional": true,
+              "description": "Photo width divided by height."
+            },
+            {
+              "name": "maxTilt",
+              "type": "number",
+              "optional": true,
+              "description": "Largest lean in degrees at full pointer speed."
+            },
+            {
+              "name": "poolSize",
+              "type": "number",
+              "optional": true,
+              "description": "How many photos can be on screen at once."
+            },
+            {
+              "name": "intro",
+              "type": "boolean",
+              "optional": true,
+              "description": "Plays one short S-curve sweep of photos the first time the area scrolls into view."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": "Stops new photos and gives touch scrolling back to the page."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "React.HTMLAttributes<HTMLDivElement>"
+          ]
+        }
+      }
+    },
     "in-view-title": {
       "typeName": "InViewTitleProps",
       "props": [
@@ -13740,6 +14871,246 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "infinite-moodboard": {
+      "typeName": "InfiniteMoodboardProps",
+      "props": [
+        {
+          "name": "photos",
+          "type": "MoodboardPhoto[]",
+          "required": true,
+          "description": "Photos to scatter. They repeat in a pattern that never places a photo beside a copy of itself with 20 or more photos."
+        },
+        {
+          "name": "cellSize",
+          "type": "number",
+          "required": false,
+          "description": "Grid cell size in px. Each cell holds one photo. Defaults to about a quarter of the frame width, between 130 and 240."
+        },
+        {
+          "name": "onFocusChange",
+          "type": "(photo: MoodboardPhoto | null) => void",
+          "required": false,
+          "description": "Called when a photo opens or closes."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Moodboard\"",
+          "description": "Accessible name for the board."
+        },
+        {
+          "name": "aspectRatio",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"16 / 11\"",
+          "description": "CSS aspect ratio of the frame."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "InfiniteMoodboardProps": {
+          "members": [
+            {
+              "name": "photos",
+              "type": "MoodboardPhoto[]",
+              "optional": false,
+              "description": "Photos to scatter. They repeat in a pattern that never places a photo beside a copy of itself with 20 or more photos."
+            },
+            {
+              "name": "cellSize",
+              "type": "number",
+              "optional": true,
+              "description": "Grid cell size in px. Each cell holds one photo. Defaults to about a quarter of the frame width, between 130 and 240."
+            },
+            {
+              "name": "onFocusChange",
+              "type": "(photo: MoodboardPhoto | null) => void",
+              "optional": true,
+              "description": "Called when a photo opens or closes."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name for the board."
+            },
+            {
+              "name": "aspectRatio",
+              "type": "string",
+              "optional": true,
+              "description": "CSS aspect ratio of the frame."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">"
+          ]
+        }
+      }
+    },
+    "ink-fluid": {
+      "typeName": "InkFluidProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Content drawn above the ink, such as a hero heading and actions."
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.5",
+          "description": "How dark the ink gets, from 0 to 1."
+        },
+        {
+          "name": "tint",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.8",
+          "description": "How much fresh ink takes --accent, from 0 to 1."
+        },
+        {
+          "name": "force",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.5",
+          "description": "How hard the pointer stirs, from 0 to 1."
+        },
+        {
+          "name": "ambient",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "A slow stir while nobody interacts, starting 1.2s after the last pointer move."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Lets the pointer stir the ink."
+        },
+        {
+          "name": "quality",
+          "type": "\"low\" | \"medium\" | \"high\"",
+          "required": false,
+          "defaultValue": "\"medium\"",
+          "description": "Particle density and canvas resolution."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "InkFluidProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Content drawn above the ink, such as a hero heading and actions."
+            },
+            {
+              "name": "intensity",
+              "type": "number",
+              "optional": true,
+              "description": "How dark the ink gets, from 0 to 1."
+            },
+            {
+              "name": "tint",
+              "type": "number",
+              "optional": true,
+              "description": "How much fresh ink takes --accent, from 0 to 1."
+            },
+            {
+              "name": "force",
+              "type": "number",
+              "optional": true,
+              "description": "How hard the pointer stirs, from 0 to 1."
+            },
+            {
+              "name": "ambient",
+              "type": "boolean",
+              "optional": true,
+              "description": "A slow stir while nobody interacts, starting 1.2s after the last pointer move."
+            },
+            {
+              "name": "interactive",
+              "type": "boolean",
+              "optional": true,
+              "description": "Lets the pointer stir the ink."
+            },
+            {
+              "name": "quality",
+              "type": "\"low\" | \"medium\" | \"high\"",
+              "optional": true,
+              "description": "Particle density and canvas resolution."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "React.HTMLAttributes<HTMLDivElement>"
+          ]
         }
       }
     },
@@ -13919,6 +15290,216 @@
           "heritage": [
             "InputHTMLAttributes<HTMLInputElement>"
           ]
+        }
+      }
+    },
+    "install-snippet": {
+      "typeName": "InstallSnippetProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": false,
+          "defaultValue": "\"Get started in 30 seconds\"",
+          "description": "Card title."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "required": false,
+          "defaultValue": "\"Three steps to your first event.\"",
+          "description": "One line under the title."
+        },
+        {
+          "name": "version",
+          "type": "React.ReactNode",
+          "required": false,
+          "defaultValue": "\"v2.4.0\"",
+          "description": "Muted label at the top right, such as the SDK version. Pass null to hide it."
+        },
+        {
+          "name": "frameworks",
+          "type": "InstallSnippetFramework[]",
+          "required": false,
+          "defaultValue": "defaultFrameworks",
+          "description": "One entry per tab. Write {{key}} where the API key goes."
+        },
+        {
+          "name": "framework",
+          "type": "string",
+          "required": false,
+          "description": "Controls the selected framework id. Pair with onFrameworkChange."
+        },
+        {
+          "name": "defaultFramework",
+          "type": "string",
+          "required": false,
+          "description": "Framework selected on mount when uncontrolled."
+        },
+        {
+          "name": "onFrameworkChange",
+          "type": "(id: string) => void",
+          "required": false,
+          "description": "Called when someone picks another framework tab."
+        },
+        {
+          "name": "packageManager",
+          "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+          "required": false,
+          "description": "Controls the package manager used in step 1."
+        },
+        {
+          "name": "defaultPackageManager",
+          "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+          "required": false,
+          "defaultValue": "\"npm\"",
+          "description": "Package manager selected on mount when uncontrolled."
+        },
+        {
+          "name": "onPackageManagerChange",
+          "type": "(id: InstallSnippetPackageManager) => void",
+          "required": false,
+          "description": "Called when the package manager changes."
+        },
+        {
+          "name": "apiKey",
+          "type": "string",
+          "required": false,
+          "description": "Controlled key. When set, the snippets show it and Generate key is hidden."
+        },
+        {
+          "name": "keyPlaceholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"YOUR_PULSE_KEY\"",
+          "description": "Shown, tinted, wherever {{key}} appears until a key exists."
+        },
+        {
+          "name": "generateKey",
+          "type": "(signal: AbortSignal) => Promise<string>",
+          "required": false,
+          "description": "Creates a real key. Resolve with the key and it wipes into step 2; reject to show Try again."
+        },
+        {
+          "name": "onKeyGenerated",
+          "type": "(key: string) => void",
+          "required": false,
+          "description": "Called with each new key."
+        },
+        {
+          "name": "onCopy",
+          "type": "(step: \"install\" | \"key\" | \"code\", value: string) => void",
+          "required": false,
+          "description": "Called after a copy with the exact clipboard text."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "InstallSnippetProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Card title."
+            },
+            {
+              "name": "description",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "One line under the title."
+            },
+            {
+              "name": "version",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Muted label at the top right, such as the SDK version. Pass null to hide it."
+            },
+            {
+              "name": "frameworks",
+              "type": "InstallSnippetFramework[]",
+              "optional": true,
+              "description": "One entry per tab. Write {{key}} where the API key goes."
+            },
+            {
+              "name": "framework",
+              "type": "string",
+              "optional": true,
+              "description": "Controls the selected framework id. Pair with onFrameworkChange."
+            },
+            {
+              "name": "defaultFramework",
+              "type": "string",
+              "optional": true,
+              "description": "Framework selected on mount when uncontrolled."
+            },
+            {
+              "name": "onFrameworkChange",
+              "type": "(id: string) => void",
+              "optional": true,
+              "description": "Called when someone picks another framework tab."
+            },
+            {
+              "name": "packageManager",
+              "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+              "optional": true,
+              "description": "Controls the package manager used in step 1."
+            },
+            {
+              "name": "defaultPackageManager",
+              "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+              "optional": true,
+              "description": "Package manager selected on mount when uncontrolled."
+            },
+            {
+              "name": "onPackageManagerChange",
+              "type": "(id: InstallSnippetPackageManager) => void",
+              "optional": true,
+              "description": "Called when the package manager changes."
+            },
+            {
+              "name": "apiKey",
+              "type": "string",
+              "optional": true,
+              "description": "Controlled key. When set, the snippets show it and Generate key is hidden."
+            },
+            {
+              "name": "keyPlaceholder",
+              "type": "string",
+              "optional": true,
+              "description": "Shown, tinted, wherever {{key}} appears until a key exists."
+            },
+            {
+              "name": "generateKey",
+              "type": "(signal: AbortSignal) => Promise<string>",
+              "optional": true,
+              "description": "Creates a real key. Resolve with the key and it wipes into step 2; reject to show Try again."
+            },
+            {
+              "name": "onKeyGenerated",
+              "type": "(key: string) => void",
+              "optional": true,
+              "description": "Called with each new key."
+            },
+            {
+              "name": "onCopy",
+              "type": "(step: \"install\" | \"key\" | \"code\", value: string) => void",
+              "optional": true,
+              "description": "Called after a copy with the exact clipboard text."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
         }
       }
     },

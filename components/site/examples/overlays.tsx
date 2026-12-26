@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const dialogCode = `<div className="s-anchor-row">
@@ -372,6 +373,22 @@ export const overlaysExamples: Record<string, Example[]> = {
       block: true,
       code: shareAccessCode,
       demo: "ShareDialog",
+    },
+  ],
+  "feedback-morph": [
+    {
+      title: "页面反馈",
+      demo: "PageFeedback",
+      canvas: true,
+      code: demos.items["feedback-morph"].PageFeedback,
+    },
+  ],
+  "gooey-menu": [
+    {
+      title: "液态创建菜单",
+      demo: "TodayActions",
+      canvas: true,
+      code: demos.items["gooey-menu"].TodayActions,
     },
   ],
 };
