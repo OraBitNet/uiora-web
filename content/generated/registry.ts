@@ -137,7 +137,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CrmContacts",
       "demo": true,
       "strategy": "screen",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     },
     "contract": {
       "schemaVersion": 1,
@@ -282,7 +282,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Button",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -324,7 +324,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ActionButton",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -367,7 +367,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SplitButton",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -410,7 +410,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ButtonGroup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -453,7 +453,7 @@ export const registry: RegistryItem[] = [
       "exportName": "FloatingButtonGroup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -494,7 +494,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ExpandingButtonGroup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -540,7 +540,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CopyButton",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -582,7 +582,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ConfirmMorph",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -624,7 +624,7 @@ export const registry: RegistryItem[] = [
       "exportName": "HoldToConfirm",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -666,7 +666,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ActionSwap",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -708,7 +708,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CartFly",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -749,7 +749,7 @@ export const registry: RegistryItem[] = [
       "exportName": "IconMorph",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -792,7 +792,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SwipeActions",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -835,7 +835,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Reactions",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -878,7 +878,7 @@ export const registry: RegistryItem[] = [
       "exportName": "DropdownMenu",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -920,7 +920,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ContextMenu",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -962,7 +962,7 @@ export const registry: RegistryItem[] = [
       "exportName": "UserMenu",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1003,7 +1003,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Input",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1045,7 +1045,7 @@ export const registry: RegistryItem[] = [
       "exportName": "FormField",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1086,7 +1086,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Textarea",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1127,7 +1127,7 @@ export const registry: RegistryItem[] = [
       "exportName": "PasswordField",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1168,7 +1168,7 @@ export const registry: RegistryItem[] = [
       "exportName": "PasswordStrength",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1210,7 +1210,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SearchField",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1252,7 +1252,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ExpandingSearch",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1294,7 +1294,7 @@ export const registry: RegistryItem[] = [
       "exportName": "InlineEdit",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1336,7 +1336,7 @@ export const registry: RegistryItem[] = [
       "exportName": "NumberField",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1378,7 +1378,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MoneyInput",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1420,7 +1420,7 @@ export const registry: RegistryItem[] = [
       "exportName": "PhoneInput",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1461,7 +1461,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ScrubInput",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1503,7 +1503,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TagInput",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1545,7 +1545,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MentionInput",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1587,7 +1587,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ShortcutRecorder",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1630,7 +1630,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Select",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1672,7 +1672,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Combobox",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1714,7 +1714,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MultiSelect",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1756,7 +1756,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MorphSelect",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1798,7 +1798,7 @@ export const registry: RegistryItem[] = [
       "exportName": "QuantityMorph",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1839,7 +1839,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ChipGroup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1881,7 +1881,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Switch",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1923,7 +1923,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Checkbox",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -1964,7 +1964,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RadioGroup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2005,7 +2005,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RadioCards",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2046,7 +2046,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SegmentedControl",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2087,7 +2087,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ToggleGroup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2129,7 +2129,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Rating",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2170,7 +2170,7 @@ export const registry: RegistryItem[] = [
       "exportName": "BillingToggle",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2211,7 +2211,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Slider",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2252,7 +2252,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ElasticSlider",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2293,7 +2293,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RangeHistogramSlider",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2334,7 +2334,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RulerSlider",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2375,7 +2375,7 @@ export const registry: RegistryItem[] = [
       "exportName": "WindowRange",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2416,7 +2416,7 @@ export const registry: RegistryItem[] = [
       "exportName": "LensRange",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2463,7 +2463,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Calendar",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2506,7 +2506,7 @@ export const registry: RegistryItem[] = [
       "exportName": "DatePicker",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2553,7 +2553,7 @@ export const registry: RegistryItem[] = [
       "exportName": "DateRangePicker",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2595,7 +2595,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TimePicker",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2637,7 +2637,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ColorPicker",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2684,7 +2684,7 @@ export const registry: RegistryItem[] = [
       "exportName": "EmojiPicker",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2726,7 +2726,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RichTextEditor",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2768,7 +2768,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SignaturePad",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2810,7 +2810,7 @@ export const registry: RegistryItem[] = [
       "exportName": "FileDropzone",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2852,7 +2852,7 @@ export const registry: RegistryItem[] = [
       "exportName": "AvatarUpload",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2895,7 +2895,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Tabs",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2937,7 +2937,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Breadcrumb",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -2979,7 +2979,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Pagination",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3021,7 +3021,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MegaMenuMorph",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3063,7 +3063,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TocProgress",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3106,7 +3106,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Accordion",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3148,7 +3148,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ExpandableCard",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3190,7 +3190,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ExpandableText",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3232,7 +3232,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ResizablePanels",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3269,7 +3269,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ScrollArea",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3312,7 +3312,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Dialog",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3355,7 +3355,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Drawer",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3398,7 +3398,7 @@ export const registry: RegistryItem[] = [
       "exportName": "BottomSheet",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3437,7 +3437,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Popover",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3479,7 +3479,7 @@ export const registry: RegistryItem[] = [
       "exportName": "HoverCard",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3521,7 +3521,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Tooltip",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3564,7 +3564,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ShareAccess",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3606,7 +3606,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ConfirmPopover",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3648,7 +3648,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Alert",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3690,7 +3690,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Toast",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3732,7 +3732,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ToastStack",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3774,7 +3774,7 @@ export const registry: RegistryItem[] = [
       "exportName": "AnnouncementBar",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3818,7 +3818,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CookieConsent",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3860,7 +3860,7 @@ export const registry: RegistryItem[] = [
       "exportName": "UndoToast",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3902,7 +3902,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Progress",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3943,7 +3943,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Skeleton",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -3984,7 +3984,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Stepper",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4025,7 +4025,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Countdown",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4067,7 +4067,7 @@ export const registry: RegistryItem[] = [
       "exportName": "UsageMeter",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4109,7 +4109,7 @@ export const registry: RegistryItem[] = [
       "exportName": "OnboardingChecklist",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4150,7 +4150,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Avatar",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4192,7 +4192,7 @@ export const registry: RegistryItem[] = [
       "exportName": "AvatarGroup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4233,7 +4233,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Badge",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4270,7 +4270,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Kbd",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4312,7 +4312,7 @@ export const registry: RegistryItem[] = [
       "exportName": "PresenceStack",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4356,7 +4356,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Card",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4407,7 +4407,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MetricCard",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4449,7 +4449,7 @@ export const registry: RegistryItem[] = [
       "exportName": "EmptyState",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4491,7 +4491,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MetricTicker",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4561,7 +4561,7 @@ export const registry: RegistryItem[] = [
       "exportName": "LineChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4602,7 +4602,7 @@ export const registry: RegistryItem[] = [
       "exportName": "BarChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4643,7 +4643,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Sparkline",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4684,7 +4684,7 @@ export const registry: RegistryItem[] = [
       "exportName": "DonutChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4725,7 +4725,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Streamgraph",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4766,7 +4766,7 @@ export const registry: RegistryItem[] = [
       "exportName": "BrushChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4807,7 +4807,7 @@ export const registry: RegistryItem[] = [
       "exportName": "WaffleChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4848,7 +4848,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SlopeChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4889,7 +4889,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Gauge",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4930,7 +4930,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ActivityHeatmap",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -4971,7 +4971,7 @@ export const registry: RegistryItem[] = [
       "exportName": "AnimatedCounter",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5012,7 +5012,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Ridgeline",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5053,7 +5053,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Treemap",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5095,7 +5095,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Beeswarm",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5137,7 +5137,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ChordDiagram",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5179,7 +5179,7 @@ export const registry: RegistryItem[] = [
       "exportName": "FunnelChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5221,7 +5221,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RaceBarChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5263,7 +5263,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RadarChart",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5305,7 +5305,7 @@ export const registry: RegistryItem[] = [
       "exportName": "RealtimeStream",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5347,7 +5347,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SankeyFlow",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5389,7 +5389,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Sunburst",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5430,7 +5430,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SplitBar",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5472,7 +5472,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SortableDataTable",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5521,7 +5521,7 @@ export const registry: RegistryItem[] = [
       "exportName": "DataGrid",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5566,7 +5566,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TreeTable",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5608,7 +5608,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TreeView",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5650,7 +5650,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ReorderableList",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5692,7 +5692,7 @@ export const registry: RegistryItem[] = [
       "exportName": "FilterToolbar",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5735,7 +5735,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CodeBlock",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5783,7 +5783,7 @@ export const registry: RegistryItem[] = [
       "exportName": "JsonViewer",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5825,7 +5825,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Timeline",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5867,7 +5867,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CommentThread",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5909,7 +5909,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ChatThread",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5951,7 +5951,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ImageCompare",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -5993,7 +5993,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Carousel",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6035,7 +6035,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CardStack",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6076,7 +6076,7 @@ export const registry: RegistryItem[] = [
       "exportName": "InViewTitle",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6115,7 +6115,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TextReveal",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6156,7 +6156,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TextMorph",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6198,7 +6198,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TextShimmer",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6240,7 +6240,7 @@ export const registry: RegistryItem[] = [
       "exportName": "WaveText",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6283,7 +6283,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ActionMorph",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6325,7 +6325,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ActivityRings",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6368,7 +6368,7 @@ export const registry: RegistryItem[] = [
       "exportName": "BookingPill",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6411,7 +6411,7 @@ export const registry: RegistryItem[] = [
       "exportName": "BranchGraph",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6454,7 +6454,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CardMirrorForm",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6497,7 +6497,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CardToArticle",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6540,7 +6540,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CelebrateButton",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6583,7 +6583,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CodeMagicMove",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6626,7 +6626,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ControlCenter",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6669,7 +6669,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CoverFlow",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6712,7 +6712,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CursorTrailDraw",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6755,7 +6755,7 @@ export const registry: RegistryItem[] = [
       "exportName": "DataFlow",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6798,7 +6798,7 @@ export const registry: RegistryItem[] = [
       "exportName": "DateReel",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6847,7 +6847,7 @@ export const registry: RegistryItem[] = [
       "exportName": "OtpInput",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6899,7 +6899,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SignIn",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -6950,7 +6950,7 @@ export const registry: RegistryItem[] = [
       "exportName": "LoginCentered",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7001,7 +7001,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SignupForm",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7051,7 +7051,7 @@ export const registry: RegistryItem[] = [
       "exportName": "LoginSplit",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7101,7 +7101,7 @@ export const registry: RegistryItem[] = [
       "exportName": "LoginImmersive",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7151,7 +7151,7 @@ export const registry: RegistryItem[] = [
       "exportName": "OnboardingIllustration",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7201,7 +7201,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MultiStepForm",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7251,7 +7251,7 @@ export const registry: RegistryItem[] = [
       "exportName": "TwoFactorSetup",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7301,7 +7301,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MagicLink",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7356,7 +7356,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SettingsPage",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7409,7 +7409,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SettingsCommand",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7466,7 +7466,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SecuritySettings",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7520,7 +7520,7 @@ export const registry: RegistryItem[] = [
       "exportName": "BillingOverview",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7575,7 +7575,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CancelFlow",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7625,7 +7625,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SpendAlert",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7677,7 +7677,7 @@ export const registry: RegistryItem[] = [
       "exportName": "UsageBilling",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7729,7 +7729,7 @@ export const registry: RegistryItem[] = [
       "exportName": "OnboardingSurvey",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7783,7 +7783,7 @@ export const registry: RegistryItem[] = [
       "exportName": "NotificationPreferences",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7833,7 +7833,7 @@ export const registry: RegistryItem[] = [
       "exportName": "FileUpload",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7895,7 +7895,7 @@ export const registry: RegistryItem[] = [
       "exportName": "PageHeader",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7945,7 +7945,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CommandPalette",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -7996,7 +7996,7 @@ export const registry: RegistryItem[] = [
       "exportName": "NotificationCenter",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8051,7 +8051,7 @@ export const registry: RegistryItem[] = [
       "exportName": "EmptyStates",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8093,7 +8093,7 @@ export const registry: RegistryItem[] = [
       "exportName": "StatusDot",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8135,7 +8135,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ThemeSwitcher",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8177,7 +8177,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SlotText",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8229,7 +8229,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SiteFooter",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8283,7 +8283,7 @@ export const registry: RegistryItem[] = [
       "exportName": "StatsBand",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8335,7 +8335,7 @@ export const registry: RegistryItem[] = [
       "exportName": "PlanComparison",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8384,7 +8384,7 @@ export const registry: RegistryItem[] = [
       "exportName": "LogoMarquee",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8435,7 +8435,7 @@ export const registry: RegistryItem[] = [
       "exportName": "CtaSection",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8487,7 +8487,7 @@ export const registry: RegistryItem[] = [
       "exportName": "FaqSection",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8542,7 +8542,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ContactSection",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8592,7 +8592,7 @@ export const registry: RegistryItem[] = [
       "exportName": "ComparisonTable",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   },
   {
@@ -8632,7 +8632,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SpotlightCard",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     },
     "contract": {
       "schemaVersion": 1,
@@ -8700,7 +8700,7 @@ export const registry: RegistryItem[] = [
       "exportName": "MediaPlayer",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     },
     "contract": {
       "schemaVersion": 1,
@@ -8796,7 +8796,7 @@ export const registry: RegistryItem[] = [
       "exportName": "Sidebar",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     },
     "contract": {
       "schemaVersion": 1,
@@ -8880,7 +8880,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SearchResults",
       "demo": true,
       "strategy": "isolated",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     },
     "contract": {
       "schemaVersion": 1,
@@ -8964,7 +8964,7 @@ export const registry: RegistryItem[] = [
       "exportName": "SelectionToolbar",
       "demo": true,
       "strategy": "inline",
-      "revision": "2026-12-25T16:48:53.471Z"
+      "revision": "2026-12-26T07:30:40.406Z"
     },
     "contract": {
       "schemaVersion": 1,
@@ -9004,6 +9004,426 @@ export const registry: RegistryItem[] = [
         "mustReplace": true,
         "notes": "The sample data provides a small project list for the preview. Replace it with the collection that drives your real selection state."
       }
+    }
+  },
+  {
+    "name": "dot-grid",
+    "title": "Dot Grid",
+    "description": "A dot field that bulges around the pointer like a lens and ripples from every click.",
+    "descriptionZh": "随指针像透镜一样隆起、并在每次点击时荡开涟漪的点阵背景。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "媒体",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/dot-grid/dot-grid.tsx",
+        "target": "components/uiora/dot-grid/dot-grid.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/dot-grid/dot-grid.module.css",
+        "target": "components/uiora/dot-grid/dot-grid.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A hero, empty state, or sign in panel that should feel alive without video. Use a static dot pattern when nothing should move, and avoid placing it behind dense reading or data.",
+    "whenToUseZh": "首屏、空状态或登录面板需要不靠视频也显得有生命力时使用。不需要运动时用静态点阵；不要放在密集阅读或数据内容背后。",
+    "sampleData": [],
+    "preview": {
+      "entry": "dot-grid.js",
+      "css": [
+        "dot-grid.css"
+      ],
+      "exportName": "DotGrid",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "dot-matrix-loader",
+    "title": "Dot Matrix Loader",
+    "description": "Dot grid loaders that play a pattern while waiting, fill in their own order as progress arrives, and resolve into a check or cross drawn in dots.",
+    "descriptionZh": "点阵加载器：等待时播放图案，收到进度后按图案自身顺序填充，结束时用点阵画出勾或叉。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "进度",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/dot-matrix-loader/dot-matrix-loader.tsx",
+        "target": "components/uiora/dot-matrix-loader/dot-matrix-loader.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/dot-matrix-loader/dot-matrix-loader.module.css",
+        "target": "components/uiora/dot-matrix-loader/dot-matrix-loader.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A compact loading state on an upload, export, sync, or device card where a generic spinner feels flat and the result should land in place. Use `progress` for a plain bar and `skeleton` for content placeholders.",
+    "whenToUseZh": "上传、导出、同步或设备卡片上的紧凑加载状态，通用转圈显得平淡且结果需要原地落位时使用。普通进度条用 progress；内容占位用 skeleton。",
+    "sampleData": [],
+    "preview": {
+      "entry": "dot-matrix-loader.js",
+      "css": [
+        "dot-matrix-loader.css"
+      ],
+      "exportName": "DotMatrixLoader",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "feedback-morph",
+    "title": "Feedback Morph",
+    "description": "A feedback button that becomes a form, then a thank-you, in one shape.",
+    "descriptionZh": "一个反馈按钮在同一外形中变成表单，再变成感谢状态。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "浮层",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/cx",
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/feedback-morph/feedback-morph.tsx",
+        "target": "components/uiora/feedback-morph/feedback-morph.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/feedback-morph/feedback-morph.module.css",
+        "target": "components/uiora/feedback-morph/feedback-morph.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Quick in-context feedback on a page or feature where a mood and a short note are enough. Use `dialog` when contact details or attachments are required and `rating` for a standalone score.",
+    "whenToUseZh": "页面或功能上的快速反馈，只需要情绪与一句短评时使用。需要联系方式或附件时用 dialog；单独评分用 rating。",
+    "sampleData": [],
+    "preview": {
+      "entry": "feedback-morph.js",
+      "css": [
+        "feedback-morph.css"
+      ],
+      "exportName": "FeedbackMorph",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "folder-stack",
+    "title": "Folder Stack",
+    "description": "A folder that falls open and fans its photos out like a hand of cards, with a fly-out preview.",
+    "descriptionZh": "会翻开并把照片像手牌一样扇形展开的文件夹，点击照片飞入预览。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "媒体",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/cx",
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/folder-stack/folder-stack.tsx",
+        "target": "components/uiora/folder-stack/folder-stack.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/folder-stack/folder-stack.module.css",
+        "target": "components/uiora/folder-stack/folder-stack.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A small set of images that belong together, such as a moodboard, album, project assets, or message attachments. Use a plain grid or `infinite-moodboard` for large galleries and a table for files people scan.",
+    "whenToUseZh": "属于同一组的小批图片，例如情绪板、相册、项目素材或消息附件。大片图库用普通网格或 infinite-moodboard；需要浏览大量文件时用表格。",
+    "sampleData": [],
+    "preview": {
+      "entry": "folder-stack.js",
+      "css": [
+        "folder-stack.css"
+      ],
+      "exportName": "FolderStack",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "gooey-menu",
+    "title": "Gooey Menu",
+    "description": "A floating action button whose actions bud off like liquid and merge back in.",
+    "descriptionZh": "悬浮操作按钮：动作像液体一样从按钮上生长、分离，并在关闭时重新融合。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "菜单",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/cx",
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/gooey-menu/gooey-menu.tsx",
+        "target": "components/uiora/gooey-menu/gooey-menu.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/gooey-menu/gooey-menu.module.css",
+        "target": "components/uiora/gooey-menu/gooey-menu.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A floating create action on a mobile, canvas, or map screen with three to five quick choices. Use `dropdown-menu` for longer lists with descriptions and a plain button when there is only one action.",
+    "whenToUseZh": "移动端、画布或地图界面上带三到五个快捷动作的悬浮创建按钮。更长、需要说明的列表用 dropdown-menu；只有一个动作时用普通按钮。",
+    "sampleData": [],
+    "preview": {
+      "entry": "gooey-menu.js",
+      "css": [
+        "gooey-menu.css"
+      ],
+      "exportName": "GooeyMenu",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "holo-card",
+    "title": "Holo Card",
+    "description": "A member card that tilts toward you with a holographic foil and flips to its back.",
+    "descriptionZh": "随指针倾斜、带全息箔层并可翻到背面的会员卡。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "卡片",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/cx",
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/holo-card/holo-card.tsx",
+        "target": "components/uiora/holo-card/holo-card.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/holo-card/holo-card.module.css",
+        "target": "components/uiora/holo-card/holo-card.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "One hero object such as a membership card, badge, achievement, or gift card reveal. Use `card` for ordinary content and avoid it for text people need to read carefully.",
+    "whenToUseZh": "会员卡、徽章、成就或礼品卡揭示等单个主角对象。普通内容用 card；需要认真阅读的文字不要放在全息卡片上。",
+    "sampleData": [],
+    "preview": {
+      "entry": "holo-card.js",
+      "css": [
+        "holo-card.css"
+      ],
+      "exportName": "HoloCard",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "image-trail",
+    "title": "Image Trail",
+    "description": "Moving the pointer leaves a curated trail of photos that pop in, lean, and fade away.",
+    "descriptionZh": "指针移动时留下一串精心排序的照片，照片弹入、倾斜并逐渐淡出。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "媒体",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/image-trail/image-trail.tsx",
+        "target": "components/uiora/image-trail/image-trail.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/image-trail/image-trail.module.css",
+        "target": "components/uiora/image-trail/image-trail.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A portfolio, travel, or studio hero where photos are the story and the first pointer move should surprise. Use `cover-flow` or a grid when every photo must be inspected.",
+    "whenToUseZh": "作品集、旅行或工作室首屏，照片就是叙事且第一次移动指针就应带来惊喜时使用。每张照片都需要仔细查看时用 cover-flow 或网格。",
+    "sampleData": [],
+    "preview": {
+      "entry": "image-trail.js",
+      "css": [
+        "image-trail.css"
+      ],
+      "exportName": "ImageTrail",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "infinite-moodboard",
+    "title": "Infinite Moodboard",
+    "description": "An endless board of photos you can throw around with momentum, where a click grows any photo to fill the frame.",
+    "descriptionZh": "可以带惯性甩动的无限照片板，点击任意照片会从原位放大并铺满画框。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "媒体",
+    "dependencies": [
+      "motion",
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/cx",
+      "@uiora/motion-tokens"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/infinite-moodboard/infinite-moodboard.tsx",
+        "target": "components/uiora/infinite-moodboard/infinite-moodboard.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/infinite-moodboard/infinite-moodboard.module.css",
+        "target": "components/uiora/infinite-moodboard/infinite-moodboard.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "Inspiration boards, portfolios, and brand galleries meant to be explored rather than counted. Use `carousel` when the order matters and a plain grid when the wheel must scroll the page.",
+    "whenToUseZh": "以探索为主、不需要计数的灵感板、作品集与品牌图库。顺序重要时用 carousel；滚轮必须用于页面滚动时用普通网格。",
+    "sampleData": [],
+    "preview": {
+      "entry": "infinite-moodboard.js",
+      "css": [
+        "infinite-moodboard.css"
+      ],
+      "exportName": "InfiniteMoodboard",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "ink-fluid",
+    "title": "Ink Fluid",
+    "description": "A real time fluid simulation behind your hero: the pointer stirs soft ink that swirls, settles, and fades.",
+    "descriptionZh": "首屏背后的实时流体模拟：指针搅动柔和墨迹，墨色旋转、沉降并淡出。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "媒体",
+    "dependencies": [
+      "motion"
+    ],
+    "registryDependencies": [
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/ink-fluid/ink-fluid.tsx",
+        "target": "components/uiora/ink-fluid/ink-fluid.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/ink-fluid/ink-fluid.module.css",
+        "target": "components/uiora/ink-fluid/ink-fluid.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "A landing hero, sign in screen, or empty state that should feel alive without video. Avoid it behind dense data or forms, and keep one instance per page.",
+    "whenToUseZh": "不靠视频也应有生命力的落地页首屏、登录页或空状态。不要放在密集数据或表单背后；每页只保留一个实例。",
+    "sampleData": [],
+    "preview": {
+      "entry": "ink-fluid.js",
+      "css": [
+        "ink-fluid.css"
+      ],
+      "exportName": "InkFluid",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
+    }
+  },
+  {
+    "name": "install-snippet",
+    "title": "Install Snippet",
+    "description": "A get-started card with framework tabs, three numbered steps, highlighted snippets, and an API key that wipes into place.",
+    "descriptionZh": "快速开始卡片：框架标签、三步编号指引、高亮代码片段，以及擦入占位符的 API Key。",
+    "type": "registry:ui",
+    "kind": "component",
+    "status": "beta",
+    "category": "表格",
+    "dependencies": [
+      "lucide-react"
+    ],
+    "registryDependencies": [
+      "@uiora/copy-button",
+      "@uiora/cx"
+    ],
+    "files": [
+      {
+        "path": "components/uiora/install-snippet/install-snippet.tsx",
+        "target": "components/uiora/install-snippet/install-snippet.tsx",
+        "type": "registry:ui"
+      },
+      {
+        "path": "components/uiora/install-snippet/install-snippet.module.css",
+        "target": "components/uiora/install-snippet/install-snippet.module.css",
+        "type": "registry:file"
+      }
+    ],
+    "whenToUse": "An SDK, API, or CLI quickstart that must work across frameworks and includes creating an API key. Use `code-block` for one sample and link to full docs when setup has many branches.",
+    "whenToUseZh": "需要覆盖多个框架并包含创建 API Key 的 SDK、API 或 CLI 快速开始。单个代码示例用 code-block；设置流程分支很多时链接到完整文档。",
+    "sampleData": [],
+    "preview": {
+      "entry": "install-snippet.js",
+      "css": [
+        "install-snippet.css"
+      ],
+      "exportName": "InstallSnippet",
+      "demo": true,
+      "strategy": "isolated",
+      "revision": "2026-12-26T07:30:40.406Z"
     }
   }
 ];

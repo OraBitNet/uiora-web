@@ -50,6 +50,14 @@ ${pageLine}${selectedLine}      workspace="Arc CRM"
 }
 
 export const systemExamples: Record<string, Example[]> = {
+  "install-snippet": [
+    {
+      title: "SDK 快速开始",
+      demo: "SdkQuickstart",
+      canvas: true,
+      code: demos.items["install-snippet"].SdkQuickstart,
+    },
+  ],
   "crm-contacts": [
     {
       title: "联系人工作区",

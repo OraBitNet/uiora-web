@@ -1137,4 +1137,58 @@ export const a11y: Record<string, string[]> = {
     "方向键增减一步，PageUp/PageDown 增减五步，Home/End 跳到首尾；滚轮停止后礼貌播报完整时刻。",
     "预设按钮与确认/取消都是真实按钮；reduced motion 下滚轮即时吸附，不做 3D 位移。",
   ],
+  "dot-grid": [
+    "Canvas 完全装饰且不进入阅读顺序；点阵上的 children 仍是正常 DOM，链接与按钮保持可交互。",
+    "键盘焦点由 children 自己管理；点阵不会拦截 Tab 或点击。",
+    "reduced motion 下不产生位移与涟漪，仅在指针附近改变点的颜色。",
+  ],
+  "dot-matrix-loader": [
+    "加载时是带名称的 progressbar：有 progress 时提供 aria-valuemin、aria-valuemax 与取整后的 aria-valuenow，否则为不确定进度。",
+    "成功或失败后变成 role=img，并用礼貌 live region 播报 successLabel 或 errorLabel；加载过程不播报。",
+    "结果同时用点阵勾与叉表达，不依赖颜色；decorative 会隐藏整个加载器与播报。",
+  ],
+  "feedback-morph": [
+    "触发器带 aria-haspopup=dialog 与 aria-expanded；面板是带标题的 role=dialog。",
+    "情绪选项是 radiogroup 中的 radio，使用 roving tabindex；方向键、Home 与 End 移动并选择。",
+    "Cmd/Ctrl+Enter 发送，Escape 收起并保留草稿；发送、错误与成功通过礼貌状态播报。",
+    "reduced motion 下面板、标签与情绪高亮即时切换。",
+  ],
+  "folder-stack": [
+    "文件夹是带 aria-expanded 与 aria-controls 的按钮，名称包含文件夹名和文件数量；关闭时文件列表 inert。",
+    "文件按钮名称为「Preview + 标题」；左右方向键在扇出的文件之间移动，Enter 或 Space 打开预览。",
+    "预览是带名称的 dialog，关闭按钮自动获得焦点；Escape 先关预览并把焦点还给文件，再按一次关闭文件夹。",
+    "reduced motion 下卡片直接换位，只保留预览遮罩淡入。",
+  ],
+  "gooey-menu": [
+    "触发器带 aria-haspopup=menu、aria-expanded 与 aria-controls；动作是 role=menu 中的 menuitem。",
+    "关闭时动作不可聚焦；键盘打开后焦点进入第一个可用动作，方向键与 Home/End 移动。",
+    "Escape 关闭并把焦点还给触发器，Tab 关闭菜单后继续页面顺序；点击外部也会关闭。",
+    "reduced motion 下去掉液态滤镜与位移，动作在原位淡入淡出。",
+  ],
+  "holo-card": [
+    "有背面时卡片是 role=button，带 aria-roledescription=flip card 与 aria-pressed；Enter 或 Space 翻面。",
+    "隐藏的一面使用 aria-hidden，读屏器只读取当前面；箔层、闪粉与眩光全部装饰。",
+    "reduced motion 下去掉倾斜与旋转，改为两面交叉淡入；prefers-reduced-transparency 会移除箔层与闪粉。",
+  ],
+  "image-trail": [
+    "尾迹照片全部装饰并对辅助技术隐藏；children 保持正常阅读顺序与交互。",
+    "效果只响应指针，键盘与读屏器不会错过任何必要信息。",
+    "reduced motion 下照片改为原位淡入淡出，不缩放、不倾斜、不漂移。",
+  ],
+  "infinite-moodboard": [
+    "画板是带名称与 aria-roledescription=pannable board 的区域；每个可见照片是带 alt 名称的按钮。",
+    "Tab 在可见照片之间移动，方向键按格平移画板，Enter 或 Space 打开照片，Escape 关闭并回到原 tile。",
+    "打开的照片是带 alt 名称的 dialog，关闭按钮自动获得焦点；reduced motion 下去掉惯性与深度拖尾，照片交叉淡入。",
+  ],
+  "ink-fluid": [
+    "Canvas 装饰且不接收指针事件；children 保持完整交互与可读性。",
+    "墨色透明度受限，正文在浅色与深色主题下都保持对比度。",
+    "reduced motion 下只渲染一张静止帧并停止动画。",
+  ],
+  "install-snippet": [
+    "框架与包管理器都是真实 tablist，使用 roving tabindex；方向键与 Home/End 切换标签。",
+    "三个步骤是有序列表；完成的步骤把编号换成勾，并在名称后说明「done」，进度不只依赖颜色。",
+    "礼貌 live region 播报框架变化、生成 key 与模拟 key 的说明；复制按钮自行播报 Copied。",
+    "错误同时显示图标与文字，Generate key 变为 Try again；标记与图标全部装饰，每个标签都有文字名称。",
+  ],
 };

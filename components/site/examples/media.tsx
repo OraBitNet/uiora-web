@@ -131,4 +131,44 @@ export const mediaExamples: Record<string, Example[]> = {
       code: demos.items["cursor-trail-draw"].CursorTrailDrawDemo,
     },
   ],
+  "dot-grid": [
+    {
+      title: "点阵透镜与涟漪",
+      demo: "DotFieldDemo",
+      canvas: true,
+      code: demos.items["dot-grid"].DotFieldDemo,
+    },
+  ],
+  "folder-stack": [
+    {
+      title: "情绪板文件夹",
+      demo: "MoodboardFolder",
+      canvas: true,
+      code: demos.items["folder-stack"].MoodboardFolder,
+    },
+  ],
+  "image-trail": [
+    {
+      title: "作品集照片尾迹",
+      demo: "PortfolioTrail",
+      canvas: true,
+      code: demos.items["image-trail"].PortfolioTrail,
+    },
+  ],
+  "infinite-moodboard": [
+    {
+      title: "无限照片板",
+      demo: "InspirationBoard",
+      canvas: true,
+      code: demos.items["infinite-moodboard"].InspirationBoard,
+    },
+  ],
+  "ink-fluid": [
+    {
+      title: "墨迹首屏",
+      demo: "InkHero",
+      canvas: true,
+      code: demos.items["ink-fluid"].InkHero,
+    },
+  ],
 };

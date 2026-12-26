@@ -3838,6 +3838,126 @@
         }
       ]
     },
+    "dot-grid": {
+      "typeName": "DotGridProps",
+      "props": [
+        {
+          "name": "gap",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "dotSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "ripple",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "fade",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "activeColor",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "dot-matrix-loader": {
+      "typeName": "DotMatrixLoaderProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "| \"wave\" | \"spiral\" | \"rain\" | \"ripple\" | \"snake\" | \"scan\" | \"bars\" | \"spin\" | \"orbit\"",
+          "required": false
+        },
+        {
+          "name": "state",
+          "type": "\"loading\" | \"success\" | \"error\"",
+          "required": false
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false
+        }
+      ]
+    },
     "drawer": {
       "typeName": null,
       "props": [
@@ -4347,6 +4467,66 @@
         }
       ]
     },
+    "feedback-morph": {
+      "typeName": "FeedbackMorphProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "moods",
+          "type": "FeedbackMood[]",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSubmit",
+          "type": "(feedback: { mood: string | null; message: string }) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"top\"",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "file-dropzone": {
       "typeName": "FileDropzoneProps",
       "props": [
@@ -4562,6 +4742,56 @@
         }
       ]
     },
+    "folder-stack": {
+      "typeName": "FolderStackProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "FolderStackItem[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "openOnHover",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onPreview",
+          "type": "(item: FolderStackItem | null) => void",
+          "required": false
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "form-field": {
       "typeName": "FormFieldProps",
       "props": [
@@ -4742,6 +4972,71 @@
         }
       ]
     },
+    "gooey-menu": {
+      "typeName": "GooeyMenuProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "GooeyMenuItem[]",
+          "required": true
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "direction",
+          "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+          "required": false
+        },
+        {
+          "name": "labelSide",
+          "type": "\"start\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false
+        }
+      ]
+    },
     "hold-to-confirm": {
       "typeName": "HoldToConfirmProps",
       "props": [
@@ -4783,6 +5078,86 @@
         {
           "name": "onHoldChange",
           "type": "(holding: boolean) => void",
+          "required": false
+        }
+      ]
+    },
+    "holo-card": {
+      "typeName": "HoloCardProps",
+      "props": [
+        {
+          "name": "front",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "back",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "flipped",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultFlipped",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onFlippedChange",
+          "type": "(flipped: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "gyroscope",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false
+        },
+        {
+          "name": "onPointerMove",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "required": false
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "required": false
+        },
+        {
+          "name": "onClick",
+          "type": "React.MouseEventHandler<HTMLDivElement>",
+          "required": false
+        },
+        {
+          "name": "onKeyDown",
+          "type": "React.KeyboardEventHandler<HTMLDivElement>",
           "required": false
         }
       ]
@@ -4907,6 +5282,71 @@
         }
       ]
     },
+    "image-trail": {
+      "typeName": "ImageTrailProps",
+      "props": [
+        {
+          "name": "images",
+          "type": "ImageTrailImage[]",
+          "required": true
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "lifetime",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "poolSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false
+        }
+      ]
+    },
     "in-view-title": {
       "typeName": "InViewTitleProps",
       "props": [
@@ -4943,6 +5383,96 @@
         {
           "name": "once",
           "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "infinite-moodboard": {
+      "typeName": "InfiniteMoodboardProps",
+      "props": [
+        {
+          "name": "photos",
+          "type": "MoodboardPhoto[]",
+          "required": true
+        },
+        {
+          "name": "cellSize",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onFocusChange",
+          "type": "(photo: MoodboardPhoto | null) => void",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "aspectRatio",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "ink-fluid": {
+      "typeName": "InkFluidProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "tint",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "force",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "ambient",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "quality",
+          "type": "\"low\" | \"medium\" | \"high\"",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
           "required": false
         }
       ]
@@ -5012,6 +5542,91 @@
         },
         {
           "name": "error",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "install-snippet": {
+      "typeName": "InstallSnippetProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "version",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "frameworks",
+          "type": "InstallSnippetFramework[]",
+          "required": false
+        },
+        {
+          "name": "framework",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultFramework",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onFrameworkChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "packageManager",
+          "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+          "required": false
+        },
+        {
+          "name": "defaultPackageManager",
+          "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+          "required": false
+        },
+        {
+          "name": "onPackageManagerChange",
+          "type": "(id: InstallSnippetPackageManager) => void",
+          "required": false
+        },
+        {
+          "name": "apiKey",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "keyPlaceholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "generateKey",
+          "type": "(signal: AbortSignal) => Promise<string>",
+          "required": false
+        },
+        {
+          "name": "onKeyGenerated",
+          "type": "(key: string) => void",
+          "required": false
+        },
+        {
+          "name": "onCopy",
+          "type": "(step: \"install\" | \"key\" | \"code\", value: string) => void",
+          "required": false
+        },
+        {
+          "name": "className",
           "type": "string",
           "required": false
         }

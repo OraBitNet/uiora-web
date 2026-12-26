@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const progressCode = `const [value, setValue] = React.useState(68);
@@ -237,6 +238,14 @@ export const progressExamples: Record<string, Example[]> = {
       demo: "NorthwindSetup",
       code: onboardingCode,
       block: true,
+    },
+  ],
+  "dot-matrix-loader": [
+    {
+      title: "点阵加载器状态",
+      demo: "DotMatrixGallery",
+      canvas: true,
+      code: demos.items["dot-matrix-loader"].DotMatrixGallery,
     },
   ],
 };

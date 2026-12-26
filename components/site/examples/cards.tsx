@@ -1,3 +1,4 @@
+import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 const cardCode = `const [saved, setSaved] = React.useState(false);
@@ -212,5 +213,13 @@ export const cardsExamples: Record<string, Example[]> = {
   "metric-ticker": [
     { title: "产品健康", code: metricTickerCode, demo: "ProductHealth", block: true },
     { title: "窄容器", code: metricTickerNarrowCode, demo: "ProductHealthNarrow" },
+  ],
+  "holo-card": [
+    {
+      title: "全息会员卡",
+      demo: "MemberCard",
+      canvas: true,
+      code: demos.items["holo-card"].MemberCard,
+    },
   ],
 };
