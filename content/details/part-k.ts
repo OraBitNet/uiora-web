@@ -173,13 +173,13 @@ export const detailsK: Record<string, ComponentDetail> = {
       "WebGL2 不可用时应接受纯背景回退，不要把它当作唯一视觉信息。",
     ],
     motion:
-      "基于 Canvas 2D 的卷曲流场墨迹粒子：柔和墨点沿流场缓慢漂移，指针速度驱动切向涡流与径向推力，旧墨逐帧淡出；无人操作 1.2 秒后自动缓慢搅动。reduced motion 只渲染一张静止帧，离屏与后台标签页暂停。",
+      "基于 WebGL2 的实时流体模拟：速度场、涡量与压力迭代驱动墨水平流与扩散，指针移动注入墨色与动量，无人操作 1.2 秒后自动缓慢搅动；WebGL2 不可用时退化为柔和背景。reduced motion 只渲染一张静止帧，离屏与后台标签页暂停。",
     responsive:
       "模拟随元素尺寸在 120ms 防抖后重建；触摸时手指按下才搅动，touch-action: pan-y 保留纵向滚动。画布 DPR 上限 1.5。",
     performance:
-      "low / medium / high 分别使用约 52 / 80 / 120 个柔和粒子，DPR 上限 1.5；Canvas 2D 不可用时自动退化为背景，离屏或后台标签页停止绘制。",
+      "low / medium / high 分别使用 96 / 128 / 192 的模拟网格与 256 / 512 / 768 的墨水纹理，DPR 上限 1.5；WebGL2 不可用时自动退化为背景，离屏或后台标签页停止绘制。",
     notesForAi:
-      "给 root 设置尺寸、背景色与圆角，墨迹绘制在透明像素上。通过 --ink-color 与 --ink-accent 覆盖墨色；按钮等 children 保持 pointer-events: auto。不要把它当作背景动图使用，循环只在可见时运行。",
+      "给 root 设置尺寸、背景色与圆角，墨迹绘制在透明像素上。通过 --ink-color 与 --ink-accent 覆盖墨色；children 保持 pointer-events: none，按钮等交互元素自行恢复 pointer-events: auto。不要把它当作背景动图使用，循环只在可见时运行。",
   },
   "install-snippet": {
     whenNotToUse: [

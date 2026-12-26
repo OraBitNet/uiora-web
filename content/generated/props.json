@@ -15029,7 +15029,7 @@
           "type": "\"low\" | \"medium\" | \"high\"",
           "required": false,
           "defaultValue": "\"medium\"",
-          "description": "Particle density and canvas resolution."
+          "description": "Simulation density and canvas resolution."
         },
         {
           "name": "className",
@@ -15093,7 +15093,7 @@
               "name": "quality",
               "type": "\"low\" | \"medium\" | \"high\"",
               "optional": true,
-              "description": "Particle density and canvas resolution."
+              "description": "Simulation density and canvas resolution."
             },
             {
               "name": "className",

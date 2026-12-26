@@ -24,7 +24,11 @@ export default async function FramePage({ params, searchParams }: {
   const selected = typeof demo === "string" ? demo : examples?.[0]?.demo ?? "Default";
   const canvas = examples?.find((example) => example.demo === selected)?.canvas;
   return (
-    <main className={canvas ? "s-frame-page s-chart-canvas" : "s-frame-page"} data-kind={item.kind}>
+    <main
+      className={canvas ? "s-frame-page s-chart-canvas" : "s-frame-page"}
+      data-kind={item.kind}
+      data-bleed={slug === "ink-fluid" ? "" : undefined}
+    >
       <PreviewHints preview={item.preview} />
       <RemotePreview entry={slug} preview={item.preview} demo={selected} />
     </main>
