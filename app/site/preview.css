@@ -326,6 +326,12 @@ html:has(.s-frame-page) {
   scrollbar-gutter: auto;
 }
 
+html:has(.s-frame-page[data-bleed]),
+body:has(.s-frame-page[data-bleed]) {
+  height: 100%;
+  overflow: hidden;
+}
+
 .s-frame-page {
   min-height: 100dvh;
   background: var(--background);
@@ -335,6 +341,18 @@ html:has(.s-frame-page) {
   padding: var(--space-4);
   --preview-min-height: calc(100dvh - 2 * var(--space-4));
   --preview-padding: 0px;
+}
+
+.s-frame-page[data-bleed] {
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  --preview-min-height: 100dvh;
+}
+
+.s-frame-page[data-bleed] > [data-preview] > .if-demo {
+  height: 100%;
+  min-height: 100%;
 }
 
 .s-frame-host, .s-preview-iframe {
@@ -358,8 +376,14 @@ html:has(.s-frame-page) {
   min-height: 0;
 }
 
+:is(.s-preview-canvas, .s-preview-dialog-body):has(> .s-frame-host) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
 .s-preview-canvas > .s-frame-host {
-  height: clamp(var(--canvas-height), 75dvh, 760px);
+  height: clamp(var(--canvas-height), 60dvh, 760px);
 }
 
 .s-preview-phone {
