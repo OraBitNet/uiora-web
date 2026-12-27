@@ -1,20 +1,20 @@
 # syntax=docker/dockerfile:1
 # 多阶段构建：依赖安装与构建分离，最终镜像只带 standalone 产物。
 
-FROM node:22.18-alpine AS deps
+FROM node:24.24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
 # 迁移工具：只带依赖与 drizzle 目录，不触发 Next 构建。
-FROM node:22.18-alpine AS tools
+FROM node:24.24-alpine AS tools
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json tsconfig.json drizzle.config.ts ./
 COPY drizzle ./drizzle
 COPY lib ./lib
 
-FROM node:22.18-alpine AS builder
+FROM node:24.24-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
@@ -24,7 +24,7 @@ ARG UIORA_REGISTRY_URL=https://registry.orabit.net
 ENV UIORA_REGISTRY_URL=$UIORA_REGISTRY_URL
 RUN npm run build
 
-FROM node:22.18-alpine AS runner
+FROM node:24.24-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1

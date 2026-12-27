@@ -11,7 +11,7 @@ uiora 文档站：组件展示、Props 表、示例与安装指南；`@uiora/*` 
 
 ## 前置条件
 
-需要 Node.js 22.18 或更高版本。构建期不联网：`content/generated/registry.ts` 与 `changelog.json` 随仓库提交。
+需要 Node.js 24 或更高版本。构建期不联网：`content/generated/registry.ts` 与 `changelog.json` 随仓库提交。
 
 ## 常用命令
 
