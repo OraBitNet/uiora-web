@@ -7,17 +7,32 @@ import {
   ChevronDown,
   ChevronRight,
   Component,
+  History,
+  PanelLeftClose,
+  PanelLeftOpen,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { Button } from "@/components/uiora/button/button";
+import { ScrollArea } from "@/components/uiora/scroll-area/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
+import { Tooltip } from "@/components/uiora/tooltip/tooltip";
 import changelog from "@/content/generated/changelog.json";
 import { libraryItems } from "@/content/generated/registry";
 import { CommandMenu } from "./command-menu";
 
 const LATEST_CHANGES = changelog.releases[0]?.changes.length ?? 0;
+const SIDEBAR_STORAGE_KEY = "uiora-sidebar-collapsed";
+const DESKTOP_QUERY = "(min-width: 901px)";
 
 type DocLink = {
   href: string;
@@ -41,6 +56,36 @@ function itemHref(item: (typeof libraryItems)[number]) {
   if (item.kind === "block") return `/blocks/${item.name}`;
   if (item.kind === "screen") return `/screens/${item.name}`;
   return `/components/${item.name}`;
+}
+
+function routeKind(pathname: string): LibraryKind | undefined {
+  if (pathname.startsWith("/blocks")) return "block";
+  if (pathname.startsWith("/screens")) return "screen";
+  if (pathname.startsWith("/components")) return "component";
+  return undefined;
+}
+
+function isTypingTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false;
+  return Boolean(
+    target.closest(
+      "input, textarea, select, [contenteditable='true'], [role='menu'], [role='dialog']",
+    ),
+  );
+}
+
+function subscribeDesktop(callback: () => void) {
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+
+function getDesktopSnapshot() {
+  return window.matchMedia(DESKTOP_QUERY).matches;
+}
+
+function useDesktop() {
+  return useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, () => true);
 }
 
 /** 侧栏先给文档入口，再进组件目录；这里保持同样的阅读顺序。 */
@@ -84,32 +129,111 @@ const DOC_LINKS: DocLink[] = [
 
 export function SideNav() {
   const pathname = usePathname() ?? "";
-  const sideRef = useRef<HTMLElement>(null);
-  const current = pathname.startsWith("/components/")
-    ? pathname.slice("/components/".length)
-    : pathname.startsWith("/blocks/")
-      ? pathname.slice("/blocks/".length)
-      : pathname.startsWith("/screens/")
-        ? pathname.slice("/screens/".length)
-        : null;
-  const [expanded, setExpanded] = useState(false);
-  const [kind, setKind] = useState<LibraryKind>(
-    pathname.startsWith("/blocks/") ? "block" : pathname.startsWith("/screens/") ? "screen" : "component",
-  );
+  const activeItem = libraryItems.find((item) => itemHref(item) === pathname);
+  const activeDoc = DOC_LINKS.find((item) => item.owns(pathname));
+  const activeKind = activeItem?.kind;
+  const currentKind = activeKind ?? routeKind(pathname);
+  const desktop = useDesktop();
+  const [collapsed, setCollapsed] = useState(false);
+  const [expanded, setExpanded] = useState(true);
+  const [kind, setKind] = useState<LibraryKind>(currentKind ?? "component");
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const collapseButtonRef = useRef<HTMLButtonElement>(null);
+  const expandButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef(false);
 
   useEffect(() => {
-    if (pathname.startsWith("/blocks")) setKind("block");
-    else if (pathname.startsWith("/screens")) setKind("screen");
-    else if (pathname.startsWith("/components")) setKind("component");
-  }, [pathname]);
+    try {
+      setCollapsed(window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true");
+    } catch {
+      // Storage can be unavailable in privacy-restricted browsing contexts.
+    }
+  }, []);
 
   useEffect(() => {
-    if (!pathname) return;
-    const active = sideRef.current?.querySelector<HTMLElement>(
-      '[aria-current="page"]',
-    );
-    active?.scrollIntoView({ block: "nearest" });
-  }, [pathname]);
+    if (currentKind) setKind(currentKind);
+  }, [currentKind]);
+
+  useEffect(() => {
+    if (activeItem || activeDoc) setExpanded(true);
+  }, [activeDoc, activeItem]);
+
+  useEffect(() => {
+    if (!restoreFocusRef.current || !desktop) return;
+    const frame = window.requestAnimationFrame(() => {
+      (collapsed ? expandButtonRef.current : collapseButtonRef.current)?.focus();
+      restoreFocusRef.current = false;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [collapsed, desktop]);
+
+  const updateCollapsed = useCallback((next: boolean, restoreFocus = false) => {
+    restoreFocusRef.current = restoreFocus;
+    setCollapsed(next);
+    try {
+      window.localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+    } catch {
+      // The state still applies for this visit when persistence is unavailable.
+    }
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.key !== "[" || isTypingTarget(event.target)) {
+        return;
+      }
+      if (!desktop) return;
+      event.preventDefault();
+      updateCollapsed(!collapsed);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [collapsed, desktop, updateCollapsed]);
+
+  useLayoutEffect(() => {
+    if (desktop && collapsed) return;
+    if (!desktop && !expanded) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      const body = bodyRef.current;
+      if (!body) return;
+
+      let target: HTMLElement | null = null;
+      if (activeDoc) {
+        target = body.querySelector<HTMLElement>(
+          '.s-side-doc-links [aria-current="page"]',
+        );
+      } else if (activeItem && kind === activeKind) {
+        target = body.querySelector<HTMLElement>(
+          `[data-side-item="${activeItem.name}"]`,
+        );
+      }
+      if (!target) return;
+
+      const bodyRect = body.getBoundingClientRect();
+      const targetRect = target.getBoundingClientRect();
+      const top =
+        body.scrollTop +
+        targetRect.top -
+        bodyRect.top -
+        (body.clientHeight - targetRect.height) / 2;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      body.scrollTo({
+        top: Math.max(0, top),
+        behavior: reduce ? "auto" : "smooth",
+      });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [
+    activeDoc,
+    activeItem,
+    activeKind,
+    collapsed,
+    desktop,
+    expanded,
+    kind,
+  ]);
 
   function renderLibrarySection(value: LibraryKind) {
     const meta = KIND_META[value];
@@ -133,8 +257,9 @@ export function SideNav() {
                 <Link
                   href={itemHref(item)}
                   className="s-side-link"
-                  data-active={current === item.name ? "" : undefined}
-                  aria-current={current === item.name ? "page" : undefined}
+                  data-active={activeItem?.name === item.name ? "" : undefined}
+                  data-side-item={item.name}
+                  aria-current={activeItem?.name === item.name ? "page" : undefined}
                 >
                   <span className="s-side-link-label">{item.title}</span>
                 </Link>
@@ -148,16 +273,129 @@ export function SideNav() {
     );
   }
 
+  if (desktop && collapsed) {
+    return (
+      <aside
+        className="s-side s-side-rail"
+        data-collapsed=""
+        aria-label="站点导航"
+      >
+        <div className="s-side-rail-top">
+          <Tooltip content="展开侧栏" side="right">
+            <Button
+              ref={expandButtonRef}
+              type="button"
+              className="s-side-rail-action"
+              variant="ghost"
+              size="sm"
+              aria-label="展开侧栏"
+              aria-expanded={false}
+              aria-controls="s-side-body"
+              aria-keyshortcuts="["
+              onClick={() => updateCollapsed(false, true)}
+            >
+              <PanelLeftOpen aria-hidden="true" size={17} strokeWidth={1.8} />
+            </Button>
+          </Tooltip>
+          <Tooltip content="搜索组件" side="right">
+            <span className="s-side-rail-search">
+              <CommandMenu
+                className="s-side-rail-action"
+                hotkey={false}
+                iconOnly
+              />
+            </span>
+          </Tooltip>
+        </div>
+
+        <nav className="s-side-rail-nav" aria-label="站点目录">
+          <Tooltip content="文档" side="right">
+            <Link
+              href="/docs/introduction"
+              className="s-side-rail-link"
+              data-active={activeDoc ? "" : undefined}
+              aria-current={activeDoc ? "page" : undefined}
+              aria-label="文档"
+            >
+              <BookOpen aria-hidden="true" size={17} strokeWidth={1.8} />
+            </Link>
+          </Tooltip>
+
+          {KIND_ORDER.map((value) => {
+            const meta = KIND_META[value];
+            const Icon = meta.icon;
+            const active = currentKind === value;
+            const label =
+              active && activeItem
+                ? `${meta.label} · ${activeItem.title}`
+                : meta.label;
+            return (
+              <Tooltip key={value} content={label} side="right">
+                <button
+                  type="button"
+                  className="s-side-rail-link"
+                  data-active={active ? "" : undefined}
+                  aria-label={label}
+                  aria-controls="s-side-body"
+                  aria-expanded={false}
+                  onClick={() => {
+                    setKind(value);
+                    setExpanded(true);
+                    updateCollapsed(false, true);
+                  }}
+                >
+                  <Icon aria-hidden="true" size={17} strokeWidth={1.8} />
+                </button>
+              </Tooltip>
+            );
+          })}
+        </nav>
+
+        <div className="s-side-rail-bottom">
+          <Tooltip content="更新日志" side="right">
+            <Link
+              href="/changelog"
+              className="s-side-rail-link"
+              data-active={pathname === "/changelog" ? "" : undefined}
+              aria-current={pathname === "/changelog" ? "page" : undefined}
+              aria-label="更新日志"
+            >
+              <History aria-hidden="true" size={17} strokeWidth={1.8} />
+            </Link>
+          </Tooltip>
+        </div>
+      </aside>
+    );
+  }
+
   return (
-    <aside ref={sideRef} className="s-side" aria-label="站点导航">
+    <aside className="s-side" aria-label="站点导航">
       <Tabs
         className="s-side-tabs"
         value={kind}
         onValueChange={(value) => setKind(value as LibraryKind)}
       >
         <div className="s-side-top">
-          <div className="s-side-search">
-            <CommandMenu className="s-side-search-trigger" hotkey={false} />
+          <div className="s-side-top-actions">
+            <div className="s-side-search">
+              <CommandMenu className="s-side-search-trigger" hotkey={false} />
+            </div>
+            <Tooltip content="收起侧栏" side="right">
+              <Button
+                ref={collapseButtonRef}
+                type="button"
+                className="s-side-collapse"
+                variant="ghost"
+                size="sm"
+                aria-label="收起侧栏"
+                aria-expanded
+                aria-controls="s-side-body"
+                aria-keyshortcuts="["
+                onClick={() => updateCollapsed(true, true)}
+              >
+                <PanelLeftClose aria-hidden="true" size={17} strokeWidth={1.8} />
+              </Button>
+            </Tooltip>
           </div>
 
           <div className="s-side-kind-tabs">
@@ -199,37 +437,45 @@ export function SideNav() {
 
         <div
           id="s-side-body"
-          className="s-side-body"
+          className="s-side-scroll-shell"
           data-collapsed={expanded ? "false" : "true"}
         >
-          <section className="s-side-section" aria-labelledby="s-side-docs-title">
-            <h2 id="s-side-docs-title" className="s-side-section-title">
-              <BookOpen aria-hidden="true" size={14} strokeWidth={1.8} />
-              <span>文档</span>
-            </h2>
-            <ul className="s-side-doc-links">
-              {DOC_LINKS.map((item) => {
-                const active = item.owns(pathname);
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      data-active={active ? "" : undefined}
-                      aria-current={active ? "page" : undefined}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          <ScrollArea
+            className="s-side-scroll"
+            viewportClassName="s-side-body"
+            viewportRef={bodyRef}
+            label="站点导航目录"
+            fade={18}
+          >
+            <section className="s-side-section" aria-labelledby="s-side-docs-title">
+              <h2 id="s-side-docs-title" className="s-side-section-title">
+                <BookOpen aria-hidden="true" size={14} strokeWidth={1.8} />
+                <span>文档</span>
+              </h2>
+              <ul className="s-side-doc-links">
+                {DOC_LINKS.map((item) => {
+                  const active = item.owns(pathname);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        data-active={active ? "" : undefined}
+                        aria-current={active ? "page" : undefined}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
 
-          {KIND_ORDER.map((value) => (
-            <TabsContent key={value} value={value} className="s-side-kind-panel">
-              {renderLibrarySection(value)}
-            </TabsContent>
-          ))}
+            {KIND_ORDER.map((value) => (
+              <TabsContent key={value} value={value} className="s-side-kind-panel">
+                {renderLibrarySection(value)}
+              </TabsContent>
+            ))}
+          </ScrollArea>
         </div>
 
         <Link href="/changelog" className="s-side-whats-new">

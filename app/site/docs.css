@@ -453,11 +453,31 @@
 
 .s-side-search {
   display: flex;
+  flex: 1;
+  min-width: 0;
 }
 
 .s-side-search-trigger {
   flex: 1;
   justify-content: flex-start;
+}
+
+.s-side-top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* 桌面端提供与组件库 Sidebar 一致的收起入口；窄屏继续使用正文上方的分区折叠。 */
+.s-side .s-side-collapse {
+  flex: none;
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  justify-content: center;
 }
 
 /* 授权筛选与数量行：侧栏在搜索下面先给筛选，再进入目录。 */
@@ -610,22 +630,110 @@
   flex: none;
 }
 
-.s-side-body {
+.s-side-scroll-shell {
   display: flex;
   flex: 1;
+  min-height: 0;
+}
+
+.s-side-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+.s-side-body {
+  display: flex;
   flex-direction: column;
   gap: var(--space-5);
   min-height: 0;
-  overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-width: none;
   margin-inline: calc(-1 * var(--space-1));
   padding-inline: var(--space-1);
 }
 
-.s-side-body::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+/* 收起后只保留可识别的目录入口，当前条目所属目录仍持续高亮。 */
+.s-side-rail {
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.s-side-rail-top,
+.s-side-rail-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.s-side-rail-nav {
+  flex: 1;
+}
+
+.s-side-rail-bottom {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  width: 100%;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.s-side-rail-search {
+  display: flex;
+}
+
+.s-side .s-side-rail-action,
+.s-side-rail-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-side-rail-link:hover,
+.s-side-rail-link:focus-visible,
+.s-side .s-side-rail-action:hover {
+  background-color: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.s-side-rail-link[data-active] {
+  border-color: var(--border);
+  background-color: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--shadow-resting);
+}
+
+.s-side-rail-link[data-active]::before {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: -7px;
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  content: "";
+}
+
+.s-side .s-side-rail-action[data-icon-only] .s-search-trigger-label,
+.s-side .s-side-rail-action[data-icon-only] .s-search-hint {
+  display: none;
 }
 
 /* 侧栏分区：文档入口在上，组件与区块目录在下，层级保持一致。 */

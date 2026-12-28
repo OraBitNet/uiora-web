@@ -119,22 +119,27 @@
     display: flex;
   }
 
-  .s-side-search,
+  .s-side-top-actions,
   .s-side-filters,
   .s-side-whats-new {
     display: none;
   }
 
-  .s-side-body[data-collapsed="true"] {
+  .s-side-scroll-shell[data-collapsed="true"] {
     display: none;
+  }
+
+  .s-side-scroll-shell {
+    flex: none;
+    max-height: 60dvh;
+  }
+
+  .s-side-scroll {
+    max-height: 60dvh;
   }
 
   .s-side-body {
     gap: var(--space-3);
-    max-height: 60dvh;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
     margin-inline: 0;
     padding-inline: var(--space-1);
   }
