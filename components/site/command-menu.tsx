@@ -45,10 +45,13 @@ const options = libraryItems
 export function CommandMenu({
   className,
   hotkey = true,
+  iconOnly = false,
 }: {
   className?: string;
   /** 只有一处实例监听 ⌘K，避免侧栏与顶栏同时打开两个面板。 */
   hotkey?: boolean;
+  /** Use the compact trigger shown by the collapsed sidebar rail. */
+  iconOnly?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -169,6 +172,8 @@ export function CommandMenu({
           type="button"
           className={className ? `s-search-trigger ${className}` : "s-search-trigger"}
           aria-keyshortcuts="Meta+K Control+K"
+          aria-label={iconOnly ? "搜索组件" : undefined}
+          data-icon-only={iconOnly ? "" : undefined}
         >
           <Search size={15} strokeWidth={1.75} aria-hidden="true" />
           <span className="s-search-trigger-label">搜索组件</span>

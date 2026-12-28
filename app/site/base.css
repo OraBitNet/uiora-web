@@ -348,9 +348,22 @@ button {
 /* 容器本身不留下边距：粘性侧栏的限制范围要一直延伸到页面底部，
    否则滚到底部时侧栏会被下方留白顶起。页面尾部留白交给内容列。 */
 .s-docs {
+  --s-side-column: 242px;
   display: grid;
-  grid-template-columns: 242px minmax(0, 1fr);
+  grid-template-columns: var(--s-side-column) minmax(0, 1fr);
   gap: 0;
+}
+
+@media (min-width: 901px) {
+  .s-docs:has(.s-side[data-collapsed]) {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .s-docs {
+    transition: grid-template-columns var(--duration-standard) var(--ease-out);
+  }
 }
 
 /* 文档内容区承担正文与目录两列，左右内边距与顶栏对齐，
@@ -388,6 +401,12 @@ button {
 .s-side::-webkit-scrollbar {
   width: 0;
   height: 0;
+}
+
+.s-side[data-collapsed] {
+  align-items: center;
+  margin-right: var(--space-1);
+  padding-inline: var(--space-1);
 }
 
 .s-side-group {
