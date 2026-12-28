@@ -333,7 +333,14 @@ function Reel({
     }
   }, []);
 
-  const settle = useCallback((index: number) => {
+  const settle = useCallback((destination: number) => {
+    // Rebase a completed turn without animating back through the entire list.
+    const length = optionsRef.current.length;
+    const index = cyclicRef.current && length ? ((destination % length) + length) % length : destination;
+    if (index !== destination) {
+      position.current = index;
+      target.current = index;
+    }
     const option = optionAt(index);
     if (!option) return;
     const accepted = settleRef.current(reelKey, option.value);
@@ -383,15 +390,8 @@ function Reel({
     let destination = next;
     if (cyclicRef.current && optionsRef.current.length) {
       const length = optionsRef.current.length;
-      const baseIndex = targetIndexRef.current;
-      const current = position.current;
-      const whole = Math.floor(current / length) * length;
-      let candidate = whole + next;
-      const normalizedCurrent = ((Math.round(current) % length) + length) % length;
-      const delta = ((next - normalizedCurrent + length * 1.5) % length) - length * 0.5;
-      candidate = current + delta;
-      if (Math.abs(candidate - current) > length / 2) candidate = baseIndex + next;
-      destination = candidate;
+      // Pick the nearest whole turn of the requested option, never a fractional row.
+      destination = next + Math.round((position.current - next) / length) * length;
     }
     target.current = destination;
     if (reducedRef.current || pausedRef.current) {
@@ -471,8 +471,8 @@ function Reel({
       window.clearTimeout(wheelTimer.current);
       wheelTimer.current = window.setTimeout(() => {
         const max = optionsRef.current.length - 1;
-        const next = clamp(Math.round(position.current), 0, max);
-        animateTo(next);
+        const next = Math.round(position.current);
+        animateTo(cyclicRef.current ? next : clamp(next, 0, max));
       }, 190);
     };
     node.addEventListener("wheel", onWheel, { passive: false });
@@ -884,23 +884,20 @@ export const DateReel = React.forwardRef<HTMLDivElement, DateReelProps>(function
       };
     });
     const dates: ReelOption[] = [];
-    const firstDay = startOfDay(minDate);
-    const lastDay = startOfDay(maxDate);
-    for (let stamp = new Date(firstDay); stamp.getTime() <= lastDay.getTime(); stamp = new Date(stamp.getFullYear(), stamp.getMonth(), stamp.getDate() + 1)) {
-      const delta = Math.round((stamp.getTime() - firstDay.getTime()) / 86400000);
-      const relative = Math.round((stamp.getTime() - today.getTime()) / 86400000);
-      const isSelected =
-        stamp.getFullYear() === date.getFullYear() &&
-        stamp.getMonth() === date.getMonth() &&
-        stamp.getDate() === date.getDate();
-      dates.push({
-        value: delta,
-        label: isSelected
-          ? `${weekDay.format(stamp)}, ${monthShort.format(stamp)} ${stamp.getDate()}`
-          : relative === 0 ? labels.today : relative === 1 ? labels.tomorrow : `${weekDay.format(stamp)}, ${monthShort.format(stamp)} ${stamp.getDate()}`,
-        today: relative === 0,
-        a11y: `${weekDay.format(stamp)}, ${monthLong.format(stamp)} ${stamp.getDate()}`,
-      });
+    if (mode === "datetime") {
+      const selectedDay = startOfDay(date).getTime();
+      for (let stamp = new Date(minDate); stamp <= maxDate; stamp.setDate(stamp.getDate() + 1)) {
+        const relative = Math.round((stamp.getTime() - today.getTime()) / 86400000);
+        const weekday = weekDay.format(stamp);
+        const short = `${weekday}, ${monthShort.format(stamp)} ${stamp.getDate()}`;
+        dates.push({
+          value: Math.round((stamp.getTime() - minDate.getTime()) / 86400000),
+          label: stamp.getTime() === selectedDay ? short
+            : relative === 0 ? labels.today : relative === 1 ? labels.tomorrow : short,
+          today: relative === 0,
+          a11y: `${weekday}, ${monthLong.format(stamp)} ${stamp.getDate()}`,
+        });
+      }
     }
     const hours: ReelOption[] = hourCycle === 12
       ? Array.from({ length: 12 }, (_, index) => ({ value: index + 1, label: String(index + 1) }))

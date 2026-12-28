@@ -23,6 +23,7 @@ import { activityExamples } from "./examples/activity";
 import { mediaExamples } from "./examples/media";
 import { textEffectsExamples } from "./examples/text-effects";
 import { systemExamples } from "./examples/system";
+import { interactiveLibraryExamples } from "./examples/interactive-library";
 import type { Example } from "./examples/types";
 
 const EXAMPLES: Record<string, Example[]> = {
@@ -45,6 +46,7 @@ const EXAMPLES: Record<string, Example[]> = {
   ...mediaExamples,
   ...textEffectsExamples,
   ...systemExamples,
+  ...interactiveLibraryExamples,
 };
 
 const EXAMPLE_CODE = (generatedExamples as {

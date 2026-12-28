@@ -16094,6 +16094,77 @@
         }
       }
     },
+    "lightbox-gallery": {
+      "typeName": "LightboxGalleryProps",
+      "props": [
+        {
+          "name": "images",
+          "type": "LightboxImage[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "minColumnWidth",
+          "type": "number",
+          "required": false,
+          "defaultValue": "150",
+          "description": ""
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "required": false,
+          "defaultValue": "8",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Photo gallery\"",
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "LightboxGalleryProps": {
+          "members": [
+            {
+              "name": "images",
+              "type": "LightboxImage[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "minColumnWidth",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "gap",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"onChange\">"
+          ]
+        }
+      }
+    },
     "line-chart": {
       "typeName": "LineChartProps",
       "props": [
@@ -16321,6 +16392,558 @@
             {
               "name": "className",
               "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "link-unfurl": {
+      "typeName": "LinkUnfurlProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Message #lisbon-offsite\"",
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Message #lisbon-offsite\"",
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Found a place for the offsite, take a look\"",
+          "description": ""
+        },
+        {
+          "name": "samples",
+          "type": "LinkUnfurlPreview[]",
+          "required": false,
+          "defaultValue": "DEFAULT_SAMPLES",
+          "description": ""
+        },
+        {
+          "name": "resolve",
+          "type": "(url: string, signal: AbortSignal) => Promise<LinkUnfurlPreview | null>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "autoExpand",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "sendLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Send message\"",
+          "description": ""
+        },
+        {
+          "name": "onSend",
+          "type": "(message: LinkUnfurlMessage) => void | Promise<unknown>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "LinkUnfurlProps": {
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "samples",
+              "type": "LinkUnfurlPreview[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "resolve",
+              "type": "(url: string, signal: AbortSignal) => Promise<LinkUnfurlPreview | null>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "autoExpand",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "autoPlay",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "sendLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSend",
+              "type": "(message: LinkUnfurlMessage) => void | Promise<unknown>",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\" | \"onSubmit\">"
+          ]
+        },
+        "PreviewCardProps": {
+          "members": [
+            {
+              "name": "entry",
+              "type": "LinkEntry & { preview: LinkUnfurlPreview }",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onClosed",
+              "type": "(id: string) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onCollapse",
+              "type": "() => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onRemove",
+              "type": "() => void",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "liquid-tab-bar": {
+      "typeName": "LiquidTabBarProps",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "LiquidTab[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "\"active\" | \"always\" | \"none\"",
+          "required": false,
+          "defaultValue": "\"active\"",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Sections\"",
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "LiquidTabBarProps": {
+          "members": [
+            {
+              "name": "tabs",
+              "type": "LiquidTab[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "labels",
+              "type": "\"active\" | \"always\" | \"none\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\">"
+          ]
+        },
+        "TabFaceProps": {
+          "members": [
+            {
+              "name": "tab",
+              "type": "LiquidTab",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "filled",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "selected",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "labels",
+              "type": "NonNullable<LiquidTabBarProps[\"labels\"]>",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "live-visitors": {
+      "typeName": "LiveVisitorsProps",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false,
+          "description": "Leave undefined to play the built-in simulation. Once set, only supplied data is shown."
+        },
+        {
+          "name": "pages",
+          "type": "LivePage[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "visitors",
+          "type": "LiveVisitorPing[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "events",
+          "type": "LiveVisitorEvent[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "connection",
+          "type": "\"live\" | \"connecting\" | \"reconnecting\"",
+          "required": false,
+          "defaultValue": "\"live\"",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultPaused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "onPausedChange",
+          "type": "(paused: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hidePause",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "(count: number) => string",
+          "required": false,
+          "defaultValue": "defaultLabel",
+          "description": ""
+        },
+        {
+          "name": "maxPages",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4",
+          "description": ""
+        },
+        {
+          "name": "maxEvents",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Live visitors\"",
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "LiveVisitorsProps": {
+          "members": [
+            {
+              "name": "count",
+              "type": "number",
+              "optional": true,
+              "description": "Leave undefined to play the built-in simulation. Once set, only supplied data is shown."
+            },
+            {
+              "name": "pages",
+              "type": "LivePage[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "visitors",
+              "type": "LiveVisitorPing[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "events",
+              "type": "LiveVisitorEvent[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "connection",
+              "type": "\"live\" | \"connecting\" | \"reconnecting\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultPaused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPausedChange",
+              "type": "(paused: boolean) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "hidePause",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "(count: number) => string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maxPages",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maxEvents",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+          ]
+        },
+        "useLiveVisitorsSimulationProps": {
+          "members": [
+            {
+              "name": "active",
+              "type": "boolean",
               "optional": true,
               "description": ""
             }
@@ -17776,6 +18399,143 @@
         }
       }
     },
+    "morph-loader": {
+      "typeName": "MorphLoaderProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"dots\" | \"bars\" | \"ring\" | \"square\"",
+          "required": false,
+          "defaultValue": "\"dots\"",
+          "description": "Loading shape. Changing it while loading morphs the strokes into the new shape."
+        },
+        {
+          "name": "status",
+          "type": "\"loading\" | \"success\" | \"error\"",
+          "required": false,
+          "defaultValue": "\"loading\"",
+          "description": "Success folds the strokes into a check, error into a cross, loading gathers them back."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false,
+          "defaultValue": "24",
+          "description": "Rendered size in px. The drawing uses a 24 unit grid."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2.5",
+          "description": "Stroke thickness in grid units."
+        },
+        {
+          "name": "tone",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Colors the result with semantic success and danger roles."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Loading\"",
+          "description": "Announced while loading."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Done\"",
+          "description": "Announced on success."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Failed\"",
+          "description": "Announced on failure."
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Drops the status role and text for a loader inside another control."
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "MorphLoaderProps": {
+          "members": [
+            {
+              "name": "variant",
+              "type": "\"dots\" | \"bars\" | \"ring\" | \"square\"",
+              "optional": true,
+              "description": "Loading shape. Changing it while loading morphs the strokes into the new shape."
+            },
+            {
+              "name": "status",
+              "type": "\"loading\" | \"success\" | \"error\"",
+              "optional": true,
+              "description": "Success folds the strokes into a check, error into a cross, loading gathers them back."
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": "Rendered size in px. The drawing uses a 24 unit grid."
+            },
+            {
+              "name": "strokeWidth",
+              "type": "number",
+              "optional": true,
+              "description": "Stroke thickness in grid units."
+            },
+            {
+              "name": "tone",
+              "type": "boolean",
+              "optional": true,
+              "description": "Colors the result with semantic success and danger roles."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Announced while loading."
+            },
+            {
+              "name": "successLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Announced on success."
+            },
+            {
+              "name": "errorLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Announced on failure."
+            },
+            {
+              "name": "decorative",
+              "type": "boolean",
+              "optional": true,
+              "description": "Drops the status role and text for a loader inside another control."
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLSpanElement>, \"children\" | \"role\">"
+          ]
+        }
+      }
+    },
     "morph-select": {
       "typeName": "MorphSelectProps",
       "props": [
@@ -18462,6 +19222,175 @@
         }
       }
     },
+    "now-playing": {
+      "typeName": "NowPlayingProps",
+      "props": [
+        {
+          "name": "tracks",
+          "type": "NowPlayingTrack[]",
+          "required": true,
+          "description": "The queue."
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false,
+          "description": "Controlled position in the queue."
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Initial position when uncontrolled."
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "required": false,
+          "description": "Called when the track changes by skip or when a track ends."
+        },
+        {
+          "name": "playing",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled playback state."
+        },
+        {
+          "name": "defaultPlaying",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Initial playback state when uncontrolled."
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "(playing: boolean) => void",
+          "required": false,
+          "description": "Called on play and pause."
+        },
+        {
+          "name": "currentTime",
+          "type": "number",
+          "required": false,
+          "description": "Position in seconds from real audio."
+        },
+        {
+          "name": "onSeek",
+          "type": "(seconds: number) => void",
+          "required": false,
+          "description": "Called when a drag ends, a keyboard seek lands, or Previous restarts."
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Starts as the full player."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Now playing\"",
+          "description": "Accessible name of the player."
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "NowPlayingProps": {
+          "members": [
+            {
+              "name": "tracks",
+              "type": "NowPlayingTrack[]",
+              "optional": false,
+              "description": "The queue."
+            },
+            {
+              "name": "index",
+              "type": "number",
+              "optional": true,
+              "description": "Controlled position in the queue."
+            },
+            {
+              "name": "defaultIndex",
+              "type": "number",
+              "optional": true,
+              "description": "Initial position when uncontrolled."
+            },
+            {
+              "name": "onIndexChange",
+              "type": "(index: number) => void",
+              "optional": true,
+              "description": "Called when the track changes by skip or when a track ends."
+            },
+            {
+              "name": "playing",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled playback state."
+            },
+            {
+              "name": "defaultPlaying",
+              "type": "boolean",
+              "optional": true,
+              "description": "Initial playback state when uncontrolled."
+            },
+            {
+              "name": "onPlayingChange",
+              "type": "(playing: boolean) => void",
+              "optional": true,
+              "description": "Called on play and pause."
+            },
+            {
+              "name": "currentTime",
+              "type": "number",
+              "optional": true,
+              "description": "Position in seconds from real audio."
+            },
+            {
+              "name": "onSeek",
+              "type": "(seconds: number) => void",
+              "optional": true,
+              "description": "Called when a drag ends, a keyboard seek lands, or Previous restarts."
+            },
+            {
+              "name": "defaultExpanded",
+              "type": "boolean",
+              "optional": true,
+              "description": "Starts as the full player."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the player."
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+          ]
+        },
+        "NowPlayingLevelsProps": {
+          "members": [
+            {
+              "name": "playing",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLSpanElement>, \"children\">"
+          ]
+        }
+      }
+    },
     "number-field": {
       "typeName": "NumberFieldProps",
       "props": [
@@ -18694,6 +19623,150 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "observability-trace": {
+      "typeName": "ObservabilityTraceProps",
+      "props": [
+        {
+          "name": "spans",
+          "type": "TraceSpan[]",
+          "required": false,
+          "defaultValue": "DEFAULT_SPANS",
+          "description": ""
+        },
+        {
+          "name": "services",
+          "type": "TraceService[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "TraceLabels",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hideMap",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "caption",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ObservabilityTraceProps": {
+          "members": [
+            {
+              "name": "spans",
+              "type": "TraceSpan[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "services",
+              "type": "TraceService[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "labels",
+              "type": "TraceLabels",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "hideMap",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "caption",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+          ]
         }
       }
     },
@@ -19079,6 +20152,285 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "orbit-logos": {
+      "typeName": "OrbitLogosProps",
+      "props": [
+        {
+          "name": "logos",
+          "type": "OrbitLogo[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "center",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(logo: OrbitLogo | null, index: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onConnect",
+          "type": "(logo: OrbitLogo, index: number) => void | Promise<unknown>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultSelected",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "selected",
+          "type": "string | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "allLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"All\"",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Integrations\"",
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "OrbitLogosProps": {
+          "members": [
+            {
+              "name": "logos",
+              "type": "OrbitLogo[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "center",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSelect",
+              "type": "(logo: OrbitLogo | null, index: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onConnect",
+              "type": "(logo: OrbitLogo, index: number) => void | Promise<unknown>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultSelected",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "selected",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "allLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+          ]
+        }
+      }
+    },
+    "orbit-menu": {
+      "typeName": "OrbitMenuProps",
+      "props": [
+        {
+          "name": "actions",
+          "type": "OrbitMenuAction[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Actions\"",
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "required": false,
+          "defaultValue": "104",
+          "description": ""
+        },
+        {
+          "name": "spread",
+          "type": "number",
+          "required": false,
+          "defaultValue": "150",
+          "description": ""
+        },
+        {
+          "name": "direction",
+          "type": "number",
+          "required": false,
+          "defaultValue": "-90",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "OrbitMenuProps": {
+          "members": [
+            {
+              "name": "actions",
+              "type": "OrbitMenuAction[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onAction",
+              "type": "(id: string) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "radius",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "spread",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "direction",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "announce",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+          ]
         }
       }
     },

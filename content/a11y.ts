@@ -1191,4 +1191,58 @@ export const a11y: Record<string, string[]> = {
     "礼貌 live region 播报框架变化、生成 key 与模拟 key 的说明；复制按钮自行播报 Copied。",
     "错误同时显示图标与文字，Generate key 变为 Try again；标记与图标全部装饰，每个标签都有文字名称。",
   ],
+  "lightbox-gallery": [
+    "图库是带名称的区域；每张照片都是原生按钮，名称为照片标题或 alt，并为提示图片状态。",
+    "打开后查看器是带名称的模态 dialog；焦点进入关闭按钮并限制在对话框内，Escape 关闭并把焦点还给当前照片。",
+    "左右方向键切图，加减号与 0 调整或复位缩放；切图结果通过礼貌状态播报，缩略条用 aria-current 标记当前项。",
+    "reduced motion 下跳过来回飞行与惯性，只保留查看器的淡入淡出和即时定位。",
+  ],
+  "link-unfurl": [
+    "编辑区是具名多行 textbox；粘贴只保留纯文本，识别出的链接作为不可拆分片段整体删除。",
+    "Enter 发送，Shift+Enter 换行，Alt+Enter 展开或折叠光标处链接；有错误时保留原链接并显示可键盘触发的重试。",
+    "每张预览卡的标题是真实链接，折叠与移除按钮都有包含站点或 URL 的可读名称；折叠内容使用 inert 与 aria-hidden。",
+    "解析、展开、折叠、移除、失败与发送结果由礼貌 live region 播报；异步请求在取消、移除或卸载时中止。",
+  ],
+  "liquid-tab-bar": [
+    "标签容器是带名称的 tablist，每个标签带 aria-selected、aria-controls 与 roving tabindex；方向键循环，Home/End 跳到首尾。",
+    "徽标视觉副本对读屏器隐藏，可访问名称使用 badgeLabel 或明确的条目数量。",
+    "透镜中的图标副本全部装饰，只有真实标签按钮进入阅读顺序；拖动不会阻断页面纵向滚动。",
+    "reduced motion 下取消位移、倾斜与滚动，直接选择目标标签。",
+  ],
+  "live-visitors": [
+    "卡片是带名称的区域；滚动数字与装饰地图对读屏器隐藏，在线人数只以完整句子读取一次。",
+    "暂停按钮是带 aria-pressed 的真实切换按钮，状态始终同时显示 Live、Paused、Connecting 或 Reconnecting 文字。",
+    "页面排行与事件保留等价文本；事件行读成完整句子，旗帜与国家图标全部装饰，人数变化不会被持续播报。",
+    "reduced motion 下保留所有数据更新，只去掉数字滚动、地图波纹、行滑动与状态脉冲。",
+  ],
+  "morph-loader": [
+    "默认根节点是 role=status，图形本身隐藏；加载、成功与失败分别使用 label、successLabel 和 errorLabel。",
+    "decorative 用于外层按钮或状态已经说明结果的场景，此时不输出状态角色与重复文字。",
+    "尺寸始终保持 size × size，形态和结果切换不会使周围布局移动。",
+    "reduced motion 下每种形态与结果静态呈现并即时切换。",
+  ],
+  "now-playing": [
+    "播放器是带名称的区域；所有播放、切歌、展开与收起操作都是原生按钮，图标均有装饰标记。",
+    "波形是 role=slider，提供当前时间、总时长与可读的 aria-valuetext；左右方向键每次移动 5 秒，PageUp/PageDown 移动 30 秒，Home/End 到两端。",
+    "展开后焦点进入收起按钮，Escape 收起并把焦点还给展开控制；封面只使用 artworkAlt 作为替代文本。",
+    "曲目与播放状态由礼貌 live region 播报；拖动卡片关闭时不阻断波形上的纵向滚动，reduced motion 下去掉电平运动与壳体动画。",
+  ],
+  "observability-trace": [
+    "整张追踪图作为一个 role=img 暴露，自动名称概括请求、服务数量、最慢 span 与错误；可用 label 覆盖。",
+    "span 与服务节点没有操作角色，不进入 Tab 顺序；悬停标签只是补充，所有时长、慢标记与错误文本始终可读。",
+    "图表在页面隐藏、离屏或 paused 时停止播放头与数据包；重新可见后从当前位置继续。",
+    "reduced motion 下直接显示完成态，保留慢路径、错误徽标与完整文本信息。",
+  ],
+  "orbit-logos": [
+    "分类筛选项是真实按钮；轨道整体只占一个 Tab 停靠点，内部标识使用 roving tabindex，方向键切换，Home/End 到首尾。",
+    "每个标识是带 aria-pressed 的切换按钮，名称包含分类与连接状态；Enter 或 Space 打开，Escape 关闭并把焦点还给标识。",
+    "详情是带名称的区域，连接、文档与前后切换都使用真实按钮；选择、筛选与连接结果由礼貌 live region 播报。",
+    "已连接状态同时使用图标与文字；reduced motion 下停止旋转并直接落到选择、连线和详情位置。",
+  ],
+  "orbit-menu": [
+    "触发器带 aria-haspopup=menu、aria-expanded 与 aria-controls；关闭时动作容器 inert，打开后使用 roving tabindex。",
+    "方向键可打开并移动，ArrowUp 首次聚焦末项，Home/End 到首尾，Enter 或 Space 执行，Escape 关闭并把焦点还给触发器。",
+    "按住拖选使用角度、距离死区与磁吸提示，同时保留轻点展开作为完整替代入口；指针取消不会误执行动作。",
+    "完成文案通过礼貌状态区域播报；reduced motion 下取消旋转、模糊与磁吸位移，并即时定位动作。",
+  ],
 };
