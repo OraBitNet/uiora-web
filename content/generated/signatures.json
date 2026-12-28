@@ -5867,6 +5867,31 @@
         }
       ]
     },
+    "lightbox-gallery": {
+      "typeName": "LightboxGalleryProps",
+      "props": [
+        {
+          "name": "images",
+          "type": "LightboxImage[]",
+          "required": true
+        },
+        {
+          "name": "minColumnWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "line-chart": {
       "typeName": "LineChartProps",
       "props": [
@@ -5957,6 +5982,181 @@
         },
         {
           "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "link-unfurl": {
+      "typeName": "LinkUnfurlProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "samples",
+          "type": "LinkUnfurlPreview[]",
+          "required": false
+        },
+        {
+          "name": "resolve",
+          "type": "(url: string, signal: AbortSignal) => Promise<LinkUnfurlPreview | null>",
+          "required": false
+        },
+        {
+          "name": "autoExpand",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "sendLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSend",
+          "type": "(message: LinkUnfurlMessage) => void | Promise<unknown>",
+          "required": false
+        }
+      ]
+    },
+    "liquid-tab-bar": {
+      "typeName": "LiquidTabBarProps",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "LiquidTab[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "\"active\" | \"always\" | \"none\"",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "live-visitors": {
+      "typeName": "LiveVisitorsProps",
+      "props": [
+        {
+          "name": "count",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "pages",
+          "type": "LivePage[]",
+          "required": false
+        },
+        {
+          "name": "visitors",
+          "type": "LiveVisitorPing[]",
+          "required": false
+        },
+        {
+          "name": "events",
+          "type": "LiveVisitorEvent[]",
+          "required": false
+        },
+        {
+          "name": "connection",
+          "type": "\"live\" | \"connecting\" | \"reconnecting\"",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultPaused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onPausedChange",
+          "type": "(paused: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "hidePause",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "(count: number) => string",
+          "required": false
+        },
+        {
+          "name": "maxPages",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "maxEvents",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "title",
           "type": "string",
           "required": false
         }
@@ -6546,6 +6746,56 @@
         }
       ]
     },
+    "morph-loader": {
+      "typeName": "MorphLoaderProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"dots\" | \"bars\" | \"ring\" | \"square\"",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"loading\" | \"success\" | \"error\"",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
     "morph-select": {
       "typeName": "MorphSelectProps",
       "props": [
@@ -6821,6 +7071,66 @@
         }
       ]
     },
+    "now-playing": {
+      "typeName": "NowPlayingProps",
+      "props": [
+        {
+          "name": "tracks",
+          "type": "NowPlayingTrack[]",
+          "required": true
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "playing",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultPlaying",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "(playing: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "currentTime",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onSeek",
+          "type": "(seconds: number) => void",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "number-field": {
       "typeName": "NumberFieldProps",
       "props": [
@@ -6912,6 +7222,61 @@
         {
           "name": "limitHint",
           "type": "boolean | ((edge: \"min\" | \"max\", limit: number) => string)",
+          "required": false
+        }
+      ]
+    },
+    "observability-trace": {
+      "typeName": "ObservabilityTraceProps",
+      "props": [
+        {
+          "name": "spans",
+          "type": "TraceSpan[]",
+          "required": false
+        },
+        {
+          "name": "services",
+          "type": "TraceService[]",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "TraceLabels",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "hideMap",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caption",
+          "type": "React.ReactNode",
           "required": false
         }
       ]
@@ -7042,6 +7407,111 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "orbit-logos": {
+      "typeName": "OrbitLogosProps",
+      "props": [
+        {
+          "name": "logos",
+          "type": "OrbitLogo[]",
+          "required": true
+        },
+        {
+          "name": "center",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(logo: OrbitLogo | null, index: number) => void",
+          "required": false
+        },
+        {
+          "name": "onConnect",
+          "type": "(logo: OrbitLogo, index: number) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "defaultSelected",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "selected",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "allLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "orbit-menu": {
+      "typeName": "OrbitMenuProps",
+      "props": [
+        {
+          "name": "actions",
+          "type": "OrbitMenuAction[]",
+          "required": true
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "spread",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "direction",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
           "required": false
         }
       ]
