@@ -1,5 +1,4 @@
-import { componentItems } from "@/content/generated/registry";
-import { buildLlmsSmallLine } from "@/content/public-context";
+import { librarySections, buildLlmsSmallLine } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
@@ -20,14 +19,8 @@ export function GET() {
     `Catalog: ${REGISTRY}/r/catalog.json`,
     `Full context: ${SITE}/llms-full.txt`,
     "",
-    "## Components",
-    "",
+    ...librarySections(buildLlmsSmallLine),
   ];
-
-  for (const item of componentItems) {
-    lines.push(buildLlmsSmallLine(item));
-  }
-  lines.push("");
 
   return new Response(lines.join("\n"), {
     headers: { "content-type": "text/plain; charset=utf-8" },

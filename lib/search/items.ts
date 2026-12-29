@@ -6,6 +6,7 @@
  *
  * 这里刻意不依赖 Next 或数据库，`scripts/check-search.mjs` 可以直接导入。
  */
+import { kindForQuery } from "../../content/library.ts";
 import { embedText, embedTexts, embeddingModel, itemEmbeddingText } from "./embedding.ts";
 import { rerankWithKeyword, type RankedItem, type SearchableItem } from "./rank.ts";
 
@@ -45,8 +46,10 @@ export async function searchItems<T extends SearchableItem>(
   limit = 8,
 ): Promise<RankedItem<T>[]> {
   const trimmed = query.trim();
-  if (!trimmed) {
-    return items
+  const kind = kindForQuery(trimmed);
+  if (!trimmed || kind) {
+    const matches = kind ? items.filter((item) => item.kind === kind) : items;
+    return matches
       .slice(0, limit)
       .map((item) => ({ item, score: 0, keywordScore: 0, vectorScore: 0 }));
   }

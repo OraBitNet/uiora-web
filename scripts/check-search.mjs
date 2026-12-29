@@ -9,7 +9,7 @@
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { registry } from "../content/generated/registry.ts";
+import { libraryItems, registry } from "../content/generated/registry.ts";
 import { searchItems } from "../lib/search/items.ts";
 
 // 评测必须离线且可复现：即使 shell 里配置了远程 embedding，也强制走本地哈希向量。
@@ -19,7 +19,7 @@ process.env.EMBEDDING_API_KEY = "";
 const MIN_CASES = 30;
 const MAX_CASES = 50;
 const HIT_AT = 3;
-const MIN_HIT_RATE = 0.9;
+const MIN_HIT_RATE = 0.98;
 
 const ROOT = process.cwd();
 const dataset = JSON.parse(
@@ -57,7 +57,7 @@ let reciprocalRank = 0;
 const misses = [];
 
 for (const entry of cases) {
-  const results = await searchItems(registry, entry.query, 8);
+  const results = await searchItems(libraryItems, entry.query, 8);
   const rank = results.findIndex((result) => entry.expect.includes(result.item.name));
   if (rank >= 0 && rank < HIT_AT) {
     hits += 1;

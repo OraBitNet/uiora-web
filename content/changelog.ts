@@ -7,6 +7,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { KIND_LABELS } from "@/content/library";
 
 export type ChangeAction = "none" | "reinstall" | "manual" | "breaking";
 export type ChangeType = "added" | "fixed" | "changed" | "deps" | "breaking" | "docs";
@@ -43,12 +44,7 @@ export const TYPE_LABEL: Record<string, string> = {
   docs: "文档",
 };
 
-export const KIND_LABEL: Record<string, string> = {
-  component: "组件",
-  ai: "AI",
-  block: "区块",
-  screen: "屏幕",
-};
+export const KIND_LABEL: Record<string, string> = KIND_LABELS;
 
 let cache: Release[] | null = null;
 

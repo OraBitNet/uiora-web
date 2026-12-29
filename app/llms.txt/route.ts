@@ -1,5 +1,4 @@
-import { registry } from "@/content/generated/registry";
-import { buildLlmsIndexLine } from "@/content/public-context";
+import { librarySections, buildLlmsIndexLine } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
@@ -22,15 +21,12 @@ export function GET() {
     `- [AI 与 MCP](${SITE}/docs/ai)`,
     `- [迁移 Skill](${SITE}/skills/migrate-from-shadcn/SKILL.md)`,
     `- [registry 索引](${REGISTRY}/r/registry.json)`,
-    `- [catalog（关键词）](${REGISTRY}/r/catalog.json)`,
+    `- [catalog（条目元数据）](${REGISTRY}/r/catalog.json)`,
     `- [整库 Markdown](${SITE}/llms-full.txt)`,
     `- [概览 Markdown](${SITE}/llms-small.txt)`,
     `- [MCP 服务器（远端只读）](${SITE}/api/mcp)`,
     "",
-    "## 组件",
-    "",
-    ...registry.map((item) => buildLlmsIndexLine(item, SITE, REGISTRY)),
-    "",
+    ...librarySections((item) => buildLlmsIndexLine(item, SITE, REGISTRY), "zh"),
   ];
 
   return new Response(lines.join("\n"), {

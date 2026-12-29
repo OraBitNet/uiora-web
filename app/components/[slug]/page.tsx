@@ -22,7 +22,8 @@ import { docBlocksFor } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
-import { componentItems, getRegistryItem } from "@/content/generated/registry";
+import { KIND_LABELS } from "@/content/library";
+import { componentPageItems, getComponentPageItem } from "@/content/generated/registry";
 import { statusMeta } from "@/content/status";
 import { registryUrl, siteUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
@@ -31,18 +32,6 @@ import { Kbd } from "@/components/uiora/kbd/kbd";
 
 type PropRow = (typeof props)[string][number];
 
-/** registry 的 kind 只用来分组，这里换成读者能直接看懂的中文。 */
-const KIND_LABELS: Record<string, string> = {
-  component: "组件",
-  ai: "AI",
-  block: "区块",
-  screen: "屏幕",
-};
-
-function kindLabel(kind: string): string {
-  return KIND_LABELS[kind] ?? "组件";
-}
-
 function fileLabel(type: string) {
   if (type === "registry:ui") return "组件源码";
   if (type === "registry:lib") return "工具函数";
@@ -50,7 +39,7 @@ function fileLabel(type: string) {
 }
 
 export function generateStaticParams() {
-  return componentItems.map((item) => ({ slug: item.name }));
+  return componentPageItems.map((item) => ({ slug: item.name }));
 }
 
 export async function generateMetadata({
@@ -59,8 +48,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = getRegistryItem(slug);
-  if (item?.type !== "registry:ui") return {};
+  const item = getComponentPageItem(slug);
+  if (!item) return {};
 
   return {
     title: item.title,
@@ -82,9 +71,9 @@ export default async function ComponentPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getRegistryItem(slug);
+  const item = getComponentPageItem(slug);
 
-  if (item?.type !== "registry:ui") {
+  if (!item) {
     notFound();
   }
   const component = item;
@@ -96,7 +85,7 @@ export default async function ComponentPage({
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
   const changeCount = getItemChangeCount(slug);
 
-  const related = componentItems
+  const related = componentPageItems
     .filter((entry) => entry.kind === item.kind && entry.name !== item.name)
     .slice(0, 6);
 
@@ -289,7 +278,7 @@ export default async function ComponentPage({
           <p className="s-lede">{item.descriptionZh ?? item.description}</p>
           <p className="s-page-meta">
             <Badge size="sm" pill>
-              {kindLabel(item.kind)}
+              {KIND_LABELS[item.kind]}
             </Badge>
             <Badge
               size="sm"

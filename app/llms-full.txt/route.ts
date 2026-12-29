@@ -1,12 +1,23 @@
-import { componentItems } from "@/content/generated/registry";
-import { buildPublicComponentMarkdown } from "@/content/public-context";
+import type { RegistryItem } from "@/content/generated/registry";
+import { buildPublicComponentMarkdown, librarySections } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
 const SITE = "https://ui.orabit.net";
 const REGISTRY = "https://registry.orabit.net";
 
-/** 整库 Markdown 单文件，供 agent 一次性载入全部组件上下文。 */
+/** 把单页标题嵌入类型章节，代码块中的 Markdown 示例保持原样。 */
+function itemSection(item: RegistryItem) {
+  const lines = buildPublicComponentMarkdown(item, "en").split("\n");
+  let inCode = false;
+  const section = lines.map((line) => {
+    if (line.startsWith("```")) inCode = !inCode;
+    if (!inCode && (line.startsWith("# ") || line.startsWith("## "))) return `##${line}`;
+    return line;
+  });
+  return [...section, "", "---", ""].join("\n");
+}
+
 export function GET() {
   const parts: string[] = [
     "# uiora",
@@ -21,16 +32,12 @@ export function GET() {
     `- AI and MCP: ${SITE}/docs/ai`,
     `- Migration skill: ${SITE}/skills/migrate-from-shadcn/SKILL.md`,
     `- Machine-readable index: ${REGISTRY}/r/registry.json`,
-    `- Catalog with keywords: ${REGISTRY}/r/catalog.json`,
+    `- Catalog: ${REGISTRY}/r/catalog.json`,
     "",
     "Install any component with `npx shadcn@latest add @uiora/<name>`.",
     "",
+    ...librarySections(itemSection),
   ];
-
-  // 所有条目都输出完整公开文档。
-  for (const item of componentItems) {
-    parts.push(buildPublicComponentMarkdown(item, "en"), "", "---", "");
-  }
 
   return new Response(parts.join("\n"), {
     headers: { "content-type": "text/plain; charset=utf-8" },

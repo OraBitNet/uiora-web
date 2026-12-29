@@ -9,14 +9,14 @@
 1. **文档站**：基于 Next.js App Router，展示组件、Props、示例、安装、主题与可访问性约定。
 2. **分发入口**：`/r/*` 由 Nginx 直接代理到 `registry.orabit.net`；站点保留 `/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json`，用于拼装 Skill 安装包。
 
-组件源码、CSS Modules 与设计 token 不在本仓库维护，而在 [uiora](https://github.com/OraBitNet/uiora)。本仓库以**消费端**方式工作：组件源码通过 shadcn CLI 安装到 `components/uiora/` 并随站点提交；组件清单与元数据由 `npm run generate:registry` 从已发布的 `registry.json` + `catalog.json` 生成到 `content/generated/registry.ts`。仓库内不再保留 `registry/` 源码副本。
+组件源码、CSS Modules、设计 token 及 `registry/items/<kind>/<name>.ts` 中的条目声明由 [uiora](https://github.com/OraBitNet/uiora) 维护。站点通过 shadcn CLI 将需要的组件安装到 `components/uiora/`，通过 `npm run generate:registry` 将索引、目录和预览信息合并到 `content/generated/registry.ts`。消费端代码和生成清单随站点提交。禁止在站点建立 `registry/` 源码镜像。
 
 技术栈：
 
 | 项 | 版本 / 选择 |
 | --- | --- |
 | 框架 | Next.js 16（App Router） |
-| UI | React 19.2+ + TypeScript 7（strict） |
+| UI | React 19.2+、TypeScript 5.9（strict） |
 | 图标 | lucide-react |
 | 动效 | 由 registry 源码携带（Motion 与 CSS transition） |
 | 样式 | 原生 CSS + CSS Modules + CSS 变量，**不使用 Tailwind** |
@@ -24,36 +24,41 @@
 
 ## 常用命令
 
+使用 Node.js 24 或更高版本。站点 CI 依次执行 `npm run check`、`npm run build` 和 `npm run check:build-output`。
+
 ```bash
-npm run generate:registry  # 从已发布产物生成 content/generated/registry.ts 与 changelog.json
-npm run generate:docs   # 生成 Props/签名快照与示例代码到 content/generated/
-npm run dev             # 启动站点，http://localhost:3000
-npm run build           # 生产构建
-npm run start           # 运行构建产物
-npm run typecheck       # tsc --noEmit
-npm run lint            # Biome lint
-npm run check:content   # 每个组件都有 Props、可访问性与示例
-npm run check:consumer  # 断言仓库内没有 registry/ 源码副本
-npm run check:search    # 检索评测：意图集 Hit@3 与 MRR
-npm run check:build-output  # 断言构建产物没有旧 registry 路径与已下线的私有仓库引用
-npm run check           # 以上串联，提交前必须通过
-npm run db:generate     # 由 lib/db/schema.ts 生成 Drizzle 迁移
-npm run db:migrate      # 应用迁移
+npm run generate:registry   # 生成站点清单与变更记录
+npm run generate:docs       # 生成 Props、签名和示例代码
+npm run dev                 # 启动站点，http://localhost:3000
+npm run typecheck           # TypeScript 类型检查
+npm run lint                # Biome lint
+npm run check:content       # 校验文档覆盖、生成物与排序
+npm run check:consumer      # 校验消费端边界
+npm run check:search        # 检索评测，统计 Hit@3 和 MRR
+npm run check               # 类型、lint、文档、消费端与检索检查
+npm run build               # Next.js 生产构建
+npm run check:build-output  # 校验生产构建产物
+npm run db:generate         # 由 lib/db/schema.ts 生成 Drizzle 迁移
+npm run db:migrate          # 应用迁移
 ```
 
 部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。`DATABASE_URL` 与 `BETTER_AUTH_SECRET` 都可以留空。若已配置 `DATABASE_URL`，`/setup` 只检测连通性并完成建表与 owner 创建，不再要求填写连接串；未配置时可在向导中一次性填写。完成安装后配置写入 `uiora-config` 卷（容器内 `/app/config/setup.json`）。默认对接外部 Postgres（需能创建 `vector` 与 `pgcrypto`）；compose 内的 `db` 服务在 `local-db` profile 下，仅用于单机演练，镜像必须是 `pgvector/pgvector:pg17`。环境变量优先级高于向导写入的配置。
 
-调试 registry 输出：直接访问 `https://registry.orabit.net/r/registry.json`（索引）与 `/r/button.json`（单项）。本地联调时在 `.env.local` 写 `UIORA_REGISTRY_URL=http://127.0.0.1:8081` 指向 `uiora/public` 的静态服务，`npm run generate:registry` 会从该地址读取产物；站点本身不再代理 registry 条目。
+本地联调时先在相邻的 `uiora/` 运行 `npm run check`。站点生成脚本默认读取 `../uiora/public/r/` 和 `../uiora/public/preview/index.json`。要读取远端产物，运行脚本时在进程环境里设置 `UIORA_REGISTRY_URL`。脚本由 Node 直接执行，`.env.local` 由 Next.js 加载。示例代码始终从本地 `../uiora/preview/demos/` 提取。
 
 ## 目录结构
 
 ```text
 app/
   layout.tsx                  根布局：字体、主题脚本、页头页脚
-  page.tsx                    首页  globals.css                 全局入口：components/uiora/foundation.css + site.css
+  page.tsx                    首页
+  globals.css                 全局入口：components/uiora/foundation.css + site.css
   site.css                    站点样式（s- 前缀，不进 registry）
   components/page.tsx         组件总览
-  components/[slug]/page.tsx  组件详情页
+  components/[slug]/page.tsx  组件与 AI 详情页
+  blocks/                     区块总览与详情页
+  screens/                    屏幕总览与详情页
+  api/mcp/route.ts            MCP 查询与安装命令
   docs/page.tsx               安装指南（Next.js + Vite）
   docs/theming/page.tsx       主题与 token
   docs/accessibility/page.tsx 可访问性约定
@@ -72,7 +77,8 @@ app/
   api/setup/*/route.ts        安装向导：状态、连接测试、初始化、完成安装
 components/uiora/             通过 shadcn CLI 安装的组件源码（消费端）
 components/site/              站点专用组件，不对外分发
-content/generated/            由发布产物生成的 registry、changelog、Props、签名与示例代码
+content/generated/            站点清单、变更记录、Props、签名与示例代码
+content/library.ts            四类中文名称、搜索类型匹配与详情路径
 content/props.ts              Props 表：生成数据 + props.data.ts 的人工说明
 content/props.data.ts         各组件 Props 的中文说明与展示分组
 content/a11y.ts               各组件可访问性说明
@@ -98,7 +104,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 1. **组件源码是已安装的消费端代码。** `components/uiora/` 由 shadcn CLI 从 `@uiora` 安装并随仓库提交；需要改组件行为、样式、API 时，先改 uiora 仓库，再重新安装或同步，不在这里凭空修改。
 2. **`content/generated/registry.ts` 是组件清单的唯一来源。** 侧边栏、组件总览、详情页、Skill 与 MCP 都从它派生；它由 `npm run generate:registry` 从发布产物生成，不要手写第二份清单。
 3. **站点与库严格分离。** `components/site/**` 与 `app/site.css` 只服务站点；它们永远不会被用户安装，因此可以自由使用 `@/` 别名与站点类名。反过来，不要假设库源码能引用站点代码。
-4. **Props 与示例代码由构建期生成。** 组件 API 变化后运行 `npm run generate:docs`：Props 来自源码签名，示例代码来自 `uiora/preview/demos` 的渲染树；人工只维护 `content/props.data.ts` 的说明与 `content/a11y.ts`。`check:content` 会校验生成物是否过期。
+4. **Props 与示例代码使用显式生成命令。** `npm run generate:docs` 从条目源码提取 Props 和签名，从演示生成示例。人工维护 `content/props.data.ts`、`content/a11y.ts`、`components/site/examples/` 中的展示配置和 `content/block-examples/` 中的区块接入代码。
 
 ## Next.js 16 与 React 19 注意事项
 
@@ -107,15 +113,16 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 - App Router 默认服务端组件；服务端代码不要 import 进客户端组件。
 - registry 的 `/r/*` 不在 Next 应用内处理：生产由 Nginx 代理到 `registry.orabit.net`；应用只保留两个 Skill 安装包的静态 Route Handler。
 - 使用不熟悉的 API 前，先查 `node_modules/next/dist/docs/`，不要凭记忆写旧版本写法。
-- `next dev` 会自动向 `AGENTS.md` 写入/重写 Next 提示块。这些块是工具产物，不要删除或与工具对抗。
+- `next dev` 会维护 `AGENTS.md` 中的 Next.js 提示块。该文件由本仓库的 `.gitignore` 忽略，团队共用约定写入 `CLAUDE.md`。
 
 ## 站点规范
 
 - 默认使用服务端组件；只有需要 hooks、事件或浏览器 API 时加 `"use client"`（`theme-toggle`、`code-block`、`accent-picker`、`examples`）。
 - 每个页面导出 `metadata`（title + description），详情页用 `generateMetadata`。
-- 详情页通过 `generateStaticParams` 覆盖全部 `componentItems`；未知 slug 调用 `notFound()`。
+- `/components/[slug]` 通过 `componentPageItems` 和 `getComponentPageItem` 处理组件与 AI。区块和屏幕详情页分别按 `block`、`screen` 筛选 `libraryItems`。未知 slug 调用 `notFound()`。
 - 文档入口包括安装（`/docs`）、主题（`/docs/theming`）、可访问性（`/docs/accessibility`）、动效（`/docs/motion`）与 AI/MCP（`/docs/ai`）；从 shadcn 迁移作为 Skill 放在 `/docs/ai#migration-skill`，不再单独占文档页。新增能力时补对应页面，并在页脚加入口。
-- 导航与分类从 `content/generated/registry.ts` 派生，不要在 `side-nav.tsx` 里手写组件列表。
+- 从 `content/generated/registry.ts` 读取 `KIND_ORDER` 和 `libraryItems`，按组件、区块、屏幕、AI 展示，每类按安装名升序排列。`componentItems` 仅含普通组件。AI 暂无条目时保留入口和空状态。数量从对应集合计算。
+- 注册元数据只用 `kind`。MCP 的 `list_components` 按 `kind` 精确筛选，旧 `category` 请求应返回迁移提示。主题词通过 `search_components` 的 `query` 检索。`get_component` 和 `get_install_command` 可查询完整 `registry`，包括基础文件与工具库。
 - 文案统一中文、语气克制、句子完整；不使用 emoji，不使用营销式夸张表达。
 - 代码示例优先用 `CodeBlock` / `InstallCommand` 渲染，保证可复制；`examples.tsx` 中 `code` 字符串必须与 `node` 实际渲染的代码一致。
 - 站点标题与正文使用 `app/site.css` 内的 `--site-text-*` 展示阶；组件预览仍使用 `foundation.css` 的 `--text-*` 紧凑尺度。不要把展示阶写进 registry 副本。
@@ -139,9 +146,10 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 
 ## 同步与一致性
 
-- 组件发布后运行 `npm run generate:registry`，重新生成 `content/generated/registry.ts` 与 `changelog.json`；生成物随仓库提交，构建期不联网。
-- `npm run check:consumer` 断言仓库内不存在 `registry/` 源码副本，且源码不引用 `@/registry`。
-- 组件新增或删除后，先安装到 `components/uiora/`，再生成元数据，再补 `content/` 与 `examples.tsx`，最后跑 `npm run check`。
+1. 在 `uiora/` 完成声明、演示和源码变更，构建分发与预览产物。站点直接引用的组件有变更时同步 `components/uiora/`。
+2. 在站点运行 `npm run generate:registry`。涉及 Props 或示例时再运行 `npm run generate:docs`。将 `content/generated/` 的相关变更随仓库提交。
+3. 核对文案、示例及详情路径。运行 `npm run check`，其中 `check:consumer` 校验站点的消费端边界，`check:search` 使用本地模型检验可浏览条目。
+4. 完整构建验证依次执行 `npm run build` 和 `npm run check:build-output`。
 
 ## 代码风格
 
@@ -167,8 +175,8 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 | 维度 | uiora | 本仓库 |
 | --- | --- | --- |
 | 职责 | 组件源码、token、registry 声明、分发内容校验 | 文档站、示例、Props、分发接口 |
-| 质量门禁 | `npm run check`（registry + install smoke） | `npm run check` + `next build` |
-| registry 源码 | 唯一事实来源 | 生成副本（gitignore） |
+| 质量门禁 | `npm run check`（含注册表、逐项依赖和预览校验） | `npm run check`、`npm run build`、`npm run check:build-output` |
+| registry 源码 | 唯一事实来源 | 生成清单（随仓库提交） |
 | 文档站代码 | 不含 | 全部在此 |
 
 `README.md` 面向使用者，本文件面向贡献者；两者冲突时以本文件为准。

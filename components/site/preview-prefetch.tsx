@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { itemDocPath } from "@/content/library";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { prefetchPreview } from "./remote-preview";
@@ -10,9 +11,7 @@ const PREFETCH_DELAY = 80;
 
 const PREVIEW_BY_PATH = new Map<string, RegistryPreview | undefined>();
 for (const item of libraryItems) {
-  const base =
-    item.kind === "block" ? "/blocks" : item.kind === "screen" ? "/screens" : "/components";
-  PREVIEW_BY_PATH.set(`${base}/${item.name}`, item.preview);
+  PREVIEW_BY_PATH.set(itemDocPath(item), item.preview);
 }
 
 function previewFor(target: EventTarget | null) {

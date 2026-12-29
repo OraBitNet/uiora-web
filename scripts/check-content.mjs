@@ -20,17 +20,26 @@ import { a11yEn } from "../content/a11y.en.ts";
 import { blockCodeExamples } from "../content/block-examples/index.ts";
 import { props as documentedProps } from "../content/props.data.ts";
 import { propsEn } from "../content/props.en.ts";
-import { registry } from "../content/generated/registry.ts";
+import { KIND_ORDER, componentItems, libraryItems, registry } from "../content/generated/registry.ts";
 
 const ROOT = process.cwd();
 const problems = [];
 const fail = (message) => problems.push(message);
 
-const components = registry.filter((item) => item.type === "registry:ui");
-const blocks = registry.filter((item) => item.kind === "block");
-const documentedItems = registry.filter(
-  (item) => item.type === "registry:ui" || item.type === "registry:block",
+const components = libraryItems.filter((item) => item.type === "registry:ui");
+const blocks = libraryItems.filter((item) => item.kind === "block");
+const names = new Set();
+for (const item of registry) {
+  if (names.has(item.name)) fail(`${item.name}: 注册名称重复`);
+  names.add(item.name);
+  if ("category" in item || !KIND_ORDER.includes(item.kind)) {
+    fail(`${item.name}: 注册表仅使用 kind，请重新生成站点清单`);
+  }
+}
+const ordered = KIND_ORDER.flatMap((kind) =>
+  registry.filter((item) => item.kind === kind).map((item) => item.name).sort(),
 );
+if (registry.some((item, i) => item.name !== ordered[i])) fail("站点清单应按 kind 和名称排列");
 
 if (components.length === 0) {
   fail("registry 中没有 registry:ui 条目，请先确认 registry/ 已正确同步。");
@@ -40,7 +49,7 @@ let propsSource = "";
 let a11ySource = "";
 let examplesSource = "";
 
-// 示例按组件分类拆分在 components/site/examples/，入口 examples.tsx 只负责汇总。
+// 示例模块由 components/site/examples.tsx 汇总。
 const examplesDir = path.join(ROOT, "components", "site", "examples");
 
 try {
@@ -114,7 +123,7 @@ function memberNames(item) {
 const PASSTHROUGH_ROWS = new Set(["className", "style", "ref", "children", "key"]);
 
 for (const [component, rows] of Object.entries(documentedProps)) {
-  const item = documentedItems.find((entry) => entry.name === component);
+  const item = libraryItems.find((entry) => entry.name === component);
   if (!item) {
     fail(`props.data.ts: 组件 ${component} 在 registry 中不存在。`);
     continue;
@@ -417,10 +426,12 @@ for (const item of components) {
     if (!example.code?.startsWith('"use client";')) {
       fail(`${prefix}: 完整示例必须以 "use client"; 开头。`);
     }
-    const installBase =
-      item.kind && item.kind !== "component"
-        ? `@/components/uiora/${item.kind}/${item.name}/`
-        : `@/components/uiora/${item.name}/`;
+    const entry = item.files.find((file) => file.type === "registry:ui");
+    if (!entry) {
+      fail(`${item.name}: 缺少安装入口`);
+      continue;
+    }
+    const installBase = `@/${path.posix.dirname(entry.target)}/`;
     if (!example.code?.includes(installBase)) {
       fail(`${prefix}: 完整示例必须从 ${installBase} 导入组件。`);
     }
@@ -508,10 +519,10 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`文档覆盖 OK: ${components.length} 个组件均有 Props、可访问性与示例，${blocks.length} 个 block 均有完整接入示例。`);
+console.log(`文档覆盖 OK: ${componentItems.length} 个组件，${blocks.length} 个区块，${libraryItems.length} 个可浏览条目。`);
 console.log(
   `生成数据: Props ${Object.keys(generatedProps.items ?? {}).length} 个组件，示例代码 ${Object.keys(generatedExamples.items ?? {}).length} 个组件。`,
 );
 console.log(
-  `英文覆盖层（缺失回退中文）：Props ${propRowsCovered}/${propRowsTotal} 条，可访问性 ${a11yComponentsCovered}/${components.length} 个组件。`,
+  `英文覆盖层（缺失回退中文）：Props ${propRowsCovered}/${propRowsTotal} 条，可访问性 ${a11yComponentsCovered}/${components.length} 个 UI 条目。`,
 );

@@ -1,53 +1,18 @@
 # Choosing the right component
 
-Pick by the job to be done, then confirm the exact id in the registry. The
-authoritative list of 134 items and 22 categories lives in
-`https://registry.orabit.net/r/registry.json`; do not rely on this file for the
-full inventory.
+Use `list_components` to browse by `kind`. The four values, in display order,
+are `component`, `block`, `screen` and `ai`. Each list is sorted by install name.
+A kind may be empty. Use `search_components` for a task, keyword or topic,
+for example `{"query":"slide to confirm"}`. Use `get_component` with the
+returned name to check usage, alternatives, files and accessibility.
 
-Use the MCP `search_components` tool (query by intent) or `list_components`
-(filter by category) to get current ids, then `get_component` to read usage,
-props, accessibility, motion, responsive, and performance notes.
+Choose a component for a single control, a block for a reusable workflow,
+a screen for a complete page and AI for AI-specific interfaces.
+To browse blocks, call `list_components` with `{"kind":"block"}`.
 
-## By job
-
-- **Primary and secondary actions** -> `button`, `split-button`,
-  `button-group`, `floating-button-group`, `expanding-button-group`. One primary
-  action per view.
-- **Async or stateful actions** -> `action-button` (label swaps on success),
-  `action-swap`, `copy-button`, `confirm-morph`, `hold-to-confirm`.
-- **Text entry** -> `input`, `textarea`, `password-field`, `password-strength`,
-  `search-field`, `expanding-search`, `number-field`, `money-input`,
-  `phone-input`, `tag-input`, `mention-input`.
-- **Rich editing** -> `rich-text-editor`, `inline-edit`, `signature-pad`,
-  `file-dropzone`, `avatar-upload`, `shortcut-recorder`.
-- **Choice** -> `select`, `combobox`, `multi-select`, `morph-select`,
-  `chip-group`, `segmented-control`, `toggle-group`, `radio-group`,
-  `radio-cards`, `checkbox`, `switch`, `rating`, `billing-toggle`.
-- **Ranges** -> `slider`, `elastic-slider`, `range-histogram-slider`,
-  `ruler-slider`, `window-range`, `lens-range`.
-- **Date, time, color, emoji** -> `calendar`, `date-picker`,
-  `date-range-picker`, `time-picker`, `color-picker`, `emoji-picker`.
-- **Navigation** -> `tabs`, `breadcrumb`, `pagination`, `mega-menu-morph`,
-  `toc-progress`, `dropdown-menu`, `context-menu`, `user-menu`.
-- **Disclosure** -> `accordion`, `expandable-card`, `expandable-text`,
-  `resizable-panels`, `scroll-area`.
-- **Overlays** -> `dialog`, `drawer`, `bottom-sheet`, `popover`, `hover-card`,
-  `tooltip`, `confirm-popover`, `share-access`.
-- **Feedback and status** -> `alert`, `toast`, `toast-stack`, `announcement-bar`,
-  `cookie-consent`, `undo-toast`, `progress`, `skeleton`, `stepper`, `countdown`,
-  `usage-meter`, `onboarding-checklist`.
-- **Identity and labels** -> `avatar`, `avatar-group`, `badge`, `kbd`,
-  `presence-stack`, `card`, `metric-card`, `empty-state`, `metric-ticker`.
-- **Data and charts** -> `chart-primitives`, `line-chart`, `bar-chart`,
-  `sparkline`, `donut-chart`, `streamgraph`, `brush-chart`, `waffle-chart`,
-  `slope-chart`, `gauge`, `activity-heatmap`, `animated-counter`, `ridgeline`,
-  `treemap`, `split-bar`, `sortable-data-table`, `tree-table`, `tree-view`,
-  `filter-toolbar`.
-- **Content** -> `code-block`, `json-viewer`, `timeline`, `comment-thread`,
-  `chat-thread`, `image-compare`, `carousel`, `card-stack`.
-- **Text effects** -> `in-view-title`, `text-reveal`, `text-morph`,
-  `text-shimmer`, `wave-text`.
+The [registry index](https://registry.orabit.net/r/registry.json) lists every
+installable item, including foundation files and shared utilities. Look up those
+items by exact name with `get_component` or `get_install_command`.
 
 ## Selection guardrails
 

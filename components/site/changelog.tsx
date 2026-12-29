@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { itemDocPath } from "@/content/library";
 import {
   ACTION_LABEL,
   KIND_LABEL,
@@ -9,13 +10,6 @@ import {
 
 export function installCommand(change: ReleaseChange): string {
   return `npx shadcn@latest add @uiora/${change.item}`;
-}
-
-/** 组件与 AI 落在 /components，block / screen 落在 /blocks。 */
-function itemHref(change: ReleaseChange): string {
-  return change.kind === "block" || change.kind === "screen"
-    ? `/blocks/${change.item}`
-    : `/components/${change.item}`;
 }
 
 /** 单条变更：Changelog 与组件 History 共用，保证 action / reinstall 语义一致。 */
@@ -36,7 +30,7 @@ export function ChangeList({
             </span>
             <span className="s-changelog-type">{TYPE_LABEL[change.type] ?? change.type}</span>
             {showItem ? (
-              <Link href={itemHref(change)} className="s-changelog-item-name">
+              <Link href={itemDocPath({ kind: change.kind, name: change.item })} className="s-changelog-item-name">
                 {change.item}
               </Link>
             ) : null}

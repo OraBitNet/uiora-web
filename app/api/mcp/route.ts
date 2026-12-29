@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { buildComponentMarkdown } from "@/content/markdown";
-import { getRegistryItem, registry } from "@/content/generated/registry";
+import { getRegistryItem, KIND_ORDER, libraryItems } from "@/content/generated/registry";
+import { buildPublicComponentMarkdown, installCommandFor } from "@/content/public-context";
 import {
   getSkillMeta,
   isSkillAsset,
@@ -56,15 +56,11 @@ function textResult(text: string, isError = false) {
   };
 }
 
-function installCommandFor(item: { name: string }) {
-  return `npx shadcn@latest add @uiora/${item.name}`;
-}
-
 const TOOLS = [
   {
     name: "search_components",
     description:
-      "Find uiora components by intent or keyword, e.g. 'confirm a destructive action' or 'date picker'. Returns matching component names with one-line descriptions and install commands.",
+      "Find browsable uiora items by intent or keyword, e.g. 'confirm a destructive action' or 'date picker'. Returns matching component names with one-line descriptions and install commands.",
     inputSchema: {
       type: "object",
       properties: {
@@ -77,11 +73,11 @@ const TOOLS = [
   {
     name: "list_components",
     description:
-      "List uiora components, optionally filtered by category (e.g. '按钮' or 'button'). Use to browse by kind.",
+      "Browse uiora items by kind in name order. Use search_components for topics or intent.",
     inputSchema: {
       type: "object",
       properties: {
-        category: { type: "string", description: "Optional category to filter by." },
+        kind: { type: "string", enum: KIND_ORDER, description: "Optional item kind." },
         limit: { type: "number", description: "Max results (default 40)." },
       },
     },
@@ -144,10 +140,10 @@ async function searchComponents(args: Record<string, unknown>) {
 
   let matches: RankedItem<SearchableItem>[];
   try {
-    matches = await searchItems(registry, query, limit);
+    matches = await searchItems(libraryItems, query, limit);
   } catch {
     // 远程 embedding 不可用时退回关键词，搜索本身不能把 MCP 工具打挂。
-    matches = rankByKeyword(registry, query, limit);
+    matches = rankByKeyword(libraryItems, query, limit);
   }
 
   if (matches.length === 0) {
@@ -156,7 +152,7 @@ async function searchComponents(args: Record<string, unknown>) {
 
   const lines = matches.map(({ item }) => {
     const deps = item.dependencies?.length ? ` (deps: ${item.dependencies.join(", ")})` : "";
-    return `- ${item.name} [${item.status ?? "beta"}] — ${item.description}${deps} — install: ${installCommandFor(item)}`;
+    return `- ${item.name} (${item.kind}) [${item.status ?? "beta"}] — ${item.description}${deps} — install: ${installCommandFor(item)}`;
   });
   return textResult(
     [
@@ -170,23 +166,31 @@ async function searchComponents(args: Record<string, unknown>) {
 }
 
 function listComponents(args: Record<string, unknown>) {
-  const category = String(args.category ?? "").toLowerCase().trim();
-  const limit = Math.max(1, Math.min(Number(args.limit ?? 40) || 40, 200));
+  if (Object.hasOwn(args, "category")) {
+    return textResult(
+      "The category filter was removed. Use kind (component, block, screen, ai) or search_components with a query.",
+      true,
+    );
+  }
+  const kind = args.kind;
+  if (kind !== undefined && !KIND_ORDER.some((value) => value === kind)) {
+    return textResult(`Unknown kind. Choose ${KIND_ORDER.join(", ")}.`, true);
+  }
+  const limit = Math.max(1, Math.trunc(Number(args.limit) || 40));
 
-  const items = category
-    ? registry.filter((item) => item.category.toLowerCase().includes(category))
-    : registry;
+  const items = kind ? libraryItems.filter((item) => item.kind === kind) : libraryItems;
+  if (!items.length) return textResult(`# 0 items in "${kind}"`);
   const top = items.slice(0, limit);
 
   const lines = top.map(
     (item) =>
-      `- ${item.name} (${item.category}, ${item.status}) — ${item.description} — install: ${installCommandFor(item)}`,
+      `- ${item.name} (${item.kind}, ${item.status}) — ${item.description} — install: ${installCommandFor(item)}`,
   );
   return textResult(
     [
-      `# ${top.length}${items.length > top.length ? ` of ${items.length}` : ""} component${
+      `# ${top.length}${items.length > top.length ? ` of ${items.length}` : ""} item${
         top.length === 1 ? "" : "s"
-      }${category ? ` in "${category}"` : ""}`,
+      }${kind ? ` in "${kind}"` : ""}`,
       "",
       ...lines,
       "",
@@ -201,7 +205,7 @@ function getComponent(args: Record<string, unknown>) {
   if (!item) {
     return textResult(`Unknown component "${name}". Use search_components or list_components.`, true);
   }
-  return textResult(buildComponentMarkdown(item, "en"));
+  return textResult(buildPublicComponentMarkdown(item, "en"));
 }
 
 function getInstallCommand(args: Record<string, unknown>) {

@@ -11,23 +11,24 @@ uiora 文档站：组件展示、Props 表、示例与安装指南；`@uiora/*` 
 
 ## 前置条件
 
-需要 Node.js 24 或更高版本。构建期不联网：`content/generated/registry.ts` 与 `changelog.json` 随仓库提交。
+需要 Node.js 24 或更高版本。站点使用随仓库提交的 `content/generated/`。日常修改页面时可直接运行 `npm ci` 和 `npm run dev`。首次启动若进入 `/setup`，按照页面提示完成站点初始化。
 
 ## 常用命令
 
 ```bash
-npm install
-npm run generate:registry    # 从发布产物重新生成元数据（组件发布后运行）
-npm run dev                  # 启动站点，http://localhost:3000
-npm run build                # 生产构建
-npm run start                # 运行构建产物
-npm run typecheck            # tsc --noEmit
-npm run lint                 # Biome lint
-npm run check:content        # 每个组件都有 Props、可访问性与示例
-npm run check:consumer       # 断言仓库内没有 registry/ 源码副本
-npm run check                # typecheck + lint + 文档覆盖 + 消费端约束
-npm run db:generate          # 生成 Drizzle 迁移
-npm run db:migrate           # 应用迁移
+npm run dev                 # 本地开发，http://localhost:3000
+npm run generate:registry   # 生成站点清单和变更记录
+npm run generate:docs       # 生成 Props、签名与示例
+npm run check               # 类型、lint、文档覆盖、消费端约束与检索评测
+npm run typecheck           # TypeScript 类型检查
+npm run lint                # Biome lint
+npm run check:content       # 文档覆盖及生成物检查
+npm run check:consumer      # 消费端边界检查
+npm run check:search        # 离线检索评测
+npm run build               # 生产构建
+npm run check:build-output  # 构建完成后校验产物
+npm run db:generate         # 生成 Drizzle 迁移
+npm run db:migrate          # 应用迁移
 ```
 
 ## 组件安装
@@ -40,42 +41,42 @@ npx shadcn@latest add @uiora/button
 
 `components.json` 的 aliases 指向 `@/components/uiora`，`@uiora` registry 指向 `https://registry.orabit.net/r/{name}.json`。
 
+## 浏览和检索
+
+站点按 `kind` 依次展示组件、区块、屏幕和 AI，每类按英文安装名升序排列。组件与 AI 的详情页使用 `/components/<name>`，区块使用 `/blocks/<name>`，屏幕使用 `/screens/<name>`。AI 暂无条目时保留空入口。
+
+侧栏、命令搜索、MCP 浏览和 `llms*.txt` 共用 `libraryItems`。完整的 `registry` 还收录基础文件与工具库，支持用 `get_component` 和 `get_install_command` 按安装名查询。
+
+MCP 的 `list_components` 接受 `kind`，取值为 `component`、`block`、`screen`、`ai`。原来的 `category` 主题词改传给 `search_components`，例如 `{"query":"文本效果"}`。[MCP 与 Skill 使用说明](https://ui.orabit.net/docs/ai)
+
 ## 元数据生成
 
-组件发布后，用已发布的 `registry.json` 与 `catalog.json` 重新生成站点消费的元数据：
-
-```bash
-# 默认读取 ../uiora/public/r
-npm run generate:registry
-
-# 或从线上产物生成
-UIORA_REGISTRY_URL=https://registry.orabit.net npm run generate:registry
-```
-
-生成物为 `content/generated/registry.ts` 与 `content/generated/changelog.json`，需要随仓库提交。
+- `generate:registry` 合并 `registry.json`、`catalog.json` 和 `preview/index.json`，生成 `content/generated/registry.ts`，并同步 `changelog.json`。
+- `generate:docs` 从单项 JSON 提取 Props 与签名，从 `../uiora/preview/demos/` 生成示例。同步示例时需要本地演示源码。
+- 提交 `content/generated/` 中受影响的文件。
 
 ## 本地联调组件
 
-希望站点消费本地构建的 registry 产物时，在 `.env.local` 中把上游指向本地静态服务：
+并排检出 `uiora/` 和 `uiora-web/`。在 `uiora/` 中运行 `npm run check`，生成并校验 `public/r/` 与 `public/preview/`。日常只刷新产物时可分别运行 `npm run registry:build` 和 `npm run preview:build`。
+
+回到 `uiora-web/`，运行以下命令。两个生成脚本默认直接读取相邻仓库的产物。
 
 ```bash
-# .env.local
-UIORA_REGISTRY_URL=http://127.0.0.1:8081
-```
-
-```bash
-# 终端 1：构建产物并静态托管
-cd ../uiora
-npm run registry:build
-npm run preview:build
-python -m http.server 8081 --directory public
-```
-
-```bash
-# 终端 2：生成本地元数据并启动站点
-cd ../uiora-web
-UIORA_REGISTRY_URL=http://127.0.0.1:8081 npm run generate:registry
+npm run generate:registry
+npm run generate:docs
+npm run check
 npm run dev
+```
+
+本地预览优先使用 `../uiora/public/preview/`，缺少对应文件时从注册表源站加载。复现 CI 时，在 `npm run check` 通过后依次运行 `npm run build` 和 `npm run check:build-output`。
+
+### 使用已发布的产物
+
+`npm run generate:registry` 和 `npm run generate:docs` 由 Node 直接执行，读取进程环境中的 `UIORA_REGISTRY_URL`。要从线上生成清单，可在单独的 PowerShell 终端中运行以下命令，关闭该终端即可结束临时配置。
+
+```powershell
+$env:UIORA_REGISTRY_URL = "https://registry.orabit.net"
+npm run generate:registry
 ```
 
 ## 目录结构
@@ -87,14 +88,18 @@ app/
   globals.css                 全局入口：components/uiora/foundation.css + site.css
   site.css                    站点样式（s- 前缀，不进 registry）
   components/page.tsx         组件总览
-  components/[slug]/page.tsx  组件详情页
+  components/[slug]/page.tsx  组件和 AI 详情页
+  blocks/                     区块总览与详情页
+  screens/                    屏幕总览与详情页
+  api/mcp/route.ts            MCP 服务
   docs/                       安装、主题、可访问性、动效、AI 与 MCP
   changelog/page.tsx          更新日志
   r/uiora-skill.json/route.ts uiora Skill 安装包
   r/migrate-from-shadcn-skill.json/route.ts 迁移 Skill 安装包
 components/uiora/             通过 shadcn CLI 安装的组件源码
 components/site/              站点专用组件
-content/generated/            由发布产物生成的元数据与 changelog
+content/generated/            清单、变更记录、Props、签名和示例
+content/library.ts            类型标签、检索与详情页路径
 lib/db/                       Drizzle 模型
 deploy/nginx/                 TLS、缓存与限流
 ```

@@ -73,14 +73,16 @@ export default function AiDocsPage() {
             <code>search_components</code>：按意图检索组件，例如「确认破坏性操作」。
           </li>
           <li>
-            <code>list_components</code>：按分类浏览。
+            <code>list_components</code> 按 <code>kind</code> 浏览组件、区块、屏幕和 AI。
+            可选值为 <code>component</code>、<code>block</code>、<code>screen</code> 和 <code>ai</code>。
+            原先用 <code>category</code> 查询的主题词请传给 <code>search_components</code> 的 <code>query</code>。
           </li>
           <li>
             <code>get_component</code>：读取单个组件的说明、Props、可访问性、动效、
             响应式、性能与 AI 说明。
           </li>
           <li>
-            <code>get_install_command</code>：把多个组件拼成一条 shadcn 安装命令。
+            <code>get_install_command</code> 将多个条目拼成一条 shadcn 安装命令。基础文件和工具库也可按安装名查询和安装。
           </li>
           <li>
             <code>get_skill</code>：读取 Skill 的任意分册，<code>skill</code> 参数支持
@@ -204,19 +206,19 @@ node .claude/skills/migrate-from-shadcn/scripts/migrate-from-shadcn.mjs . --writ
         <p className="s-body">纯文本与 JSON，给 agent、检索与你自己的工具读取：</p>
         <ul className="s-body">
           <li>
-            <Link href="https://ui.orabit.net/llms.txt">/llms.txt</Link>：全库索引，带每条安装命令。
+            <Link href="https://ui.orabit.net/llms.txt">/llms.txt</Link>：四类可浏览条目的索引，附安装命令。
           </li>
           <li>
             <Link href="https://ui.orabit.net/llms-full.txt">/llms-full.txt</Link>：整库合并为一份 Markdown。
           </li>
           <li>
-            <Link href="https://ui.orabit.net/llms-small.txt">/llms-small.txt</Link>：每个组件一行的概览版。
+            <Link href="https://ui.orabit.net/llms-small.txt">/llms-small.txt</Link>：每个可浏览条目一行的概览版。
           </li>
           <li>
             <Link href="https://registry.orabit.net/r/registry.json">/r/registry.json</Link>：shadcn registry 索引。
           </li>
           <li>
-            <Link href="https://registry.orabit.net/r/catalog.json">/r/catalog.json</Link>：带 keywords 与 useCases 的目录。
+            <Link href="https://registry.orabit.net/r/catalog.json">/r/catalog.json</Link>：包含 kind、双语说明、依赖和接入契约的条目目录。
           </li>
           <li>
             <code>/components/&#123;name&#125;/markdown</code>：任意组件页的 Markdown 版本。

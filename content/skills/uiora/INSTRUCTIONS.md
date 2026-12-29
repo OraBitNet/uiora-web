@@ -6,8 +6,9 @@
   what the registry already ships.
 - Install with `npx shadcn@latest add @uiora/<name>`. Install `@uiora/foundation`
   once and import `components/uiora/foundation.css` in the root layout.
-- Find and read components through the MCP server (`search_components`,
-  `get_component`) or `https://registry.orabit.net/r/registry.json`.
+- Search by intent with `search_components` or browse with `list_components`
+  using `kind` (component, block, screen, ai). Read details with `get_component`.
+- Use the [registry index](https://registry.orabit.net/r/registry.json) for the full install list.
 - Style only with tokens from `foundation.css`: color, type, spacing, radius,
   motion. No hex, no arbitrary font sizes, no gradients, no `0.3s ease`.
 - Mix colors with `color-mix(in oklab, ...)`, never `in oklch`.
