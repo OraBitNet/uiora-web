@@ -32,6 +32,7 @@ import { CommandMenu } from "./command-menu";
 
 const LATEST_CHANGES = changelog.releases[0]?.changes.length ?? 0;
 const SIDEBAR_STORAGE_KEY = "uiora-sidebar-collapsed";
+const SCROLL_KEY = "uiora-sidebar-scroll";
 const DESKTOP_QUERY = "(min-width: 901px)";
 
 type DocLink = {
@@ -41,6 +42,25 @@ type DocLink = {
 };
 
 type LibraryKind = "component" | "ai" | "block" | "screen";
+
+const scrollPositions = new Map<LibraryKind, number>();
+
+// 直达或刷新时，在首帧前定位目录。站内跳转由下方的布局效果处理。
+const restoreScrollScript = `{
+  const body = document.currentScript.closest("aside").querySelector(".s-side-body");
+  const link = body.querySelector('[aria-current="page"]');
+  let top = 0;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem("${SCROLL_KEY}"));
+    if (saved?.pathname === location.pathname && Number.isFinite(saved.top)) {
+      top = saved.top;
+    }
+  } catch {}
+  if (link && (link.offsetTop < top || link.offsetTop + link.offsetHeight > top + body.clientHeight)) {
+    top = link.offsetTop - (body.clientHeight - link.offsetHeight) / 2;
+  }
+  body.scrollTop = top;
+}`;
 
 const KIND_ORDER: LibraryKind[] = ["component", "block", "screen", "ai"];
 
@@ -131,8 +151,7 @@ export function SideNav() {
   const pathname = usePathname() ?? "";
   const activeItem = libraryItems.find((item) => itemHref(item) === pathname);
   const activeDoc = DOC_LINKS.find((item) => item.owns(pathname));
-  const activeKind = activeItem?.kind;
-  const currentKind = activeKind ?? routeKind(pathname);
+  const currentKind = activeItem?.kind ?? routeKind(pathname);
   const desktop = useDesktop();
   const [collapsed, setCollapsed] = useState(false);
   const [expanded, setExpanded] = useState(true);
@@ -142,7 +161,7 @@ export function SideNav() {
   const expandButtonRef = useRef<HTMLButtonElement>(null);
   const restoreFocusRef = useRef(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     try {
       setCollapsed(window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true");
     } catch {
@@ -191,49 +210,30 @@ export function SideNav() {
   }, [collapsed, desktop, updateCollapsed]);
 
   useLayoutEffect(() => {
-    if (desktop && collapsed) return;
-    if (!desktop && !expanded) return;
+    const body = bodyRef.current;
+    if (!body || (desktop ? collapsed : !expanded)) return;
 
-    const frame = window.requestAnimationFrame(() => {
-      const body = bodyRef.current;
-      if (!body) return;
+    // 切换页面会重新挂载侧栏，当前链接在视口内时保留原位置。
+    const top = scrollPositions.get(kind) ?? body.scrollTop;
+    const link = body.querySelector<HTMLElement>('[aria-current="page"]');
+    if (link && (link.offsetTop < top || link.offsetTop + link.offsetHeight > top + body.clientHeight)) {
+      body.scrollTop = link.offsetTop - (body.clientHeight - link.offsetHeight) / 2;
+    } else {
+      body.scrollTop = top;
+    }
+    scrollPositions.set(kind, body.scrollTop);
 
-      let target: HTMLElement | null = null;
-      if (activeDoc) {
-        target = body.querySelector<HTMLElement>(
-          '.s-side-doc-links [aria-current="page"]',
-        );
-      } else if (activeItem && kind === activeKind) {
-        target = body.querySelector<HTMLElement>(
-          `[data-side-item="${activeItem.name}"]`,
-        );
+    const savePosition = () => {
+      if (kind !== (currentKind ?? "component")) return;
+      try {
+        sessionStorage.setItem(SCROLL_KEY, JSON.stringify({ pathname, top: body.scrollTop }));
+      } catch {
+        // 禁用存储时，站内跳转仍可使用内存中的位置。
       }
-      if (!target) return;
-
-      const bodyRect = body.getBoundingClientRect();
-      const targetRect = target.getBoundingClientRect();
-      const top =
-        body.scrollTop +
-        targetRect.top -
-        bodyRect.top -
-        (body.clientHeight - targetRect.height) / 2;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      body.scrollTo({
-        top: Math.max(0, top),
-        behavior: reduce ? "auto" : "smooth",
-      });
-    });
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [
-    activeDoc,
-    activeItem,
-    activeKind,
-    collapsed,
-    desktop,
-    expanded,
-    kind,
-  ]);
+    };
+    window.addEventListener("pagehide", savePosition);
+    return () => window.removeEventListener("pagehide", savePosition);
+  }, [collapsed, currentKind, desktop, expanded, kind, pathname]);
 
   function renderLibrarySection(value: LibraryKind) {
     const meta = KIND_META[value];
@@ -441,9 +441,11 @@ export function SideNav() {
           data-collapsed={expanded ? "false" : "true"}
         >
           <ScrollArea
+            key={kind}
             className="s-side-scroll"
             viewportClassName="s-side-body"
             viewportRef={bodyRef}
+            onScroll={(event) => scrollPositions.set(kind, event.currentTarget.scrollTop)}
             label="站点导航目录"
             fade={18}
           >
@@ -470,11 +472,9 @@ export function SideNav() {
               </ul>
             </section>
 
-            {KIND_ORDER.map((value) => (
-              <TabsContent key={value} value={value} className="s-side-kind-panel">
-                {renderLibrarySection(value)}
-              </TabsContent>
-            ))}
+            <TabsContent value={kind} forceMount className="s-side-kind-panel">
+              {renderLibrarySection(kind)}
+            </TabsContent>
           </ScrollArea>
         </div>
 
@@ -485,6 +485,12 @@ export function SideNav() {
           <ChevronRight aria-hidden="true" size={13} strokeWidth={1.8} />
         </Link>
       </Tabs>
+      <script
+        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+        suppressHydrationWarning
+      >
+        {restoreScrollScript}
+      </script>
     </aside>
   );
 }

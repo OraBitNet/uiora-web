@@ -321,11 +321,7 @@
   cursor: pointer;
 }
 
-/* 演示区域随正文宽度收缩，独立预览和手机画框保留各自的视口。 */
-.s-preview-section[data-fit-canvas] {
-  max-width: min(879px, calc(92vw - 565px));
-  margin-inline: auto;
-}
+/* 工具栏与画布跟随正文列宽，仅限制内部演示的宽度。 */
 .s-preview-section[data-fit-canvas] .s-preview-canvas {
   padding: clamp(var(--space-4), 3.5vw, 44px);
 }
@@ -348,15 +344,8 @@
 .s-frame-page[data-fit-canvas="isolated"] { background: var(--surface); }
 .s-frame-page[data-fit-canvas="inline"] > [data-preview] > * { max-width: min(100%, 744px); }
 .s-preview-section[data-fit-canvas] .s-preview-phone { width: min(100%, 370px); padding: var(--space-2); box-shadow: 0 0 0 1px var(--border); }
-@media (max-width: 1279px) {
-  .s-preview-section[data-fit-canvas] { max-width: calc(92vw - 309px); }
-}
-@media (max-width: 1039px) {
-  .s-preview-section[data-fit-canvas] { max-width: calc(100vw - 345px); }
-}
 @media (max-width: 767px) {
   html:has(.s-preview-section[data-fit-canvas]) { scrollbar-gutter: auto; }
-  .s-preview-section[data-fit-canvas] { max-width: 100%; }
   .s-preview-section[data-fit-canvas] .s-preview-canvas { padding: var(--space-4); }
   .s-preview-section[data-fit-canvas] .s-preview-canvas:has(> .s-frame-host) { padding: 0; }
 }
