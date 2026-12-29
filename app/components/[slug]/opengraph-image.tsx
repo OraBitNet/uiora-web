@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getRegistryItem } from "@/content/generated/registry";
+import { getComponentPageItem } from "@/content/generated/registry";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -11,8 +11,7 @@ export default async function OpenGraphImage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getRegistryItem(slug);
-  const visible = item?.type === "registry:ui" ? item : undefined;
+  const visible = getComponentPageItem(slug);
   const title = visible?.title ?? "uiora";
   const description =
     visible?.description ?? "React components distributed as a shadcn registry.";

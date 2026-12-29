@@ -27,7 +27,8 @@ import { ScrollArea } from "@/components/uiora/scroll-area/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import { Tooltip } from "@/components/uiora/tooltip/tooltip";
 import changelog from "@/content/generated/changelog.json";
-import { libraryItems } from "@/content/generated/registry";
+import { KIND_ORDER, libraryItems, type RegistryKind } from "@/content/generated/registry";
+import { itemDocPath, KIND_LABELS } from "@/content/library";
 import { CommandMenu } from "./command-menu";
 
 const LATEST_CHANGES = changelog.releases[0]?.changes.length ?? 0;
@@ -41,9 +42,7 @@ type DocLink = {
   owns: (pathname: string) => boolean;
 };
 
-type LibraryKind = "component" | "ai" | "block" | "screen";
-
-const scrollPositions = new Map<LibraryKind, number>();
+const scrollPositions = new Map<RegistryKind, number>();
 
 // 直达或刷新时，在首帧前定位目录。站内跳转由下方的布局效果处理。
 const restoreScrollScript = `{
@@ -62,23 +61,14 @@ const restoreScrollScript = `{
   body.scrollTop = top;
 }`;
 
-const KIND_ORDER: LibraryKind[] = ["component", "block", "screen", "ai"];
-
-const KIND_META = {
-  component: { label: "组件", icon: Component },
-  ai: { label: "AI", icon: Sparkles },
-  block: { label: "区块", icon: Blocks },
-  screen: { label: "屏幕", icon: AppWindow },
+const KIND_ICONS = {
+  component: Component,
+  block: Blocks,
+  screen: AppWindow,
+  ai: Sparkles,
 } as const;
 
-/** 详情页按 kind 落在不同目录：组件 /components，区块 /blocks，整屏 /screens。 */
-function itemHref(item: (typeof libraryItems)[number]) {
-  if (item.kind === "block") return `/blocks/${item.name}`;
-  if (item.kind === "screen") return `/screens/${item.name}`;
-  return `/components/${item.name}`;
-}
-
-function routeKind(pathname: string): LibraryKind | undefined {
+function routeKind(pathname: string): RegistryKind | undefined {
   if (pathname.startsWith("/blocks")) return "block";
   if (pathname.startsWith("/screens")) return "screen";
   if (pathname.startsWith("/components")) return "component";
@@ -149,13 +139,13 @@ const DOC_LINKS: DocLink[] = [
 
 export function SideNav() {
   const pathname = usePathname() ?? "";
-  const activeItem = libraryItems.find((item) => itemHref(item) === pathname);
+  const activeItem = libraryItems.find((item) => itemDocPath(item) === pathname);
   const activeDoc = DOC_LINKS.find((item) => item.owns(pathname));
   const currentKind = activeItem?.kind ?? routeKind(pathname);
   const desktop = useDesktop();
   const [collapsed, setCollapsed] = useState(false);
   const [expanded, setExpanded] = useState(true);
-  const [kind, setKind] = useState<LibraryKind>(currentKind ?? "component");
+  const [kind, setKind] = useState<RegistryKind>(currentKind ?? "component");
   const bodyRef = useRef<HTMLDivElement>(null);
   const collapseButtonRef = useRef<HTMLButtonElement>(null);
   const expandButtonRef = useRef<HTMLButtonElement>(null);
@@ -235,9 +225,9 @@ export function SideNav() {
     return () => window.removeEventListener("pagehide", savePosition);
   }, [collapsed, currentKind, desktop, expanded, kind, pathname]);
 
-  function renderLibrarySection(value: LibraryKind) {
-    const meta = KIND_META[value];
-    const Icon = meta.icon;
+  function renderLibrarySection(value: RegistryKind) {
+    const kindLabel = KIND_LABELS[value];
+    const Icon = KIND_ICONS[value];
     const items = libraryItems.filter((item) => item.kind === value);
 
     return (
@@ -247,7 +237,7 @@ export function SideNav() {
       >
         <h2 id={`s-side-${value}-title`} className="s-side-section-title">
           <Icon aria-hidden="true" size={14} strokeWidth={1.8} />
-          <span>{meta.label}</span>
+          <span>{kindLabel}</span>
           <span className="s-side-count">{items.length}</span>
         </h2>
         {items.length > 0 ? (
@@ -255,7 +245,7 @@ export function SideNav() {
             {items.map((item) => (
               <li key={item.name}>
                 <Link
-                  href={itemHref(item)}
+                  href={itemDocPath(item)}
                   className="s-side-link"
                   data-active={activeItem?.name === item.name ? "" : undefined}
                   data-side-item={item.name}
@@ -267,7 +257,7 @@ export function SideNav() {
             ))}
           </ul>
         ) : (
-          <p className="s-side-empty">暂无{meta.label}。</p>
+          <p className="s-side-empty">暂无{kindLabel}。</p>
         )}
       </section>
     );
@@ -322,13 +312,13 @@ export function SideNav() {
           </Tooltip>
 
           {KIND_ORDER.map((value) => {
-            const meta = KIND_META[value];
-            const Icon = meta.icon;
+            const kindLabel = KIND_LABELS[value];
+            const Icon = KIND_ICONS[value];
             const active = currentKind === value;
             const label =
               active && activeItem
-                ? `${meta.label} · ${activeItem.title}`
-                : meta.label;
+                ? `${kindLabel} · ${activeItem.title}`
+                : kindLabel;
             return (
               <Tooltip key={value} content={label} side="right">
                 <button
@@ -373,7 +363,7 @@ export function SideNav() {
       <Tabs
         className="s-side-tabs"
         value={kind}
-        onValueChange={(value) => setKind(value as LibraryKind)}
+        onValueChange={(value) => setKind(value as RegistryKind)}
       >
         <div className="s-side-top">
           <div className="s-side-top-actions">
@@ -401,14 +391,14 @@ export function SideNav() {
           <div className="s-side-kind-tabs">
             <TabsList aria-label="内容类型">
               {KIND_ORDER.map((value) => {
-                const meta = KIND_META[value];
-                const Icon = meta.icon;
+                const kindLabel = KIND_LABELS[value];
+                const Icon = KIND_ICONS[value];
                 return (
                   <TabsTrigger
                     key={value}
                     value={value}
-                    aria-label={meta.label}
-                    title={meta.label}
+                    aria-label={kindLabel}
+                    title={kindLabel}
                   >
                     <Icon aria-hidden="true" size={16} strokeWidth={1.7} />
                   </TabsTrigger>

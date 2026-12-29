@@ -6,6 +6,8 @@
  * 数据库列固定为 1536 维，远程模型返回其他维度会直接报错，避免静默写坏索引。
  */
 import { createHash } from "node:crypto";
+import { KIND_LABELS } from "../../content/library.ts";
+import type { SearchableItem } from "./rank.ts";
 
 export const EMBEDDING_DIMENSIONS = 1536;
 const LOCAL_MODEL = "local-hash-v1";
@@ -115,16 +117,8 @@ export async function embedText(text: string): Promise<number[]> {
   return embedding;
 }
 
-/** 条目索引用文本：名称、中英文描述、whenToUse 与分类都参与召回。 */
-export function itemEmbeddingText(item: {
-  name: string;
-  title: string;
-  description: string;
-  descriptionZh?: string | null;
-  whenToUse?: string | null;
-  whenToUseZh?: string | null;
-  category: string;
-}): string {
+/** 条目索引用文本：名称、中英文描述、whenToUse 与类型都参与召回。 */
+export function itemEmbeddingText(item: SearchableItem): string {
   return [
     item.name,
     item.title,
@@ -132,7 +126,8 @@ export function itemEmbeddingText(item: {
     item.descriptionZh ?? "",
     item.whenToUse ?? "",
     item.whenToUseZh ?? "",
-    item.category,
+    item.kind,
+    KIND_LABELS[item.kind],
   ]
     .filter(Boolean)
     .join("\n");

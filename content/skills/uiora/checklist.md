@@ -53,7 +53,8 @@ disabled, loading, error, empty, long text, 390px width, dark theme.
 
 ## 6. Registry stays honest
 
-- Any new file (hook, subcomponent, extra css) is added to `files` upstream.
+- Upstream declarations live in `registry/items/<kind>/<name>.ts`. Include local
+  support files in `extraFiles` and shared hooks in `sharedFiles`.
 - `description` and `whenToUse` are English; `descriptionZh` / `whenToUseZh` are
   the Chinese copies.
 - Docs, props table, accessibility notes, and example code are in sync.

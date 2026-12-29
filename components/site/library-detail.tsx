@@ -17,6 +17,7 @@ import { docBlocksFor } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
 import { getDetail } from "@/content/details";
 import generatedExamples from "@/content/generated/examples.json";
+import { KIND_LABELS } from "@/content/library";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
 import { importSnippetFor } from "@/content/markdown";
@@ -31,11 +32,6 @@ import { Kbd } from "@/components/uiora/kbd/kbd";
 const EXAMPLE_CODE = (generatedExamples as { items: Record<string, Record<string, string>> }).items;
 
 type LibraryKind = "block" | "screen";
-
-const KIND_LABEL: Record<LibraryKind, string> = {
-  block: "区块",
-  screen: "屏幕",
-};
 
 function pascalCase(name: string) {
   return name
@@ -232,7 +228,7 @@ export function LibraryDetail({
         <Breadcrumb
           ariaLabel="面包屑"
           items={[
-            { label: KIND_LABEL[kind], href: basePath },
+            { label: KIND_LABELS[kind], href: basePath },
             { label: item.title },
           ]}
         />
@@ -243,7 +239,7 @@ export function LibraryDetail({
           <h1 className="s-h1">{item.title}</h1>
           <p className="s-lede">{item.descriptionZh ?? item.description}</p>
           <p className="s-page-meta">
-            <Badge size="sm" pill>{KIND_LABEL[kind]}</Badge>
+            <Badge size="sm" pill>{KIND_LABELS[kind]}</Badge>
             <Badge
               size="sm"
               pill

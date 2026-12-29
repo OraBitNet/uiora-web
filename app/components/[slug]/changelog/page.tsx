@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { DocsShell } from "@/components/site/docs-shell";
 import { ChangeList } from "@/components/site/changelog";
 import { getItemReleases } from "@/content/changelog";
-import { componentItems, getRegistryItem } from "@/content/generated/registry";
+import { componentPageItems, getComponentPageItem } from "@/content/generated/registry";
 
 export function generateStaticParams() {
-  return componentItems.map((item) => ({ slug: item.name }));
+  return componentPageItems.map((item) => ({ slug: item.name }));
 }
 
 export async function generateMetadata({
@@ -16,8 +16,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = getRegistryItem(slug);
-  if (item?.type !== "registry:ui") return {};
+  const item = getComponentPageItem(slug);
+  if (!item) return {};
   return {
     title: `${item.title} 更新日志`,
     description: `${item.title} 在 uiora 各次更新中的变更记录。`,
@@ -31,8 +31,8 @@ export default async function ComponentChangelogPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const item = getRegistryItem(slug);
-  if (item?.type !== "registry:ui") notFound();
+  const item = getComponentPageItem(slug);
+  if (!item) notFound();
 
   const releases = getItemReleases(item.name);
   const total = releases.reduce((count, entry) => count + entry.changes.length, 0);

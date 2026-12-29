@@ -6,6 +6,9 @@
  * 命中提到前面。
  */
 
+import type { RegistryKind } from "../../content/generated/registry.ts";
+import { KIND_LABELS } from "../../content/library.ts";
+
 export interface SearchableItem {
   name: string;
   title: string;
@@ -13,7 +16,7 @@ export interface SearchableItem {
   descriptionZh?: string | null;
   whenToUse?: string | null;
   whenToUseZh?: string | null;
-  category: string;
+  kind: RegistryKind;
   status?: string;
   dependencies?: readonly string[];
 }
@@ -98,7 +101,7 @@ function occurrences(text: string, token: string): number {
   }
 }
 
-/** 关键词分数：名称 > 标题 > 描述 > whenToUse > 分类；短中文单字降权。 */
+/** 关键词分数：名称 > 标题 > 描述 > whenToUse > 类型；短中文单字降权。 */
 export function keywordScore(item: SearchableItem, query: string): number {
   const tokens = queryTokens(query);
   if (tokens.length === 0) return 0;
@@ -109,7 +112,7 @@ export function keywordScore(item: SearchableItem, query: string): number {
     { text: item.description.toLowerCase(), weight: 2.5 },
     { text: (item.descriptionZh ?? "").toLowerCase(), weight: 2.5 },
     { text: `${item.whenToUse ?? ""} ${item.whenToUseZh ?? ""}`.toLowerCase(), weight: 1.8 },
-    { text: item.category.toLowerCase(), weight: 1.2 },
+    { text: `${item.kind} ${KIND_LABELS[item.kind]}`.toLowerCase(), weight: 1.2 },
   ];
   const combined = fields.map((field) => field.text).join(" ");
   const ownName = item.name.toLowerCase();

@@ -41,13 +41,9 @@ export default function IntroductionPage() {
 
       <DocSection id="organization" title="如何组织">
         <ul className="s-list">
-          <li>
-            组件按用途分组：按钮、文本输入、选择器、浮层、图表等，每个分组只解决一类问题。
-          </li>
-          <li>
-            区块由多个组件组合成完整流程，数量与分类会随 registry 逐步补充；侧栏会按
-            kind 自动分组。
-          </li>
+          <li>侧栏按组件、区块、屏幕、AI 排列，每类按英文安装名升序展示。</li>
+          <li>组件提供单个控件，区块组合多个控件，屏幕提供完整页面，AI 用于智能交互界面。</li>
+          <li>按用途查找时，可以直接搜索“滑动确认”或“文本效果”等关键词。</li>
           <li>全部条目都通过公开 registry 分发，预览、源码与文档对所有读者一致。</li>
         </ul>
       </DocSection>

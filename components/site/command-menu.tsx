@@ -7,40 +7,28 @@ import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Kbd } from "@/components/uiora/kbd/kbd";
 import { libraryItems } from "@/content/generated/registry";
+import { itemDocPath, KIND_LABELS, kindForQuery } from "@/content/library";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { prefetchPreview } from "./remote-preview";
 
-const KIND_ORDER = ["component", "block", "screen", "ai"];
-
-const options = libraryItems
-  .map((item) => ({
-    name: item.name,
-    href:
-      item.kind === "block"
-        ? `/blocks/${item.name}`
-        : item.kind === "screen"
-          ? `/screens/${item.name}`
-          : `/components/${item.name}`,
-    title: item.title,
-    kind: item.kind,
-    description: item.descriptionZh ?? item.description,
-    preview: item.preview,
-    search: [
-      item.name,
-      item.title,
-      item.category,
-      item.descriptionZh,
-      item.whenToUseZh,
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLowerCase(),
-  }))
-  .sort(
-    (a, b) =>
-      KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
-      a.title.localeCompare(b.title),
-  );
+const options = libraryItems.map((item) => ({
+  name: item.name,
+  href: itemDocPath(item),
+  title: item.title,
+  kind: item.kind,
+  description: item.descriptionZh ?? item.description,
+  preview: item.preview,
+  search: [
+    item.name,
+    item.title,
+    item.kind,
+    KIND_LABELS[item.kind],
+    item.description,
+    item.descriptionZh,
+    item.whenToUse,
+    item.whenToUseZh,
+  ].filter(Boolean).join(" ").toLowerCase(),
+}));
 
 export function CommandMenu({
   className,
@@ -106,6 +94,8 @@ export function CommandMenu({
   const matches = useMemo(() => {
     const keyword = query.trim().toLowerCase();
     if (!keyword) return options;
+    const kind = kindForQuery(keyword);
+    if (kind) return options.filter((option) => option.kind === kind);
     return options.filter((option) => option.search.includes(keyword));
   }, [query]);
 
@@ -195,7 +185,7 @@ export function CommandMenu({
             搜索组件
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="s-cmdk-description">
-            按名称、分类或用途查找组件。
+            按名称、类型或用途查找条目。
           </DialogPrimitive.Description>
           <label className="s-cmdk-field">
             <Search size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -203,7 +193,7 @@ export function CommandMenu({
               ref={inputRef}
               type="search"
               className="s-cmdk-input"
-              placeholder="输入组件名或分类"
+              placeholder="输入名称、类型或用途"
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -260,8 +250,8 @@ export function CommandMenu({
           >
             {query.trim()
               ? matches.length > 0
-                ? `找到 ${matches.length} 个组件`
-                : "没有匹配的组件"
+                ? `找到 ${matches.length} 个条目`
+                : "没有匹配的条目"
               : ""}
           </p>
           <div className="s-cmdk-hint" aria-hidden="true">

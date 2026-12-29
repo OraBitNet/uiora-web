@@ -13,12 +13,15 @@ import { blockCodeExampleFor } from "@/content/block-examples";
 import generatedExamples from "@/content/generated/examples.json";
 import { resolveA11y, resolvePropRows, type Locale } from "@/content/i18n";
 import type { RegistryItem } from "@/content/generated/registry";
+import { itemDocPath } from "@/content/library";
 import { formatContractMarkdown } from "@/lib/contract";
 
-function fileLabel(type: string) {
-  if (type === "registry:ui") return "component source";
-  if (type === "registry:lib") return "utility";
-  return "style (CSS Modules)";
+function fileLabel(file: RegistryItem["files"][number]) {
+  if (file.type === "registry:ui") return "component source";
+  if (file.type === "registry:lib") return "utility";
+  if (file.target.endsWith(".css")) return "style";
+  if (file.target.endsWith(".data.ts")) return "sample data";
+  return "supporting file";
 }
 
 /** 从首个 registry:ui 文件推导导入语句，供「用法」章节展示。 */
@@ -31,13 +34,6 @@ export function importSnippetFor(item: RegistryItem) {
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join("");
   return `import { ${importName} } from "@/${entry.target.replace(/\.tsx$/, "")}";`;
-}
-
-/** 组件、区块与整屏在站点上的详情页路径。 */
-export function itemDocPath(item: RegistryItem): string {
-  if (item.kind === "block") return `/blocks/${item.name}`;
-  if (item.kind === "screen") return `/screens/${item.name}`;
-  return `/components/${item.name}`;
 }
 
 /**
@@ -83,7 +79,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
     "## Files",
     "",
   );
-  for (const file of item.files) lines.push(`- \`${file.target}\` (${fileLabel(file.type)})`);
+  for (const file of item.files) lines.push(`- \`${file.target}\` (${fileLabel(file)})`);
   lines.push("");
 
   const importSnippet = importSnippetFor(item);
@@ -151,16 +147,16 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
     if (text) lines.push(`## ${title}`, "", text, "");
   }
 
-  lines.push("---", "", `来源：uiora 文档站 /components/${item.name}`);
+  const source = item.type === "registry:lib" || item.type === "registry:file"
+    ? `https://registry.orabit.net/r/${item.name}.json`
+    : `uiora 文档站 ${itemDocPath(item)}`;
+  lines.push("---", "", `来源：${source}`);
   return lines.join("\n");
 }
 
 /** 区块 Markdown：在组件 Markdown 基础上补上可直接复制的完整代码。 */
 export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
-  const base = buildComponentMarkdown(item, locale).replace(
-    `来源：uiora 文档站 /components/${item.name}`,
-    `来源：uiora 文档站 /blocks/${item.name}`,
-  );
+  const base = buildComponentMarkdown(item, locale);
   const example = blockCodeExampleFor(item.name);
   const codes = (generatedExamples as { items: Record<string, Record<string, string>> }).items[
     item.name
@@ -178,10 +174,7 @@ export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): s
     : `${base}\n${section}`;
 }
 
-/** 屏幕 Markdown：与详情页「复制页面」一致，并把来源路径改为 /screens。 */
+/** 屏幕 Markdown 与详情页沿用同一份内容。 */
 export function buildScreenMarkdown(item: RegistryItem, locale: Locale = "en"): string {
-  return buildComponentMarkdown(item, locale).replace(
-    `来源：uiora 文档站 /components/${item.name}`,
-    `来源：uiora 文档站 /screens/${item.name}`,
-  );
+  return buildComponentMarkdown(item, locale);
 }

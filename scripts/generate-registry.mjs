@@ -56,18 +56,28 @@ const previewByName = new Map(Object.entries(preview.items ?? {}));
 const previewRevision = preview.generatedAt ?? "";
 const toConsumerPath = (file) => file.replace(/^registry\//, "components/");
 
+const kindOrder = ["component", "block", "screen", "ai"];
+const names = new Set();
 const items = index.items.map((item) => {
-  const meta = catalogByName.get(item.name) ?? {};
+  const meta = catalogByName.get(item.name);
+  if (!meta || names.has(item.name)) throw new Error(`${item.name}: 条目重复或缺少目录数据`);
+  names.add(item.name);
+  const kind = item.kind ?? "component";
+  if (!kindOrder.includes(kind) || (meta.kind && meta.kind !== kind)) {
+    throw new Error(`${item.name}: registry 和 catalog 的 kind 无效或不一致`);
+  }
   const previewEntry = previewByName.get(item.name);
+  if (previewEntry?.kind && previewEntry.kind !== kind) {
+    throw new Error(`${item.name}: 预览索引与 registry 的 kind 不一致`);
+  }
   return {
     name: item.name,
     title: item.title,
     description: item.description,
     descriptionZh: meta.descriptionZh,
     type: item.type,
-    kind: item.kind ?? "component",
+    kind,
     status: meta.status ?? item.status ?? "beta",
-    category: meta.category ?? "基础",
     dependencies: item.dependencies ?? [],
     registryDependencies: item.registryDependencies ?? [],
     files: (item.files ?? []).map((file) => ({
@@ -103,7 +113,13 @@ const items = index.items.map((item) => {
   };
 });
 
-const categories = [...new Set(items.map((item) => item.category))];
+if (names.size !== catalog.items.length) throw new Error("registry 和 catalog 的条目数量不一致");
+items.sort((a, b) => {
+  const byKind = kindOrder.indexOf(a.kind) - kindOrder.indexOf(b.kind);
+  if (byKind) return byKind;
+  if (a.name === b.name) return 0;
+  return a.name < b.name ? -1 : 1;
+});
 
 const header = `/**
  * 本文件由 scripts/generate-registry.mjs 生成，请勿手工修改。
@@ -116,11 +132,10 @@ import type { RegistryContract } from "@/lib/contract";
 
 export type RegistryFileType = "registry:ui" | "registry:file" | "registry:lib";
 
-export type RegistryKind = "component" | "ai" | "block" | "screen";
+export const KIND_ORDER = [${kindOrder.map((kind) => JSON.stringify(kind)).join(", ")}] as const;
+export type RegistryKind = (typeof KIND_ORDER)[number];
 
 export type RegistryStatus = "stable" | "beta" | "experimental";
-
-export type RegistryCategory = ${categories.map((category) => JSON.stringify(category)).join(" | ")};
 
 export interface RegistryFile {
   path: string;
@@ -147,7 +162,6 @@ export interface RegistryItem {
   type: "registry:ui" | "registry:block" | "registry:file" | "registry:lib";
   kind: RegistryKind;
   status: RegistryStatus;
-  category: RegistryCategory;
   dependencies: string[];
   registryDependencies: string[];
   files: RegistryFile[];
@@ -160,19 +174,27 @@ export interface RegistryItem {
 
 export const registry: RegistryItem[] = ${JSON.stringify(items, null, 2)};
 
+const itemsByName = new Map(registry.map((item) => [item.name, item]));
+
 export function getRegistryItem(name: string): RegistryItem | undefined {
-  return registry.find((item) => item.name === name);
+  return itemsByName.get(name);
 }
 
-export const componentItems = registry.filter(
-  (item) => item.type === "registry:ui" && item.kind !== "screen",
+/** 基础文件和工具库仅参与精确查询与安装。 */
+export const libraryItems = registry.filter((item) =>
+  item.kind === "block" ? item.type === "registry:block" : item.type === "registry:ui",
 );
 
-/** 侧栏与目录使用的全部可浏览条目，包含组件、区块与整屏。 */
-export const libraryItems = registry.filter(
-  (item) =>
-    item.type === "registry:ui" || item.type === "registry:block" || item.kind === "screen",
+export const componentItems = libraryItems.filter((item) => item.kind === "component");
+
+/** AI 条目沿用组件详情路径，目录和数量单独统计。 */
+export const componentPageItems = libraryItems.filter(
+  (item) => item.kind === "component" || item.kind === "ai",
 );
+
+export function getComponentPageItem(name: string): RegistryItem | undefined {
+  return componentPageItems.find((item) => item.name === name);
+}
 `;
 
 const out = path.join(ROOT, "content", "generated", "registry.ts");

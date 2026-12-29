@@ -59,10 +59,10 @@ directory when the tool supports Agent Skills.
 
 ## Workflow
 
-1. Find the component by job, not by markup: use `components.md` or MCP
-   `search_components`.
-2. Read how it works before using it: MCP `get_component`, or
-   `https://ui.orabit.net/components/<name>/markdown`.
+1. Search by intent with `search_components` or browse using `list_components`
+   with `kind` set to `component`, `block`, `screen` or `ai`. See `components.md`.
+2. Read the item with `get_component` or follow its Markdown link in
+   [the library index](https://ui.orabit.net/llms.txt).
 3. Install with the shadcn CLI. Install `@uiora/foundation` once per project and
    import its `foundation.css` in the root layout.
 4. Use the component, applying the routed design, motion, accessibility, and

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { readReleases } from "@/content/changelog";
+import { itemDocPath } from "@/content/library";
 import { libraryItems } from "@/content/generated/registry";
 import { siteUrl } from "@/lib/config";
 
@@ -22,10 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/changelog",
   ];
   const releases = readReleases();
-  const items = libraryItems.map((item) => {
-    const base = item.kind === "block" ? "/blocks" : item.kind === "screen" ? "/screens" : "/components";
-    return `${base}/${item.name}`;
-  });
+  const items = libraryItems.map(itemDocPath);
 
   return [
     ...pages,
