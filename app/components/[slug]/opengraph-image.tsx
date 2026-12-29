@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getComponentPageItem } from "@/content/generated/registry";
+import { siteUrl } from "@/lib/config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -48,7 +49,7 @@ export default async function OpenGraphImage({
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#a1a1aa" }}>
           <span>React · CSS Modules · shadcn registry</span>
-          <span>ui.orabit.net</span>
+          <span>{new URL(siteUrl()).host}</span>
         </div>
       </div>
     ),

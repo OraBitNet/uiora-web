@@ -5,71 +5,15 @@ services:
     build:
       context: .
       args:
-        UIORA_REGISTRY_URL: ${UIORA_REGISTRY_URL:-https://registry.orabit.net}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://ui.orabit.net}
     restart: unless-stopped
     environment:
-      NODE_ENV: production
-      # 都可以留空：首次访问 /setup 在浏览器里填写，写入 config 卷。
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-}
-      DATABASE_URL: ${DATABASE_URL:-}
-      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
-      UIORA_CONFIG_DIR: /app/config
-    volumes:
-      # 安装向导写入的配置；容器重建不丢。
-      - uiora-config:/app/config
+      UIORA_REGISTRY_URL: ${UIORA_REGISTRY_URL:-https://registry.orabit.net}
     ports:
-      # 默认只绑定回环地址，流量必须经过 Nginx。
-      # 想用 IP 直接访问时把 UIORA_BIND_HOST 设为 0.0.0.0，并在安全组放行对应端口。
       - "${UIORA_BIND_HOST:-127.0.0.1}:${UIORA_WEB_PORT:-3008}:3000"
     healthcheck:
-      # /api/setup/status 在安装前后都返回 200，避免装完后健康检查失效。
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/setup/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/', {redirect:'manual'}).then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 5s
       retries: 5
       start_period: 20s
-
-  # 一次性迁移工具：正常安装用 /setup 页面，这里是运维与 CI 的后备手段。
-  #   docker compose run --rm migrate
-  migrate:
-    profiles: ["tools"]
-    build:
-      context: .
-      target: tools
-    environment:
-      DATABASE_URL: ${DATABASE_URL:-}
-    # 用运行时检查而不是 compose 的 :?，避免未启用该 profile 时也阻断 up。
-    command:
-      - sh
-      - -c
-      - |
-        if [ -z "$$DATABASE_URL" ]; then
-          echo "migrate 需要 DATABASE_URL，请在 .env 或命令行提供。"
-          exit 1
-        fi
-        npx drizzle-kit migrate
-
-  # 内置数据库默认关闭。需要单机演练时，取消下面 db 服务及末尾 uiora-db 卷的注释，
-  # 并在 .env 或安装向导里填 postgres://uiora:uiora@db:5432/uiora
-  # db:
-  #   profiles: ["local-db"]
-  #   # 必须是带 pgvector 的镜像：初始化脚本会创建 vector 扩展。
-  #   image: pgvector/pgvector:pg17
-  #   restart: unless-stopped
-  #   environment:
-  #     POSTGRES_USER: ${POSTGRES_USER:-uiora}
-  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-uiora}
-  #     POSTGRES_DB: ${POSTGRES_DB:-uiora}
-  #   volumes:
-  #     - uiora-db:/var/lib/postgresql/data
-  #     - ./deploy/postgres/init:/docker-entrypoint-initdb.d:ro
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-uiora} -d ${POSTGRES_DB:-uiora}"]
-  #     interval: 10s
-  #     timeout: 5s
-  #     retries: 5
-  #   # 不暴露端口：只有同一网络内的 web / migrate 能访问。
-
-volumes:
-  # uiora-db:
-  uiora-config:

@@ -1,23 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { ArrowUpRight, ChevronDown, FileCode2, Terminal } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { InstallCommand } from "@/components/site/code-block";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
-import { CopyButton } from "@/components/uiora/copy-button/copy-button";
+import { MCP_URL } from "@/lib/config";
 
-const MCP_URL = "https://ui.orabit.net/api/mcp";
-
-/*
- * Cursor 的安装深链把单个 server 配置做 base64：
- * {"url":"https://ui.orabit.net/api/mcp"}
- */
-const CURSOR_INSTALL_URL =
-  "cursor://anysphere.cursor-deeplink/mcp/install?name=uiora&config=eyJ1cmwiOiJodHRwczovL3VpLm9yYWJpdC5uZXQvYXBpL21jcCJ9";
-
-/* VS Code 的安装深链把 server 配置做 URL 编码。 */
-const VSCODE_INSTALL_URL =
-  "vscode:mcp/install?%7B%22name%22%3A%22uiora%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fui.orabit.net%2Fapi%2Fmcp%22%7D";
+const cursorConfig = btoa(JSON.stringify({ url: MCP_URL }));
+const CURSOR_INSTALL_URL = `cursor://anysphere.cursor-deeplink/mcp/install?name=uiora&config=${encodeURIComponent(cursorConfig)}`;
+const vscodeConfig = { name: "uiora", type: "http", url: MCP_URL };
+const VSCODE_INSTALL_URL = `vscode:mcp/install?${encodeURIComponent(JSON.stringify(vscodeConfig))}`;
 
 const CLAUDE_CODE_COMMAND = `claude mcp add --transport http uiora ${MCP_URL}`;
 const CODEX_COMMAND = `codex mcp add uiora --url ${MCP_URL}`;
@@ -51,7 +43,7 @@ const VSCODE_CONFIG = `{
 const CODEX_CONFIG = `[mcp_servers.uiora]
 url = "${MCP_URL}"`;
 
-const HOME_CLIENTS = [
+const CLIENTS = [
   {
     id: "claude-code",
     label: "Claude Code",
@@ -80,10 +72,6 @@ const HOME_CLIENTS = [
     config: CODEX_CONFIG,
     filename: "~/.codex/config.toml",
   },
-] as const;
-
-const CLIENTS = [
-  ...HOME_CLIENTS,
   { id: "generic", label: "通用", config: HTTP_CONFIG, filename: "mcp.json" },
 ] as const;
 
@@ -105,44 +93,6 @@ function ConfigBlock({ client }: { client: Client }) {
       language={client.id === "codex" ? "toml" : "json"}
       filename={client.filename}
     />
-  );
-}
-
-function HomePanel({ client }: { client: (typeof HOME_CLIENTS)[number] }) {
-  return (
-    <>
-      {"command" in client ? (
-        <>
-          <p>
-            {client.id === "claude-code"
-              ? "在项目根目录运行以下命令："
-              : "在终端运行以下 Codex 命令："}
-          </p>
-          <InstallCommand command={client.command} />
-        </>
-      ) : (
-        <>
-          <p>在 {client.label} 中确认添加 uiora 服务器。</p>
-          <div className="s-mcp-actions">
-            <InstallLink client={client} />
-          </div>
-        </>
-      )}
-      <details className="s-home-manual">
-        <summary>
-          <FileCode2 aria-hidden="true" size={16} strokeWidth={1.8} />
-          手动配置
-          <ChevronDown aria-hidden="true" size={16} strokeWidth={1.8} />
-        </summary>
-        <div className="s-home-config">
-          <div className="s-home-config-file">
-            <code>{client.filename}</code>
-            <CopyButton value={client.config} label="复制配置" iconOnly variant="plain" />
-          </div>
-          <pre><code>{client.config}</code></pre>
-        </div>
-      </details>
-    </>
   );
 }
 
@@ -200,7 +150,7 @@ function ClientPanel({ client }: { client: Client }) {
       return (
         <>
           <p className="s-body">
-            任何支持 Streamable HTTP 的 MCP 客户端都可以使用下面的标准配置。
+            支持 MCP 2026-07-28 和 Streamable HTTP 的客户端都可以使用下面的标准配置。
           </p>
           <ConfigBlock client={client} />
         </>
@@ -208,44 +158,35 @@ function ClientPanel({ client }: { client: Client }) {
   }
 }
 
-export function McpInstall({ variant = "docs" }: { variant?: "docs" | "home" }) {
-  const home = variant === "home";
-  const clients: readonly Client[] = home ? HOME_CLIENTS : CLIENTS;
+export function McpInstall() {
   const [active, setActive] = React.useState<Client["id"]>("claude-code");
   const uid = React.useId().replace(/:/g, "");
   const tabRefs = React.useRef<Array<HTMLButtonElement | null>>([]);
 
   function onTabKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    const index = clients.findIndex((client) => client.id === active);
+    const index = CLIENTS.findIndex((client) => client.id === active);
     let next: number | null = null;
 
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      next = (index + 1) % clients.length;
+      next = (index + 1) % CLIENTS.length;
     } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      next = (index - 1 + clients.length) % clients.length;
+      next = (index - 1 + CLIENTS.length) % CLIENTS.length;
     } else if (event.key === "Home") {
       next = 0;
     } else if (event.key === "End") {
-      next = clients.length - 1;
+      next = CLIENTS.length - 1;
     }
 
     if (next === null) return;
     event.preventDefault();
-    setActive(clients[next].id);
+    setActive(CLIENTS[next].id);
     tabRefs.current[next]?.focus();
   }
 
   return (
     <div className="s-mcp">
-      {home && (
-        <div className="s-home-mcp-head">
-          <Terminal aria-hidden="true" size={18} strokeWidth={1.8} />
-          <h3>接入 uiora MCP</h3>
-          <span>只读 · 无需登录</span>
-        </div>
-      )}
       <div className="s-mcp-tabs" role="tablist" aria-label="MCP 客户端" onKeyDown={onTabKeyDown}>
-        {clients.map((client, index) => (
+        {CLIENTS.map((client, index) => (
           <button
             key={client.id}
             ref={(node) => {
@@ -264,7 +205,7 @@ export function McpInstall({ variant = "docs" }: { variant?: "docs" | "home" }) 
         ))}
       </div>
 
-      {clients.map((client) => (
+      {CLIENTS.map((client) => (
         <div
           key={client.id}
           className="s-mcp-panel"
@@ -273,11 +214,7 @@ export function McpInstall({ variant = "docs" }: { variant?: "docs" | "home" }) 
           aria-labelledby={`${uid}-tab-${client.id}`}
           hidden={client.id !== active}
         >
-          {home ? (
-            client.id === active && client.id !== "generic" && <HomePanel client={client} />
-          ) : (
-            <ClientPanel client={client} />
-          )}
+          <ClientPanel client={client} />
         </div>
       ))}
     </div>

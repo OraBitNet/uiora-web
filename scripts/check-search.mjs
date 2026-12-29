@@ -2,19 +2,14 @@
  * 检索评测（进 CI 的质量闸门）
  * ---------------------------------------------------------------------------
  * 读取 content/search-eval.json 的意图 → 组件样本，用与 MCP search_components
- * 相同的检索链路排序，统计 Hit@3 与 MRR。默认本地哈希向量，CI 无需
- * 数据库或外部 API；低于阈值直接失败。
+ * 相同的本地检索链路排序，统计 Hit@3 与 MRR。
  *
  *   npm run check:search
  */
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { libraryItems, registry } from "../content/generated/registry.ts";
+import { libraryItems } from "../content/generated/registry.ts";
 import { searchItems } from "../lib/search/items.ts";
-
-// 评测必须离线且可复现：即使 shell 里配置了远程 embedding，也强制走本地哈希向量。
-process.env.EMBEDDING_PROVIDER = "";
-process.env.EMBEDDING_API_KEY = "";
 
 const MIN_CASES = 30;
 const MAX_CASES = 50;
@@ -32,7 +27,7 @@ if (cases.length < MIN_CASES || cases.length > MAX_CASES) {
   problems.push(`评测集必须有 ${MIN_CASES}–${MAX_CASES} 条，当前 ${cases.length} 条。`);
 }
 
-const known = new Set(registry.map((item) => item.name));
+const known = new Set(libraryItems.map((item) => item.name));
 for (const [index, entry] of cases.entries()) {
   if (typeof entry?.query !== "string" || entry.query.trim() === "") {
     problems.push(`第 ${index + 1} 条缺少 query。`);
@@ -57,7 +52,7 @@ let reciprocalRank = 0;
 const misses = [];
 
 for (const entry of cases) {
-  const results = await searchItems(libraryItems, entry.query, 8);
+  const results = searchItems(libraryItems, entry.query, 8);
   const rank = results.findIndex((result) => entry.expect.includes(result.item.name));
   if (rank >= 0 && rank < HIT_AT) {
     hits += 1;

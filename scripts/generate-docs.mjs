@@ -168,7 +168,7 @@ let index;
 try {
   index = await readJson("registry.json");
 } catch (error) {
-  if (CHECK && !BASE) {
+  if (CHECK && !BASE && error.code === "ENOENT") {
     // 单独检出 uiora-web 时没有 uiora 产物；此时只做已提交生成物的覆盖校验。
     console.log("未找到 ../uiora/public/r，跳过生成物新鲜度校验。");
     process.exit(0);

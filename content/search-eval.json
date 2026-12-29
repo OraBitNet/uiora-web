@@ -45,7 +45,7 @@
     { "query": "stepper for a multi step form", "expect": ["stepper"] },
     { "query": "usage meter for quota", "expect": ["usage-meter"] },
     { "query": "avatar group with overlapping avatars", "expect": ["avatar-group"] },
-    { "query": "line chart with tooltip", "expect": ["line-chart", "chart-primitives"] },
+    { "query": "line chart with tooltip", "expect": ["line-chart"] },
     { "query": "donut chart with segments", "expect": ["donut-chart"] },
     { "query": "确认删除的破坏性操作", "expect": ["confirm-morph", "hold-to-confirm", "confirm-popover"] },
     { "query": "复制文本", "expect": ["copy-button"] },

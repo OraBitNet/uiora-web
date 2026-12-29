@@ -1,9 +1,7 @@
 /**
  * 检索排序核心
  * ---------------------------------------------------------------------------
- * 这个模块不依赖数据库或 Next，可以同时被 MCP 路由与 scripts/check-search.mjs
- * 使用。向量召回负责放宽候选，关键词重排负责把名称、标题与 whenToUse 的精确
- * 命中提到前面。
+ * MCP 与检索评测共用。关键词重排优先考虑名称、标题与 whenToUse 的精确命中。
  */
 
 import type { RegistryKind } from "../../content/generated/registry.ts";
@@ -137,22 +135,6 @@ export function keywordScore(item: SearchableItem, query: string): number {
   if (item.name.toLowerCase() === phrase) score += 30;
 
   return score;
-}
-
-/** 纯关键词排序，供 MCP 搜索与评测脚本使用。 */
-export function rankByKeyword<T extends SearchableItem>(
-  items: readonly T[],
-  query: string,
-  limit = 8,
-): RankedItem<T>[] {
-  return items
-    .map((item) => {
-      const keyword = keywordScore(item, query);
-      return { item, score: keyword, keywordScore: keyword, vectorScore: 0 };
-    })
-    .filter((entry) => entry.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, limit);
 }
 
 /** 给向量召回结果加关键词重排：相似度占大头，关键词命中负责纠正语义漂移。 */

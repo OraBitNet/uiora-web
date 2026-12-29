@@ -1,45 +1,31 @@
-import {
-  getSkillMeta,
-  isSkillFile,
-  isSkillName,
-  readSkillFile,
-  SKILL_NAMES,
-  skillFiles,
-  withSkillMeta,
-} from "@/content/skill";
+import { isSkillName, readSkill, SKILL_NAMES, skillFiles } from "@/content/skill";
 
 export const dynamic = "force-static";
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SKILL_NAMES.flatMap((skill) =>
-    skillFiles(skill).map((file) => ({ slug: [skill, file] })),
+  return SKILL_NAMES.flatMap((name) =>
+    skillFiles(name).map((file) => ({ slug: [name, ...file.split("/")] })),
   );
 }
 
-/** 原始 Skill 文件，可直接读取或粘贴进 AGENTS.md / CLAUDE.md。 */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ slug: string[] }> },
 ) {
-  const { slug } = await params;
-
-  if (
-    slug.length !== 2 ||
-    !isSkillName(slug[0]) ||
-    !isSkillFile(slug[1], slug[0])
-  ) {
+  const { slug: [name, ...parts] } = await params;
+  const file = parts.join("/");
+  if (!isSkillName(name) || !skillFiles(name).includes(file)) {
     return new Response("Not found", { status: 404 });
   }
 
-  const skill = slug[0];
-  const file = slug[1];
-  const content = await readSkillFile(file, skill);
-  const meta = await getSkillMeta(skill);
-  return new Response(file === "SKILL.md" ? withSkillMeta(content, meta, skill) : content, {
+  const { files, contentHash } = await readSkill(name);
+  const mimeType = file.endsWith(".mjs") ? "text/javascript" : "text/markdown";
+  return new Response(files.get(file), {
     headers: {
-      "content-type": "text/markdown; charset=utf-8",
-      "x-uiora-skill-hash": meta.contentHash,
-      "x-uiora-skill-name": skill,
+      "content-type": `${mimeType}; charset=utf-8`,
+      "x-uiora-skill-hash": contentHash,
+      "x-uiora-skill-name": name,
     },
   });
 }

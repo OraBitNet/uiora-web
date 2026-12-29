@@ -5,9 +5,7 @@ import {
   Blocks,
   BookOpen,
   ChevronDown,
-  ChevronRight,
   Component,
-  History,
   PanelLeftClose,
   PanelLeftOpen,
   Sparkles,
@@ -26,13 +24,12 @@ import { Button } from "@/components/uiora/button/button";
 import { ScrollArea } from "@/components/uiora/scroll-area/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import { Tooltip } from "@/components/uiora/tooltip/tooltip";
-import changelog from "@/content/generated/changelog.json";
 import { KIND_ORDER, libraryItems, type RegistryKind } from "@/content/generated/registry";
 import { itemDocPath, KIND_LABELS } from "@/content/library";
 import { CommandMenu } from "./command-menu";
 
-const LATEST_CHANGES = changelog.releases[0]?.changes.length ?? 0;
 const SIDEBAR_STORAGE_KEY = "uiora-sidebar-collapsed";
+const SECTIONS_STORAGE_KEY = "uiora-sidebar-collapsed-sections";
 const SCROLL_KEY = "uiora-sidebar-scroll";
 const DESKTOP_QUERY = "(min-width: 901px)";
 
@@ -144,8 +141,15 @@ export function SideNav() {
   const currentKind = activeItem?.kind ?? routeKind(pathname);
   const desktop = useDesktop();
   const [collapsed, setCollapsed] = useState(false);
-  const [expanded, setExpanded] = useState(true);
+  // 窄屏先显示正文，读者通过导航按钮或类型标签展开目录。
+  const [expanded, setExpanded] = useState(false);
   const [kind, setKind] = useState<RegistryKind>(currentKind ?? "component");
+  const [collapsedSections, setCollapsedSections] = useState<Record<RegistryKind, boolean>>({
+    component: false,
+    block: false,
+    screen: false,
+    ai: false,
+  });
   const bodyRef = useRef<HTMLDivElement>(null);
   const collapseButtonRef = useRef<HTMLButtonElement>(null);
   const expandButtonRef = useRef<HTMLButtonElement>(null);
@@ -154,6 +158,14 @@ export function SideNav() {
   useLayoutEffect(() => {
     try {
       setCollapsed(window.localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true");
+      const stored = JSON.parse(window.localStorage.getItem(SECTIONS_STORAGE_KEY) ?? "{}");
+      const saved: Partial<Record<RegistryKind, boolean>> =
+        stored && typeof stored === "object" ? stored : {};
+      setCollapsedSections(
+        Object.fromEntries(
+          KIND_ORDER.map((value) => [value, saved[value] === true]),
+        ) as Record<RegistryKind, boolean>,
+      );
     } catch {
       // Storage can be unavailable in privacy-restricted browsing contexts.
     }
@@ -162,10 +174,6 @@ export function SideNav() {
   useEffect(() => {
     if (currentKind) setKind(currentKind);
   }, [currentKind]);
-
-  useEffect(() => {
-    if (activeItem || activeDoc) setExpanded(true);
-  }, [activeDoc, activeItem]);
 
   useEffect(() => {
     if (!restoreFocusRef.current || !desktop) return;
@@ -185,6 +193,19 @@ export function SideNav() {
       // The state still applies for this visit when persistence is unavailable.
     }
   }, []);
+
+  function toggleSection(value: RegistryKind) {
+    const next = {
+      ...collapsedSections,
+      [value]: !collapsedSections[value],
+    };
+    setCollapsedSections(next);
+    try {
+      window.localStorage.setItem(SECTIONS_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // The state still applies for this visit when persistence is unavailable.
+    }
+  }
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -229,19 +250,43 @@ export function SideNav() {
     const kindLabel = KIND_LABELS[value];
     const Icon = KIND_ICONS[value];
     const items = libraryItems.filter((item) => item.kind === value);
+    const isCollapsed = collapsedSections[value];
+    const itemsId = `s-side-${value}-items`;
 
     return (
       <section
         className="s-side-section"
         aria-labelledby={`s-side-${value}-title`}
+        data-side-section={value}
       >
-        <h2 id={`s-side-${value}-title`} className="s-side-section-title">
-          <Icon aria-hidden="true" size={14} strokeWidth={1.8} />
-          <span>{kindLabel}</span>
-          <span className="s-side-count">{items.length}</span>
+        <h2
+          id={`s-side-${value}-title`}
+          className="s-side-section-title s-side-section-heading"
+        >
+          <button
+            type="button"
+            className="s-side-section-toggle"
+            aria-expanded={!isCollapsed}
+            aria-controls={itemsId}
+            onClick={() => toggleSection(value)}
+          >
+            <ChevronDown
+              className="s-side-section-chevron"
+              aria-hidden="true"
+              size={13}
+              strokeWidth={1.8}
+            />
+            <Icon aria-hidden="true" size={14} strokeWidth={1.8} />
+            <span>{kindLabel}</span>
+            <span className="s-side-count">{items.length}</span>
+          </button>
         </h2>
         {items.length > 0 ? (
-          <ul className="s-side-links s-side-flat">
+          <ul
+            id={itemsId}
+            className="s-side-links s-side-flat"
+            hidden={isCollapsed}
+          >
             {items.map((item) => (
               <li key={item.name}>
                 <Link
@@ -256,7 +301,7 @@ export function SideNav() {
               </li>
             ))}
           </ul>
-        ) : (
+        ) : isCollapsed ? null : (
           <p className="s-side-empty">暂无{kindLabel}。</p>
         )}
       </section>
@@ -341,19 +386,6 @@ export function SideNav() {
           })}
         </nav>
 
-        <div className="s-side-rail-bottom">
-          <Tooltip content="更新日志" side="right">
-            <Link
-              href="/changelog"
-              className="s-side-rail-link"
-              data-active={pathname === "/changelog" ? "" : undefined}
-              aria-current={pathname === "/changelog" ? "page" : undefined}
-              aria-label="更新日志"
-            >
-              <History aria-hidden="true" size={17} strokeWidth={1.8} />
-            </Link>
-          </Tooltip>
-        </div>
       </aside>
     );
   }
@@ -363,7 +395,10 @@ export function SideNav() {
       <Tabs
         className="s-side-tabs"
         value={kind}
-        onValueChange={(value) => setKind(value as RegistryKind)}
+        onValueChange={(value) => {
+          setKind(value as RegistryKind);
+          if (!desktop) setExpanded(true);
+        }}
       >
         <div className="s-side-top">
           <div className="s-side-top-actions">
@@ -399,6 +434,9 @@ export function SideNav() {
                     value={value}
                     aria-label={kindLabel}
                     title={kindLabel}
+                    onClick={() => {
+                      if (!desktop) setExpanded(true);
+                    }}
                   >
                     <Icon aria-hidden="true" size={16} strokeWidth={1.7} />
                   </TabsTrigger>
@@ -437,7 +475,7 @@ export function SideNav() {
             viewportRef={bodyRef}
             onScroll={(event) => scrollPositions.set(kind, event.currentTarget.scrollTop)}
             label="站点导航目录"
-            fade={18}
+            fade={40}
           >
             <section className="s-side-section" aria-labelledby="s-side-docs-title">
               <h2 id="s-side-docs-title" className="s-side-section-title">
@@ -467,13 +505,6 @@ export function SideNav() {
             </TabsContent>
           </ScrollArea>
         </div>
-
-        <Link href="/changelog" className="s-side-whats-new">
-          <span className="s-side-dot" aria-hidden="true" />
-          <span>更新日志</span>
-          <span className="s-side-new">{LATEST_CHANGES} 条</span>
-          <ChevronRight aria-hidden="true" size={13} strokeWidth={1.8} />
-        </Link>
       </Tabs>
       <script
         type={typeof window === "undefined" ? "text/javascript" : "text/plain"}

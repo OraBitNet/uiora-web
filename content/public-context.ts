@@ -1,18 +1,13 @@
 /**
  * 公开上下文构建
  * ---------------------------------------------------------------------------
- * llms*.txt、catalog、组件 Markdown 与 Skill 包都面向未登录的读者。
- * 所有条目都是公开的，安装命令与可读上下文只有一套。
+ * 文档、MCP 和 llms 使用同一份清单、详情路径和安装命令。
  */
 import { buildBlockMarkdown, buildComponentMarkdown } from "@/content/markdown";
 import { itemDocPath, KIND_LABELS } from "@/content/library";
 import type { Locale } from "@/content/i18n";
 import { KIND_ORDER, libraryItems, type RegistryItem } from "@/content/generated/registry";
-
-/** 全部条目统一走 @uiora。 */
-export function installCommandFor(item: Pick<RegistryItem, "name">): string {
-  return `npx shadcn@latest add @uiora/${item.name}`;
-}
+import { installCommandFor, MCP_URL, REGISTRY_TEMPLATE, registryItemUrl, siteUrl } from "@/lib/config";
 
 /** 公开 Markdown 的唯一入口。 */
 export function buildPublicComponentMarkdown(
@@ -23,17 +18,26 @@ export function buildPublicComponentMarkdown(
   return buildComponentMarkdown(item, locale);
 }
 
-/**
- * /llms.txt 的单行索引：保留完整的 registry URL，agent 不需要先配置
- * components.json 也能安装。
- */
-export function buildLlmsIndexLine(
-  item: RegistryItem,
-  site: string,
-  registryUrl: string,
-): string {
+/** 三种文本索引都提供独立可用的安装说明和 AI 入口。 */
+export function libraryLinks() {
+  const site = siteUrl();
+  return [
+    `- MCP (2026-07-28): ${MCP_URL}`,
+    `- uiora skill: ${site}/skills/uiora/SKILL.md`,
+    `- Migration skill: ${site}/skills/migrate-from-shadcn/SKILL.md`,
+    `- Registry index: ${registryItemUrl("registry")}`,
+    `- Catalog: ${registryItemUrl("catalog")}`,
+    "",
+    `Set registries["@uiora"] to "${REGISTRY_TEMPLATE}" in components.json.`,
+    `Run ${installCommandFor("foundation")} once and import "@/components/uiora/foundation.css".`,
+    `Install items with ${installCommandFor("<name>")}.`,
+  ];
+}
+
+export function buildLlmsIndexLine(item: RegistryItem): string {
+  const site = siteUrl();
   const status = ` [${item.status}]`;
-  const install = `npx shadcn@latest add ${registryUrl}/r/${item.name}.json`;
+  const install = installCommandFor(item.name);
   const path = itemDocPath(item);
   return `- [${item.title}](${site}${path})${status}: ${
     item.descriptionZh ?? item.description

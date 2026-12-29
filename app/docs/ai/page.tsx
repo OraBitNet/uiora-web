@@ -4,6 +4,9 @@ import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import { InstallCommand } from "@/components/site/code-block";
 import { McpInstall } from "@/components/site/mcp-install";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
+import { MCP_URL, registryItemUrl, siteUrl } from "@/lib/config";
+
+const SITE = siteUrl();
 
 export const metadata: Metadata = {
   title: "AI 与 MCP",
@@ -15,7 +18,8 @@ export const metadata: Metadata = {
 const TOC = [
   { id: "mcp", label: "MCP 服务器" },
   { id: "mcp-install", label: "安装 MCP" },
-  { id: "access", label: "公开访问" },
+  { id: "access", label: "验证连接" },
+  { id: "skills-over-mcp", label: "Skills over MCP" },
   { id: "skill", label: "Agent Skill" },
   { id: "migration-skill", label: "迁移 Skill" },
   { id: "context", label: "可读上下文" },
@@ -23,12 +27,12 @@ const TOC = [
 ];
 
 const skillReadSnippet = `# 直接读取入口文件，或把始终生效的规则贴进 AGENTS.md / CLAUDE.md
-https://ui.orabit.net/skills/uiora/SKILL.md
-https://ui.orabit.net/skills/uiora/INSTRUCTIONS.md
+${SITE}/skills/uiora/SKILL.md
+${SITE}/skills/uiora/INSTRUCTIONS.md
 
 # 迁移 Skill
-https://ui.orabit.net/skills/migrate-from-shadcn/SKILL.md
-https://ui.orabit.net/skills/migrate-from-shadcn/component-mapping.md`;
+${SITE}/skills/migrate-from-shadcn/SKILL.md
+${SITE}/skills/migrate-from-shadcn/component-mapping.md`;
 
 const promptSnippet = `用 uiora 做一个设置页：通过 uiora MCP 找到
 资料表单、通知开关和删除操作对应的组件，用 shadcn CLI 安装，
@@ -40,34 +44,27 @@ export default function AiDocsPage() {
       <div className="s-page-head">
         <h1 className="s-h1">AI 与 MCP</h1>
         <p className="s-lede">
-          uiora 为 AI 辅助开发准备了三层能力：一个远端只读 MCP 服务器、两个可安装
-          的 Agent Skill（uiora 与 migrate-from-shadcn），以及一套面向 AI 的纯文本 /
-          JSON 可读上下文。把它接进编码 agent，agent 就能先检索、再阅读、最后一条命令
-          安装，而不是靠猜。
+          通过只读 MCP 检索组件、阅读用法并生成安装命令。需要选型规则或迁移指南时，
+          可以让客户端按需读取 Skill，也可以用 shadcn CLI 把完整文件安装到项目中。
         </p>
       </div>
 
-      <DocSection id="mcp" title="MCP 服务器（Beta）">
+      <DocSection id="mcp" title="MCP 服务器">
         <p className="s-body">
-          远端只读服务器，地址是
-          <code> https://ui.orabit.net/api/mcp </code>
-          。支持 Claude Code、Cursor、VS Code、Codex 以及其他兼容 Streamable HTTP 的客户端。
-        </p>
-        <p className="s-body">
-          MCP 仍处于 Beta：工具与响应字段会持续演进，重要集成请以
-          <code> get_changelog </code> 的 <code>contentHash</code> 为准。
+          公开地址为 <code>{MCP_URL}</code>。客户端需要支持 MCP 2026-07-28 和 Streamable HTTP。
+          每个请求独立处理，直接连接即可使用。
         </p>
 
         <h3 className="s-example-title s-mcp-install-title" id="mcp-install">
           安装到你的 Agent
         </h3>
         <p className="s-body">
-          Cursor 与 VS Code 可以直接一键安装；Claude Code、Codex 用一条命令登记；
-          通用客户端提供标准配置片段。所有方式连接的都是同一个只读服务器。
+          选择客户端查看接入方式。请先确认客户端版本支持上述协议。也可以直接使用下方的
+          <a href="#skill">本地 Skill 安装包</a>和<a href="#context">文本索引</a>。
         </p>
         <McpInstall />
 
-        <p className="s-body">它提供六个工具：</p>
+        <p className="s-body">服务器提供五个只读工具。</p>
         <ul className="s-body">
           <li>
             <code>search_components</code>：按意图检索组件，例如「确认破坏性操作」。
@@ -85,11 +82,6 @@ export default function AiDocsPage() {
             <code>get_install_command</code> 将多个条目拼成一条 shadcn 安装命令。基础文件和工具库也可按安装名查询和安装。
           </li>
           <li>
-            <code>get_skill</code>：读取 Skill 的任意分册，<code>skill</code> 参数支持
-            <code> uiora </code> 与 <code>migrate-from-shadcn</code>。已安装本地
-            Skill 时先读本地文件；未安装或怀疑过期时再调用，返回内容带内容哈希。
-          </li>
-          <li>
             <code>get_changelog</code>：返回结构化更新记录，包含
             <code> id </code>（日期）、<code>contentHash</code>、<code>changedFiles</code>、
             <code>summary</code> 与逐条 changes。
@@ -97,25 +89,55 @@ export default function AiDocsPage() {
         </ul>
       </DocSection>
 
-      <DocSection id="access" title="公开访问">
+      <DocSection id="access" title="验证连接">
         <p className="s-body">
-          全部组件、区块与整屏都无需登录即可检索、阅读与安装。MCP 服务器无需登录，
-          也没有访问令牌，直接连接即可使用全部工具。
+          在终端运行以下命令，检查 <code>server/discover</code> 返回的协议版本、工具和扩展。
+          每次请求都需要在 HTTP 头和 <code>params._meta</code> 中声明相同的协议版本。
         </p>
         <CodeBlock
-          code={`# 初始化并直接调用，无需任何 Authorization 头
-curl -X POST https://ui.orabit.net/api/mcp \\
-  -H "Content-Type: application/json" \\
-  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"uiora-check","version":"1.0.0"}}}'
-
-curl -X POST https://ui.orabit.net/api/mcp \\
-  -H "Content-Type: application/json" \\
-  -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"get_component","arguments":{"name":"spotlight-card"}}}'`}
+          language="bash"
+          code={`curl -X POST ${MCP_URL} \\
+  -H 'Content-Type: application/json' \\
+  -H 'Accept: application/json, text/event-stream' \\
+  -H 'MCP-Protocol-Version: 2026-07-28' \\
+  -H 'Mcp-Method: server/discover' \\
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "server/discover",
+    "params": {
+      "_meta": {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientCapabilities": {}
+      }
+    }
+  }'`}
         />
         <p className="s-body">
-          条目若发布接入契约，<code>get_component</code> 会一并返回回调签名、状态归属、
-          失败默认行为与必须替换的演示数据。文档站与 Skill 读取的是同一份契约，
-          不要从截图或相似组件推断 API。
+          调用 <code>tools/call</code> 时将 <code>Mcp-Method</code> 改为对应方法，
+          并把 <code>Mcp-Name</code> 设为工具名。首次安装组件请先
+          <Link href="/docs#registry">登记 @uiora 并安装 foundation</Link>。
+        </p>
+      </DocSection>
+
+      <DocSection id="skills-over-mcp" title="Skills over MCP">
+        <p className="s-body">
+          支持 <code>io.modelcontextprotocol/skills</code> 的客户端可以按需读取分册。
+          <code>server/discover</code> 的 <code>capabilities.extensions</code> 会列出这项扩展。
+        </p>
+        <ol className="s-list">
+          <li>调用 <code>skills/list</code> 枚举 Skill，或用 <code>skills/get</code> 和入口 URI 查询单个 Skill。清单包含 frontmatter、每个文件的字节数和 SHA-256 摘要。</li>
+          <li>通过 <code>resources/read</code> 读取清单中的文件。<code>params.uri</code> 与 <code>Mcp-Name</code> 使用相同的资源 URI。</li>
+          <li>需要浏览目录时，用 <code>resources/directory/read</code> 传入目录 URI，例如 <code>skill://migrate-from-shadcn/scripts</code>。</li>
+        </ol>
+        <p className="s-body">
+          <Link href="/skills/uiora/SKILL.md">组件选型与安装</Link>使用 <code>skill://uiora/SKILL.md</code>。
+          <Link href="/skills/migrate-from-shadcn/SKILL.md">迁移指南</Link>使用 <code>skill://migrate-from-shadcn/SKILL.md</code>。
+        </p>
+        <p className="s-small">
+          <code>resources/list</code> 也会列出两个入口。已安装到项目时优先读取本地文件。
+          入口中的 <code>contentHash</code> 对应整包版本，可与安装包或原文的
+          <code> x-uiora-skill-hash </code> 响应头比对。
         </p>
       </DocSection>
 
@@ -124,7 +146,7 @@ curl -X POST https://ui.orabit.net/api/mcp \\
           安装到项目内，agent 打开就会读到。用 shadcn CLI 一条命令即可，会落到
           <code> .claude/skills/uiora/ </code>：
         </p>
-        <InstallCommand command="npx shadcn@latest add https://ui.orabit.net/r/uiora-skill.json" />
+        <InstallCommand command={`npx shadcn@latest add ${SITE}/r/uiora-skill.json`} />
         <p className="s-body">
           其他工具的落点：Claude Code 用 <code>.claude/skills/uiora/</code>（或用户级
           <code> ~/.claude/skills/uiora/</code>）；Codex 把 <code>INSTRUCTIONS.md</code>
@@ -132,7 +154,7 @@ curl -X POST https://ui.orabit.net/api/mcp \\
           也可放到 <code>~/.codex/skills/uiora/</code>；Cursor 写入
           <code> .cursor/rules/uiora.mdc</code>。也可以直接读取原始文件：
         </p>
-        <CodeBlock code={skillReadSnippet} />
+        <CodeBlock code={skillReadSnippet} filename="Skill 原文" language="text" />
         <p className="s-small">
           Skill 包含 SKILL.md（入口）、INSTRUCTIONS.md、checklist.md、components.md、
           design.md、motion.md、accessibility.md、responsive.md 与 copy.md。
@@ -147,7 +169,7 @@ curl -X POST https://ui.orabit.net/api/mcp \\
           样式规则、验收清单和一个替换 CLI 一起装到项目的
           <code> .claude/skills/migrate-from-shadcn/ </code>。
         </p>
-        <InstallCommand command="npx shadcn@latest add https://ui.orabit.net/r/migrate-from-shadcn-skill.json" />
+        <InstallCommand command={`npx shadcn@latest add ${SITE}/r/migrate-from-shadcn-skill.json`} />
         <p className="s-body">Skill 按任务路由，只加载当前任务需要的分册：</p>
         <ul className="s-body">
           <li>
@@ -194,41 +216,36 @@ node .claude/skills/migrate-from-shadcn/scripts/migrate-from-shadcn.mjs . --writ
           language="bash"
           filename="terminal"
         />
-        <p className="s-small">
-          未安装本地 Skill 时，用 <code>get_skill</code> 加
-          <code> skill: "migrate-from-shadcn" </code> 读取入口或分册；Skill 安装包由
-          <Link href="/r/migrate-from-shadcn-skill.json"> /r/migrate-from-shadcn-skill.json </Link>
-          提供。
-        </p>
       </DocSection>
 
       <DocSection id="context" title="可读上下文">
         <p className="s-body">纯文本与 JSON，给 agent、检索与你自己的工具读取：</p>
         <ul className="s-body">
           <li>
-            <Link href="https://ui.orabit.net/llms.txt">/llms.txt</Link>：四类可浏览条目的索引，附安装命令。
+            <Link href="/llms.txt">/llms.txt</Link>：四类可浏览条目的索引，附安装命令。
           </li>
           <li>
-            <Link href="https://ui.orabit.net/llms-full.txt">/llms-full.txt</Link>：整库合并为一份 Markdown。
+            <Link href="/llms-full.txt">/llms-full.txt</Link>：整库合并为一份 Markdown。
           </li>
           <li>
-            <Link href="https://ui.orabit.net/llms-small.txt">/llms-small.txt</Link>：每个可浏览条目一行的概览版。
+            <Link href="/llms-small.txt">/llms-small.txt</Link>：每个可浏览条目一行的概览版。
           </li>
           <li>
-            <Link href="https://registry.orabit.net/r/registry.json">/r/registry.json</Link>：shadcn registry 索引。
+            <Link href={registryItemUrl("registry")}>/r/registry.json</Link>：shadcn registry 索引。
           </li>
           <li>
-            <Link href="https://registry.orabit.net/r/catalog.json">/r/catalog.json</Link>：包含 kind、双语说明、依赖和接入契约的条目目录。
+            <Link href={registryItemUrl("catalog")}>/r/catalog.json</Link>：包含 kind、双语说明、依赖和接入契约的条目目录。
           </li>
           <li>
-            <code>/components/&#123;name&#125;/markdown</code>：任意组件页的 Markdown 版本。
+            详情页地址后加 <code>/markdown</code> 即可读取原文。组件与 AI 使用 <code>/components/</code>，
+            区块使用 <code>/blocks/</code>，屏幕使用 <code>/screens/</code>。
           </li>
         </ul>
       </DocSection>
 
       <DocSection id="prompt" title="试一条提示词">
         <p className="s-body">点名要做的事，而不是具体的标签。agent 会先检索 uiora，再动手写。</p>
-        <CodeBlock code={promptSnippet} />
+        <CodeBlock code={promptSnippet} filename="提示词" language="text" />
         <p className="s-small">
           组件清单仍以 registry 为准：<Link href="/components">浏览组件</Link>，或看
           <Link href="/docs"> 安装指南</Link>。

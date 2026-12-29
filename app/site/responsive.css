@@ -120,8 +120,7 @@
   }
 
   .s-side-top-actions,
-  .s-side-filters,
-  .s-side-whats-new {
+  .s-side-filters {
     display: none;
   }
 
@@ -198,13 +197,18 @@
   }
 
   .s-page-head-split {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
   }
 
   /* 标题区改为纵向后，主列按容器宽度收缩，避免安装命令的 nowrap 内容反向撑宽。 */
   .s-page-head-main {
     width: 100%;
+  }
+
+  .s-page-actions {
+    justify-self: start;
+    flex-wrap: wrap;
   }
 
   .s-catalog-grid,

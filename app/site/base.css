@@ -250,30 +250,6 @@ button {
   background-color: transparent;
 }
 
-.s-github {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  min-height: 34px;
-  flex: none;
-  padding-inline: var(--space-2);
-  border-radius: var(--radius-pill);
-  color: var(--foreground);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.s-github:hover {
-  background-color: var(--surface-muted);
-}
-
-.s-github svg + svg {
-  margin-inline-start: var(--space-1);
-  color: var(--text-secondary);
-}
-
 .s-header-cta {
   flex: 0 0 auto;
 }

@@ -35,6 +35,11 @@ jobs:
       - name: Build
         run: npm run build
 
-      # 站点是消费端：产物中不允许出现旧的 registry/uiora 路径或 Pro 源码标记。
       - name: Check build output
         run: npm run check:build-output
+
+      - name: Smoke test standalone docs, MCP and Skills
+        run: npm run check:standalone
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet

@@ -4,7 +4,7 @@
 
 ## 项目概览
 
-本仓库是 uiora 的文档站与分发入口：
+本仓库是 uiora 的公开文档站，提供阅读、安装与只读 AI 接口。
 
 1. **文档站**：基于 Next.js App Router，展示组件、Props、示例、安装、主题与可访问性约定。
 2. **分发入口**：`/r/*` 由 Nginx 直接代理到 `registry.orabit.net`；站点保留 `/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json`，用于拼装 Skill 安装包。
@@ -24,7 +24,7 @@
 
 ## 常用命令
 
-使用 Node.js 24 或更高版本。站点 CI 依次执行 `npm run check`、`npm run build` 和 `npm run check:build-output`。
+使用 Node.js 24 或更高版本。站点 CI 依次执行 `npm run check`、`npm run build`、`npm run check:build-output`、`npm run check:standalone` 和 `docker compose config --quiet`。
 
 ```bash
 npm run generate:registry   # 生成站点清单与变更记录
@@ -38,11 +38,10 @@ npm run check:search        # 检索评测，统计 Hit@3 和 MRR
 npm run check               # 类型、lint、文档、消费端与检索检查
 npm run build               # Next.js 生产构建
 npm run check:build-output  # 校验生产构建产物
-npm run db:generate         # 由 lib/db/schema.ts 生成 Drizzle 迁移
-npm run db:migrate          # 应用迁移
+npm run check:standalone    # 用临时端口验证独立运行的文档与 AI 服务
 ```
 
-部署：`Dockerfile` 使用 standalone 产物，`docker-compose.yml` 只暴露 web 的回环端口，Nginx 配置在 `deploy/nginx/`。`DATABASE_URL` 与 `BETTER_AUTH_SECRET` 都可以留空。若已配置 `DATABASE_URL`，`/setup` 只检测连通性并完成建表与 owner 创建，不再要求填写连接串；未配置时可在向导中一次性填写。完成安装后配置写入 `uiora-config` 卷（容器内 `/app/config/setup.json`）。默认对接外部 Postgres（需能创建 `vector` 与 `pgcrypto`）；compose 内的 `db` 服务在 `local-db` profile 下，仅用于单机演练，镜像必须是 `pgvector/pgvector:pg17`。环境变量优先级高于向导写入的配置。
+部署使用 Next.js standalone。Compose 仅运行 web，默认映射 `127.0.0.1:3008` 到容器的 `3000`，健康检查要求首页直接返回 200。Nginx 负责 TLS、registry 回源与 MCP 限流，配置见 `deploy/nginx/`。
 
 本地联调时先在相邻的 `uiora/` 运行 `npm run check`。站点生成脚本默认读取 `../uiora/public/r/` 和 `../uiora/public/preview/index.json`。要读取远端产物，运行脚本时在进程环境里设置 `UIORA_REGISTRY_URL`。脚本由 Node 直接执行，`.env.local` 由 Next.js 加载。示例代码始终从本地 `../uiora/preview/demos/` 提取。
 
@@ -65,16 +64,10 @@ app/
   docs/motion/page.tsx        动效约定：弹簧、时长、减弱动效
   docs/ai/page.tsx            AI 与 MCP：MCP 安装、uiora Skill、迁移 Skill
   changelog/page.tsx          更新日志（读取 content/generated/changelog.json）
-  login/page.tsx              登录与注册
-  setup/page.tsx              首次安装向导：数据库、初始化、管理员
-  account/                    账户中心：概览、团队与账户安全
-  admin/                      管理端：概览、用户、团队、观测、审计（员工角色门槛）
   design/page.tsx             设计 token 展示
   r/uiora-skill.json/route.ts Skill 安装包
   r/migrate-from-shadcn-skill.json/route.ts 迁移 Skill 安装包（含 CLI）
-  api/auth/[...all]/route.ts  Better Auth 端点
-  api/admin/users/route.ts    管理端用户查询
-  api/setup/*/route.ts        安装向导：状态、连接测试、初始化、完成安装
+  skills/[...slug]/route.ts   两个 Skill 的原文和迁移脚本
 components/uiora/             通过 shadcn CLI 安装的组件源码（消费端）
 components/site/              站点专用组件，不对外分发
 content/generated/            站点清单、变更记录、Props、签名与示例代码
@@ -82,19 +75,15 @@ content/library.ts            四类中文名称、搜索类型匹配与详情�
 content/props.ts              Props 表：生成数据 + props.data.ts 的人工说明
 content/props.data.ts         各组件 Props 的中文说明与展示分组
 content/a11y.ts               各组件可访问性说明
-lib/db/schema.ts              数据库模型（Drizzle）
-lib/config.ts                 运行期配置：环境变量优先，其次 config/setup.json
-lib/setup/index.ts            安装向导服务端逻辑：连接测试、迁移、创建 owner
-lib/auth/roles.ts             静态角色与能力矩阵
-lib/auth/staff.ts             管理端员工角色读取（user.staff_role）
-lib/admin/audit.ts            管理端审计写入，只追加
+content/skill.ts              Skill 清单、包级哈希与安装包
+lib/config.ts                 站点、registry 公开地址与安装命令
+lib/search/                   进程内的本地检索
 deploy/nginx/                 TLS、缓存与限流配置
-deploy/postgres/init/         数据库扩展初始化
 scripts/generate-registry.mjs 从发布产物生成元数据模块
 scripts/generate-docs.mjs     用 TS Compiler API 生成 Props/签名，并序列化演示代码
 scripts/check-content.mjs     文档覆盖校验（先校验生成物是否最新）
 scripts/check-consumer.mjs    消费端约束校验
-proxy.ts                      安装门槛 + /admin、/account 未登录跳转
+scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一致性
 ```
 
 ## 心智模型
@@ -127,14 +116,13 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 - 代码示例优先用 `CodeBlock` / `InstallCommand` 渲染，保证可复制；`examples.tsx` 中 `code` 字符串必须与 `node` 实际渲染的代码一致。
 - 站点标题与正文使用 `app/site.css` 内的 `--site-text-*` 展示阶；组件预览仍使用 `foundation.css` 的 `--text-*` 紧凑尺度。不要把展示阶写进 registry 副本。
 
-## 管理端规范
+## 公开文档与 AI 接口
 
-- `/setup` 是唯一的一次性安装入口：未安装时可用，写入 `config/setup.json` 后页面 404、接口 409。安装接口按 IP 限流，避免公网探测。
-- `proxy.ts` 负责入口门槛：未安装时页面访问 307 到 `/setup`；安装后 `/admin`、`/account` 没有会话 cookie 时 307 到 `/login?redirect=...`。它只做轻量 cookie 判断，真实角色与会话校验仍在 layout / route handler。
-- 安装完成后不需要重启：`getDb()` 与 `getAuth()` 按当前配置指纹重建连接池与鉴权实例，因此调用方必须在请求内取用，不要把它们保存成模块级常量。
-- `/admin/**` 由 `user.staff_role` 控制：`owner`、`admin`、`support` 三种员工角色，普通用户为空。角色只在数据库中手工设置，不提供页面自助升级；页面与 API 都必须在服务端重新校验，不能只靠布局守卫。
-- 管理端页面统一 `dynamic = "force-dynamic"`，不参与静态预渲染。
-- 管理端只保留用户、团队、观测与审计能力；所有写操作同样写 `admin_audit`，审计只追加，不提供更新与删除入口。
+- 默认安装依赖后可直接访问首页和文档。保留组件预览中的业务示例，站点自身只提供公开的文档与安装功能。
+- `/api/mcp` 是唯一 API。用官方 SDK v2 的 `createMcpHandler` 与 `legacy: "reject"` 提供 MCP 2026-07-28，工具输入通过 Zod 4 校验。这两项依赖仅用于站点服务端。
+- `search_components`、`list_components`、`get_component`、`get_install_command`、`get_changelog` 均只读。检索使用本地哈希向量和关键词重排。
+- `server/discover` 声明 `io.modelcontextprotocol/skills`。`skills/list` 和 `skills/get` 返回清单，`resources/read` 按 URI 返回文件。MCP 与静态安装包共用 `content/skill.ts`，逐文件摘要覆盖实际响应内容。两个迁移脚本须与相邻组件库逐字节一致。
+- 安装组件统一使用 `@uiora/<name>`。源码与索引链接使用 `https://registry.orabit.net/r/`，两个 Skill 安装包使用站点的完整 URL。`UIORA_REGISTRY_URL` 用于生成和预览回源。`NEXT_PUBLIC_SITE_URL` 在构建时写入页面和客户端配置。
 
 ## 样式规范
 
@@ -149,7 +137,7 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 1. 在 `uiora/` 完成声明、演示和源码变更，构建分发与预览产物。站点直接引用的组件有变更时同步 `components/uiora/`。
 2. 在站点运行 `npm run generate:registry`。涉及 Props 或示例时再运行 `npm run generate:docs`。将 `content/generated/` 的相关变更随仓库提交。
 3. 核对文案、示例及详情路径。运行 `npm run check`，其中 `check:consumer` 校验站点的消费端边界，`check:search` 使用本地模型检验可浏览条目。
-4. 完整构建验证依次执行 `npm run build` 和 `npm run check:build-output`。
+4. 完整构建验证依次执行 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`。
 
 ## 代码风格
 
@@ -168,14 +156,13 @@ proxy.ts                      安装门槛 + /admin、/account 未登录跳转
 - 在站点样式里硬编码颜色或字号：深浅色与主题切换失效。
 - 把站点类名或 `s-*` 样式依赖进库源码：安装到用户项目后样式断裂。
 - 重新引入 `registry/` 目录：`check:consumer` 会直接失败。
-- 移除 `lib/auth/index.ts` 的 `advanced.database.generateId`：Better Auth 默认生成 base62 字符串，而 schema 主键是 uuid，注册会报 `invalid input syntax for type uuid`。
 
 ## 与 uiora 仓库的关系
 
 | 维度 | uiora | 本仓库 |
 | --- | --- | --- |
-| 职责 | 组件源码、token、registry 声明、分发内容校验 | 文档站、示例、Props、分发接口 |
-| 质量门禁 | `npm run check`（含注册表、逐项依赖和预览校验） | `npm run check`、`npm run build`、`npm run check:build-output` |
+| 职责 | 组件源码、token、registry 声明、分发内容校验 | 文档站、示例、Props、MCP 与 Skill 包 |
+| 质量门禁 | `npm run check`（含注册表、逐项依赖和预览校验） | `npm run check`、`npm run build`、`npm run check:build-output`、`npm run check:standalone` |
 | registry 源码 | 唯一事实来源 | 生成清单（随仓库提交） |
 | 文档站代码 | 不含 | 全部在此 |
 

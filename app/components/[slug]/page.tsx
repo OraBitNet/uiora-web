@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
 
 import { InstallCommand } from "@/components/site/code-block";
 import { ContractDetails } from "@/components/site/contract-details";
 import {
   ComponentPreview,
   ComponentUsage,
-  CopyPageButton,
 } from "@/components/site/component-sections";
 import { ItemHistory } from "@/components/site/changelog";
 import { PreviewHints } from "@/components/site/preview-hints";
-import { SaveButton } from "@/components/site/save-button";
+import { PageActions } from "@/components/site/page-actions";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { a11y } from "@/content/a11y";
@@ -25,7 +23,7 @@ import { props } from "@/content/props";
 import { KIND_LABELS } from "@/content/library";
 import { componentPageItems, getComponentPageItem } from "@/content/generated/registry";
 import { statusMeta } from "@/content/status";
-import { registryUrl, siteUrl } from "@/lib/config";
+import { installCommandFor, siteUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/components/uiora/kbd/kbd";
@@ -88,8 +86,6 @@ export default async function ComponentPage({
   const related = componentPageItems
     .filter((entry) => entry.kind === item.kind && entry.name !== item.name)
     .slice(0, 6);
-
-  const jsonHref = `${registryUrl()}/r/${item.name}.json`;
 
   const context: DocBlockContext = {
     hasWhenToUse: Boolean(whenToUse),
@@ -163,7 +159,7 @@ export default async function ComponentPage({
       case "installation":
         return (
           <>
-            <InstallCommand command={`npx shadcn@latest add @uiora/${component.name}`} />
+            <InstallCommand command={installCommandFor(component.name)} />
             <p className="s-small">
               首次使用需要先登记 registry，并安装一次 foundation 提供 token，见
               <Link href="/docs"> 安装指南</Link>。
@@ -290,22 +286,10 @@ export default async function ComponentPage({
             </Badge>
           </p>
           <div className="s-page-install">
-            <InstallCommand command={`npx shadcn@latest add @uiora/${item.name}`} />
+            <InstallCommand command={installCommandFor(item.name)} />
           </div>
         </div>
-        <div className="s-page-actions">
-          <SaveButton name={item.name} />
-          <CopyPageButton markdown={buildComponentMarkdown(item)} />
-          <Link
-            className="s-page-action"
-            href={jsonHref}
-            target="_blank"
-            rel="noreferrer"
-          >
-            查看源码
-            <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.75} />
-          </Link>
-        </div>
+        <PageActions markdown={buildComponentMarkdown(item)} name={item.name} />
       </div>
 
       {blocks.map((block) => (

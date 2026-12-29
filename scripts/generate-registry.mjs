@@ -8,49 +8,37 @@
  *   node scripts/generate-registry.mjs                     # 读 ../uiora/public/r
  *   UIORA_REGISTRY_URL=https://registry.orabit.net node scripts/generate-registry.mjs
  */
+import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const ROOT = process.cwd();
-const LOCAL_DIR = path.resolve(ROOT, "..", "uiora", "public", "r");
-const LOCAL_PREVIEW = path.resolve(ROOT, "..", "uiora", "public", "preview", "index.json");
+const LOCAL_DIR = path.resolve(ROOT, "..", "uiora", "public");
 const BASE = (process.env.UIORA_REGISTRY_URL ?? "").replace(/\/+$/, "");
+const CHECK = process.argv.includes("--check");
+
+if (CHECK && !BASE && !existsSync(path.join(LOCAL_DIR, "r", "registry.json"))) {
+  console.log("独立检出站点，使用已提交的 registry 和更新日志进行内容检查。");
+  process.exit(0);
+}
 
 async function readJson(name) {
   if (!BASE) {
     return JSON.parse(await readFile(path.join(LOCAL_DIR, name), "utf8"));
   }
-  const response = await fetch(`${BASE}/r/${name}`, {
+  const response = await fetch(`${BASE}/${name}`, {
     signal: AbortSignal.timeout(20_000),
   });
-  if (!response.ok) throw new Error(`无法获取 ${BASE}/r/${name}：HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`无法获取 ${BASE}/${name}：HTTP ${response.status}`);
   return response.json();
 }
 
-async function readPreviewIndex() {
-  try {
-    if (!BASE) {
-      return JSON.parse(await readFile(LOCAL_PREVIEW, "utf8"));
-    }
-    const response = await fetch(`${BASE}/preview/index.json`, {
-      signal: AbortSignal.timeout(20_000),
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.warn(
-      `预览索引不可用，预览元数据回退到运行时加载：${error instanceof Error ? error.message : String(error)}`,
-    );
-    return { items: {} };
-  }
-}
-
-const index = await readJson("registry.json");
-const catalog = await readJson("catalog.json");
-const changelog = await readJson("changelog.json").catch(() => ({ name: "uiora", releases: [] }));
-const preview = await readPreviewIndex();
+const [index, catalog, changelog, preview] = await Promise.all([
+  readJson("r/registry.json"),
+  readJson("r/catalog.json"),
+  readJson("r/changelog.json"),
+  readJson("preview/index.json"),
+]);
 const catalogByName = new Map(catalog.items.map((item) => [item.name, item]));
 const previewByName = new Map(Object.entries(preview.items ?? {}));
 const previewRevision = preview.generatedAt ?? "";
@@ -62,12 +50,16 @@ const items = index.items.map((item) => {
   const meta = catalogByName.get(item.name);
   if (!meta || names.has(item.name)) throw new Error(`${item.name}: 条目重复或缺少目录数据`);
   names.add(item.name);
-  const kind = item.kind ?? "component";
-  if (!kindOrder.includes(kind) || (meta.kind && meta.kind !== kind)) {
+  const kind = item.kind;
+  if ("tier" in item || "tier" in meta || "category" in item || "category" in meta) {
+    throw new Error(`${item.name}: 公开清单只接受 kind 分类`);
+  }
+  if (!kindOrder.includes(kind) || meta.kind !== kind || meta.type !== item.type) {
     throw new Error(`${item.name}: registry 和 catalog 的 kind 无效或不一致`);
   }
   const previewEntry = previewByName.get(item.name);
-  if (previewEntry?.kind && previewEntry.kind !== kind) {
+  const browsable = item.type === "registry:ui" || item.type === "registry:block";
+  if (browsable !== Boolean(previewEntry) || (previewEntry && previewEntry.kind !== kind)) {
     throw new Error(`${item.name}: 预览索引与 registry 的 kind 不一致`);
   }
   return {
@@ -114,6 +106,10 @@ const items = index.items.map((item) => {
 });
 
 if (names.size !== catalog.items.length) throw new Error("registry 和 catalog 的条目数量不一致");
+if (!Array.isArray(changelog.releases)) throw new Error("更新日志缺少 releases");
+if (!previewRevision || previewByName.size !== items.filter((item) => item.preview).length) {
+  throw new Error("预览索引与 registry 条目不一致");
+}
 items.sort((a, b) => {
   const byKind = kindOrder.indexOf(a.kind) - kindOrder.indexOf(b.kind);
   if (byKind) return byKind;
@@ -197,12 +193,9 @@ export function getComponentPageItem(name: string): RegistryItem | undefined {
 }
 `;
 
-const out = path.join(ROOT, "content", "generated", "registry.ts");
-await mkdir(path.dirname(out), { recursive: true });
-await writeFile(out, source);
 const consumerChangelog = {
   ...changelog,
-  releases: (changelog.releases ?? []).map((release) => ({
+  releases: changelog.releases.map((release) => ({
     ...release,
     changedFiles: (release.changedFiles ?? []).map(toConsumerPath),
     changes: (release.changes ?? []).map((change) => ({
@@ -211,9 +204,25 @@ const consumerChangelog = {
     })),
   })),
 };
-await writeFile(
-  path.join(ROOT, "content", "generated", "changelog.json"),
-  `${JSON.stringify(consumerChangelog, null, 2)}\n`,
-);
+const generated = path.join(ROOT, "content", "generated");
+const outputs = {
+  "registry.ts": source,
+  "changelog.json": `${JSON.stringify(consumerChangelog, null, 2)}\n`,
+};
 
-console.log(`Registry module generated: ${items.length} items → content/generated/registry.ts`);
+// 每次预览重建都会刷新缓存时间戳。核对结构和内容时忽略这一项。
+function comparable(text) {
+  return text.replace(/^ {6}"revision": "\d{4}-\d\d-\d\dT[\d:.]+Z"$/gm, "");
+}
+
+if (!CHECK) await mkdir(generated, { recursive: true });
+for (const [file, content] of Object.entries(outputs)) {
+  const target = path.join(generated, file);
+  if (!CHECK) {
+    await writeFile(target, content);
+  } else if (comparable(await readFile(target, "utf8")) !== comparable(content)) {
+    throw new Error(`${file} 与发布产物不一致，请运行 npm run generate:registry`);
+  }
+}
+
+console.log(`${CHECK ? "核对" : "生成"}站点清单与更新日志完成，共 ${items.length} 个条目。`);

@@ -11,23 +11,18 @@ tokens; there is no Tailwind and no style runtime. The only animation runtime is
 `motion`; each component declares its own Radix and icon dependencies in the
 registry, and installs pull in only the ones that component needs.
 
-## Installed skill vs remote MCP
+## Read the skill
 
-Read local files first when this skill is installed. Do not call `get_skill` for
-every task, and do not re-fetch a file you already have.
+Read installed files first. For remote access, use MCP 2026-07-28 at
+`https://ui.orabit.net/api/mcp`. Check `server/discover` for
+`io.modelcontextprotocol/skills`, then use `skills/list` or `skills/get` with
+`skill://uiora/SKILL.md`. Use `resources/read` for the files the task needs.
+Each entry lists the byte length and SHA-256 digest of every resource.
 
-- The local `SKILL.md` carries
-  `<!-- uiora-skill contentHash=... -->` under its frontmatter.
-- Call MCP `get_skill` only when the skill is not installed, or when the local
-  copy may be stale. Its response starts with the same marker; compare the two.
-- `/skills/uiora/<file>` also returns `x-uiora-skill-hash`.
-  `/r/uiora-skill.json` exposes `contentHash` at the top level.
-- If the hashes differ, refresh the local skill with
-  `npx shadcn@latest add https://ui.orabit.net/r/uiora-skill.json` instead of
-  mixing two copies.
-
-The uiora MCP server is Beta: tools and response fields can evolve. Treat
-`get_changelog` as the upgrade source of truth.
+The installed `SKILL.md` carries the package `contentHash` below its frontmatter.
+Compare it with `x-uiora-skill-hash` on `https://ui.orabit.net/skills/uiora/SKILL.md`
+or `contentHash` in the package. To refresh the whole skill, run
+`npx shadcn@latest add https://ui.orabit.net/r/uiora-skill.json`.
 
 ## Route by task
 
@@ -37,7 +32,7 @@ whole skill up front.
 | Task | Read first | Then |
 | --- | --- | --- |
 | Find or choose a component | `components.md` | MCP `search_components`, then `get_component` |
-| First install or project setup | `components.md` → Install | `checklist.md` → Install actually works |
+| First install or project setup | Install below | `checklist.md` → Install actually works |
 | Form, input, error, focus, dialog semantics | `accessibility.md` | `checklist.md` → Accessibility |
 | Animation, spring, reduced motion | `motion.md` | `checklist.md` → Motion respects the user |
 | Color, type, spacing, radius, dark theme | `design.md` | `checklist.md` → Tokens, not literals |
@@ -71,12 +66,15 @@ directory when the tool supports Agent Skills.
 
 ## Install
 
+Set `registries["@uiora"]` in `components.json` to
+`https://registry.orabit.net/r/{name}.json` so the CLI can resolve dependencies.
+
 ```bash
+# foundation once per project
+npx shadcn@latest add @uiora/foundation
 npx shadcn@latest add @uiora/button
 # several at once
 npx shadcn@latest add @uiora/dialog @uiora/switch @uiora/select
-# foundation once per project
-npx shadcn@latest add @uiora/foundation
 ```
 
 Import the tokens once in the root layout:

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 
 import { InstallCommand } from "@/components/site/code-block";
 import { ComponentUsage } from "@/components/site/component-sections";
@@ -8,6 +7,7 @@ import { ContractDetails } from "@/components/site/contract-details";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { ItemHistory } from "@/components/site/changelog";
+import { PageActions } from "@/components/site/page-actions";
 import { Preview } from "@/components/site/preview";
 import { PreviewHints } from "@/components/site/preview-hints";
 import { a11y } from "@/content/a11y";
@@ -17,14 +17,13 @@ import { docBlocksFor } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
 import { getDetail } from "@/content/details";
 import generatedExamples from "@/content/generated/examples.json";
-import { KIND_LABELS } from "@/content/library";
+import { itemDocPath, KIND_LABELS } from "@/content/library";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
-import { importSnippetFor } from "@/content/markdown";
-import { installCommandFor } from "@/content/public-context";
+import { buildBlockMarkdown, buildScreenMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
 import { statusMeta } from "@/content/status";
-import { registryUrl } from "@/lib/config";
+import { installCommandFor } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/components/uiora/kbd/kbd";
@@ -40,16 +39,16 @@ function pascalCase(name: string) {
     .join("");
 }
 
-export function libraryMetadata(item: RegistryItem | undefined, kind: LibraryKind): Metadata {
+export function libraryMetadata(item: RegistryItem | undefined): Metadata {
   if (!item) return {};
   return {
     title: item.title,
     description: item.descriptionZh ?? item.description,
-    alternates: { canonical: `/${kind === "block" ? "blocks" : "screens"}/${item.name}` },
+    alternates: { canonical: itemDocPath(item) },
     openGraph: {
       title: `${item.title} · uiora`,
       description: item.descriptionZh ?? item.description,
-      url: `/${kind === "block" ? "blocks" : "screens"}/${item.name}`,
+      url: itemDocPath(item),
     },
   };
 }
@@ -77,6 +76,7 @@ export function LibraryDetail({
   const importSnippet = importSnippetFor(item);
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
   const hasSampleData = (item.sampleData ?? []).length > 0;
+  const markdown = kind === "block" ? buildBlockMarkdown(item, "zh") : buildScreenMarkdown(item, "zh");
 
   const context: DocBlockContext = {
     hasWhenToUse: Boolean(whenToUse),
@@ -124,7 +124,10 @@ export function LibraryDetail({
       case "installation":
         return (
           <>
-            <InstallCommand command={installCommandFor(item)} />
+            <InstallCommand command={installCommandFor(item.name)} />
+            <p className="s-small">
+              首次使用请先<Link href="/docs#registry">登记 @uiora 并安装 foundation</Link>。
+            </p>
             <div className="s-table-wrap">
               <table className="s-table">
                 <thead>
@@ -214,16 +217,7 @@ export function LibraryDetail({
   }
 
   return (
-    <DocsShell
-      toc={toc}
-      markdownHref={
-        kind === "block"
-          ? `/blocks/${item.name}/markdown`
-          : kind === "screen"
-            ? `/screens/${item.name}/markdown`
-            : undefined
-      }
-    >
+    <DocsShell toc={toc} markdownHref={`${itemDocPath(item)}/markdown`}>
       <div className="s-breadcrumb">
         <Breadcrumb
           ariaLabel="面包屑"
@@ -250,20 +244,10 @@ export function LibraryDetail({
             </Badge>
           </p>
           <div className="s-page-install">
-            <InstallCommand command={installCommandFor(item)} />
+            <InstallCommand command={installCommandFor(item.name)} />
           </div>
         </div>
-        <div className="s-page-actions">
-          <Link
-            className="s-page-action"
-            href={`${registryUrl()}/r/${item.name}.json`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            查看源码
-            <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.75} />
-          </Link>
-        </div>
+        <PageActions markdown={markdown} name={item.name} />
       </div>
 
       {blocks.map((block) => (

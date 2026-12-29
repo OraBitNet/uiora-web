@@ -34,8 +34,7 @@ export default function IntroductionPage() {
           foundation.css 统一控制。
         </p>
         <p className="s-body">
-          组件之外，站点还提供 shadcn registry、MCP 服务、llms.txt 与每个组件的
-          Markdown 页面，方便 Claude Code、Cursor 等工具直接检索和安装。
+          组件源码由公开 registry 分发。本站提供交互预览、Markdown 文档、只读 MCP 和 Agent Skills，方便你和编码助手查找组件、阅读用法和生成安装命令。
         </p>
       </DocSection>
 

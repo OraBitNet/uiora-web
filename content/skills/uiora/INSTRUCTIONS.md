@@ -4,6 +4,8 @@
 
 - Use uiora components from `@/components/uiora/<name>/<name>`; do not rebuild
   what the registry already ships.
+- In `components.json`, set `registries["@uiora"]` to
+  `https://registry.orabit.net/r/{name}.json`.
 - Install with `npx shadcn@latest add @uiora/<name>`. Install `@uiora/foundation`
   once and import `components/uiora/foundation.css` in the root layout.
 - Search by intent with `search_components` or browse with `list_components`

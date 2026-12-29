@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import { InstallCommand } from "@/components/site/code-block";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
+import { REGISTRY_TEMPLATE, installCommandFor, registryItemUrl } from "@/lib/config";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ const nextSnippet = `pnpm create next-app@latest my-app
 
 const registrySnippet = `{
   "registries": {
-    "@uiora": "https://registry.orabit.net/r/{name}.json"
+    "@uiora": "${REGISTRY_TEMPLATE}"
   }
 }`;
 
@@ -63,13 +64,6 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });`;
 
 const themeSnippet = `<html lang="zh-CN" data-theme="dark" data-accent="violet">`;
-
-const manualSnippet = `# 1. 安装该组件页列出的依赖
-npm install motion lucide-react
-
-# 2. 复制 foundation.css 与 lib/ 到 components/uiora/
-# 3. 复制组件目录，保持相对 import
-# 4. 在根布局导入 foundation.css`;
 
 export default function DocsPage() {
   return (
@@ -115,13 +109,10 @@ export default function DocsPage() {
 
       <DocSection id="registry" title="登记 registry">
         <p className="s-body">
-          在项目根目录的 components.json 里加一条 registry 配置。公开地址是
-          registry.orabit.net；本地开发时可换成 http://localhost:3000/r/&#123;name&#125;.json。
+          在项目根目录的 <code>components.json</code> 中登记 <code>@uiora</code>。
+          shadcn CLI 会用这个地址查找条目和它依赖的其他组件。
         </p>
-        <CodeBlock code={registrySnippet} language="json" />
-        <p className="s-small">
-          分发产物由 registry.orabit.net 静态托管；文档站作为消费端，不保存组件源码副本。
-        </p>
+        <CodeBlock code={registrySnippet} language="json" filename="components.json" />
       </DocSection>
 
       <DocSection
@@ -133,7 +124,7 @@ export default function DocsPage() {
           foundation.css 提供全部语义 token、基础排版与键盘焦点环，然后在根布局或
           全局样式里导入一次。
         </p>
-        <InstallCommand command="npx shadcn@latest add @uiora/foundation" />
+        <InstallCommand command={installCommandFor("foundation")} />
         <CodeBlock code={foundationSnippet} language="tsx" />
       </DocSection>
 
@@ -144,7 +135,7 @@ export default function DocsPage() {
       >
         <p className="s-body">
           每个组件落在 components/uiora/ 下自己的目录里，源码与样式同名相邻，
-          导入时带上目录名。安装只会带上它自己的文件与 cx 工具，不会触碰 foundation.css。
+          导入时带上目录名。CLI 会按条目声明安装 npm 包和其他注册表依赖。
         </p>
         <Tabs defaultValue="cli">
           <TabsList aria-label="安装方式">
@@ -153,18 +144,19 @@ export default function DocsPage() {
           </TabsList>
           <TabsContent value="cli">
             <p className="s-body">用 shadcn CLI 一次安装一个或多个组件：</p>
-            <InstallCommand command="npx shadcn@latest add @uiora/button @uiora/action-button @uiora/dropdown-menu" />
+            <InstallCommand command={installCommandFor("button", "action-button", "dropdown-menu")} />
             <CodeBlock code={componentSnippet} language="tsx" />
           </TabsContent>
           <TabsContent value="manual">
             <p className="s-body">
-              不使用 CLI 时，按组件页 Installation 的 Manual 标签逐项复制：先安装该页
-              列出的 npm 依赖，再把 foundation.css 与 lib 文件放到项目里，最后复制
-              组件源码与样式。
+              打开详情页的「查看源码」获取条目 JSON，例如 <a href={registryItemUrl("button")}>button.json</a>。
+              把每个 <code>files[].content</code> 写到 <code>files[].target</code>，
+              用包管理器安装 <code>dependencies</code> 中的 npm 包。
             </p>
-            <CodeBlock code={manualSnippet} language="bash" />
-            <p className="s-small">
-              手动安装的文件保留仓库布局，组件之间的相对 import 不变；CLI 安装会自动改写落点。
+            <p className="s-body">
+              对 <code>registryDependencies</code> 中的每个 <code>@uiora/&lt;name&gt;</code>，
+              将安装名代入 <code>{REGISTRY_TEMPLATE}</code>，递归复制文件并安装依赖。
+              最后在根布局导入一次 <a href={registryItemUrl("foundation")}>foundation</a> 的 CSS。
             </p>
           </TabsContent>
         </Tabs>

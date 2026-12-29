@@ -1,10 +1,10 @@
 import type { RegistryItem } from "@/content/generated/registry";
-import { buildPublicComponentMarkdown, librarySections } from "@/content/public-context";
+import { siteUrl } from "@/lib/config";
+import { buildPublicComponentMarkdown, libraryLinks, librarySections } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
-const SITE = "https://ui.orabit.net";
-const REGISTRY = "https://registry.orabit.net";
+const SITE = siteUrl();
 
 /** 把单页标题嵌入类型章节，代码块中的 Markdown 示例保持原样。 */
 function itemSection(item: RegistryItem) {
@@ -30,11 +30,7 @@ export function GET() {
     `- Theming and tokens: ${SITE}/docs/theming`,
     `- Accessibility: ${SITE}/docs/accessibility`,
     `- AI and MCP: ${SITE}/docs/ai`,
-    `- Migration skill: ${SITE}/skills/migrate-from-shadcn/SKILL.md`,
-    `- Machine-readable index: ${REGISTRY}/r/registry.json`,
-    `- Catalog: ${REGISTRY}/r/catalog.json`,
-    "",
-    "Install any component with `npx shadcn@latest add @uiora/<name>`.",
+    ...libraryLinks(),
     "",
     ...librarySections(itemSection),
   ];
