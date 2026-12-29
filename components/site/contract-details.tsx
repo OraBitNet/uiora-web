@@ -8,13 +8,13 @@ const STATE_OWNER_LABEL: Record<RegistryContract["state"]["owner"], string> = {
 
 export function ContractDetails({ contract }: { contract: RegistryContract }) {
   return (
-    <details className="s-download-contract">
+    <details className="s-contract">
       <summary className="s-small">
         接入契约：{contract.callbacks.length} 个回调 ·{" "}
         {STATE_OWNER_LABEL[contract.state.owner]} · {contract.data.demoFiles.length} 个演示文件
         {contract.data.mustReplace ? "需替换" : ""}
       </summary>
-      <div className="s-download-contract-body">
+      <div className="s-contract-body">
         <p className="s-small">
           <strong>回调：</strong>
           {contract.callbacks.length === 0

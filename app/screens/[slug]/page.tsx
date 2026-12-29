@@ -15,7 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const item = getRegistryItem(slug);
-  return libraryMetadata(item?.kind === "screen" ? item : undefined, "screen");
+  return libraryMetadata(item?.kind === "screen" ? item : undefined);
 }
 
 export default async function ScreenPage({

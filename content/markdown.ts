@@ -14,6 +14,7 @@ import generatedExamples from "@/content/generated/examples.json";
 import { resolveA11y, resolvePropRows, type Locale } from "@/content/i18n";
 import type { RegistryItem } from "@/content/generated/registry";
 import { itemDocPath } from "@/content/library";
+import { installCommandFor, registryItemUrl, siteUrl } from "@/lib/config";
 import { formatContractMarkdown } from "@/lib/contract";
 
 function fileLabel(file: RegistryItem["files"][number]) {
@@ -72,8 +73,10 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
   lines.push(
     "## Install",
     "",
+    `[Set up @uiora and foundation](${siteUrl()}/docs#registry) once per project.`,
+    "",
     "```bash",
-    `npx shadcn@latest add @uiora/${item.name}`,
+    installCommandFor(item.name),
     "```",
     "",
     "## Files",
@@ -148,8 +151,8 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
   }
 
   const source = item.type === "registry:lib" || item.type === "registry:file"
-    ? `https://registry.orabit.net/r/${item.name}.json`
-    : `uiora 文档站 ${itemDocPath(item)}`;
+    ? registryItemUrl(item.name)
+    : `${siteUrl()}${itemDocPath(item)}`;
   lines.push("---", "", `来源：${source}`);
   return lines.join("\n");
 }

@@ -1,17 +1,12 @@
 # uiora-web
 
-uiora 文档站：组件展示、Props 表、示例与安装指南；`@uiora/*` registry 由 Nginx 从 `registry.orabit.net` 分发，站点只保留 Skill 安装包入口。
+uiora 是一套通过公开 shadcn registry 分发的 MIT 许可 React 组件库。文档站提供组件目录、交互预览、Props、示例、安装指南、更新日志和面向编码助手的只读服务。
 
-组件源码、CSS Modules 与设计 token 在另一个仓库：[uiora](https://github.com/OraBitNet/uiora)。本仓库是**消费端**：组件通过 shadcn CLI 安装到 `components/uiora/`，组件清单由发布产物生成，仓库内不保存 `registry/` 源码副本。
+[组件源码与发布产物](https://github.com/OraBitNet/uiora) 由组件库维护。本站用 shadcn CLI 将实际使用的组件安装到 `components/uiora/`，从发布产物生成 `content/generated/`。页面使用 Next.js App Router 与 React，样式使用语义 token 和 CSS Modules。
 
-- **站点**：Next.js 16 App Router + React 19.2+，服务端组件优先
-- **样式**：复用 `foundation.css` 的语义 token，站点自有样式集中在 `app/site.css`（`s-` 前缀）
-- **分发**：Nginx 把 `/r/*` 代理到 `registry.orabit.net`；`/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json` 由站点生成
-- **数据**：Drizzle + Postgres，模型在 `lib/db/schema.ts`
+## 本地运行
 
-## 前置条件
-
-需要 Node.js 24 或更高版本。站点使用随仓库提交的 `content/generated/`。日常修改页面时可直接运行 `npm ci` 和 `npm run dev`。首次启动若进入 `/setup`，按照页面提示完成站点初始化。
+使用 Node.js 24 或更高版本，在本仓库运行 `npm ci` 和 `npm run dev`，直接访问 [文档站](http://localhost:3000)。默认读取已提交的文档数据，检索完全在进程内完成。
 
 ## 常用命令
 
@@ -27,19 +22,19 @@ npm run check:consumer      # 消费端边界检查
 npm run check:search        # 离线检索评测
 npm run build               # 生产构建
 npm run check:build-output  # 构建完成后校验产物
-npm run db:generate         # 生成 Drizzle 迁移
-npm run db:migrate          # 应用迁移
+npm run check:standalone    # 启动临时服务验证公开页面、MCP 和 Skill 资源
 ```
 
 ## 组件安装
 
-本站使用 shadcn CLI 把组件安装到 `components/uiora/`：
+在 `components.json` 的 `registries` 中登记 `"@uiora": "https://registry.orabit.net/r/{name}.json"`。首次使用时先安装 foundation，再按安装名添加组件。
 
 ```bash
+npx shadcn@latest add @uiora/foundation
 npx shadcn@latest add @uiora/button
 ```
 
-`components.json` 的 aliases 指向 `@/components/uiora`，`@uiora` registry 指向 `https://registry.orabit.net/r/{name}.json`。
+根布局中导入一次 `@/components/uiora/foundation.css`。CLI 会递归安装声明的依赖，源码落在 `components/uiora/`。
 
 ## 浏览和检索
 
@@ -48,6 +43,19 @@ npx shadcn@latest add @uiora/button
 侧栏、命令搜索、MCP 浏览和 `llms*.txt` 共用 `libraryItems`。完整的 `registry` 还收录基础文件与工具库，支持用 `get_component` 和 `get_install_command` 按安装名查询。
 
 MCP 的 `list_components` 接受 `kind`，取值为 `component`、`block`、`screen`、`ai`。原来的 `category` 主题词改传给 `search_components`，例如 `{"query":"文本效果"}`。[MCP 与 Skill 使用说明](https://ui.orabit.net/docs/ai)
+
+## MCP 与 Skills
+
+`https://ui.orabit.net/api/mcp` 提供 MCP 2026-07-28 Streamable HTTP 服务。客户端逐请求发送协议版本和能力，通过 `server/discover` 发现工具与 `io.modelcontextprotocol/skills` 扩展。`get_changelog` 返回结构化更新记录。使用早期握手协议的客户端需要升级。
+
+用 `skills/list` 枚举目录，或用 `skills/get` 查询 `skill://uiora/SKILL.md` 和 `skill://migrate-from-shadcn/SKILL.md`。`resources/list` 列出入口，`resources/read` 读取文件，`resources/directory/read` 浏览目录。每个文件都有字节数与 SHA-256 摘要。
+
+两个 Skill 也可以独立安装到 `.claude/skills/`。原文位于 `/skills/<name>/<file>`，与 MCP 和安装包共用 `content/skills/`。静态包提供 `contentHash`，原文通过 `x-uiora-skill-hash` 返回同一个值。
+
+```bash
+npx shadcn@latest add https://ui.orabit.net/r/uiora-skill.json
+npx shadcn@latest add https://ui.orabit.net/r/migrate-from-shadcn-skill.json
+```
 
 ## 元数据生成
 
@@ -68,7 +76,7 @@ npm run check
 npm run dev
 ```
 
-本地预览优先使用 `../uiora/public/preview/`，缺少对应文件时从注册表源站加载。复现 CI 时，在 `npm run check` 通过后依次运行 `npm run build` 和 `npm run check:build-output`。
+本地预览优先使用 `../uiora/public/preview/`，缺少对应文件时从注册表源站加载。复现 CI 时，在 `npm run check` 通过后依次运行 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`。与组件库并排检出时还会核对清单和迁移 CLI。
 
 ### 使用已发布的产物
 
@@ -100,13 +108,18 @@ components/uiora/             通过 shadcn CLI 安装的组件源码
 components/site/              站点专用组件
 content/generated/            清单、变更记录、Props、签名和示例
 content/library.ts            类型标签、检索与详情页路径
-lib/db/                       Drizzle 模型
+content/skill.ts              Skill 文件清单与静态包
+lib/search/                   本地检索
 deploy/nginx/                 TLS、缓存与限流
 ```
 
 ## 部署
 
-`Dockerfile` 使用 Next standalone 产物，`docker-compose.yml` 的 web 只绑定 `127.0.0.1:3000`，公网流量由宿主机 Nginx 终止 TLS 并做缓存与限流。Nginx 配置见 `deploy/nginx/`。
+运行 `docker compose up -d --build` 启动单个 Next.js standalone 容器。默认通过 `127.0.0.1:3008` 访问，容器端口为 `3000`，健康检查要求首页直接返回 200。若覆盖 `UIORA_WEB_PORT`，请同步修改 Nginx 上游端口。
+
+公网 Nginx 配置见 `deploy/nginx/ui.orabit.net.conf`，把 `deploy/nginx/proxy.conf` 安装为 `snippets/uiora-proxy.conf`。Nginx 将两个 Skill 安装包交给文档站，将其余 `/r/*` 请求转发到 `https://registry.orabit.net`，对 `/api/mcp` 单独限流并禁用缓存。
+
+`NEXT_PUBLIC_SITE_URL` 在构建时确定公开站点地址，默认 `https://ui.orabit.net`。`UIORA_REGISTRY_URL` 可覆盖生成脚本的数据来源和运行时预览回源地址。公开条目的源码链接统一指向 `https://registry.orabit.net/r/<name>.json`。
 
 ## 许可证
 

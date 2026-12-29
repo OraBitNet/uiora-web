@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getComponentPageItem, getRegistryItem, libraryItems } from "@/content/generated/registry";
 import { itemDocPath } from "@/content/library";
 import {
   ACTION_LABEL,
@@ -7,9 +8,13 @@ import {
   getItemReleases,
   type ReleaseChange,
 } from "@/content/changelog";
+import { installCommandFor, registryItemUrl } from "@/lib/config";
 
-export function installCommand(change: ReleaseChange): string {
-  return `npx shadcn@latest add @uiora/${change.item}`;
+function ChangeItem({ name }: { name: string }) {
+  const item = getRegistryItem(name);
+  if (!item) return <span className="s-changelog-item-name">{name}</span>;
+  const href = libraryItems.includes(item) ? itemDocPath(item) : registryItemUrl(name);
+  return <Link href={href} className="s-changelog-item-name">{name}</Link>;
 }
 
 /** 单条变更：Changelog 与组件 History 共用，保证 action / reinstall 语义一致。 */
@@ -29,11 +34,7 @@ export function ChangeList({
               {ACTION_LABEL[change.action] ?? change.action}
             </span>
             <span className="s-changelog-type">{TYPE_LABEL[change.type] ?? change.type}</span>
-            {showItem ? (
-              <Link href={itemDocPath({ kind: change.kind, name: change.item })} className="s-changelog-item-name">
-                {change.item}
-              </Link>
-            ) : null}
+            {showItem ? <ChangeItem name={change.item} /> : null}
             <span className="s-small">
               {KIND_LABEL[change.kind] ?? change.kind}
             </span>
@@ -41,7 +42,7 @@ export function ChangeList({
           <p className="s-changelog-title">{change.title}</p>
           {change.body ? <p className="s-small">{change.body}</p> : null}
           {change.action === "reinstall" ? (
-            <code className="s-changelog-command">{installCommand(change)}</code>
+            <code className="s-changelog-command">{installCommandFor(change.item)}</code>
           ) : null}
         </li>
       ))}
@@ -49,18 +50,13 @@ export function ChangeList({
   );
 }
 
-/**
- * 组件 / 区块页的 History 区块内容：按日期倒序显示该条目最近的变更，
- * 完整记录链接到 `/components/<name>/changelog`（区块页复用同一个组件）。
- */
+/** 组件与 AI 有独立历史页。区块与屏幕直接展示全部记录，日期链接到对应发布。 */
 export function ItemHistory({
   name,
   limit = 4,
-  basePath = "/components",
 }: {
   name: string;
   limit?: number;
-  basePath?: string;
 }) {
   const releases = getItemReleases(name);
   const total = releases.reduce((count, entry) => count + entry.changes.length, 0);
@@ -69,20 +65,25 @@ export function ItemHistory({
     return <p className="s-body">该条目还没有变更记录。</p>;
   }
 
-  const shown = releases.slice(0, limit);
+  const item = getComponentPageItem(name);
+  const shown = item ? releases.slice(0, limit) : releases;
   return (
     <div className="s-stack">
       {shown.map((entry) => (
         <div key={entry.release.id} className="s-stack-tight">
           <div className="s-changelog-head">
-            <h3 className="s-h3">{entry.release.date}</h3>
+            <h3 className="s-h3">
+              <Link href={`/changelog/${entry.release.id}`}>{entry.release.date}</Link>
+            </h3>
           </div>
           <ChangeList changes={entry.changes} showItem={false} />
         </div>
       ))}
-      <p className="s-small">
-        <Link href={`${basePath}/${name}/changelog`}>查看全部 {total} 条变更</Link>
-      </p>
+      {item ? (
+        <p className="s-small">
+          <Link href={`${itemDocPath(item)}/changelog`}>查看全部 {total} 条变更</Link>
+        </p>
+      ) : null}
     </div>
   );
 }

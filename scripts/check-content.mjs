@@ -14,6 +14,7 @@
  */
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import ts from "typescript";
 import { a11y } from "../content/a11y.ts";
 import { a11yEn } from "../content/a11y.en.ts";
@@ -29,11 +30,28 @@ const fail = (message) => problems.push(message);
 const components = libraryItems.filter((item) => item.type === "registry:ui");
 const blocks = libraryItems.filter((item) => item.kind === "block");
 const names = new Set();
+if (!isDeepStrictEqual(KIND_ORDER, ["component", "block", "screen", "ai"])) {
+  fail("站点必须按组件、区块、屏幕和 AI 排列，保留空入口");
+}
 for (const item of registry) {
   if (names.has(item.name)) fail(`${item.name}: 注册名称重复`);
   names.add(item.name);
-  if ("category" in item || !KIND_ORDER.includes(item.kind)) {
+  if ("category" in item || "tier" in item || !KIND_ORDER.includes(item.kind)) {
     fail(`${item.name}: 注册表仅使用 kind，请重新生成站点清单`);
+  }
+}
+for (const item of registry) {
+  for (const dependency of item.registryDependencies) {
+    if (!dependency.startsWith("@uiora/") || !names.has(dependency.slice("@uiora/".length))) {
+      fail(`${item.name}: 注册依赖无效 ${dependency}`);
+    }
+  }
+}
+const visible = registry.filter((item) => ["registry:ui", "registry:block"].includes(item.type));
+if (!isDeepStrictEqual(visible, libraryItems)) fail("可浏览条目与完整清单不一致");
+for (const item of libraryItems) {
+  if (item.preview?.entry !== `${item.name}.js` || !item.preview.revision) {
+    fail(`${item.name}: 预览条目与安装名不符或缺少版本标记`);
   }
 }
 const ordered = KIND_ORDER.flatMap((kind) =>
@@ -42,7 +60,7 @@ const ordered = KIND_ORDER.flatMap((kind) =>
 if (registry.some((item, i) => item.name !== ordered[i])) fail("站点清单应按 kind 和名称排列");
 
 if (components.length === 0) {
-  fail("registry 中没有 registry:ui 条目，请先确认 registry/ 已正确同步。");
+  fail("缺少 registry:ui 条目，请运行 npm run generate:registry。");
 }
 
 let propsSource = "";
@@ -96,6 +114,16 @@ async function readGenerated(name) {
 const generatedProps = await readGenerated("props.json");
 const generatedExamples = await readGenerated("examples.json");
 const generatedComponentExamples = await readGenerated("component-examples.json");
+const changelog = await readGenerated("changelog.json");
+for (const release of changelog.releases) {
+  if ("tier" in release) fail(`${release.id}: 更新日志含已移除的分层字段`);
+  for (const change of release.changes) {
+    if ("tier" in change) fail(`${release.id}/${change.item}: 变更含已移除的分层字段`);
+    if (change.action === "reinstall" && !names.has(change.item)) {
+      fail(`${release.id}: 未知重装条目 ${change.item}`);
+    }
+  }
+}
 
 for (const item of components) {
   const generated = generatedProps.items?.[item.name];

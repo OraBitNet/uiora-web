@@ -1,1 +1,0 @@
-ALTER TABLE "order" ADD COLUMN "seat_limit" integer DEFAULT 1 NOT NULL;

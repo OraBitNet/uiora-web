@@ -18,6 +18,19 @@ drop-in replacement:
 - Migration can be incremental. Keep `components/ui` and Tailwind until every
   import has moved. Do not try to convert the whole app in one commit.
 
+## Install and read
+
+Set `registries["@uiora"]` in `components.json` to `https://registry.orabit.net/r/{name}.json`.
+Run `npx shadcn@latest add @uiora/foundation` once, import `@/components/uiora/foundation.css`,
+and install the mapped items with `npx shadcn@latest add @uiora/<name>`.
+
+Install the migration files with
+`npx shadcn@latest add https://ui.orabit.net/r/migrate-from-shadcn-skill.json`.
+For MCP 2026-07-28, check `server/discover` for `io.modelcontextprotocol/skills`.
+Use `skills/list` or `skills/get` with `skill://migrate-from-shadcn/SKILL.md`,
+then `resources/read` for the references and scripts. Keep both scripts in their
+relative paths when running the CLI locally.
+
 ## Route by task
 
 | Task | Read first | Then |
@@ -71,7 +84,7 @@ every imported symbol, and list everything else as manual work.
 
 - Do not delete `components/ui` or the Tailwind config before the grep is clean.
 - Do not rename props by guesswork. Read the target component with MCP
-  `get_component` or `https://ui.orabit.net/components/<name>/markdown`.
+  `get_component` or follow the Markdown link in `https://ui.orabit.net/llms.txt`.
 - Do not wrap uiora components in Tailwind layout classes and call it migrated.
   Use your own CSS Module and tokens.
 - Do not copy a shadcn compound component's structure into a uiora file. If the

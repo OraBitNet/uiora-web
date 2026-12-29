@@ -1,9 +1,9 @@
-import { librarySections, buildLlmsIndexLine } from "@/content/public-context";
+import { siteUrl } from "@/lib/config";
+import { libraryLinks, librarySections, buildLlmsIndexLine } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
-const SITE = "https://ui.orabit.net";
-const REGISTRY = "https://registry.orabit.net";
+const SITE = siteUrl();
 
 export function GET() {
   const lines = [
@@ -19,14 +19,11 @@ export function GET() {
     `- [主题与 token](${SITE}/docs/theming)`,
     `- [可访问性](${SITE}/docs/accessibility)`,
     `- [AI 与 MCP](${SITE}/docs/ai)`,
-    `- [迁移 Skill](${SITE}/skills/migrate-from-shadcn/SKILL.md)`,
-    `- [registry 索引](${REGISTRY}/r/registry.json)`,
-    `- [catalog（条目元数据）](${REGISTRY}/r/catalog.json)`,
     `- [整库 Markdown](${SITE}/llms-full.txt)`,
     `- [概览 Markdown](${SITE}/llms-small.txt)`,
-    `- [MCP 服务器（远端只读）](${SITE}/api/mcp)`,
+    ...libraryLinks(),
     "",
-    ...librarySections((item) => buildLlmsIndexLine(item, SITE, REGISTRY), "zh"),
+    ...librarySections(buildLlmsIndexLine, "zh"),
   ];
 
   return new Response(lines.join("\n"), {

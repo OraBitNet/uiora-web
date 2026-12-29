@@ -1,117 +1,82 @@
-/**
- * Skill 包读取
- * ---------------------------------------------------------------------------
- * /skills/*、MCP get_skill 与 /r/*-skill.json 三条出口共享同一份静态分册。
- *
- * 目前有两个 Skill：
- * - uiora：组件选型、安装、设计/动效/可访问性规则
- * - migrate-from-shadcn：从 shadcn/ui + Tailwind 迁到 uiora 的映射、样式与验收
- */
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
-export const SKILL_FILES = [
-  "SKILL.md",
-  "INSTRUCTIONS.md",
-  "checklist.md",
-  "design.md",
-  "motion.md",
-  "accessibility.md",
-  "responsive.md",
-  "components.md",
-  "copy.md",
-] as const;
-
-export type SkillFile = (typeof SKILL_FILES)[number];
-
-export const MIGRATION_SKILL_FILES = [
-  "SKILL.md",
-  "component-mapping.md",
-  "style-migration.md",
-  "verify.md",
-] as const;
-
-export type MigrationSkillFile = (typeof MIGRATION_SKILL_FILES)[number];
-
-export const SKILL_NAMES = ["uiora", "migrate-from-shadcn"] as const;
-export type SkillName = (typeof SKILL_NAMES)[number];
-
-export const SKILL_ASSETS_BY_NAME: Record<SkillName, readonly string[]> = {
-  uiora: [],
-  "migrate-from-shadcn": [
-    "scripts/migrate-from-shadcn.mjs",
-    "scripts/lib/shadcn-migration.mjs",
-  ],
+/** 仅发布清单内的文件。顺序也决定安装包的 contentHash。 */
+const SKILLS = {
+  uiora: {
+    title: "uiora skill",
+    description: "Agent skill for choosing and installing uiora components and applying design, motion, accessibility and responsive rules.",
+    files: [
+      "SKILL.md",
+      "INSTRUCTIONS.md",
+      "checklist.md",
+      "design.md",
+      "motion.md",
+      "accessibility.md",
+      "responsive.md",
+      "components.md",
+      "copy.md",
+    ],
+  },
+  "migrate-from-shadcn": {
+    title: "uiora migrate-from-shadcn skill",
+    description: "Agent skill and CLI for migrating React projects from shadcn/ui and Tailwind to uiora.",
+    files: [
+      "SKILL.md",
+      "component-mapping.md",
+      "style-migration.md",
+      "verify.md",
+      "scripts/migrate-from-shadcn.mjs",
+      "scripts/lib/shadcn-migration.mjs",
+    ],
+  },
 };
 
-const SKILL_FILES_BY_NAME: Record<SkillName, readonly string[]> = {
-  uiora: SKILL_FILES,
-  "migrate-from-shadcn": MIGRATION_SKILL_FILES,
-};
-
-const SKILL_ROOT = path.join(process.cwd(), "content", "skills");
+export type SkillName = keyof typeof SKILLS;
+export const SKILL_NAMES = Object.keys(SKILLS) as SkillName[];
 
 export function isSkillName(value: string): value is SkillName {
-  return (SKILL_NAMES as readonly string[]).includes(value);
+  return Object.hasOwn(SKILLS, value);
 }
 
 export function skillFiles(name: SkillName): readonly string[] {
-  return SKILL_FILES_BY_NAME[name];
+  return SKILLS[name].files;
 }
 
-export function isSkillFile(value: string, name: SkillName = "uiora"): boolean {
-  return SKILL_FILES_BY_NAME[name].includes(value);
-}
-
-export function isSkillAsset(value: string, name: SkillName = "uiora"): boolean {
-  return SKILL_ASSETS_BY_NAME[name].includes(value);
-}
-
-export interface SkillMeta {
-  contentHash: string;
-}
-
-/** The hash covers the exact bytes served by every skill surface. */
-export async function getSkillMeta(name: SkillName = "uiora"): Promise<SkillMeta> {
+/** 先对原始文件求包级哈希，再把标记放在 YAML 之后。MCP 按最终内容计算每个资源的摘要。 */
+export async function readSkill(name: SkillName) {
+  const entries = await Promise.all(skillFiles(name).map(async (file) => {
+    const content = await readFile(path.join(process.cwd(), "content", "skills", name, file), "utf8");
+    return [file, content] as const;
+  }));
   const hash = createHash("sha256");
-  for (const file of SKILL_FILES_BY_NAME[name]) {
-    hash.update(`${file}\n`);
-    hash.update(await readSkillFile(file, name));
-    hash.update("\n");
-  }
-  for (const asset of SKILL_ASSETS_BY_NAME[name]) {
-    hash.update(`${asset}\n`);
-    hash.update(await readSkillAsset(asset, name));
-    hash.update("\n");
-  }
-  return { contentHash: hash.digest("hex") };
+  for (const [file, content] of entries) hash.update(`${file}\n${content}\n`);
+  const contentHash = hash.digest("hex");
+  const files = new Map(entries);
+  const entry = files.get("SKILL.md");
+  const frontmatter = entry?.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n/);
+  if (!entry || !frontmatter) throw new Error(`${name}/SKILL.md 缺少 YAML frontmatter`);
+  const marker = `<!-- ${name}-skill contentHash=${contentHash} -->`;
+  files.set("SKILL.md", `${frontmatter[0]}\n${marker}\n${entry.slice(frontmatter[0].length)}`);
+  return { contentHash, files };
 }
 
-/** Keep YAML frontmatter first so Claude can still parse the skill. */
-export function withSkillMeta(
-  content: string,
-  meta: SkillMeta,
-  name: SkillName = "uiora",
-): string {
-  const marker = `<!-- ${name}-skill contentHash=${meta.contentHash} -->`;
-  if (!content.startsWith("---\n")) return `${marker}\n\n${content}`;
-  const frontmatterEnd = content.indexOf("\n---\n", 4);
-  if (frontmatterEnd === -1) return `${marker}\n\n${content}`;
-  const insertAt = frontmatterEnd + 5;
-  return `${content.slice(0, insertAt)}\n${marker}\n${content.slice(insertAt)}`;
-}
-
-export async function readSkillFile(
-  file: string,
-  name: SkillName = "uiora",
-): Promise<string> {
-  return readFile(path.join(SKILL_ROOT, name, file), "utf8");
-}
-
-export async function readSkillAsset(
-  asset: string,
-  name: SkillName = "uiora",
-): Promise<string> {
-  return readFile(path.join(SKILL_ROOT, name, asset), "utf8");
+export async function skillPackage(name: SkillName) {
+  const { contentHash, files } = await readSkill(name);
+  const item = {
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: `${name}-skill`,
+    type: "registry:file",
+    title: SKILLS[name].title,
+    description: SKILLS[name].description,
+    contentHash,
+    files: Array.from(files, ([file, content]) => ({
+      path: `content/skills/${name}/${file}`,
+      target: `.claude/skills/${name}/${file}`,
+      type: "registry:file",
+      content,
+    })),
+  };
+  return Response.json(item, { headers: { "cache-control": "public, max-age=300" } });
 }

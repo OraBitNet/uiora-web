@@ -87,7 +87,7 @@ export default function DesignPage() {
         </p>
         <AccentPicker />
         <p className="s-small">
-          把强调色、间距、圆角与过渡节奏一起打包：<Link href="/docs/theming#preset">Preset 短码</Link>。
+          在项目中自定义强调色、间距与圆角，请参阅<Link href="/docs/theming#override">主题覆盖方式</Link>。
         </p>
       </section>
 

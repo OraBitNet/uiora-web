@@ -84,7 +84,7 @@ suggested component or pattern and rewrite the callsite.
 Before rewriting a component, read its actual API:
 
 - MCP: `get_component` with the uiora component name.
-- Web: `https://ui.orabit.net/components/<name>/markdown`.
+- Web: follow the Markdown link in `https://ui.orabit.net/llms.txt` for the correct component, block or screen path.
 - Registry: `https://registry.orabit.net/r/<name>.json`.
 
 Do not infer props from a screenshot or from a similarly named shadcn component.

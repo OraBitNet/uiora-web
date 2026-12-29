@@ -1,6 +1,8 @@
 import { ACTION_LABEL, TYPE_LABEL, readReleases } from "@/content/changelog";
 import { siteUrl } from "@/lib/config";
 
+export const dynamic = "force-static";
+
 const SITE = siteUrl();
 
 function escapeXml(value: string) {

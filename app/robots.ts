@@ -20,12 +20,12 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // 截图页只用于生成展示图，不需要被收录。
-        disallow: ["/capture/", "/admin/", "/account/"],
+        disallow: ["/capture/"],
       },
       {
         userAgent: AI_CRAWLERS,
         allow: "/",
-        disallow: ["/capture/", "/admin/", "/account/"],
+        disallow: ["/capture/"],
       },
     ],
     sitemap: `${SITE}/sitemap.xml`,

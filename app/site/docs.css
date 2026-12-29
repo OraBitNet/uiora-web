@@ -26,11 +26,10 @@
 }
 
 .s-page-head-split {
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
   align-items: flex-start;
-  justify-content: space-between;
   gap: var(--space-4);
-  flex-wrap: wrap;
 }
 
 .s-page-head-main {
@@ -42,8 +41,15 @@
 
 .s-page-actions {
   display: flex;
+  flex: none;
+  flex-wrap: nowrap;
   align-items: center;
+  justify-self: end;
   gap: var(--space-2);
+}
+
+.s-page-actions > * {
+  white-space: nowrap;
 }
 
 /* 标题区元信息：分类、层级、授权各一枚徽标，间距本身就是分隔，不用字符圆点。 */
@@ -86,23 +92,6 @@
 /* 悬停只压低一点不透明度：填充与文字的对比在深浅两种模式下都保持稳定。 */
 .s-page-action:hover {
   opacity: 0.88;
-}
-
-.s-page-action-secondary {
-  border-color: var(--border);
-  background-color: var(--surface);
-  color: var(--foreground);
-}
-
-.s-page-action-secondary:hover {
-  background-color: var(--surface-muted);
-  opacity: 1;
-}
-
-/* 收藏后保留当前按钮形态，只把边框与图标换成强调色，明确回应用户点击。 */
-.s-page-action-secondary[data-saved] {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 /* MCP client installer ---------------------------------------------------- */
@@ -213,7 +202,7 @@
   color: var(--text-muted);
 }
 
-.s-doc-section-body :is(.s-body, .s-path, .s-download-contract-body) {
+.s-doc-section-body :is(.s-body, .s-small, .s-list, .s-path, .s-contract-body) {
   overflow-wrap: anywhere;
 }
 
@@ -520,7 +509,7 @@
 }
 
 /* 四个快捷入口对应侧栏的图标行，保持同样的密度。 */
-/* Tabs 根节点只承担状态，不参与布局，让顶部、滚动区和底栏保持原结构。 */
+/* Tabs 根节点只承担状态，不参与布局，让顶部和滚动区保持原结构。 */
 .s-side-tabs {
   display: contents;
   white-space: nowrap;
@@ -572,40 +561,6 @@
   margin-top: 0;
 }
 
-.s-side-whats-new {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex: none;
-  margin-top: var(--space-1);
-  padding: var(--space-2) var(--space-2);
-  border-top: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-size: var(--text-xs);
-  color: var(--text-secondary);
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
-}
-
-.s-side-whats-new:hover {
-  background-color: var(--surface-muted);
-  color: var(--foreground);
-}
-
-.s-side-dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background-color: var(--success);
-}
-
-.s-side-new {
-  margin-left: auto;
-  color: var(--text-muted);
-}
-
 .s-side-toggle {
   display: none;
   align-items: center;
@@ -642,6 +597,10 @@
   min-height: 0;
 }
 
+.s-side-scroll > [data-axis] {
+  display: none;
+}
+
 .s-side-body {
   position: relative;
   display: flex;
@@ -669,15 +628,6 @@
 
 .s-side-rail-nav {
   flex: 1;
-}
-
-.s-side-rail-bottom {
-  display: flex;
-  flex: none;
-  justify-content: center;
-  width: 100%;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
 }
 
 .s-side-rail-search {
@@ -762,6 +712,47 @@
 
 .s-side-section-title .s-side-count {
   margin-left: auto;
+}
+
+.s-side-section-heading {
+  padding: 0;
+}
+
+.s-side-section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.s-side-section-toggle:hover {
+  background-color: var(--surface-muted);
+  color: var(--foreground);
+}
+
+.s-side-section-chevron {
+  flex: none;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.s-side-section-toggle[aria-expanded="false"] .s-side-section-chevron {
+  transform: rotate(-90deg);
+}
+
+.s-side-flat[hidden] {
+  display: none;
 }
 
 .s-side-doc-links {
@@ -973,6 +964,7 @@
   .s-toc-list a,
   .s-toc-link,
   .s-side-chevron,
+  .s-side-section-chevron,
   .s-catalog-card-arrow,
   .s-related-card,
   .s-catalog-card {
@@ -1059,53 +1051,16 @@
   font-size: var(--text-xs);
 }
 
-/* Account ---------------------------------------------------------------- */
-
-.s-account {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  gap: var(--space-8);
-  align-items: start;
-}
-
-.s-account-nav {
-  position: sticky;
-  top: var(--site-anchor-offset);
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-}
-
-.s-account-link {
-  padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-size: var(--text-sm);
-  text-decoration: none;
-}
-
-.s-account-link:hover {
-  background: var(--surface-muted);
-  color: var(--foreground);
-}
-
-.s-account-main {
-  min-width: 0;
-}
-
-.s-download-contract {
+.s-contract {
   margin-top: var(--space-2);
 }
 
-.s-download-contract summary {
+.s-contract summary {
   color: var(--text-secondary);
   cursor: pointer;
 }
 
-.s-download-contract-body {
+.s-contract-body {
   display: grid;
   gap: var(--space-1);
   margin-top: var(--space-2);
@@ -1113,29 +1068,6 @@
   border-left: 2px solid var(--border);
 }
 
-.s-download-contract-body p {
+.s-contract-body p {
   margin: 0;
-}
-
-@media (max-width: 900px) {
-  .s-account {
-    grid-template-columns: 1fr;
-  }
-
-  .s-account-nav {
-    position: static;
-    grid-auto-flow: column;
-    justify-content: start;
-    overflow-x: auto;
-  }
-}
-
-.s-select {
-  height: var(--control-height-md);
-  padding-inline: var(--space-3);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--surface);
-  color: var(--foreground);
-  font-size: var(--text-sm);
 }

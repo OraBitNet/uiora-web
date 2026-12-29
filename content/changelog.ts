@@ -5,9 +5,9 @@
  * `content/generated/changelog.json`。页面、RSS、Markdown 与 MCP 都从这里读，
  * 避免各自维护一套解析逻辑。
  */
-import { readFileSync } from "node:fs";
-import path from "node:path";
+import changelog from "@/content/generated/changelog.json";
 import { KIND_LABELS } from "@/content/library";
+import { installCommandFor } from "@/lib/config";
 
 export type ChangeAction = "none" | "reinstall" | "manual" | "breaking";
 export type ChangeType = "added" | "fixed" | "changed" | "deps" | "breaking" | "docs";
@@ -19,12 +19,16 @@ export interface ReleaseChange {
   title: string;
   body?: string;
   action: ChangeAction | string;
+  files?: string[];
 }
 
 export interface Release {
   id: string;
   date: string;
   summary?: string;
+  contentHash: string | null;
+  contentHashNote?: string;
+  changedFiles: string[];
   changes: ReleaseChange[];
 }
 
@@ -44,25 +48,12 @@ export const TYPE_LABEL: Record<string, string> = {
   docs: "文档",
 };
 
-export const KIND_LABEL: Record<string, string> = KIND_LABELS;
+export const KIND_LABEL: Record<string, string> = { ...KIND_LABELS, platform: "分发" };
 
-let cache: Release[] | null = null;
+const releases: Release[] = [...changelog.releases].sort((a, b) => b.date.localeCompare(a.date));
 
 export function readReleases(): Release[] {
-  if (cache) return cache;
-  try {
-    const raw = readFileSync(
-      path.join(process.cwd(), "content", "generated", "changelog.json"),
-      "utf8",
-    );
-    const parsed = JSON.parse(raw) as { releases?: Release[] };
-    cache = [...(parsed.releases ?? [])].sort((a, b) =>
-      String(b.date).localeCompare(String(a.date)),
-    );
-  } catch {
-    cache = [];
-  }
-  return cache;
+  return releases;
 }
 
 export function getRelease(id: string): Release | undefined {
@@ -105,7 +96,7 @@ export function buildChangelogMarkdown(): string {
       );
       if (change.body) lines.push(`  ${change.body}`);
       if (change.action === "reinstall") {
-        lines.push(`  安装：\`npx shadcn@latest add @uiora/${change.item}\``);
+        lines.push(`  安装：\`${installCommandFor(change.item)}\``);
       }
     }
     lines.push("");

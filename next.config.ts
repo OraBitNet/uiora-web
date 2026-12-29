@@ -12,16 +12,15 @@ const RENAMED_COMPONENTS: Record<string, string> = {
 /** 迁移指南已收敛为 /docs/ai 里的 Skill，旧地址保留永久跳转。 */
 const RETIRED_PAGES: Record<string, string> = {
   "/docs/migrate-from-shadcn": "/docs/ai#migration-skill",
-  "/account/billing": "/account",
-  "/account/downloads": "/account",
-  "/account/pro-access": "/account",
 };
 
 const nextConfig: NextConfig = {
   // Docker 部署只带运行时需要的文件，镜像体积与启动时间都由 standalone 决定。
   output: "standalone",
-  // pg 含原生依赖，交给 Node 运行时加载，不参与 Turbopack 打包。
-  serverExternalPackages: ["pg"],
+  // MCP 在运行时读取分册和迁移脚本，静态 Skill 包在构建时生成。
+  outputFileTracingIncludes: {
+    "/api/mcp": ["./content/skills/**/*"],
+  },
   // 本地预览时隐藏左下角悬浮的开发指示器，避免它看起来像页面阴影。
   devIndicators: false,
   async redirects() {

@@ -1,9 +1,9 @@
-import { librarySections, buildLlmsSmallLine } from "@/content/public-context";
+import { siteUrl } from "@/lib/config";
+import { libraryLinks, librarySections, buildLlmsSmallLine } from "@/content/public-context";
 
 export const dynamic = "force-static";
 
-const SITE = "https://ui.orabit.net";
-const REGISTRY = "https://registry.orabit.net";
+const SITE = siteUrl();
 
 /** 概览版 Markdown：每个组件一行，适合小上下文窗口快速了解全部条目。 */
 export function GET() {
@@ -14,9 +14,8 @@ export function GET() {
     "",
     `Docs: ${SITE}/docs`,
     `AI and MCP: ${SITE}/docs/ai`,
-    `Migration skill: ${SITE}/skills/migrate-from-shadcn/SKILL.md`,
-    `Registry index: ${REGISTRY}/r/registry.json`,
-    `Catalog: ${REGISTRY}/r/catalog.json`,
+    ...libraryLinks(),
+    "",
     `Full context: ${SITE}/llms-full.txt`,
     "",
     ...librarySections(buildLlmsSmallLine),
