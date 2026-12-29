@@ -22,7 +22,7 @@ export function ComponentPreview({
       block={first.block}
       canvas={first.canvas}
       definition={first.demo ? {
-        slug, title, demo: first.demo, preview, canvas: first.canvas,
+        slug, title, demo: first.demo, preview, canvas: first.canvas, shell: first.shell,
         strategy: preview?.strategy ?? "inline",
       } : undefined}
       code={first.code}

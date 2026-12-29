@@ -5,6 +5,7 @@
  * 某一块是否有内容由数据决定：有内容才渲染，也才会进入右侧目录。
  */
 export interface DocBlockContext {
+  apiTitle?: string;
   hasWhenToUse: boolean;
   hasWhenNotToUse: boolean;
   hasUsage: boolean;
@@ -88,10 +89,12 @@ const BLOCKS: Array<DocBlock & { show: (context: DocBlockContext) => boolean }> 
   },
 ];
 
+export const defaultApiTitle = BLOCKS.find((block) => block.id === "api")?.label ?? "API";
+
 export function docBlocksFor(context: DocBlockContext): DocBlock[] {
   return BLOCKS.filter((block) => block.show(context)).map(({ id, label, description }) => ({
     id,
-    label,
+    label: id === "api" ? context.apiTitle ?? label : label,
     ...(description ? { description } : {}),
   }));
 }

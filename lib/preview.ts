@@ -7,6 +7,7 @@ export interface PreviewDefinition {
   strategy: PreviewStrategy;
   preview?: RegistryPreview;
   canvas?: boolean;
+  shell?: boolean;
 }
 
 /** 预览产物元数据与 registry 生成物共用一份类型，避免运行时再拉 index.json。 */
