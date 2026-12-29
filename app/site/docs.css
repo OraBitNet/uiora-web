@@ -523,6 +523,7 @@
 /* Tabs 根节点只承担状态，不参与布局，让顶部、滚动区和底栏保持原结构。 */
 .s-side-tabs {
   display: contents;
+  white-space: nowrap;
 }
 
 .s-side-kind-tabs {
@@ -642,6 +643,7 @@
 }
 
 .s-side-body {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
