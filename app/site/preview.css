@@ -321,6 +321,46 @@
   cursor: pointer;
 }
 
+/* 演示区域随正文宽度收缩，独立预览和手机画框保留各自的视口。 */
+.s-preview-section[data-fit-canvas] {
+  max-width: min(879px, calc(92vw - 565px));
+  margin-inline: auto;
+}
+.s-preview-section[data-fit-canvas] .s-preview-canvas {
+  padding: clamp(var(--space-4), 3.5vw, 44px);
+}
+.s-preview-section[data-fit-canvas] .s-preview-fit {
+  max-width: 880px;
+  padding: var(--space-2);
+}
+.s-preview-section[data-fit-canvas] .s-view-bar { margin-bottom: 10px; }
+@media (pointer: fine) {
+  .s-preview-section[data-fit-canvas] .s-view-tabs button { height: 30px; }
+  .s-preview-section[data-fit-canvas] .s-shell-option,
+  .s-preview-section[data-fit-canvas] .s-shell-expand { height: var(--control-height-xs); min-width: var(--control-height-xs); }
+}
+.s-preview-section[data-fit-canvas] .s-preview-canvas:has(> .s-frame-host) {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  padding: 0;
+}
+.s-preview-section[data-fit-canvas] .s-preview-canvas > .s-frame-host { height: calc(var(--canvas-height) - 2px); }
+.s-frame-page[data-fit-canvas="isolated"] { background: var(--surface); }
+.s-frame-page[data-fit-canvas="inline"] > [data-preview] > * { max-width: min(100%, 744px); }
+.s-preview-section[data-fit-canvas] .s-preview-phone { width: min(100%, 370px); padding: var(--space-2); box-shadow: 0 0 0 1px var(--border); }
+@media (max-width: 1279px) {
+  .s-preview-section[data-fit-canvas] { max-width: calc(92vw - 309px); }
+}
+@media (max-width: 1039px) {
+  .s-preview-section[data-fit-canvas] { max-width: calc(100vw - 345px); }
+}
+@media (max-width: 767px) {
+  html:has(.s-preview-section[data-fit-canvas]) { scrollbar-gutter: auto; }
+  .s-preview-section[data-fit-canvas] { max-width: 100%; }
+  .s-preview-section[data-fit-canvas] .s-preview-canvas { padding: var(--space-4); }
+  .s-preview-section[data-fit-canvas] .s-preview-canvas:has(> .s-frame-host) { padding: 0; }
+}
+
 /* The frame owns viewport units and scrolling. Only its outer display is scaled. */
 html:has(.s-frame-page) {
   scrollbar-gutter: auto;

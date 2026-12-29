@@ -156,7 +156,8 @@ function PreviewShell({ code, filename, note, definition }: {
   const [fullscreen, setFullscreen] = React.useState(false);
 
   return (
-    <section className="s-preview-section" data-strategy={definition.strategy} aria-label="Preview">
+    <section className="s-preview-section" data-strategy={definition.strategy}
+      data-fit-canvas={definition.shell && definition.canvas ? "" : undefined} aria-label="Preview">
       <div className="s-view-bar">
         <div
           className="s-view-tabs"

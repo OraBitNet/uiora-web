@@ -21093,6 +21093,125 @@
         }
       }
     },
+    "photo-grid": {
+      "typeName": "PhotoGridProps",
+      "props": [
+        {
+          "name": "photos",
+          "type": "GridPhoto[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "zoomLevels",
+          "type": "number[]",
+          "required": false,
+          "defaultValue": "defaults",
+          "description": ""
+        },
+        {
+          "name": "defaultColumns",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": ""
+        },
+        {
+          "name": "onColumnsChange",
+          "type": "(columns: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultFavorites",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "onFavoriteChange",
+          "type": "(id: string, favorite: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onViewerChange",
+          "type": "(id: string | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "PhotoGridProps": {
+          "members": [
+            {
+              "name": "photos",
+              "type": "GridPhoto[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "zoomLevels",
+              "type": "number[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultColumns",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onColumnsChange",
+              "type": "(columns: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultFavorites",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onFavoriteChange",
+              "type": "(id: string, favorite: boolean) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onViewerChange",
+              "type": "(id: string | null) => void",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "React.HTMLAttributes<HTMLDivElement>"
+          ]
+        }
+      }
+    },
     "plan-comparison": {
       "typeName": null,
       "props": [],
@@ -21303,6 +21422,501 @@
               "name": "style",
               "type": "CSSProperties",
               "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "prize-wheel": {
+      "typeName": "PrizeWheelProps",
+      "props": [
+        {
+          "name": "segments",
+          "type": "PrizeSegment[]",
+          "required": false,
+          "defaultValue": "rewards",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Spin for a reward\"",
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Every spin wins something. Your code works at checkout.\"",
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "Partial<typeof words>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "pickWinner",
+          "type": "(segments: PrizeSegment[]) => number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onResult",
+          "type": "(segment: PrizeSegment, index: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "once",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "sizing",
+          "type": "\"equal\" | \"weight\"",
+          "required": false,
+          "defaultValue": "\"equal\"",
+          "description": ""
+        },
+        {
+          "name": "showOdds",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Prize wheel\"",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "PrizeWheelProps": {
+          "members": [
+            {
+              "name": "segments",
+              "type": "PrizeSegment[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "labels",
+              "type": "Partial<typeof words>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "pickWinner",
+              "type": "(segments: PrizeSegment[]) => number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onResult",
+              "type": "(segment: PrizeSegment, index: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "once",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "sizing",
+              "type": "\"equal\" | \"weight\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "showOdds",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "product-gallery": {
+      "typeName": "ProductGalleryProps",
+      "props": [
+        {
+          "name": "colors",
+          "type": "ProductGalleryColor[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "sizes",
+          "type": "ProductGallerySize[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultColor",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onColorChange",
+          "type": "(color: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "string | null",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultSize",
+          "type": "string | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": ""
+        },
+        {
+          "name": "onSizeChange",
+          "type": "(size: string | null) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": ""
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2.4",
+          "description": ""
+        },
+        {
+          "name": "magnifier",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4 / 5",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Product photos\"",
+          "description": ""
+        },
+        {
+          "name": "header",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "footer",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ProductGalleryProps": {
+          "members": [
+            {
+              "name": "colors",
+              "type": "ProductGalleryColor[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "sizes",
+              "type": "ProductGallerySize[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultColor",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onColorChange",
+              "type": "(color: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "size",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultSize",
+              "type": "string | null",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSizeChange",
+              "type": "(size: string | null) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "index",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultIndex",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onIndexChange",
+              "type": "(index: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "zoom",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "magnifier",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "aspectRatio",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "header",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "footer",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "StageProps": {
+          "members": [
+            {
+              "name": "images",
+              "type": "ProductGalleryImage[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "fullscreen",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "zoomed",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "zoom",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "magnifier",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "layoutId",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "action",
+              "type": "() => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "select",
+              "type": "(index: number) => void",
+              "optional": false,
               "description": ""
             }
           ],
@@ -23091,6 +23705,204 @@
         }
       }
     },
+    "referral-card": {
+      "typeName": "ReferralCardProps",
+      "props": [
+        {
+          "name": "link",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"https://northwind.app/r/emma20\"",
+          "description": ""
+        },
+        {
+          "name": "reward",
+          "type": "number",
+          "required": false,
+          "defaultValue": "20",
+          "description": ""
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"USD\"",
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "referrals",
+          "type": "Referral[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "milestone",
+          "type": "ReferralMilestone",
+          "required": false,
+          "defaultValue": "program",
+          "description": ""
+        },
+        {
+          "name": "shareMessage",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "maxInvites",
+          "type": "number",
+          "required": false,
+          "defaultValue": "10",
+          "description": ""
+        },
+        {
+          "name": "simulate",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "referrals === undefined",
+          "description": ""
+        },
+        {
+          "name": "onCopy",
+          "type": "(link: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onShare",
+          "type": "(channel: ReferralChannel, url: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onInvite",
+          "type": "(emails: string[], options: { signal: AbortSignal }) => void | Promise<unknown>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onMilestone",
+          "type": "(milestone: ReferralMilestone) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ReferralCardProps": {
+          "members": [
+            {
+              "name": "link",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "reward",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "referrals",
+              "type": "Referral[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "milestone",
+              "type": "ReferralMilestone",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "shareMessage",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maxInvites",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "simulate",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onCopy",
+              "type": "(link: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onShare",
+              "type": "(channel: ReferralChannel, url: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onInvite",
+              "type": "(emails: string[], options: { signal: AbortSignal }) => void | Promise<unknown>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onMilestone",
+              "type": "(milestone: ReferralMilestone) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "reorderable-list": {
       "typeName": "ReorderableListProps",
       "props": [
@@ -23906,6 +24718,104 @@
             {
               "name": "className",
               "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "sand-text": {
+      "typeName": "SandTextProps",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "grain",
+          "type": "number",
+          "required": false,
+          "defaultValue": "2",
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "required": false,
+          "defaultValue": "14",
+          "description": ""
+        },
+        {
+          "name": "palette",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SandTextProps": {
+          "members": [
+            {
+              "name": "text",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "grain",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "radius",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "palette",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "as",
+              "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
               "optional": true,
               "description": ""
             }
@@ -25449,6 +26359,344 @@
         }
       }
     },
+    "share-sheet": {
+      "typeName": "ShareSheetProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "link",
+          "type": "string",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "people",
+          "type": "SharePerson[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "access",
+          "type": "ShareSheetAccess[]",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "channels",
+          "type": "ShareChannel[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "defaultAccess",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSend",
+          "type": "(submission: ShareSubmission) => void | Promise<unknown>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChannel",
+          "type": "(channel: string) => void | Promise<unknown>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onCopy",
+          "type": "(access: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Share\"",
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false,
+          "defaultValue": "\"end\"",
+          "description": ""
+        },
+        {
+          "name": "sheetOnPhones",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ShareSheetProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "link",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "people",
+              "type": "SharePerson[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "access",
+              "type": "ShareSheetAccess[]",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "channels",
+              "type": "ShareChannel[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultAccess",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSend",
+              "type": "(submission: ShareSubmission) => void | Promise<unknown>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChannel",
+              "type": "(channel: string) => void | Promise<unknown>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onCopy",
+              "type": "(access: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"center\" | \"end\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "sheetOnPhones",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "sheet-stack": {
+      "typeName": "SheetStackProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "stack",
+          "type": "string[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultStack",
+          "type": "string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": ""
+        },
+        {
+          "name": "onStackChange",
+          "type": "(stack: string[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "mode",
+          "type": "\"auto\" | \"dialog\" | \"sheet\"",
+          "required": false,
+          "defaultValue": "\"auto\"",
+          "description": ""
+        },
+        {
+          "name": "breakpoint",
+          "type": "number",
+          "required": false,
+          "defaultValue": "640",
+          "description": ""
+        },
+        {
+          "name": "contained",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SheetStackProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "stack",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultStack",
+              "type": "string[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onStackChange",
+              "type": "(stack: string[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "mode",
+              "type": "\"auto\" | \"dialog\" | \"sheet\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "breakpoint",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "contained",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "SheetProps": {
+          "members": [
+            {
+              "name": "id",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "footer",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "backLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "dismissible",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "SheetTriggerProps": {
+          "members": [
+            {
+              "name": "sheet",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "React.ButtonHTMLAttributes<HTMLButtonElement>"
+          ]
+        }
+      }
+    },
     "shortcut-recorder": {
       "typeName": "ShortcutRecorderProps",
       "props": [
@@ -26247,6 +27495,326 @@
         }
       }
     },
+    "skeleton-morph": {
+      "typeName": "SkeletonMorphProps",
+      "props": [
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.04",
+          "description": ""
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Loading\"",
+          "description": ""
+        },
+        {
+          "name": "as",
+          "type": "React.ElementType",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SkeletonMorphProps": {
+          "members": [
+            {
+              "name": "loading",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "stagger",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "loadingLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "as",
+              "type": "React.ElementType",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        },
+        "MorphBlockProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "width",
+              "type": "string | number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "height",
+              "type": "string | number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "radius",
+              "type": "string | number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "lines",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "lineHeight",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "as",
+              "type": "\"div\" | \"span\" | \"p\" | \"li\" | \"section\" | \"article\" | \"header\" | \"footer\" | \"h2\" | \"h3\" | \"h4\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "slide-to-confirm": {
+      "typeName": "SlideToConfirmProps",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Slide to pay\"",
+          "description": ""
+        },
+        {
+          "name": "confirmedLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Paid\"",
+          "description": ""
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Processing\"",
+          "description": ""
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Payment failed, slide to retry\"",
+          "description": ""
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void | Promise<unknown>",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0.9",
+          "description": ""
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "hint",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SlideToConfirmProps": {
+          "members": [
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "confirmedLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "pendingLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "errorLabel",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onConfirm",
+              "type": "() => void | Promise<unknown>",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "threshold",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "resetAfter",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "hint",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "slider": {
       "typeName": "SliderProps",
       "props": [
@@ -26945,6 +28513,209 @@
               "name": "reduced",
               "type": "boolean",
               "optional": false,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "social-proof-toast": {
+      "typeName": "SocialProofToastProps",
+      "props": [
+        {
+          "name": "events",
+          "type": "SocialProofEvent[]",
+          "required": false,
+          "defaultValue": "sampleSocialProofEvents",
+          "description": ""
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4000",
+          "description": ""
+        },
+        {
+          "name": "initialDelay",
+          "type": "number",
+          "required": false,
+          "defaultValue": "800",
+          "description": ""
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": ""
+        },
+        {
+          "name": "prefill",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": ""
+        },
+        {
+          "name": "position",
+          "type": "\"inline\" | \"bottom-left\" | \"bottom-right\" | \"top-left\" | \"top-right\"",
+          "required": false,
+          "defaultValue": "\"inline\"",
+          "description": ""
+        },
+        {
+          "name": "expandOnHover",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "defaultValue": "Infinity",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "onShow",
+          "type": "(event: SocialProofEvent) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onDismiss",
+          "type": "(event: SocialProofEvent) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(event: SocialProofEvent) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Recent activity\"",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SocialProofToastProps": {
+          "members": [
+            {
+              "name": "events",
+              "type": "SocialProofEvent[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "interval",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "initialDelay",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "maxVisible",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "prefill",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "position",
+              "type": "\"inline\" | \"bottom-left\" | \"bottom-right\" | \"top-left\" | \"top-right\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "expandOnHover",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onShow",
+              "type": "(event: SocialProofEvent) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onDismiss",
+              "type": "(event: SocialProofEvent) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onSelect",
+              "type": "(event: SocialProofEvent) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
               "description": ""
             }
           ],

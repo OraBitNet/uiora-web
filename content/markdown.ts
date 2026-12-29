@@ -7,6 +7,7 @@
  * zh 用中文主源；details 章节（键盘/动效等）仍为中文，待 Phase 4 再英文化。
  */
 import { getDetail } from "@/content/details";
+import { defaultApiTitle } from "@/content/doc-template";
 import { componentCodeExampleFor } from "@/content/component-examples";
 import { blockCodeExampleFor } from "@/content/block-examples";
 import generatedExamples from "@/content/generated/examples.json";
@@ -115,7 +116,12 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
   }
 
   if (rows.length > 0) {
-    lines.push("## API 参考", "", "| 属性 | 类型 | 默认 | 说明 |", "| --- | --- | --- | --- |");
+    lines.push(
+      `## ${detail?.apiTitle ?? defaultApiTitle}`,
+      "",
+      "| 属性 | 类型 | 默认 | 说明 |",
+      "| --- | --- | --- | --- |",
+    );
     for (const row of rows) {
       lines.push(
         `| \`${row.name}\` | \`${row.type}\` | ${row.defaultValue ?? "无"} | ${row.description} |`,

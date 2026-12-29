@@ -74,4 +74,94 @@ export const interactiveLibraryExamples: Record<string, Example[]> = {
       code: demos.items["orbit-menu"].PhotoActions,
     },
   ],
+  "photo-grid": [
+    {
+      title: "沙漠旅行相册",
+      demo: "DesertWeekend",
+      canvas: true,
+      shell: true,
+      code: demos.items["photo-grid"].DesertWeekend,
+    },
+  ],
+  "prize-wheel": [
+    {
+      title: "转动抽奖",
+      demo: "LaunchRewards",
+      canvas: true,
+      shell: true,
+      code: demos.items["prize-wheel"].LaunchRewards,
+    },
+  ],
+  "product-gallery": [
+    {
+      title: "亚麻床品选购",
+      demo: "LinenSet",
+      canvas: true,
+      shell: true,
+      code: demos.items["product-gallery"].LinenSet,
+    },
+  ],
+  "referral-card": [
+    {
+      title: "好友邀请与奖励",
+      demo: "InviteFriends",
+      canvas: true,
+      shell: true,
+      code: demos.items["referral-card"].InviteFriends,
+    },
+  ],
+  "sand-text": [
+    {
+      title: "沙粒文字",
+      demo: "ShiftingWords",
+      canvas: true,
+      shell: true,
+      code: demos.items["sand-text"].ShiftingWords,
+    },
+  ],
+  "share-sheet": [
+    {
+      title: "分享发布计划",
+      demo: "LaunchPlan",
+      canvas: true,
+      shell: true,
+      code: demos.items["share-sheet"].LaunchPlan,
+    },
+  ],
+  "sheet-stack": [
+    {
+      title: "分层个人设置",
+      demo: "ProfileSettings",
+      canvas: true,
+      shell: true,
+      code: demos.items["sheet-stack"].ProfileSettings,
+    },
+  ],
+  "skeleton-morph": [
+    {
+      title: "个人资料加载",
+      demo: "ProfileCard",
+      canvas: true,
+      shell: true,
+      code: demos.items["skeleton-morph"].ProfileCard,
+    },
+  ],
+  "slide-to-confirm": [
+    {
+      title: "滑动确认转账",
+      demo: "SendTickets",
+      canvas: true,
+      shell: true,
+      code: demos.items["slide-to-confirm"].SendTickets,
+    },
+  ],
+  "social-proof-toast": [
+    {
+      title: "近期活动通知",
+      demo: "RecentActivity",
+      canvas: true,
+      shell: true,
+      code: demos.items["social-proof-toast"].RecentActivity,
+    },
+  ],
 };

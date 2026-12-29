@@ -107,6 +107,7 @@ export default async function ComponentPage({
     hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
     hasUsage: Boolean(importSnippet),
     hasApi: rows.length > 0,
+    apiTitle: detail?.apiTitle,
     hasKeyboard: Boolean(detail?.keyboard?.length),
     hasAccessibility: notes.length > 0,
     hasMotion: Boolean(detail?.motion),
