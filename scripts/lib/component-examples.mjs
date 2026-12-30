@@ -51,7 +51,10 @@ function transformDemoText(text) {
     stripPreviewClasses(
       text
         .replace(/\.\.\/\.\.\/registry\/uiora\//g, "@/components/uiora/")
-        .replace(/\/media\//g, `${PREVIEW_ASSET_BASE}/media/`),
+        .replace(
+          /(["'`])(\/preview\/media\/|\/media\/)/g,
+          (_match, quote, assetPath) => `${quote}${PREVIEW_ASSET_BASE}${assetPath}`,
+        ),
     ),
   );
 }

@@ -2,6 +2,17 @@ import demos from "@/content/generated/examples.json";
 import type { Example } from "./types";
 
 export const interactiveLibraryExamples: Record<string, Example[]> = {
+  "spoiler-dust": [{ title: "隐藏内容", demo: "SpoilerDustDemo", canvas: true, shell: true, code: demos.items["spoiler-dust"].SpoilerDustDemo }],
+  "stretch-refresh": [{ title: "下拉刷新", demo: "StretchRefreshDemo", canvas: true, shell: true, code: demos.items["stretch-refresh"].StretchRefreshDemo }],
+  "team-switcher": [{ title: "工作区切换", demo: "WorkspacePicker", canvas: true, shell: true, code: demos.items["team-switcher"].WorkspacePicker }],
+  "ticket-tear": [{ title: "票券撕裂", demo: "TicketTearDemo", canvas: true, shell: true, code: demos.items["ticket-tear"].TicketTearDemo }],
+  "time-dial": [{ title: "时间表盘", demo: "TimeDialDemo", canvas: true, shell: true, code: demos.items["time-dial"].TimeDialDemo }],
+  "tone-tuner": [{ title: "语气调节", demo: "ResponseTone", canvas: true, shell: true, code: demos.items["tone-tuner"].ResponseTone }],
+  "trial-banner": [{ title: "试用状态", demo: "TrialEnding", canvas: true, shell: true, code: demos.items["trial-banner"].TrialEnding }],
+  "typewriter-terminal": [{ title: "终端脚本", demo: "TypewriterTerminalDemo", canvas: true, shell: true, code: demos.items["typewriter-terminal"].TypewriterTerminalDemo }],
+  "upgrade-prompt": [{ title: "升级提示", demo: "FeatureLimit", canvas: true, shell: true, code: demos.items["upgrade-prompt"].FeatureLimit }],
+  "voice-recorder": [{ title: "语音记录", demo: "VoiceRecorderDemo", canvas: true, shell: true, code: demos.items["voice-recorder"].VoiceRecorderDemo }],
+  "wallet-stack": [{ title: "卡包堆叠", demo: "WalletStackDemo", canvas: true, shell: true, code: demos.items["wallet-stack"].WalletStackDemo }],
   "lightbox-gallery": [
     {
       title: "海岸照片图库",

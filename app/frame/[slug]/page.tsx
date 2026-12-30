@@ -28,6 +28,7 @@ export default async function FramePage({ params, searchParams }: {
     <main
       className={canvas ? "s-frame-page s-chart-canvas" : "s-frame-page"}
       data-kind={item.kind}
+      data-preview-strategy={item.preview?.strategy ?? "inline"}
       data-fit-canvas={example?.shell && canvas ? item.preview?.strategy : undefined}
       data-bleed={slug === "ink-fluid" ? "" : undefined}
     >

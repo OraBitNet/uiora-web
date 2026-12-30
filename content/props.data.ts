@@ -9573,4 +9573,639 @@ export const props: Record<string, PropRow[]> = {
     { name: "className", type: "string", description: "根节点附加 class。" },
     { name: "style", type: "CSSProperties", description: "根节点内联样式；可覆盖位置与层级。" },
   ],
+  "spoiler-dust": [
+    {
+      name: "children",
+      type: "React.ReactNode",
+      description: "SpoilerDust 放入正文、评论或会话；Spoiler 放入要隐藏的短语或块内容。",
+    },
+    {
+      name: "density",
+      type: "number",
+      defaultValue: "1",
+      description: "尘埃密度倍数，源码限制在约 0.4 到 1.6 之间。",
+    },
+    {
+      name: "speed",
+      type: "number",
+      defaultValue: "1",
+      description: "尘埃漂移与闪烁速度倍数。",
+    },
+    {
+      name: "paused",
+      type: "boolean",
+      defaultValue: "false",
+      description: "冻结漂移和闪烁；揭示、回填与指针扰动仍然可用。",
+    },
+    {
+      name: "accent",
+      type: "string",
+      description: "示例会话中发送方气泡的强调色，默认跟随站点 accent。",
+    },
+    {
+      name: "revealed",
+      type: "boolean",
+      description: "Spoiler 的受控揭示状态；从外部改变时动画从 Spoiler 中心开始。",
+    },
+    {
+      name: "defaultRevealed",
+      type: "boolean",
+      defaultValue: "false",
+      description: "Spoiler 非受控时的初始揭示状态。",
+    },
+    {
+      name: "onRevealedChange",
+      type: "(revealed: boolean) => void",
+      description: "点击、Enter 或 Space 切换 Spoiler 后返回新的揭示状态。",
+    },
+    {
+      name: "media",
+      type: "boolean",
+      defaultValue: "false",
+      description: "把 Spoiler 当作图片等块内容，使用磨砂遮罩而不是隐藏文字。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"spoiler"',
+      description: "Spoiler 隐藏内容的简短名称，用于 Reveal <label> 和播报。",
+    },
+  ],
+  "stretch-refresh": [
+    { name: "className", type: "string", description: "根节点附加样式类名。" },
+  ],
+  "team-switcher": [
+    {
+      name: "workspaces",
+      type: "Workspace[]",
+      defaultValue: "六个示例工作区",
+      description:
+        "当前账号可访问的工作区。每项包含 id、name、plan、members、role、logo 与 tile；前九项获得 Cmd/Ctrl+1 到 9 快捷键。",
+    },
+    {
+      name: "value",
+      type: "string",
+      description: "受控的当前工作区 id。切换完成后与 onValueChange 一起更新。",
+    },
+    {
+      name: "defaultValue",
+      type: "string",
+      defaultValue: "首个工作区",
+      description: "非受控模式下的初始工作区 id。",
+    },
+    {
+      name: "onValueChange",
+      type: "(id, workspace) => void | Promise<unknown>",
+      description:
+        "工作区加载完成后调用。来源列表与外部受控值应在此时一起更新。",
+    },
+    {
+      name: "onSwitch",
+      type: "(workspace, signal) => Promise<void>",
+      description:
+        "负责加载租户会话。等待期间触发器显示骨架与转圈；失败时恢复原工作区并在副标题显示错误。新的切换会中止旧 Promise。",
+    },
+    {
+      name: "onCreateWorkspace",
+      type: "(name, signal) => Promise<Workspace | void>",
+      description:
+        "提交内联创建表单。返回 Workspace 时去重加入列表并切换；抛错时在字段下显示错误。",
+    },
+    {
+      name: "onJoinWorkspace",
+      type: "(invite, signal) => Promise<Workspace | void>",
+      description:
+        "提交邀请链接或邀请码。返回 Workspace 时加入并切换；抛错时保留输入并显示错误。",
+    },
+    {
+      name: "open / defaultOpen / onOpenChange",
+      type: "boolean / boolean / (open) => void",
+      defaultValue: "false",
+      description:
+        "受控或非受控地打开菜单。defaultOpen 不会主动移动焦点；由触发器打开时才聚焦搜索框。",
+    },
+    {
+      name: "globalShortcuts",
+      type: "boolean",
+      defaultValue: "false",
+      description:
+        "开启后在页面任意位置监听 Cmd/Ctrl+1 到 9；关闭时快捷键仍在组件内生效。",
+    },
+    {
+      name: "simulatedDelay",
+      type: "number",
+      defaultValue: "650",
+      description: "未提供异步回调时，模拟切换、创建与加入所需毫秒数。",
+    },
+    {
+      name: "disabled",
+      type: "boolean",
+      defaultValue: "false",
+      description: "禁用触发器、快捷键与菜单操作。",
+    },
+    {
+      name: "label / className",
+      type: "string / string",
+      description: "触发器和对话框的可访问名称，以及根节点附加样式类。",
+    },
+    {
+      name: "teams / items",
+      type: "TeamSwitcherTeam[]",
+      description: "兼容旧版草稿的工作区别名；新代码统一使用 workspaces。",
+    },
+    {
+      name: "onChange / onSelect",
+      type: "(id, team) => void | Promise<unknown>",
+      description: "兼容旧版切换回调；新代码统一使用 onValueChange。",
+    },
+    {
+      name: "align",
+      type: '"start" | "end"',
+      defaultValue: '"start"',
+      description:
+        "为兼容旧版保留。Arc 对齐版本中面板始终与 360px 触发器同宽并贴在下方。",
+    },
+    {
+      name: "onCreate / onManage",
+      type: "() => void",
+      description:
+        "已弃用。内联创建流程由组件维护，管理工作区入口应放在应用外壳中。",
+    },
+  ],
+  "ticket-tear": [
+    {
+      name: "children",
+      type: "React.ReactNode",
+      description: "票面主体内容；高度由这里的排版决定，票根会跟随拉伸。",
+    },
+    {
+      name: "stub",
+      type: "React.ReactNode",
+      description: "票根内容，通常放置提示语、排号与座位号。",
+    },
+    {
+      name: "torn",
+      type: "boolean",
+      description: "受控撕票状态。从 true 改回 false 时票根重新进入并恢复初始状态。",
+    },
+    {
+      name: "defaultTorn",
+      type: "boolean",
+      defaultValue: "false",
+      description: "非受控模式下的初始撕票状态。",
+    },
+    {
+      name: "onTornChange",
+      type: "(torn: boolean) => void",
+      description: "票根沿齿孔完全撕开后调用；可用它同步签到状态。",
+    },
+    {
+      name: "stubWidth",
+      type: "number",
+      defaultValue: "104",
+      description: "票根蓝色区域的宽度。演示使用 96 以匹配紧凑票面。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Tear off stub"',
+      description: "票根按钮的可访问名称，应说明撕下后会发生什么。",
+    },
+    {
+      name: "className / style",
+      type: "string / React.CSSProperties",
+      description: "根节点附加样式类与内联变量；票面宽度通常由外层容器控制。",
+    },
+  ],
+  "time-dial": [
+    {
+      name: "cities",
+      type: "TimeDialCity[]",
+      description:
+        "2–5 个办公室。offset 是相对 UTC 的分钟数，建议按 15 分钟取整；code 显示在表盘上。",
+    },
+    {
+      name: "value",
+      type: "number",
+      description:
+        "受控时间，表示参考日 UTC 午夜起的分钟数。允许超出 0–1439 以跨到相邻日期。",
+    },
+    {
+      name: "defaultValue",
+      type: "number",
+      defaultValue: "0",
+      description: "非受控模式的初始时间。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: number) => void",
+      description:
+        "拖拽释放或键盘步进后触发，返回已经吸附到 15 分钟的目标值。拖拽过程中不持续触发。",
+    },
+    {
+      name: "homeId",
+      type: "string",
+      description: "受控的主城市 ID；中央读数、星期和表盘位置都以它为准。",
+    },
+    {
+      name: "defaultHomeId",
+      type: "string",
+      description: "非受控模式的初始主城市，默认使用 cities 的第一项。",
+    },
+    {
+      name: "onHomeChange",
+      type: "(id: string) => void",
+      description: "点击城市行后触发，返回值是新的主城市 ID。",
+    },
+    {
+      name: "min",
+      type: "number",
+      defaultValue: "Number.NEGATIVE_INFINITY",
+      description: "可选时间的下限，单位为 UTC 分钟。拖过边界会拉伸并回弹。",
+    },
+    {
+      name: "max",
+      type: "number",
+      defaultValue: "Number.POSITIVE_INFINITY",
+      description: "可选时间的上限，单位为 UTC 分钟。",
+    },
+    {
+      name: "weekday",
+      type: "number",
+      defaultValue: "1",
+      description: "参考日的 UTC 星期，周日为 0，用于中央读数和跨日说明。",
+    },
+    {
+      name: "hourCycle",
+      type: "12 | 24",
+      defaultValue: "12",
+      description: "读数的时制。12 显示 5:00 PM，24 显示 17:00。",
+    },
+    {
+      name: "workingHours",
+      type: "[number, number]",
+      defaultValue: "[540, 1080]",
+      description:
+        "当地时间的工作时段，从午夜起的分钟数。色带、太阳/月亮和 at work 文案都由它派生。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Time"',
+      description: "表盘 slider 的可访问名称。",
+    },
+    {
+      name: "className",
+      type: "string",
+      description: "根节点附加样式类名。",
+    },
+  ],
+  "tone-tuner": [
+    {
+      name: "text",
+      type: "string",
+      description: "原始草稿，与 rewrite 一起使用。空行分隔段落，单行换行原样保留。",
+    },
+    {
+      name: "rewrite",
+      type: "(request: ToneRewriteRequest, signal: AbortSignal) => Promise<string>",
+      description: "调用模型并返回纯文本；被新请求取代的调用会中止。请求内含原文、正式度、详细度、声音与可直接使用的 instructions。",
+    },
+    {
+      name: "value",
+      type: "ToneSettings",
+      description: "受控语气设置，包含 formality、detail 与 voice。",
+    },
+    {
+      name: "defaultValue",
+      type: "ToneSettings",
+      defaultValue: "{ formality: 1, detail: 1, voice: \"neutral\" }",
+      description: "非受控模式的初始语气。",
+    },
+    {
+      name: "onValueChange",
+      type: "(value: ToneSettings) => void",
+      description: "预设或滑杆改变语气时调用。",
+    },
+    {
+      name: "onRewrite",
+      type: "(text: string, value: ToneSettings) => void",
+      description: "改写落地后调用，返回当前纯文本与本次使用的语气设置。",
+    },
+    {
+      name: "onCopy",
+      type: "(text: string) => void",
+      description: "Copy 成功复制当前版本后调用。",
+    },
+    {
+      name: "recipient",
+      type: "ToneRecipient",
+      defaultValue: "Sofia Ramirez / Re: Duplicate charge",
+      description: "消息收件人，显示在卡片头部；可提供姓名、头像与主题。",
+    },
+    {
+      name: "model",
+      type: "string",
+      defaultValue: "\"Claude Sonnet 5.5\"",
+      description: "改写期间状态文案里显示的模型名称。",
+    },
+    {
+      name: "presets",
+      type: "TonePreset[]",
+      defaultValue: "Friendly, Confident, Empathetic",
+      description: "声音选项。选中后同时套用该预设的正式度与详细度；再次点击回到 neutral。",
+    },
+    {
+      name: "debounceMs",
+      type: "number",
+      defaultValue: "220",
+      description: "最后一次改动后等待多久开始改写。",
+    },
+    {
+      name: "showChanges",
+      type: "boolean",
+      description: "受控的变更高亮状态，与 onShowChangesChange 搭配使用。",
+    },
+    {
+      name: "defaultShowChanges",
+      type: "boolean",
+      defaultValue: "true",
+      description: "非受控模式下是否高亮相对原文新增的词。",
+    },
+    {
+      name: "onShowChangesChange",
+      type: "(show: boolean) => void",
+      description: "Changes 开关切换时调用。",
+    },
+    {
+      name: "autoPlay",
+      type: "boolean",
+      defaultValue: "true for the uncontrolled sample",
+      description: "卡片可见时轮播预设，首次指针操作或聚焦后停止；样本默认开启。",
+    },
+    { name: "className", type: "string", description: "根节点附加样式类名。" },
+  ],
+  "trial-banner": [
+    {
+      name: "variant",
+      type: '"banner" | "card" | "pill"',
+      defaultValue: '"banner"',
+      description:
+        "选择顶部横幅、侧栏卡片或紧凑胶囊。胶囊点击后在锚定浮层中打开完整卡片。",
+    },
+    {
+      name: "plan",
+      type: "string",
+      defaultValue: '"Pro"',
+      description: "正在试用的套餐名称，用于标题、说明和升级动作。",
+    },
+    {
+      name: "daysLeft",
+      type: "number",
+      defaultValue: "9",
+      description: "剩余整天数。小于等于 0 时进入过期状态，并显示锁定图标。",
+    },
+    {
+      name: "trialDays",
+      type: "number",
+      defaultValue: "14",
+      description: "试用总天数，用于计算圆环进度；至少按 1 天处理。",
+    },
+    {
+      name: "endsAt",
+      type: "Date | number | string",
+      description:
+        "试用结束时间。省略时使用 2026 年 10 月 27 日加 daysLeft 的演示日期；接入时传入账单服务返回的真实时间。",
+    },
+    {
+      name: "warnAt",
+      type: "number",
+      defaultValue: "3",
+      description: "剩余多少天时切换预警表面与文案，并在圆环中使用 warning 色。",
+    },
+    {
+      name: "workspace",
+      type: "string",
+      defaultValue: '"Northwind"',
+      description: "工作区名称，用于过期卡片的暂停说明。",
+    },
+    {
+      name: "features",
+      type: "TrialFeature[]",
+      defaultValue: "Okta SSO、Slack alerts、Linear sync、Team seats",
+      description:
+        "卡片中展示的试用权益，每项包含 id、label、可选 detail 和 14px icon。建议保留三到四项。",
+    },
+    {
+      name: "lossSummary",
+      type: "string",
+      defaultValue: '"Okta SSO and 12 seats"',
+      description: "横幅中一句话说明试用结束后会失去什么，保持简短以维持单行布局。",
+    },
+    {
+      name: "onAddPayment",
+      type: "(signal: AbortSignal) => void | Promise<unknown>",
+      description:
+        "打开结账或账单门户。Promise 完成后进入已升级状态；抛错时显示错误和 Try again。省略时模拟 900ms 支付。",
+    },
+    {
+      name: "onComparePlans",
+      type: "() => void",
+      description: "打开套餐比较页；省略时显示一条模拟提示，不改变页面。",
+    },
+    {
+      name: "onManageBilling",
+      type: "() => void",
+      description: "已升级状态中的次级操作；省略时显示模拟提示。",
+    },
+    {
+      name: "onDismiss",
+      type: "() => void",
+      description: "用户关闭提醒时调用。请持久化关闭状态，避免再次挂载时重新出现。",
+    },
+    {
+      name: "onSnooze",
+      type: "(snooze: TrialSnooze) => void",
+      description:
+        "选择提醒时间时调用，包含 option 与 until。请持久化 until，并在到期前停止渲染。",
+    },
+    {
+      name: "collapseTo",
+      type: '"pill" | "none"',
+      defaultValue: '"pill"',
+      description: "关闭或稍后提醒后的去向：折叠为可重新打开的胶囊，或直接移除。",
+    },
+    {
+      name: "dismissible",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示关闭按钮。",
+    },
+    {
+      name: "snoozable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "是否显示稍后提醒菜单；不可用的时间选项会自动隐藏。",
+    },
+    { name: "className", type: "string", description: "根节点附加样式类名。" },
+  ],
+  "typewriter-terminal": [
+    {
+      name: "steps",
+      type: "TypewriterTerminalStep[]",
+      description:
+        "按顺序播放的命令会话。cwd 会应用到该命令及后续提示符，pause 是输出结束后的停顿秒数。",
+    },
+    {
+      name: "title",
+      type: "string",
+      defaultValue: '"zsh"',
+      description: "窗口标题栏中的会话名称。",
+    },
+    {
+      name: "cwd",
+      type: "string",
+      defaultValue: '"~"',
+      description: "初始工作目录；步骤设置 cwd 后沿用新的目录。",
+    },
+    {
+      name: "symbol",
+      type: "string",
+      defaultValue: '"$"',
+      description: "工作目录后的提示符。",
+    },
+    {
+      name: "speed",
+      type: "number",
+      defaultValue: "1",
+      description: "播放速度倍率；1 时默认会话约十六秒，打字节奏由命令内容确定性生成。",
+    },
+    {
+      name: "paused",
+      type: "boolean",
+      defaultValue: "false",
+      description: "从外部暂停播放，速度会缓动到停止而不是瞬间截断。",
+    },
+    {
+      name: "loop",
+      type: "boolean",
+      defaultValue: "true",
+      description: "结束后稍作停留并清屏重播；关闭后停在最终提示符，由播放按钮重新开始。",
+    },
+    {
+      name: "rows",
+      type: "number",
+      defaultValue: "11",
+      description: "终端可见行数，窗口保持固定高度，较早内容向上滚动。",
+    },
+    {
+      name: "copyable",
+      type: "boolean",
+      defaultValue: "true",
+      description: "在标题栏显示复制按钮，复制全部命令，每行一条。",
+    },
+    {
+      name: "accent",
+      type: "string",
+      description: "光标、进度、任务指示、链接与时间轴使用的颜色；默认为主题强调色。",
+    },
+    {
+      name: "label",
+      type: "string",
+      defaultValue: '"Terminal session"',
+      description: "终端图形的可访问名称。",
+    },
+    {
+      name: "caption",
+      type: "ReactNode",
+      description: "终端下方可选的可见说明，使用 figcaption 渲染。",
+    },
+    { name: "className", type: "string", description: "根节点附加样式类名。" },
+  ],
+  "upgrade-prompt": [
+    {
+      name: "used",
+      type: "number",
+      defaultValue: "50",
+      description: "当前周期已经使用的数量。默认演示为 50 次导出。",
+    },
+    {
+      name: "limit",
+      type: "number",
+      defaultValue: "50",
+      description: "当前套餐的上限。用量达到或超过上限时显示“已达到限制”，否则显示剩余数量。",
+    },
+    {
+      name: "unit",
+      type: "string",
+      defaultValue: '"exports"',
+      description: "被计数的对象，使用复数，例如 exports、seats 或 projects；会出现在标题、用量条与播报中。",
+    },
+    {
+      name: "resetsOn",
+      type: "string",
+      defaultValue: '"Nov 1"',
+      description: "当前额度重置的日期，用于说明文案与稍后提醒。",
+    },
+    {
+      name: "plan",
+      type: "UpgradePlan",
+      description:
+        "要推荐的下一个套餐，包含名称、月付与年付价格、币种、新上限、权益和限额表。默认是每月 20 美元或按年折算每月 16 美元的 Pro。",
+    },
+    {
+      name: "interval",
+      type: '"monthly" | "yearly"',
+      description: "受控的计费周期；提供时由外部状态决定当前周期。",
+    },
+    {
+      name: "defaultInterval",
+      type: '"monthly" | "yearly"',
+      defaultValue: '"yearly"',
+      description: "非受控模式下首次渲染的计费周期。",
+    },
+    {
+      name: "onIntervalChange",
+      type: '(interval: "monthly" | "yearly") => void',
+      description: "切换月付或年付时调用。",
+    },
+    {
+      name: "onUpgrade",
+      type: "(selection: UpgradeSelection, signal: AbortSignal) => Promise<void>",
+      description:
+        "开始升级。成功 resolve 后进入新限额状态；reject 时 Error.message 显示在价格下方并提供重试。卸载时会中止 signal。",
+    },
+    {
+      name: "onUpgraded",
+      type: "(selection: UpgradeSelection) => void",
+      description: "升级成功并显示成功状态后调用，可用于刷新套餐或额度。",
+    },
+    {
+      name: "onDismiss",
+      type: "() => void",
+      description: "点击“Maybe later”时调用，适合记录稍后提醒。卡片会保留原用量信息并显示提醒状态。",
+    },
+    {
+      name: "onContinue",
+      type: "() => void",
+      description: "成功状态点击 Continue 时调用，通常用于关闭提示并重试刚才被阻止的操作。",
+    },
+    {
+      name: "title",
+      type: "React.ReactNode",
+      description: "替换默认的限额标题，例如“You've used all 3 seats”。",
+    },
+    {
+      name: "description",
+      type: "React.ReactNode",
+      description: "替换标题下方的说明文案。",
+    },
+    { name: "className", type: "string", description: "根节点附加样式类名。" },
+  ],
+  "voice-recorder": [
+    { name: "className", type: "string", description: "根节点附加样式类名。" },
+  ],
+  "wallet-stack": [
+    { name: "className", type: "string", description: "根节点附加样式类名。" },
+  ],
 };

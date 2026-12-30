@@ -200,6 +200,60 @@
   --canvas-height: 520px;
 }
 
+.s-preview-section[data-component="spoiler-dust"] {
+  --canvas-height: 810px;
+}
+
+.s-preview-section[data-component="team-switcher"] {
+  --canvas-height: 646px;
+}
+
+.s-preview-section[data-component="tone-tuner"] {
+  --canvas-height: 600px;
+}
+
+.s-preview-section[data-component="stretch-refresh"] {
+  --canvas-height: 478px;
+}
+
+.s-preview-section[data-component="ticket-tear"] {
+  --canvas-height: 566px;
+}
+
+.s-preview-section[data-component="voice-recorder"] {
+  --canvas-height: 426px;
+}
+
+.s-preview-section[data-component="ticket-tear"] .s-view-hint {
+  display: none;
+}
+
+.s-preview-section[data-component="stretch-refresh"] .s-preview-canvas {
+  background: var(--surface-muted);
+}
+
+.s-preview-section[data-component="stretch-refresh"] .s-preview-canvas:has(> .s-frame-host) {
+  border: 0;
+}
+
+.s-frame-page[data-fit-canvas="isolated"]:has([data-preview="stretch-refresh"]) {
+  background: var(--surface-muted);
+}
+
+.s-frame-page[data-fit-canvas="isolated"]:has([data-preview="time-dial"]) {
+  background: var(--surface-muted);
+}
+
+.s-frame-page[data-fit-canvas="isolated"]:has([data-preview="ticket-tear"]) {
+  padding: 0;
+  background: var(--surface-muted);
+}
+
+.s-frame-page[data-fit-canvas="isolated"]:has([data-preview="voice-recorder"]) {
+  padding: 8px;
+  background: var(--surface-muted);
+}
+
 .s-view-bar {
   position: sticky;
   top: var(--site-header-height);
@@ -224,6 +278,24 @@
   border-radius: calc(var(--radius-sm) + 3px);
   background: color-mix(in oklab, var(--foreground) 5.5%, var(--background));
   box-shadow: inset 0 0 0 1px var(--border-subtle);
+}
+
+.s-view-tabs button span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.s-view-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.s-view-hint {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  white-space: nowrap;
 }
 
 .s-view-tabs button, .s-shell-option, .s-shell-expand, .s-preview-close {
@@ -325,6 +397,13 @@
 .s-preview-section[data-fit-canvas] .s-preview-canvas {
   padding: clamp(var(--space-4), 3.5vw, 44px);
 }
+.s-preview-section[data-component="tone-tuner"] .s-preview-canvas {
+  padding: var(--space-3);
+  background: var(--background);
+}
+.s-preview-section[data-component="tone-tuner"] .s-preview-canvas:has(> .s-frame-host) {
+  background: var(--background);
+}
 .s-preview-section[data-fit-canvas] .s-preview-fit {
   max-width: 880px;
   padding: var(--space-2);
@@ -342,6 +421,9 @@
 }
 .s-preview-section[data-fit-canvas] .s-preview-canvas > .s-frame-host { height: calc(var(--canvas-height) - 2px); }
 .s-frame-page[data-fit-canvas="isolated"] { background: var(--surface); }
+.s-frame-page[data-fit-canvas="inline"]:has([data-preview="tone-tuner"]) {
+  background: var(--background);
+}
 .s-frame-page[data-fit-canvas="inline"] > [data-preview] > * { max-width: min(100%, 744px); }
 .s-preview-section[data-fit-canvas] .s-preview-phone { width: min(100%, 370px); padding: var(--space-2); box-shadow: 0 0 0 1px var(--border); }
 @media (max-width: 767px) {
@@ -363,7 +445,7 @@ body:has(.s-frame-page[data-bleed]) {
 
 .s-frame-page {
   min-height: 100dvh;
-  background: var(--background);
+  background: var(--surface-muted);
 }
 
 .s-frame-page:is([data-kind="component"], [data-kind="ai"]) {
@@ -390,22 +472,25 @@ body:has(.s-frame-page[data-bleed]) {
   width: 100%;
   height: 100%;
   border: 0;
-  background: var(--background);
+  background: var(--surface-muted);
 }
 
 .s-frame-host > .s-preview-status {
   position: absolute;
   inset: 0;
-  background: var(--background);
+  background: var(--surface-muted);
 }
 
 .s-preview-canvas:has(> .s-frame-host), .s-preview-canvas:has(> .s-preview-desktop) {
   padding: 0;
   overflow: hidden;
   min-height: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+  background: var(--surface-muted);
 }
 
-:is(.s-preview-canvas, .s-preview-dialog-body):has(> .s-frame-host) {
+.s-preview-dialog-body:has(> .s-frame-host) {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -500,7 +585,10 @@ html:has(.s-preview-dialog[open]) {
 
 @media (max-width: 760px) {
   .s-preview-section { --canvas-height: 480px; }
+  .s-preview-section[data-component="spoiler-dust"] { --canvas-height: 780px; }
+  .s-preview-section[data-component="ticket-tear"] { --canvas-height: 480px; }
   .s-preview-canvas { padding: var(--space-4); }
+  .s-view-hint { display: none; }
 }
 
 @media (pointer: coarse) {

@@ -1,6 +1,25 @@
 import type { ComponentDetail } from "./types";
 
 export const detailsM: Record<string, ComponentDetail> = {
+  "spoiler-dust": {
+    apiTitle: "SpoilerDust 与 Spoiler 属性",
+    whenNotToUse: [
+      "整段长文需要收起高度时用 expandable-text；表单中的凭据使用 input type=password 并配显示按钮。",
+    ],
+    keyboard: [
+      { keys: "tab", action: "移到上一个或下一个 Spoiler" },
+      { keys: "enter", action: "从 Spoiler 中心揭示或隐藏" },
+      { keys: "space", action: "从 Spoiler 中心揭示或隐藏" },
+    ],
+    motion:
+      "尘埃在每行文字盒内漂移并独立闪烁，指针经过时被推开后回弹。揭示时尘埃从触点向外飞出，文字同步去模糊，照片遮罩从同一点打开圆形缺口；隐藏时尘埃从触点向外重新落定。",
+    responsive:
+      "文字 Spoiler 会随换行分成多个行盒，尘埃覆盖每个行盒。示例会话在窄容器中保留 86% 的气泡上限，照片按 4:3 缩放，并避免触摸滑动被指针扰动截获。",
+    performance:
+      "整个作用域共用一个 canvas 和 rAF 循环，离屏、页面隐藏或全部揭示时停止；布局只在尺寸、主题或揭示状态变化时读取。",
+    notesForAi:
+      "把整个会话、评论列表或正文包在一个 SpoilerDust 中。为每个 Spoiler 提供不剧透内容的短 label，照片传入 media 并自行设置宽高比和圆角；需要 Hide all 时受控管理 revealed。",
+  },
   "photo-grid": {
     apiTitle: "PhotoGrid 属性",
     whenNotToUse: ["自由比例瀑布流用 lightbox-gallery，短列表轮播用 carousel。"],
@@ -127,5 +146,28 @@ export const detailsM: Record<string, ComponentDetail> = {
     responsive: "角落模式默认宽 360px，手机左右各留 16px，长文字单行截断。",
     performance: "页面隐藏、离屏、悬停或聚焦时暂停计时，继续时保留剩余时间。",
     notesForAi: "传入来源可验证的活动数据。Date 和时间戳会转为相对时间，字符串直接显示。",
+  },
+  "trial-banner": {
+    apiTitle: "TrialBanner、TrialFeature 与 TrialSnooze",
+    whenNotToUse: [
+      "必须阻断功能的硬付费墙用 dialog 或 upgrade-prompt；普通产品公告用 announcement-bar。",
+      "用量限制、积分余额或席位不足用 usage-meter，不要把用量表塞进试用提醒。",
+    ],
+    keyboard: [
+      { keys: "tab", action: "依次经过 Compare plans、Add card、Snooze 和 Dismiss" },
+      { keys: "enter", action: "执行当前操作、打开稍后提醒或打开胶囊卡片" },
+      { keys: "space", action: "执行当前操作、打开稍后提醒或打开胶囊卡片" },
+      { keys: "up", action: "在 Snooze 菜单中移到上一项" },
+      { keys: "down", action: "在 Snooze 菜单中移到下一项" },
+      { keys: "esc", action: "关闭 Snooze 菜单或胶囊浮层" },
+    ],
+    motion:
+      "圆环进度在状态变化时平滑缩短，颜色在 140ms 内跟随 tone 切换；胶囊卡片从锚点上方轻推入场。关闭或稍后提醒时折叠到胶囊，并把焦点移到胶囊；减少动效时保留所有终态并取消位移。",
+    responsive:
+      "Banner 使用容器查询：低于 600px 时操作按钮移到文案下方，并与文案左边缘对齐；说明可以换行。Card 宽度上限 340px。Pill 浮层保持 12px 视口边距，并在空间不足时自动换边。",
+    performance:
+      "空闲时不启动计时器或循环，只在模拟支付或模拟提示的短等待中使用 timeout。SVG 图标内联，不加载图片或额外字体。",
+    notesForAi:
+      "daysLeft 与 endsAt 应来自账单服务，不要在首屏读取 Date.now。onAddPayment 返回 Promise 后进入已升级状态；onDismiss 与 onSnooze 需要持久化，并在 snoozed until 前停止渲染。",
   },
 };

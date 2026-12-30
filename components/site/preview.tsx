@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Maximize2, Monitor, Scan, Smartphone, X } from "lucide-react";
+import { Code2, Eye, Maximize2, Monitor, Scan, Smartphone, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
@@ -157,6 +157,7 @@ function PreviewShell({ code, filename, note, definition }: {
 
   return (
     <section className="s-preview-section" data-strategy={definition.strategy}
+      data-component={definition.slug}
       data-fit-canvas={definition.shell && definition.canvas ? "" : undefined} aria-label="Preview">
       <div className="s-view-bar">
         <div
@@ -175,6 +176,7 @@ function PreviewShell({ code, filename, note, definition }: {
             onClick={() => setTab("preview")}
           >
             <span>
+              <Eye aria-hidden="true" size={14} strokeWidth={1.8} />
               Preview
             </span>
             {tab === "preview" ? tabIndicator : null}
@@ -189,6 +191,7 @@ function PreviewShell({ code, filename, note, definition }: {
             onClick={() => setTab("code")}
           >
             <span>
+              <Code2 aria-hidden="true" size={14} strokeWidth={1.8} />
               Code
             </span>
             {tab === "code" ? tabIndicator : null}
@@ -197,6 +200,9 @@ function PreviewShell({ code, filename, note, definition }: {
 
         {tab === "preview" && (
           <div className="s-view-tools">
+            {definition.strategy === "isolated" ? (
+              <span className="s-view-hint">实时 · 支持键盘</span>
+            ) : null}
             <div className="s-shell-tools">
               <div
                 className="s-shell-switch"

@@ -29515,6 +29515,132 @@
         }
       }
     },
+    "spoiler-dust": {
+      "typeName": "SpoilerDustProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "SpoilerDustProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "density",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+          ]
+        },
+        "SpoilerProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "revealed",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultRevealed",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onRevealedChange",
+              "type": "(revealed: boolean) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "media",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit< React.HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\" | \"onKeyDown\" | \"role\" | \"tabIndex\" >"
+          ]
+        }
+      }
+    },
     "spotlight-card": {
       "typeName": "SpotlightCardProps",
       "props": [
@@ -30140,6 +30266,154 @@
         }
       }
     },
+    "stretch-refresh": {
+      "typeName": "StretchRefreshProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Feed title. It also names the scrollable region."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "required": false,
+          "description": "Supporting line below the title; changing it animates in place."
+        },
+        {
+          "name": "items",
+          "type": "readonly T[]",
+          "required": true,
+          "description": "Rows rendered inside the pullable viewport. New keys enter and shift the list elastically."
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "required": true,
+          "description": "Stable identity for each row; also drives insertion, exit, and layout animation."
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T) => React.ReactNode",
+          "required": true,
+          "description": "Render the row content. The component owns row padding, separators, and motion."
+        },
+        {
+          "name": "onRefresh",
+          "type": "() => Promise<string | void>",
+          "required": true,
+          "description": "Async refresh. Resolve with a short result message, or leave it empty for `doneLabel`."
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "required": false,
+          "defaultValue": "72",
+          "description": "Visual pull distance, in pixels, required to arm the refresh."
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Up to date\"",
+          "description": "Status shown after a successful refresh without a custom message."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Couldn’t refresh\"",
+          "description": "Status shown when `onRefresh` rejects."
+        },
+        {
+          "name": "refreshLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Refresh\"",
+          "description": "Accessible label for the header refresh button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional class names for the outer card."
+        }
+      ],
+      "interfaces": {
+        "StretchRefreshProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "string",
+              "optional": false,
+              "description": "Feed title. It also names the scrollable region."
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "optional": true,
+              "description": "Supporting line below the title; changing it animates in place."
+            },
+            {
+              "name": "items",
+              "type": "readonly T[]",
+              "optional": false,
+              "description": "Rows rendered inside the pullable viewport. New keys enter and shift the list elastically."
+            },
+            {
+              "name": "getKey",
+              "type": "(item: T) => string",
+              "optional": false,
+              "description": "Stable identity for each row; also drives insertion, exit, and layout animation."
+            },
+            {
+              "name": "renderItem",
+              "type": "(item: T) => React.ReactNode",
+              "optional": false,
+              "description": "Render the row content. The component owns row padding, separators, and motion."
+            },
+            {
+              "name": "onRefresh",
+              "type": "() => Promise<string | void>",
+              "optional": false,
+              "description": "Async refresh. Resolve with a short result message, or leave it empty for `doneLabel`."
+            },
+            {
+              "name": "threshold",
+              "type": "number",
+              "optional": true,
+              "description": "Visual pull distance, in pixels, required to arm the refresh."
+            },
+            {
+              "name": "doneLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Status shown after a successful refresh without a custom message."
+            },
+            {
+              "name": "errorLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Status shown when `onRefresh` rejects."
+            },
+            {
+              "name": "refreshLabel",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible label for the header refresh button."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Additional class names for the outer card."
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "sunburst": {
       "typeName": "SunburstProps",
       "props": [
@@ -30609,6 +30883,319 @@
         }
       }
     },
+    "team-switcher": {
+      "typeName": "TeamSwitcherProps",
+      "props": [
+        {
+          "name": "workspaces",
+          "type": "Workspace[]",
+          "required": false,
+          "description": "Workspaces available to the current account. Defaults to six samples."
+        },
+        {
+          "name": "teams",
+          "type": "TeamSwitcherTeam[]",
+          "required": false,
+          "description": "Backwards-compatible alias for `workspaces`."
+        },
+        {
+          "name": "items",
+          "type": "TeamSwitcherTeam[]",
+          "required": false,
+          "description": "Backwards-compatible alias for `workspaces`."
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false,
+          "description": "Controlled active workspace id."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false,
+          "description": "Initial active workspace id when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, workspace: Workspace) => void | Promise<unknown>",
+          "required": false,
+          "description": "Called after a workspace finishes loading."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+          "required": false,
+          "description": "Backwards-compatible alias for `onValueChange`."
+        },
+        {
+          "name": "onSelect",
+          "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+          "required": false,
+          "description": "Backwards-compatible alias for `onValueChange`."
+        },
+        {
+          "name": "onSwitch",
+          "type": "(workspace: Workspace, signal: AbortSignal) => Promise<void>",
+          "required": false,
+          "description": "Loads the tenant session. The trigger shows a loading state until it settles."
+        },
+        {
+          "name": "onCreateWorkspace",
+          "type": "(name: string, signal: AbortSignal) => Promise<Workspace | void>",
+          "required": false,
+          "description": "Creates a workspace from the inline form. Return a workspace to select it."
+        },
+        {
+          "name": "onJoinWorkspace",
+          "type": "(invite: string, signal: AbortSignal) => Promise<Workspace | void>",
+          "required": false,
+          "description": "Accepts an invite from the inline form. Return a workspace to select it."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled menu state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Starts with the menu open without moving focus."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false,
+          "description": "Called when the menu opens or closes."
+        },
+        {
+          "name": "globalShortcuts",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Listens for Cmd/Ctrl+1 to 9 outside the switcher."
+        },
+        {
+          "name": "simulatedDelay",
+          "type": "number",
+          "required": false,
+          "defaultValue": "650",
+          "description": "Duration of the built-in sample switch, in milliseconds."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Disables the trigger and all switching."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false,
+          "defaultValue": "\"start\"",
+          "description": "Kept for compatibility; the Arc-aligned panel is always flush with the trigger."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Workspace switcher\"",
+          "description": "Accessible name for the trigger and menu."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": "Additional class on the root wrapper."
+        },
+        {
+          "name": "onCreate",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onManage",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "TeamSwitcherProps": {
+          "members": [
+            {
+              "name": "workspaces",
+              "type": "Workspace[]",
+              "optional": true,
+              "description": "Workspaces available to the current account. Defaults to six samples."
+            },
+            {
+              "name": "teams",
+              "type": "TeamSwitcherTeam[]",
+              "optional": true,
+              "description": "Backwards-compatible alias for `workspaces`."
+            },
+            {
+              "name": "items",
+              "type": "TeamSwitcherTeam[]",
+              "optional": true,
+              "description": "Backwards-compatible alias for `workspaces`."
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "optional": true,
+              "description": "Controlled active workspace id."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "optional": true,
+              "description": "Initial active workspace id when uncontrolled."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string, workspace: Workspace) => void | Promise<unknown>",
+              "optional": true,
+              "description": "Called after a workspace finishes loading."
+            },
+            {
+              "name": "onChange",
+              "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+              "optional": true,
+              "description": "Backwards-compatible alias for `onValueChange`."
+            },
+            {
+              "name": "onSelect",
+              "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+              "optional": true,
+              "description": "Backwards-compatible alias for `onValueChange`."
+            },
+            {
+              "name": "onSwitch",
+              "type": "(workspace: Workspace, signal: AbortSignal) => Promise<void>",
+              "optional": true,
+              "description": "Loads the tenant session. The trigger shows a loading state until it settles."
+            },
+            {
+              "name": "onCreateWorkspace",
+              "type": "(name: string, signal: AbortSignal) => Promise<Workspace | void>",
+              "optional": true,
+              "description": "Creates a workspace from the inline form. Return a workspace to select it."
+            },
+            {
+              "name": "onJoinWorkspace",
+              "type": "(invite: string, signal: AbortSignal) => Promise<Workspace | void>",
+              "optional": true,
+              "description": "Accepts an invite from the inline form. Return a workspace to select it."
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled menu state."
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "optional": true,
+              "description": "Starts with the menu open without moving focus."
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "optional": true,
+              "description": "Called when the menu opens or closes."
+            },
+            {
+              "name": "globalShortcuts",
+              "type": "boolean",
+              "optional": true,
+              "description": "Listens for Cmd/Ctrl+1 to 9 outside the switcher."
+            },
+            {
+              "name": "simulatedDelay",
+              "type": "number",
+              "optional": true,
+              "description": "Duration of the built-in sample switch, in milliseconds."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "optional": true,
+              "description": "Disables the trigger and all switching."
+            },
+            {
+              "name": "align",
+              "type": "\"start\" | \"end\"",
+              "optional": true,
+              "description": "Kept for compatibility; the Arc-aligned panel is always flush with the trigger."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name for the trigger and menu."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": "Additional class on the root wrapper."
+            },
+            {
+              "name": "onCreate",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onManage",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"defaultValue\" | \"onChange\" | \"onSelect\" | \"value\" >"
+          ]
+        },
+        "WorkspaceTileProps": {
+          "members": [
+            {
+              "name": "workspace",
+              "type": "Workspace",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "text-morph": {
       "typeName": "TextMorphProps",
       "props": [
@@ -30958,6 +31545,312 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "ticket-tear": {
+      "typeName": "TicketTearProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "stub",
+          "type": "React.ReactNode",
+          "required": true,
+          "description": ""
+        },
+        {
+          "name": "torn",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "defaultTorn",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": ""
+        },
+        {
+          "name": "onTornChange",
+          "type": "(torn: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "stubWidth",
+          "type": "number",
+          "required": false,
+          "defaultValue": "104",
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Tear off stub\"",
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "TicketTearProps": {
+          "members": [
+            {
+              "name": "children",
+              "type": "React.ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "stub",
+              "type": "React.ReactNode",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "torn",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "defaultTorn",
+              "type": "boolean",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onTornChange",
+              "type": "(torn: boolean) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "stubWidth",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "style",
+              "type": "React.CSSProperties",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "time-dial": {
+      "typeName": "TimeDialProps",
+      "props": [
+        {
+          "name": "cities",
+          "type": "TimeDialCity[]",
+          "required": true,
+          "description": "Two to five offices. Offset is minutes from UTC."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "description": "Controlled time as UTC minutes from midnight on the reference day."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Initial uncontrolled time."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "required": false,
+          "description": "Fires with the snapped destination when the dial is released or stepped."
+        },
+        {
+          "name": "homeId",
+          "type": "string",
+          "required": false,
+          "description": "Controlled id of the city the dial reads in."
+        },
+        {
+          "name": "defaultHomeId",
+          "type": "string",
+          "required": false,
+          "description": "Initial uncontrolled home city."
+        },
+        {
+          "name": "onHomeChange",
+          "type": "(id: string) => void",
+          "required": false,
+          "description": "Fires when a city is chosen from the list."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false,
+          "defaultValue": "Number.NEGATIVE_INFINITY",
+          "description": "Earliest selectable UTC minute."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "defaultValue": "Number.POSITIVE_INFINITY",
+          "description": "Latest selectable UTC minute."
+        },
+        {
+          "name": "weekday",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Weekday of the reference day in UTC, where Sunday is 0."
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false,
+          "defaultValue": "12",
+          "description": "Readout clock."
+        },
+        {
+          "name": "workingHours",
+          "type": "[number, number]",
+          "required": false,
+          "defaultValue": "[540, 1080]",
+          "description": "Local working hours in minutes from midnight."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Time\"",
+          "description": "Accessible name for the dial."
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "TimeDialProps": {
+          "members": [
+            {
+              "name": "cities",
+              "type": "TimeDialCity[]",
+              "optional": false,
+              "description": "Two to five offices. Offset is minutes from UTC."
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "optional": true,
+              "description": "Controlled time as UTC minutes from midnight on the reference day."
+            },
+            {
+              "name": "defaultValue",
+              "type": "number",
+              "optional": true,
+              "description": "Initial uncontrolled time."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: number) => void",
+              "optional": true,
+              "description": "Fires with the snapped destination when the dial is released or stepped."
+            },
+            {
+              "name": "homeId",
+              "type": "string",
+              "optional": true,
+              "description": "Controlled id of the city the dial reads in."
+            },
+            {
+              "name": "defaultHomeId",
+              "type": "string",
+              "optional": true,
+              "description": "Initial uncontrolled home city."
+            },
+            {
+              "name": "onHomeChange",
+              "type": "(id: string) => void",
+              "optional": true,
+              "description": "Fires when a city is chosen from the list."
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "optional": true,
+              "description": "Earliest selectable UTC minute."
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "optional": true,
+              "description": "Latest selectable UTC minute."
+            },
+            {
+              "name": "weekday",
+              "type": "number",
+              "optional": true,
+              "description": "Weekday of the reference day in UTC, where Sunday is 0."
+            },
+            {
+              "name": "hourCycle",
+              "type": "12 | 24",
+              "optional": true,
+              "description": "Readout clock."
+            },
+            {
+              "name": "workingHours",
+              "type": "[number, number]",
+              "optional": true,
+              "description": "Local working hours in minutes from midnight."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name for the dial."
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\">"
+          ]
         }
       }
     },
@@ -32003,6 +32896,224 @@
         }
       }
     },
+    "tone-tuner": {
+      "typeName": "ToneTunerProps",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "Original draft used with rewrite. Blank lines split paragraphs; single line breaks are kept."
+        },
+        {
+          "name": "rewrite",
+          "type": "(request: ToneRewriteRequest, signal: AbortSignal) => Promise<string>",
+          "required": false,
+          "description": "Calls your model and resolves to plain text. Superseded requests are aborted."
+        },
+        {
+          "name": "value",
+          "type": "ToneSettings",
+          "required": false,
+          "description": "Controlled tone settings."
+        },
+        {
+          "name": "defaultValue",
+          "type": "ToneSettings",
+          "required": false,
+          "defaultValue": "defaultSettings",
+          "description": "Starting tone when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: ToneSettings) => void",
+          "required": false,
+          "description": "Runs whenever a preset or slider changes the tone."
+        },
+        {
+          "name": "onRewrite",
+          "type": "(text: string, value: ToneSettings) => void",
+          "required": false,
+          "description": "Runs when a rewrite lands, with the plain text and settings used."
+        },
+        {
+          "name": "onCopy",
+          "type": "(text: string) => void",
+          "required": false,
+          "description": "Runs after Copy succeeds."
+        },
+        {
+          "name": "recipient",
+          "type": "ToneRecipient",
+          "required": false,
+          "defaultValue": "defaultRecipient",
+          "description": "Who the message is for, shown in the header."
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Claude Sonnet 5.5\"",
+          "description": "Model named in the status while a rewrite runs."
+        },
+        {
+          "name": "presets",
+          "type": "TonePreset[]",
+          "required": false,
+          "defaultValue": "defaultPresets",
+          "description": "Voice chips. Selecting one sets its formality and detail; selecting it again returns to neutral."
+        },
+        {
+          "name": "debounceMs",
+          "type": "number",
+          "required": false,
+          "defaultValue": "220",
+          "description": "Quiet time after the last change before a rewrite starts."
+        },
+        {
+          "name": "showChanges",
+          "type": "boolean",
+          "required": false,
+          "description": "Controlled change highlighting. Pair with onShowChangesChange."
+        },
+        {
+          "name": "defaultShowChanges",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Highlights words that differ from the original draft."
+        },
+        {
+          "name": "onShowChangesChange",
+          "type": "(show: boolean) => void",
+          "required": false,
+          "description": "Runs when the Changes switch flips."
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "description": "Tours presets while the card is visible until the first interaction. Defaults to true for the sample."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "ToneTunerProps": {
+          "members": [
+            {
+              "name": "text",
+              "type": "string",
+              "optional": true,
+              "description": "Original draft used with rewrite. Blank lines split paragraphs; single line breaks are kept."
+            },
+            {
+              "name": "rewrite",
+              "type": "(request: ToneRewriteRequest, signal: AbortSignal) => Promise<string>",
+              "optional": true,
+              "description": "Calls your model and resolves to plain text. Superseded requests are aborted."
+            },
+            {
+              "name": "value",
+              "type": "ToneSettings",
+              "optional": true,
+              "description": "Controlled tone settings."
+            },
+            {
+              "name": "defaultValue",
+              "type": "ToneSettings",
+              "optional": true,
+              "description": "Starting tone when uncontrolled."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: ToneSettings) => void",
+              "optional": true,
+              "description": "Runs whenever a preset or slider changes the tone."
+            },
+            {
+              "name": "onRewrite",
+              "type": "(text: string, value: ToneSettings) => void",
+              "optional": true,
+              "description": "Runs when a rewrite lands, with the plain text and settings used."
+            },
+            {
+              "name": "onCopy",
+              "type": "(text: string) => void",
+              "optional": true,
+              "description": "Runs after Copy succeeds."
+            },
+            {
+              "name": "recipient",
+              "type": "ToneRecipient",
+              "optional": true,
+              "description": "Who the message is for, shown in the header."
+            },
+            {
+              "name": "model",
+              "type": "string",
+              "optional": true,
+              "description": "Model named in the status while a rewrite runs."
+            },
+            {
+              "name": "presets",
+              "type": "TonePreset[]",
+              "optional": true,
+              "description": "Voice chips. Selecting one sets its formality and detail; selecting it again returns to neutral."
+            },
+            {
+              "name": "debounceMs",
+              "type": "number",
+              "optional": true,
+              "description": "Quiet time after the last change before a rewrite starts."
+            },
+            {
+              "name": "showChanges",
+              "type": "boolean",
+              "optional": true,
+              "description": "Controlled change highlighting. Pair with onShowChangesChange."
+            },
+            {
+              "name": "defaultShowChanges",
+              "type": "boolean",
+              "optional": true,
+              "description": "Highlights words that differ from the original draft."
+            },
+            {
+              "name": "onShowChangesChange",
+              "type": "(show: boolean) => void",
+              "optional": true,
+              "description": "Runs when the Changes switch flips."
+            },
+            {
+              "name": "autoPlay",
+              "type": "boolean",
+              "optional": true,
+              "description": "Tours presets while the card is visible until the first interaction. Defaults to true for the sample."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"onCopy\" | \"defaultValue\" | \"onChange\">"
+          ]
+        }
+      }
+    },
     "tooltip": {
       "typeName": "TooltipProps",
       "props": [
@@ -32565,6 +33676,252 @@
         }
       }
     },
+    "trial-banner": {
+      "typeName": "TrialBannerProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"banner\" | \"card\" | \"pill\"",
+          "required": false,
+          "defaultValue": "\"banner\"",
+          "description": "Banner for the top of an app, card for a sidebar, or a compact header pill."
+        },
+        {
+          "name": "plan",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Pro\"",
+          "description": "Trial plan name used in the status copy and upgrade action."
+        },
+        {
+          "name": "daysLeft",
+          "type": "number",
+          "required": false,
+          "defaultValue": "9",
+          "description": "Whole days remaining; zero or less enters the expired state."
+        },
+        {
+          "name": "trialDays",
+          "type": "number",
+          "required": false,
+          "defaultValue": "14",
+          "description": "Total trial length used by the ring progress."
+        },
+        {
+          "name": "endsAt",
+          "type": "Date | number | string",
+          "required": false,
+          "description": "Trial end date used for billing and urgency copy."
+        },
+        {
+          "name": "warnAt",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": "The final number of days that switch the surface to the warning tone."
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Northwind\"",
+          "description": "Workspace name used in the expired card copy."
+        },
+        {
+          "name": "features",
+          "type": "TrialFeature[]",
+          "required": false,
+          "description": "Trial benefits shown as rows in the card."
+        },
+        {
+          "name": "lossSummary",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Okta SSO and 12 seats\"",
+          "description": "One short phrase naming what the trial unlocks."
+        },
+        {
+          "name": "onAddPayment",
+          "type": "(signal: AbortSignal) => AsyncResult",
+          "required": false,
+          "description": "Opens checkout and resolves after a payment method is on file."
+        },
+        {
+          "name": "onComparePlans",
+          "type": "() => void",
+          "required": false,
+          "description": "Opens the plans page from the current state."
+        },
+        {
+          "name": "onManageBilling",
+          "type": "() => void",
+          "required": false,
+          "description": "Opens billing settings from the upgraded state."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when the trial notice is dismissed."
+        },
+        {
+          "name": "onSnooze",
+          "type": "(snooze: TrialSnooze) => void",
+          "required": false,
+          "description": "Called with the chosen reminder time and option."
+        },
+        {
+          "name": "collapseTo",
+          "type": "\"pill\" | \"none\"",
+          "required": false,
+          "defaultValue": "\"pill\"",
+          "description": "Collapse to a reopenable pill or remove the notice."
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Whether the dismiss action is available."
+        },
+        {
+          "name": "snoozable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Whether the reminder menu is available."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "TrialBannerProps": {
+          "members": [
+            {
+              "name": "variant",
+              "type": "\"banner\" | \"card\" | \"pill\"",
+              "optional": true,
+              "description": "Banner for the top of an app, card for a sidebar, or a compact header pill."
+            },
+            {
+              "name": "plan",
+              "type": "string",
+              "optional": true,
+              "description": "Trial plan name used in the status copy and upgrade action."
+            },
+            {
+              "name": "daysLeft",
+              "type": "number",
+              "optional": true,
+              "description": "Whole days remaining; zero or less enters the expired state."
+            },
+            {
+              "name": "trialDays",
+              "type": "number",
+              "optional": true,
+              "description": "Total trial length used by the ring progress."
+            },
+            {
+              "name": "endsAt",
+              "type": "Date | number | string",
+              "optional": true,
+              "description": "Trial end date used for billing and urgency copy."
+            },
+            {
+              "name": "warnAt",
+              "type": "number",
+              "optional": true,
+              "description": "The final number of days that switch the surface to the warning tone."
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "optional": true,
+              "description": "Workspace name used in the expired card copy."
+            },
+            {
+              "name": "features",
+              "type": "TrialFeature[]",
+              "optional": true,
+              "description": "Trial benefits shown as rows in the card."
+            },
+            {
+              "name": "lossSummary",
+              "type": "string",
+              "optional": true,
+              "description": "One short phrase naming what the trial unlocks."
+            },
+            {
+              "name": "onAddPayment",
+              "type": "(signal: AbortSignal) => AsyncResult",
+              "optional": true,
+              "description": "Opens checkout and resolves after a payment method is on file."
+            },
+            {
+              "name": "onComparePlans",
+              "type": "() => void",
+              "optional": true,
+              "description": "Opens the plans page from the current state."
+            },
+            {
+              "name": "onManageBilling",
+              "type": "() => void",
+              "optional": true,
+              "description": "Opens billing settings from the upgraded state."
+            },
+            {
+              "name": "onDismiss",
+              "type": "() => void",
+              "optional": true,
+              "description": "Called when the trial notice is dismissed."
+            },
+            {
+              "name": "onSnooze",
+              "type": "(snooze: TrialSnooze) => void",
+              "optional": true,
+              "description": "Called with the chosen reminder time and option."
+            },
+            {
+              "name": "collapseTo",
+              "type": "\"pill\" | \"none\"",
+              "optional": true,
+              "description": "Collapse to a reopenable pill or remove the notice."
+            },
+            {
+              "name": "dismissible",
+              "type": "boolean",
+              "optional": true,
+              "description": "Whether the dismiss action is available."
+            },
+            {
+              "name": "snoozable",
+              "type": "boolean",
+              "optional": true,
+              "description": "Whether the reminder menu is available."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">"
+          ]
+        }
+      }
+    },
     "two-factor-setup": {
       "typeName": "TwoFactorSetupProps",
       "props": [
@@ -32711,6 +34068,180 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "typewriter-terminal": {
+      "typeName": "TypewriterTerminalProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "TypewriterTerminalStep[]",
+          "required": false,
+          "defaultValue": "DEFAULT_STEPS",
+          "description": "The scripted commands and their streamed output."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"zsh\"",
+          "description": "Window title in the title bar."
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"~\"",
+          "description": "Initial working directory shown in the prompt."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"$\"",
+          "description": "Prompt symbol shown after the working directory."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Multiplies the elapsed session time while playing."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Externally holds playback where it is."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Replays after a short rest when playback reaches the end."
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "defaultValue": "11",
+          "description": "Number of terminal rows to keep visible."
+        },
+        {
+          "name": "copyable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Shows a copy control for all commands."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false,
+          "description": "CSS color used for the caret, links, progress fill, and scrubber."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Terminal session\"",
+          "description": "Accessible name for the terminal figure."
+        },
+        {
+          "name": "caption",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Optional visible caption below the terminal."
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "TypewriterTerminalProps": {
+          "members": [
+            {
+              "name": "steps",
+              "type": "TypewriterTerminalStep[]",
+              "optional": true,
+              "description": "The scripted commands and their streamed output."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Window title in the title bar."
+            },
+            {
+              "name": "cwd",
+              "type": "string",
+              "optional": true,
+              "description": "Initial working directory shown in the prompt."
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "optional": true,
+              "description": "Prompt symbol shown after the working directory."
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": "Multiplies the elapsed session time while playing."
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "optional": true,
+              "description": "Externally holds playback where it is."
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "optional": true,
+              "description": "Replays after a short rest when playback reaches the end."
+            },
+            {
+              "name": "rows",
+              "type": "number",
+              "optional": true,
+              "description": "Number of terminal rows to keep visible."
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "optional": true,
+              "description": "Shows a copy control for all commands."
+            },
+            {
+              "name": "accent",
+              "type": "string",
+              "optional": true,
+              "description": "CSS color used for the caret, links, progress fill, and scrubber."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name for the terminal figure."
+            },
+            {
+              "name": "caption",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Optional visible caption below the terminal."
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+          ]
         }
       }
     },
@@ -33065,6 +34596,211 @@
             }
           ],
           "heritage": []
+        }
+      }
+    },
+    "upgrade-prompt": {
+      "typeName": "UpgradePromptProps",
+      "props": [
+        {
+          "name": "used",
+          "type": "number",
+          "required": false,
+          "defaultValue": "50",
+          "description": "How much of the allowance is used."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false,
+          "defaultValue": "50",
+          "description": "The current plan's allowance. At or above it, the card reads Limit reached."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"exports\"",
+          "description": "What is counted, always plural, such as exports, seats or projects."
+        },
+        {
+          "name": "resetsOn",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Nov 1\"",
+          "description": "When the current allowance resets."
+        },
+        {
+          "name": "plan",
+          "type": "UpgradePlan",
+          "required": false,
+          "description": "The one next plan offered by the prompt."
+        },
+        {
+          "name": "interval",
+          "type": "\"monthly\" | \"yearly\"",
+          "required": false,
+          "description": "Controlled billing interval."
+        },
+        {
+          "name": "defaultInterval",
+          "type": "\"monthly\" | \"yearly\"",
+          "required": false,
+          "defaultValue": "\"yearly\"",
+          "description": "Billing interval on mount when interval is left uncontrolled."
+        },
+        {
+          "name": "onIntervalChange",
+          "type": "(interval: \"monthly\" | \"yearly\") => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onUpgrade",
+          "type": "( selection: UpgradeSelection, signal: AbortSignal, ) => Promise<void>",
+          "required": false,
+          "description": "Starts the upgrade. Rejecting shows the error under the price."
+        },
+        {
+          "name": "onUpgraded",
+          "type": "(selection: UpgradeSelection) => void",
+          "required": false,
+          "description": "Called after the success state becomes visible."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "required": false,
+          "description": "Called by Maybe later."
+        },
+        {
+          "name": "onContinue",
+          "type": "() => void",
+          "required": false,
+          "description": "Called by Continue after an upgrade."
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Replaces the default limit title."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "required": false,
+          "description": "Replaces the default line under the title."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "UpgradePromptProps": {
+          "members": [
+            {
+              "name": "used",
+              "type": "number",
+              "optional": true,
+              "description": "How much of the allowance is used."
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "optional": true,
+              "description": "The current plan's allowance. At or above it, the card reads Limit reached."
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "optional": true,
+              "description": "What is counted, always plural, such as exports, seats or projects."
+            },
+            {
+              "name": "resetsOn",
+              "type": "string",
+              "optional": true,
+              "description": "When the current allowance resets."
+            },
+            {
+              "name": "plan",
+              "type": "UpgradePlan",
+              "optional": true,
+              "description": "The one next plan offered by the prompt."
+            },
+            {
+              "name": "interval",
+              "type": "\"monthly\" | \"yearly\"",
+              "optional": true,
+              "description": "Controlled billing interval."
+            },
+            {
+              "name": "defaultInterval",
+              "type": "\"monthly\" | \"yearly\"",
+              "optional": true,
+              "description": "Billing interval on mount when interval is left uncontrolled."
+            },
+            {
+              "name": "onIntervalChange",
+              "type": "(interval: \"monthly\" | \"yearly\") => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onUpgrade",
+              "type": "( selection: UpgradeSelection, signal: AbortSignal, ) => Promise<void>",
+              "optional": true,
+              "description": "Starts the upgrade. Rejecting shows the error under the price."
+            },
+            {
+              "name": "onUpgraded",
+              "type": "(selection: UpgradeSelection) => void",
+              "optional": true,
+              "description": "Called after the success state becomes visible."
+            },
+            {
+              "name": "onDismiss",
+              "type": "() => void",
+              "optional": true,
+              "description": "Called by Maybe later."
+            },
+            {
+              "name": "onContinue",
+              "type": "() => void",
+              "optional": true,
+              "description": "Called by Continue after an upgrade."
+            },
+            {
+              "name": "title",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Replaces the default limit title."
+            },
+            {
+              "name": "description",
+              "type": "React.ReactNode",
+              "optional": true,
+              "description": "Replaces the default line under the title."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+          ]
         }
       }
     },
@@ -33624,6 +35360,106 @@
         }
       }
     },
+    "voice-recorder": {
+      "typeName": "VoiceRecorderProps",
+      "props": [
+        {
+          "name": "defaultMessages",
+          "type": "VoiceMessage[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Messages already in the thread, oldest first."
+        },
+        {
+          "name": "onSend",
+          "type": "(message: VoiceMessage) => void",
+          "required": false,
+          "description": "Called with each take sent into the thread."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false,
+          "description": "Called when a take is discarded with the trash button or Escape."
+        },
+        {
+          "name": "maxDuration",
+          "type": "number",
+          "required": false,
+          "defaultValue": "60",
+          "description": "Seconds before simulated recording stops automatically."
+        },
+        {
+          "name": "sentMeta",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Just now\"",
+          "description": "Meta line under messages sent from this recorder."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Voice messages\"",
+          "description": "Accessible name of the recorder and its thread."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "VoiceRecorderProps": {
+          "members": [
+            {
+              "name": "defaultMessages",
+              "type": "VoiceMessage[]",
+              "optional": true,
+              "description": "Messages already in the thread, oldest first."
+            },
+            {
+              "name": "onSend",
+              "type": "(message: VoiceMessage) => void",
+              "optional": true,
+              "description": "Called with each take sent into the thread."
+            },
+            {
+              "name": "onCancel",
+              "type": "() => void",
+              "optional": true,
+              "description": "Called when a take is discarded with the trash button or Escape."
+            },
+            {
+              "name": "maxDuration",
+              "type": "number",
+              "optional": true,
+              "description": "Seconds before simulated recording stops automatically."
+            },
+            {
+              "name": "sentMeta",
+              "type": "string",
+              "optional": true,
+              "description": "Meta line under messages sent from this recorder."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Accessible name of the recorder and its thread."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
     "waffle-chart": {
       "typeName": "WaffleChartProps",
       "props": [
@@ -33816,6 +35652,172 @@
               "name": "className",
               "type": "string",
               "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "wallet-stack": {
+      "typeName": "WalletStackProps",
+      "props": [
+        {
+          "name": "cards",
+          "type": "WalletStackCard[]",
+          "required": true,
+          "description": "Cards in stack order, with the first card in front."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Wallet\"",
+          "description": "Heading above the stack and accessible name of the wallet."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"USD\"",
+          "description": "ISO currency code used for balances and activity."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"en-US\"",
+          "description": "Locale used for number formatting."
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(card: WalletStackCard | null) => void",
+          "required": false,
+          "description": "Called with an opened card, or null when it returns to the stack."
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "WalletStackProps": {
+          "members": [
+            {
+              "name": "cards",
+              "type": "WalletStackCard[]",
+              "optional": false,
+              "description": "Cards in stack order, with the first card in front."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "optional": true,
+              "description": "Heading above the stack and accessible name of the wallet."
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "optional": true,
+              "description": "ISO currency code used for balances and activity."
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "optional": true,
+              "description": "Locale used for number formatting."
+            },
+            {
+              "name": "onSelectedChange",
+              "type": "(card: WalletStackCard | null) => void",
+              "optional": true,
+              "description": "Called with an opened card, or null when it returns to the stack."
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"children\">"
+          ]
+        },
+        "WalletCardProps": {
+          "members": [
+            {
+              "name": "card",
+              "type": "WalletStackCard",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "count",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "front",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "expanded",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "tabbable",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "tilt",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "balanceText",
+              "type": "string",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "selectedAbove",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "motionValues",
+              "type": "WalletMotionValues",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onSelect",
+              "type": "() => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "slotRef",
+              "type": "(node: HTMLDivElement | null) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "buttonRef",
+              "type": "(node: HTMLButtonElement | null) => void",
+              "optional": false,
               "description": ""
             }
           ],
