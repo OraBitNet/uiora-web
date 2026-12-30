@@ -250,12 +250,13 @@ export class RemotePreview extends React.Component<RemotePreviewProps, PreviewSt
       if (token !== this.token || !this.host) return;
       // Older bundles don't notify on commit. Their first DOM insertion signals readiness.
       observer = new MutationObserver(onReady);
-      observer.observe(this.host, { childList: true });
+      observer.observe(this.host, { childList: true, subtree: true });
       if (demo !== undefined) {
         if (!bundle.mountDemo || !bundle.demoNames?.includes(demo)) {
           throw new Error(`找不到演示 “${demo}”，请检查链接。`);
         }
         this.handle = bundle.mountDemo(this.host, demo, this.collectProps(), { onReady, onError });
+        if (this.host.childElementCount > 0) onReady();
       } else if (bundle.mountNamed && exportName) {
         this.handle = bundle.mountNamed(this.host, exportName, this.collectProps());
       } else {

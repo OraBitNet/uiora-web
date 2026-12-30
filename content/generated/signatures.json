@@ -10855,6 +10855,36 @@
         }
       ]
     },
+    "spoiler-dust": {
+      "typeName": "SpoilerDustProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "spotlight-card": {
       "typeName": "SpotlightCardProps",
       "props": [
@@ -11100,6 +11130,66 @@
         }
       ]
     },
+    "stretch-refresh": {
+      "typeName": "StretchRefreshProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "readonly T[]",
+          "required": true
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "required": true
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T) => React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "onRefresh",
+          "type": "() => Promise<string | void>",
+          "required": true
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "refreshLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "sunburst": {
       "typeName": "SunburstProps",
       "props": [
@@ -11235,6 +11325,121 @@
         {
           "name": "id",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "team-switcher": {
+      "typeName": "TeamSwitcherProps",
+      "props": [
+        {
+          "name": "workspaces",
+          "type": "Workspace[]",
+          "required": false
+        },
+        {
+          "name": "teams",
+          "type": "TeamSwitcherTeam[]",
+          "required": false
+        },
+        {
+          "name": "items",
+          "type": "TeamSwitcherTeam[]",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, workspace: Workspace) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onSwitch",
+          "type": "(workspace: Workspace, signal: AbortSignal) => Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onCreateWorkspace",
+          "type": "(name: string, signal: AbortSignal) => Promise<Workspace | void>",
+          "required": false
+        },
+        {
+          "name": "onJoinWorkspace",
+          "type": "(invite: string, signal: AbortSignal) => Promise<Workspace | void>",
+          "required": false
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "globalShortcuts",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "simulatedDelay",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onCreate",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onManage",
+          "type": "() => void",
           "required": false
         }
       ]
@@ -11375,6 +11580,126 @@
         {
           "name": "iconOnly",
           "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "ticket-tear": {
+      "typeName": "TicketTearProps",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "stub",
+          "type": "React.ReactNode",
+          "required": true
+        },
+        {
+          "name": "torn",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultTorn",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onTornChange",
+          "type": "(torn: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "stubWidth",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "required": false
+        }
+      ]
+    },
+    "time-dial": {
+      "typeName": "TimeDialProps",
+      "props": [
+        {
+          "name": "cities",
+          "type": "TimeDialCity[]",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "homeId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultHomeId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onHomeChange",
+          "type": "(id: string) => void",
+          "required": false
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "weekday",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "required": false
+        },
+        {
+          "name": "workingHours",
+          "type": "[number, number]",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
           "required": false
         }
       ]
@@ -11679,6 +12004,91 @@
         }
       ]
     },
+    "tone-tuner": {
+      "typeName": "ToneTunerProps",
+      "props": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "rewrite",
+          "type": "(request: ToneRewriteRequest, signal: AbortSignal) => Promise<string>",
+          "required": false
+        },
+        {
+          "name": "value",
+          "type": "ToneSettings",
+          "required": false
+        },
+        {
+          "name": "defaultValue",
+          "type": "ToneSettings",
+          "required": false
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: ToneSettings) => void",
+          "required": false
+        },
+        {
+          "name": "onRewrite",
+          "type": "(text: string, value: ToneSettings) => void",
+          "required": false
+        },
+        {
+          "name": "onCopy",
+          "type": "(text: string) => void",
+          "required": false
+        },
+        {
+          "name": "recipient",
+          "type": "ToneRecipient",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "presets",
+          "type": "TonePreset[]",
+          "required": false
+        },
+        {
+          "name": "debounceMs",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "showChanges",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultShowChanges",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onShowChangesChange",
+          "type": "(show: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "tooltip": {
       "typeName": "TooltipProps",
       "props": [
@@ -11909,6 +12319,101 @@
         }
       ]
     },
+    "trial-banner": {
+      "typeName": "TrialBannerProps",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"banner\" | \"card\" | \"pill\"",
+          "required": false
+        },
+        {
+          "name": "plan",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "daysLeft",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "trialDays",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "endsAt",
+          "type": "Date | number | string",
+          "required": false
+        },
+        {
+          "name": "warnAt",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "features",
+          "type": "TrialFeature[]",
+          "required": false
+        },
+        {
+          "name": "lossSummary",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onAddPayment",
+          "type": "(signal: AbortSignal) => AsyncResult",
+          "required": false
+        },
+        {
+          "name": "onComparePlans",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onManageBilling",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onSnooze",
+          "type": "(snooze: TrialSnooze) => void",
+          "required": false
+        },
+        {
+          "name": "collapseTo",
+          "type": "\"pill\" | \"none\"",
+          "required": false
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "snoozable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "two-factor-setup": {
       "typeName": "TwoFactorSetupProps",
       "props": [
@@ -11965,6 +12470,71 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "typewriter-terminal": {
+      "typeName": "TypewriterTerminalProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "TypewriterTerminalStep[]",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "copyable",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "caption",
+          "type": "React.ReactNode",
           "required": false
         }
       ]
@@ -12065,6 +12635,86 @@
         {
           "name": "ref",
           "type": "Ref<UndoToastHandle>",
+          "required": false
+        }
+      ]
+    },
+    "upgrade-prompt": {
+      "typeName": "UpgradePromptProps",
+      "props": [
+        {
+          "name": "used",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "resetsOn",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "plan",
+          "type": "UpgradePlan",
+          "required": false
+        },
+        {
+          "name": "interval",
+          "type": "\"monthly\" | \"yearly\"",
+          "required": false
+        },
+        {
+          "name": "defaultInterval",
+          "type": "\"monthly\" | \"yearly\"",
+          "required": false
+        },
+        {
+          "name": "onIntervalChange",
+          "type": "(interval: \"monthly\" | \"yearly\") => void",
+          "required": false
+        },
+        {
+          "name": "onUpgrade",
+          "type": "( selection: UpgradeSelection, signal: AbortSignal, ) => Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onUpgraded",
+          "type": "(selection: UpgradeSelection) => void",
+          "required": false
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onContinue",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
           "required": false
         }
       ]
@@ -12284,6 +12934,46 @@
         }
       ]
     },
+    "voice-recorder": {
+      "typeName": "VoiceRecorderProps",
+      "props": [
+        {
+          "name": "defaultMessages",
+          "type": "VoiceMessage[]",
+          "required": false
+        },
+        {
+          "name": "onSend",
+          "type": "(message: VoiceMessage) => void",
+          "required": false
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "maxDuration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "sentMeta",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
     "waffle-chart": {
       "typeName": "WaffleChartProps",
       "props": [
@@ -12360,6 +13050,36 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "wallet-stack": {
+      "typeName": "WalletStackProps",
+      "props": [
+        {
+          "name": "cards",
+          "type": "WalletStackCard[]",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(card: WalletStackCard | null) => void",
           "required": false
         }
       ]

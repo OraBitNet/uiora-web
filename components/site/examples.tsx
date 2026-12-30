@@ -132,7 +132,12 @@ export function Examples({ slug, preview }: { slug: string; preview?: RegistryPr
               block={example.block}
               canvas={example.canvas}
               definition={example.shell && example.demo ? {
-                slug, title: example.title, demo: example.demo, preview, canvas: example.canvas,
+                slug,
+                title: example.title,
+                demo: example.demo,
+                preview,
+                canvas: example.canvas,
+                shell: example.shell,
                 strategy: preview?.strategy ?? "inline",
               } : undefined}
               code={example.code}

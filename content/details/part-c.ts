@@ -86,6 +86,29 @@ export const detailsC: Record<string, ComponentDetail> = {
     notesForAi:
       "客户端组件；值是 24 小时制 \"HH:mm\" 字符串，format 的 12h 只影响显示。minuteStep 只接受 1、5、10、15、30。",
   },
+  "time-dial": {
+    whenNotToUse: [
+      "只需要选择一个本地时间时用 time-picker，不必引入世界时钟和城市列表。",
+      "日期与时间必须一起选择时用 date-reel 或 calendar 搭配 time-picker。",
+      "只是选择一个数值区间时用 slider。",
+    ],
+    keyboard: [
+      { keys: "right", action: "向前移动 15 分钟，ArrowUp 等效" },
+      { keys: "left", action: "向后移动 15 分钟，ArrowDown 等效" },
+      { keys: "pageup", action: "向前移动 1 小时" },
+      { keys: "pagedown", action: "向后移动 1 小时" },
+      { keys: "home", action: "跳到主城市当天的 00:00" },
+      { keys: "end", action: "跳到主城市当天的 23:45" },
+    ],
+    motion:
+      "拖拽时城市标点跟随指针，释放后按速度滑向最近的 15 分钟并用弹簧停稳；越界会先拉伸再回弹。中央与城市行数字逐位滚动，主城市切换时高亮行在列表内滑动，太阳与月亮在昼夜边界翻转。减少动效时取消惯性、位移和模糊，只更新文字与状态。",
+    responsive:
+      "根容器上限 720px；容器达到 600px 时表盘与城市列表并排，低于 600px 时上下堆叠。表盘本体最大 288px，触摸拖拽不会滚动页面；低于 360px 时收紧城市行间距。",
+    performance:
+      "表盘面只渲染一组 SVG 路径和刻度，拖动位置以单个数值状态驱动；城市 offsets 是固定值，不包含时区数据库。",
+    notesForAi:
+      "value 存参考日的 UTC 分钟，不是主城市本地分钟；跨日时允许超出 0–1439。按目标日期传入已经处理夏令时的 offset，并用 workingHours 表达团队共同工作时段。",
+  },
   "color-picker": {
     whenNotToUse: [
       "只在一组预设色里挑时用 chip-group，不必开放任意取色。",
