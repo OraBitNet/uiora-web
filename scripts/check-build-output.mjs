@@ -4,10 +4,18 @@ import { existsSync } from "node:fs";
 import { glob, readFile } from "node:fs/promises";
 import { libraryItems } from "../content/generated/registry.ts";
 import { itemDocPath } from "../content/library.ts";
-import { readSkill, SKILL_NAMES } from "../content/skill.ts";
-import { installCommandFor, MCP_URL, REGISTRY_TEMPLATE, registryItemUrl, siteUrl } from "../lib/config.ts";
+import { readSkill, SKILL_NAMES, skillFiles } from "../content/skill.ts";
+import {
+  installCommandFor,
+  MCP_URL,
+  REGISTRY_TEMPLATE,
+  REGISTRY_URL,
+  registryItemUrl,
+  siteUrl,
+} from "../lib/config.ts";
 
 const readJson = async (file) => JSON.parse(await readFile(file, "utf8"));
+const isVercel = process.env.VERCEL === "1";
 const { routes } = await readJson(".next/prerender-manifest.json");
 const appRoutes = Object.values(await readJson(".next/app-path-routes-manifest.json"));
 const { redirects, rewrites } = await readJson(".next/routes-manifest.json");
@@ -16,14 +24,23 @@ const retired = /^\/(?:account|admin|login|setup|register|auth|oauth|checkout|bi
 assert.deepEqual(appRoutes.filter((route) => /^\/(api|r)(\/|$)/.test(route)).sort(),
   ["/api/mcp", ...skillRoutes].sort(), "应用 API 与分发路由不符");
 for (const route of appRoutes) assert.doesNotMatch(route, retired);
-for (const { source, destination } of [...redirects, ...Object.values(rewrites).flat()]) {
+const registryRewriteSource = "/r/:path((?!pro(?:/|$))[A-Za-z0-9._/-]+\\.json)";
+const registryRewrite = rewrites.fallback?.find(({ source }) => source === registryRewriteSource);
+assert(registryRewrite, "缺少 /r registry fallback rewrite");
+assert.equal(registryRewrite.destination, `${REGISTRY_URL}/r/:path`);
+assert(!rewrites.beforeFiles?.some(({ source }) => source === registryRewriteSource));
+assert(!rewrites.afterFiles?.some(({ source }) => source === registryRewriteSource));
+const rewriteEntries = Object.values(rewrites).flat();
+for (const { source, destination } of [...redirects, ...rewriteEntries]) {
   if (source === "/docs/migrate-from-shadcn" && destination === "/docs/ai#migration-skill") continue;
+  if (source === registryRewrite.source) continue;
   assert.doesNotMatch(source, retired);
   assert.doesNotMatch(destination, retired);
   assert.doesNotMatch(source, /^\/(?:api|r)\//);
 }
 assert.deepEqual((await readJson(".next/server/middleware-manifest.json")).middleware, {});
 assert(!existsSync(".next/standalone/app/page.tsx"), "standalone 意外打包了站点源码");
+if (isVercel) assert(!existsSync(".next/standalone"), "Vercel 目标不应生成 standalone");
 for await (const file of glob([".next/server/**/*.js", ".next/static/**/*.js"])) {
   assert.doesNotMatch(await readFile(file, "utf8"), /registry\/uiora|uiora-pro\b|uiora_pro_|\/r\/pro\/|better-auth|drizzle-orm|\bget_skill\b/, file);
 }
@@ -109,7 +126,17 @@ for (const name of SKILL_NAMES) {
     assert.deepEqual(entry, { path: `content/${path}`, target, type: "registry:file", content }, target);
     assert.equal(await staticContent(`/${path}`), content, path);
     assert.equal(routes[`/${path}`].initialHeaders["x-uiora-skill-hash"], contentHash);
-    assert(existsSync(`.next/standalone/content/${path}`), `standalone 缺少 ${path}`);
+    if (!isVercel) assert(existsSync(`.next/standalone/content/${path}`), `standalone 缺少 ${path}`);
   }
 }
-console.log(`构建产物 OK：${libraryItems.length} 个详情页和 Markdown、三个文本索引、MCP 配置与 ${SKILL_NAMES.length} 个 Skill 包。`);
+
+const mcpTrace = await readJson(".next/server/app/api/mcp/route.js.nft.json");
+const tracedFiles = mcpTrace.files.map((file) => file.replaceAll("\\", "/"));
+for (const name of SKILL_NAMES) {
+  for (const file of skillFiles(name)) {
+    const path = `content/skills/${name}/${file}`;
+    assert(tracedFiles.some((entry) => entry.endsWith(path)), `MCP 函数追踪缺少 ${path}`);
+  }
+}
+
+console.log(`构建产物 OK（${isVercel ? "Vercel" : "standalone"}）：${libraryItems.length} 个详情页和 Markdown、三个文本索引、MCP 配置与 ${SKILL_NAMES.length} 个 Skill 包。`);

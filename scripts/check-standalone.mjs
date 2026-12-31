@@ -158,7 +158,12 @@ async function checkProtocol() {
 
 const server = spawn(process.execPath, ["server.js"], {
   cwd: ".next/standalone",
-  env: { HOSTNAME: host, PORT: String(port), NEXT_TELEMETRY_DISABLED: "1" },
+  env: {
+    ...process.env,
+    HOSTNAME: host,
+    PORT: String(port),
+    NEXT_TELEMETRY_DISABLED: "1",
+  },
   stdio: ["ignore", "pipe", "inherit"],
   windowsHide: true,
 });
@@ -176,10 +181,13 @@ try {
   assert(await Promise.race([listening, closed.then(() => false)]), "standalone 启动失败");
   clearTimeout(timeout);
   for (const route of ["/", "/docs", "/components", "/blocks", "/screens", "/docs/ai", "/llms.txt"]) await get(route);
+  const home = await fetch(`${base}/`, { redirect: "manual", signal: AbortSignal.timeout(10_000) });
+  assert.equal(home.headers.get("x-content-type-options"), "nosniff");
+  await home.text();
   for (const route of [
     "/setup", "/login", "/account", "/account/billing", "/admin", "/saved", "/presets/test.json",
     "/api/setup/status", "/api/auth/session", "/api/account/team", "/api/admin/users", "/api/github-stars",
-    "/r/button.json", "/r/pro/button.json", "/api/checkout", "/oauth",
+    "/r/pro/button.json", "/r/not-json", "/api/checkout", "/oauth",
   ]) await get(route, 404);
   await checkProtocol();
   console.log("Standalone OK：公开入口、退役路径、MCP 工具与全部 Skill 文件通过 HTTP 验证。");
