@@ -76,7 +76,7 @@ npm run check
 npm run dev
 ```
 
-本地预览优先使用 `../uiora/public/preview/`，缺少对应文件时从注册表源站加载。复现 CI 时，在 `npm run check` 通过后依次运行 Docker 目标的 `npm run build`、`npm run check:build-output`、`npm run check:standalone`，再以 `VERCEL=1` 重复构建与产物检查。与组件库并排检出时还会核对清单和迁移 CLI。
+本地预览优先使用 `../uiora/public/preview/`，缺少对应文件时从注册表源站加载。复现 CI 时，在 `npm run check` 通过后依次运行 Docker 目标的 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`；Vercel 产物的构建与部署交给 Vercel Git 集成。与组件库并排检出时还会核对清单和迁移 CLI。
 
 ### 使用已发布的产物
 
