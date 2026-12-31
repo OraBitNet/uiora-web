@@ -4,6 +4,7 @@ import "./globals.css";
 import { PreviewPrefetch } from "@/components/site/preview-prefetch";
 import { SiteHeader } from "@/components/site/site-header";
 import { siteUrl } from "@/lib/config";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -80,6 +81,7 @@ export default function RootLayout({
         <PreviewPrefetch />
         <SiteHeader />
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
