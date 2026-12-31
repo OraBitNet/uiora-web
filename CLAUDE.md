@@ -24,7 +24,7 @@
 
 ## 常用命令
 
-使用 Node.js 24。站点 CI 依次执行 `npm run check`、Docker 目标的 `npm run build`、`npm run check:build-output`、`npm run check:standalone`，并分别验证 Vercel 目标产物和 Docker 单进程运行。
+使用 Node.js 24。站点 CI 依次执行 `npm run check`、Docker 目标的 `npm run build`、`npm run check:build-output`、`npm run check:standalone`，并验证 Docker 单进程运行。Vercel 由平台 Git 集成负责构建、Preview 和 Production 部署。
 
 ```bash
 npm run generate:registry   # 生成站点清单与变更记录
@@ -137,7 +137,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 1. 在 `uiora/` 完成声明、演示和源码变更，构建分发与预览产物。站点直接引用的组件有变更时同步 `components/uiora/`。
 2. 在站点运行 `npm run generate:registry`。涉及 Props 或示例时再运行 `npm run generate:docs`。将 `content/generated/` 的相关变更随仓库提交。
 3. 核对文案、示例及详情路径。运行 `npm run check`，其中 `check:consumer` 校验站点的消费端边界，`check:search` 使用本地模型检验可浏览条目。
-4. 完整构建验证依次执行 Docker 目标的 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`，再用 `VERCEL=1 npm run build` 与 `VERCEL=1 npm run check:build-output` 验证 Vercel 目标。
+4. 完整构建验证依次执行 Docker 目标的 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`。Vercel 目标由平台 Preview/Production 部署验证；本地排查时也可自行使用 `VERCEL=1` 构建，但不属于 CI 门禁。
 
 ## 代码风格
 
@@ -162,7 +162,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 | 维度 | uiora | 本仓库 |
 | --- | --- | --- |
 | 职责 | 组件源码、token、registry 声明、分发内容校验 | 文档站、示例、Props、MCP 与 Skill 包 |
-| 质量门禁 | `npm run check`（含注册表、逐项依赖和预览校验） | `npm run check`、Docker/Vercel 双目标构建、`npm run check:build-output`、`npm run check:standalone` |
+| 质量门禁 | `npm run check`（含注册表、逐项依赖和预览校验） | `npm run check`、Docker 构建与冒烟、`npm run check:build-output`、`npm run check:standalone` |
 | registry 源码 | 唯一事实来源 | 生成清单（随仓库提交） |
 | 文档站代码 | 不含 | 全部在此 |
 
