@@ -8,12 +8,8 @@ services:
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://ui.orabit.net}
     restart: unless-stopped
     environment:
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://ui.orabit.net}
       UIORA_REGISTRY_URL: ${UIORA_REGISTRY_URL:-https://registry.orabit.net}
+    # 单容器直接提供 HTTP；TLS、限流和外部探活按部署环境另行处理。
     ports:
-      - "${UIORA_BIND_HOST:-127.0.0.1}:${UIORA_WEB_PORT:-3008}:3000"
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/', {redirect:'manual'}).then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"]
-      interval: 15s
-      timeout: 5s
-      retries: 5
-      start_period: 20s
+      - "${UIORA_BIND_HOST:-0.0.0.0}:${UIORA_WEB_PORT:-3008}:3000"

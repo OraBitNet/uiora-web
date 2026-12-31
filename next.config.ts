@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { REGISTRY_URL } from "./lib/config";
 
 /**
  * 组件改名时，在这里登记旧 slug → 新 slug。
@@ -14,9 +15,24 @@ const RETIRED_PAGES: Record<string, string> = {
   "/docs/migrate-from-shadcn": "/docs/ai#migration-skill",
 };
 
+const SECURITY_HEADERS = [
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=31536000; includeSubDomains",
+  },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+];
+
+/** registry 的未知路径会回退到 HTML，因此只代理 JSON 并保留退役的 pro 路径为 404。 */
+const REGISTRY_REWRITE_SOURCE = "/r/:path((?!pro(?:/|$))[A-Za-z0-9._/-]+\\.json)";
+
+/** Vercel 使用平台原生 Next 产物，Docker 才需要可独立运行的 standalone。 */
+const isVercel = process.env.VERCEL === "1";
+
 const nextConfig: NextConfig = {
-  // Docker 部署只带运行时需要的文件，镜像体积与启动时间都由 standalone 决定。
-  output: "standalone",
+  ...(isVercel ? {} : { output: "standalone" }),
   // MCP 在运行时读取分册和迁移脚本，静态 Skill 包在构建时生成。
   outputFileTracingIncludes: {
     "/api/mcp": ["./content/skills/**/*"],
@@ -35,6 +51,27 @@ const nextConfig: NextConfig = {
         destination,
         statusCode: 301 as const,
       })),
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [],
+      // 精确与动态路由先匹配，因此两个 Skill 包不会被转发到 registry。
+      fallback: [
+        {
+          source: REGISTRY_REWRITE_SOURCE,
+          destination: `${REGISTRY_URL}/r/:path`,
+        },
+      ],
+    };
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: SECURITY_HEADERS,
+      },
     ];
   },
 };

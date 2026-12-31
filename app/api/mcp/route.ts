@@ -16,7 +16,23 @@ import { searchItems } from "@/lib/search/items";
 
 export const dynamic = "force-dynamic";
 
-const allowedHosts = [new URL(siteUrl()).hostname, ...localhostAllowedHostnames()];
+function envHostname(value: string | undefined) {
+  const host = value?.trim();
+  if (!host) return undefined;
+  try {
+    return new URL(host.includes("://") ? host : `https://${host}`).hostname;
+  } catch {
+    return undefined;
+  }
+}
+
+const allowedHosts = Array.from(new Set([
+  new URL(siteUrl()).hostname,
+  envHostname(process.env.VERCEL_URL),
+  envHostname(process.env.VERCEL_BRANCH_URL),
+  envHostname(process.env.VERCEL_PROJECT_PRODUCTION_URL),
+  ...localhostAllowedHostnames(),
+].filter((host): host is string => Boolean(host))));
 const cacheHint = { ttlMs: 300_000, cacheScope: "public" } as const;
 const annotations = { readOnlyHint: true, openWorldHint: false };
 const itemName = z.string().trim().min(1).transform((value) => value.replace(/^@uiora\//, ""));

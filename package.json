@@ -9,7 +9,7 @@
     "url": "git+https://github.com/OraBitNet/uiora-web.git"
   },
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "scripts": {
     "generate:registry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-registry.mjs",

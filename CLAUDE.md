@@ -7,7 +7,7 @@
 本仓库是 uiora 的公开文档站，提供阅读、安装与只读 AI 接口。
 
 1. **文档站**：基于 Next.js App Router，展示组件、Props、示例、安装、主题与可访问性约定。
-2. **分发入口**：`/r/*` 由 Nginx 直接代理到 `registry.orabit.net`；站点保留 `/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json`，用于拼装 Skill 安装包。
+2. **分发入口**：Next.js fallback rewrite 把未命中的 `/r/*.json` 透明代理到 `registry.orabit.net`；站点保留 `/r/uiora-skill.json` 与 `/r/migrate-from-shadcn-skill.json`，用于拼装 Skill 安装包。Nginx 只作为可选边缘层。
 
 组件源码、CSS Modules、设计 token 及 `registry/items/<kind>/<name>.ts` 中的条目声明由 [uiora](https://github.com/OraBitNet/uiora) 维护。站点通过 shadcn CLI 将需要的组件安装到 `components/uiora/`，通过 `npm run generate:registry` 将索引、目录和预览信息合并到 `content/generated/registry.ts`。消费端代码和生成清单随站点提交。禁止在站点建立 `registry/` 源码镜像。
 
@@ -24,7 +24,7 @@
 
 ## 常用命令
 
-使用 Node.js 24 或更高版本。站点 CI 依次执行 `npm run check`、`npm run build`、`npm run check:build-output`、`npm run check:standalone` 和 `docker compose config --quiet`。
+使用 Node.js 24。站点 CI 依次执行 `npm run check`、Docker 目标的 `npm run build`、`npm run check:build-output`、`npm run check:standalone`，并分别验证 Vercel 目标产物和 Docker 单进程运行。
 
 ```bash
 npm run generate:registry   # 生成站点清单与变更记录
@@ -41,7 +41,7 @@ npm run check:build-output  # 校验生产构建产物
 npm run check:standalone    # 用临时端口验证独立运行的文档与 AI 服务
 ```
 
-部署使用 Next.js standalone。Compose 仅运行 web，默认映射 `127.0.0.1:3008` 到容器的 `3000`，健康检查要求首页直接返回 200。Nginx 负责 TLS、registry 回源与 MCP 限流，配置见 `deploy/nginx/`。
+部署支持 Vercel 与单容器 Docker。Docker 使用 Next.js standalone，Compose 仅运行 web，默认映射 `0.0.0.0:3008` 到容器的 `3000`，不配置容器内健康检查，运行期只保留 `node server.js`。Vercel 使用平台原生 Next 产物。两种方式都由 Next fallback rewrite 代理 `/r/*.json`；Nginx 配置仅作为可选的 TLS、缓存与限流层。应用不内置 MCP 限流，公网部署须由 Vercel Firewall、云负载均衡或其他边缘层提供。
 
 本地联调时先在相邻的 `uiora/` 运行 `npm run check`。站点生成脚本默认读取 `../uiora/public/r/` 和 `../uiora/public/preview/index.json`。要读取远端产物，运行脚本时在进程环境里设置 `UIORA_REGISTRY_URL`。脚本由 Node 直接执行，`.env.local` 由 Next.js 加载。示例代码始终从本地 `../uiora/preview/demos/` 提取。
 
@@ -78,7 +78,7 @@ content/a11y.ts               各组件可访问性说明
 content/skill.ts              Skill 清单、包级哈希与安装包
 lib/config.ts                 站点、registry 公开地址与安装命令
 lib/search/                   进程内的本地检索
-deploy/nginx/                 TLS、缓存与限流配置
+deploy/nginx/                 可选的 Nginx TLS、缓存与限流配置
 scripts/generate-registry.mjs 从发布产物生成元数据模块
 scripts/generate-docs.mjs     用 TS Compiler API 生成 Props/签名，并序列化演示代码
 scripts/check-content.mjs     文档覆盖校验（先校验生成物是否最新）
@@ -100,7 +100,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 - **`params` 与 `searchParams` 是 Promise**，必须 `await`。参考 `app/components/[slug]/page.tsx`。
 - Route Handler 使用标准 `Response.json()`，不要套旧版 `NextResponse` 习惯。
 - App Router 默认服务端组件；服务端代码不要 import 进客户端组件。
-- registry 的 `/r/*` 不在 Next 应用内处理：生产由 Nginx 代理到 `registry.orabit.net`；应用只保留两个 Skill 安装包的静态 Route Handler。
+- registry 的普通 `/r/*.json` 由 `next.config.ts` 的 fallback rewrite 代理到 `registry.orabit.net`；不要新增 `/r/[name]` Route Handler。应用只保留两个 Skill 安装包的静态 Route Handler。
 - 使用不熟悉的 API 前，先查 `node_modules/next/dist/docs/`，不要凭记忆写旧版本写法。
 - `next dev` 会维护 `AGENTS.md` 中的 Next.js 提示块。该文件由本仓库的 `.gitignore` 忽略，团队共用约定写入 `CLAUDE.md`。
 
@@ -122,7 +122,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 - `/api/mcp` 是唯一 API。用官方 SDK v2 的 `createMcpHandler` 与 `legacy: "reject"` 提供 MCP 2026-07-28，工具输入通过 Zod 4 校验。这两项依赖仅用于站点服务端。
 - `search_components`、`list_components`、`get_component`、`get_install_command`、`get_changelog` 均只读。检索使用本地哈希向量和关键词重排。
 - `server/discover` 声明 `io.modelcontextprotocol/skills`。`skills/list` 和 `skills/get` 返回清单，`resources/read` 按 URI 返回文件。MCP 与静态安装包共用 `content/skill.ts`，逐文件摘要覆盖实际响应内容。两个迁移脚本须与相邻组件库逐字节一致。
-- 安装组件统一使用 `@uiora/<name>`。源码与索引链接使用 `https://registry.orabit.net/r/`，两个 Skill 安装包使用站点的完整 URL。`UIORA_REGISTRY_URL` 用于生成和预览回源。`NEXT_PUBLIC_SITE_URL` 在构建时写入页面和客户端配置。
+- 安装组件统一使用 `@uiora/<name>`。源码与索引链接使用 `https://registry.orabit.net/r/`，两个 Skill 安装包使用站点的完整 URL。`UIORA_REGISTRY_URL` 用于生成和预览回源。`NEXT_PUBLIC_SITE_URL` 在构建时写入页面与客户端配置，并在运行期参与 MCP host 校验。
 
 ## 样式规范
 
@@ -137,7 +137,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 1. 在 `uiora/` 完成声明、演示和源码变更，构建分发与预览产物。站点直接引用的组件有变更时同步 `components/uiora/`。
 2. 在站点运行 `npm run generate:registry`。涉及 Props 或示例时再运行 `npm run generate:docs`。将 `content/generated/` 的相关变更随仓库提交。
 3. 核对文案、示例及详情路径。运行 `npm run check`，其中 `check:consumer` 校验站点的消费端边界，`check:search` 使用本地模型检验可浏览条目。
-4. 完整构建验证依次执行 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`。
+4. 完整构建验证依次执行 Docker 目标的 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`，再用 `VERCEL=1 npm run build` 与 `VERCEL=1 npm run check:build-output` 验证 Vercel 目标。
 
 ## 代码风格
 
@@ -152,7 +152,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 
 - 在 `components/uiora/` 里直接改组件行为：下次安装会覆盖。改 uiora 后重新安装。
 - 改了 registry 条目却忘了重新生成 `content/generated/registry.ts`：详情页、侧边栏与 sitemap 会过期。
-- 在应用内重新加回 registry 的 `/r/[name]` 代理：分发应交给 Nginx 与 `registry.orabit.net`，`check:consumer` 会拒绝旧路由。
+- 在应用内新增 `/r/[name]` Route Handler：普通 registry 分发应交给 `next.config.ts` 的 fallback rewrite，Skill 包使用现有精确路由；`check:consumer` 会拒绝多余 API 或动态分发路由。
 - 在站点样式里硬编码颜色或字号：深浅色与主题切换失效。
 - 把站点类名或 `s-*` 样式依赖进库源码：安装到用户项目后样式断裂。
 - 重新引入 `registry/` 目录：`check:consumer` 会直接失败。
@@ -162,7 +162,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 | 维度 | uiora | 本仓库 |
 | --- | --- | --- |
 | 职责 | 组件源码、token、registry 声明、分发内容校验 | 文档站、示例、Props、MCP 与 Skill 包 |
-| 质量门禁 | `npm run check`（含注册表、逐项依赖和预览校验） | `npm run check`、`npm run build`、`npm run check:build-output`、`npm run check:standalone` |
+| 质量门禁 | `npm run check`（含注册表、逐项依赖和预览校验） | `npm run check`、Docker/Vercel 双目标构建、`npm run check:build-output`、`npm run check:standalone` |
 | registry 源码 | 唯一事实来源 | 生成清单（随仓库提交） |
 | 文档站代码 | 不含 | 全部在此 |
 

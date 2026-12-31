@@ -6,7 +6,7 @@ uiora 是一套通过公开 shadcn registry 分发的 MIT 许可 React 组件库
 
 ## 本地运行
 
-使用 Node.js 24 或更高版本，在本仓库运行 `npm ci` 和 `npm run dev`，直接访问 [文档站](http://localhost:3000)。默认读取已提交的文档数据，检索完全在进程内完成。
+使用 Node.js 24，在本仓库运行 `npm ci` 和 `npm run dev`，直接访问 [文档站](http://localhost:3000)。默认读取已提交的文档数据，检索完全在进程内完成。
 
 ## 常用命令
 
@@ -76,7 +76,7 @@ npm run check
 npm run dev
 ```
 
-本地预览优先使用 `../uiora/public/preview/`，缺少对应文件时从注册表源站加载。复现 CI 时，在 `npm run check` 通过后依次运行 `npm run build`、`npm run check:build-output` 和 `npm run check:standalone`。与组件库并排检出时还会核对清单和迁移 CLI。
+本地预览优先使用 `../uiora/public/preview/`，缺少对应文件时从注册表源站加载。复现 CI 时，在 `npm run check` 通过后依次运行 Docker 目标的 `npm run build`、`npm run check:build-output`、`npm run check:standalone`，再以 `VERCEL=1` 重复构建与产物检查。与组件库并排检出时还会核对清单和迁移 CLI。
 
 ### 使用已发布的产物
 
@@ -110,16 +110,44 @@ content/generated/            清单、变更记录、Props、签名和示例
 content/library.ts            类型标签、检索与详情页路径
 content/skill.ts              Skill 文件清单与静态包
 lib/search/                   本地检索
-deploy/nginx/                 TLS、缓存与限流
+deploy/nginx/                 可选的 Nginx TLS、缓存与限流配置
 ```
 
 ## 部署
 
-运行 `docker compose up -d --build` 启动单个 Next.js standalone 容器。默认通过 `127.0.0.1:3008` 访问，容器端口为 `3000`，健康检查要求首页直接返回 200。若覆盖 `UIORA_WEB_PORT`，请同步修改 Nginx 上游端口。
+同一代码库支持 Vercel 与单容器 Docker。两种方式都由应用处理 `/r/*`：未命中应用路由的 JSON 请求会透明代理到 `https://registry.orabit.net/r/*`，两个 Skill 安装包仍由应用生成。
 
-公网 Nginx 配置见 `deploy/nginx/ui.orabit.net.conf`，把 `deploy/nginx/proxy.conf` 安装为 `snippets/uiora-proxy.conf`。Nginx 将两个 Skill 安装包交给文档站，将其余 `/r/*` 请求转发到 `https://registry.orabit.net`，对 `/api/mcp` 单独限流并禁用缓存。
+### Vercel
 
-`NEXT_PUBLIC_SITE_URL` 在构建时确定公开站点地址，默认 `https://ui.orabit.net`。`UIORA_REGISTRY_URL` 可覆盖生成脚本的数据来源和运行时预览回源地址。公开条目的源码链接统一指向 `https://registry.orabit.net/r/<name>.json`。
+将本仓库导入 Vercel，框架选择 Next.js，构建命令使用 `npm run build`，安装命令使用 `npm ci`。`package.json` 将 Node 固定为 24.x。Vercel 构建自动关闭 Docker 使用的 standalone 输出，不需要 `vercel.json`。
+
+生产环境设置：
+
+```text
+NEXT_PUBLIC_SITE_URL=https://ui.orabit.net
+```
+
+`NEXT_PUBLIC_SITE_URL` 决定页面中的公开链接和 MCP host 校验，必须与自定义域名一致；修改后需要重新部署。Preview 部署会自动接受 Vercel 提供的部署域名。Vercel 构建不要运行 `generate:registry` 或 `generate:docs`，它直接使用已提交的 `content/generated/` 与 `components/uiora/`。
+
+### Docker
+
+```bash
+docker compose up -d --build
+```
+
+Compose 只启动一个 `web` 容器，默认通过 `http://<host>:3008` 直接访问，容器内端口为 `3000`。容器入口直接执行 `node server.js`，没有 npm、shell、init 包装或健康检查进程；外部探活请交给云平台或监控服务。
+
+在 `.env` 或进程环境中设置公开地址：
+
+```text
+NEXT_PUBLIC_SITE_URL=https://ui.orabit.net
+UIORA_BIND_HOST=0.0.0.0
+UIORA_WEB_PORT=3008
+```
+
+`NEXT_PUBLIC_SITE_URL` 同时参与构建和运行期 MCP host 校验，修改后需要重建并重启。默认只提供 HTTP；公网部署时由云负载均衡、CDN 或可选反向代理终止 TLS。`deploy/nginx/` 保留给已有 Nginx 部署，但不再是完整运行站点的前置条件。应用本身不提供 MCP 限流，公网部署需使用 Vercel Firewall、云负载均衡或外部限流层补足原来的 Nginx 能力。
+
+`UIORA_REGISTRY_URL` 可覆盖生成脚本的数据来源和运行时预览回源地址。公开条目的源码链接固定指向 `https://registry.orabit.net/r/<name>.json`。
 
 ## 许可证
 

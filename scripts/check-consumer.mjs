@@ -79,24 +79,30 @@ for await (const file of glob(watched, { exclude: ["scripts/check-*.mjs"] })) {
   assert.doesNotMatch(source, /(?:localhost|127\.0\.0\.1)(?::\d+)?\/r\/|shadcn(?:@latest)? add https?:\/\/(?!ui\.orabit\.net\/r\/(?:uiora|migrate-from-shadcn)-skill\.json)/, `${file} 安装地址错误`);
 }
 
-const nginx = await readFile("deploy/nginx/ui.orabit.net.conf", "utf8");
-const locations = new Map(Array.from(nginx.matchAll(/location\s+([^{}]+?)\s*\{([^{}]*)\}/g),
-  ([, route, body]) => [route, body],
-));
-const webRoutes = ["/", "/_next/static/", "= /api/mcp", ...SKILL_NAMES.map((name) => `= /r/${name}-skill.json`)];
-assert.deepEqual([...locations.keys()].sort(), ["/r/", ...webRoutes].sort(), "请核对 Nginx 公开分发路径");
-assert.match(locations.get("/r/"), /proxy_pass https:\/\/registry\.orabit\.net;/);
-assert.match(locations.get("/r/"), /proxy_set_header Host registry\.orabit\.net;/);
-for (const route of webRoutes) {
-  assert.match(locations.get(route), /proxy_pass http:\/\/127\.0\.0\.1:3008;/, `${route} 应指向 web`);
+if (existsSync("deploy/nginx/ui.orabit.net.conf")) {
+  const nginx = await readFile("deploy/nginx/ui.orabit.net.conf", "utf8");
+  const locations = new Map(Array.from(nginx.matchAll(/location\s+([^{}]+?)\s*\{([^{}]*)\}/g),
+    ([, route, body]) => [route, body],
+  ));
+  const registryLocation = [...locations.keys()].find((route) => route.startsWith("~ ^/r/"));
+  const webRoutes = ["/", "/_next/static/", "= /api/mcp", ...SKILL_NAMES.map((name) => `= /r/${name}-skill.json`)];
+  assert.deepEqual([...locations.keys()].sort(), [registryLocation, ...webRoutes].sort(), "请核对可选 Nginx 的公开分发路径");
+  assert.match(registryLocation, /\(\?!pro\(\?:\/\|\$\)\)/);
+  assert.match(locations.get(registryLocation), /proxy_pass https:\/\/registry\.orabit\.net;/);
+  assert.match(locations.get(registryLocation), /proxy_set_header Host registry\.orabit\.net;/);
+  for (const route of webRoutes) {
+    assert.match(locations.get(route), /proxy_pass http:\/\/127\.0\.0\.1:3008;/, `${route} 应指向 web`);
+  }
+  assert.match(locations.get("= /api/mcp"), /limit_req zone=uiora_mcp/);
+  assert.match(locations.get("= /api/mcp"), /Cache-Control "no-store"/);
 }
-assert.match(locations.get("= /api/mcp"), /limit_req zone=uiora_mcp/);
-assert.match(locations.get("= /api/mcp"), /Cache-Control "no-store"/);
 const compose = await readFile("docker-compose.yml", "utf8");
 assert.deepEqual(Array.from(compose.matchAll(/^ {2}([\w-]+):/gm), (m) => m[1]), ["web"]);
+assert.match(compose, /UIORA_BIND_HOST:-0\.0\.0\.0/);
 assert.match(compose, /UIORA_WEB_PORT:-3008\}:3000/);
-assert.match(compose, /fetch\('http:\/\/127\.0\.0\.1:3000\/'/);
+assert.doesNotMatch(compose, /healthcheck:/);
 assert.doesNotMatch(compose, /^\s*volumes:/m);
+assert.match(await readFile(".env.example", "utf8"), /^UIORA_BIND_HOST=0\.0\.0\.0$/m);
 assert.match(await readFile(".env.example", "utf8"), /^UIORA_WEB_PORT=3008$/m);
 
 const docsCss = await readFile("app/site/docs.css", "utf8");

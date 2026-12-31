@@ -41,5 +41,98 @@ jobs:
       - name: Smoke test standalone docs, MCP and Skills
         run: npm run check:standalone
 
+  vercel:
+    name: Vercel target
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL: "1"
+      NEXT_PUBLIC_SITE_URL: https://ui.orabit.net
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Build with Vercel output
+        run: npm run build
+
+      - name: Check Vercel build output
+        run: npm run check:build-output
+
+      - name: Smoke test Vercel output
+        run: |
+          base=http://127.0.0.1:3010
+          registry=/r
+          npm run start -- -p 3010 > /tmp/uiora-next-start.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl -fsS "$base/" > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            cat /tmp/uiora-next-start.log
+            exit 1
+          fi
+          curl -fsS "$base$registry/uiora-skill.json" | jq -e '.name == "uiora-skill" and (.files | length > 0)'
+          curl -fsS "$base/skills/uiora/SKILL.md" | grep -q '^---$'
+          curl -fsSI "$base/" | grep -qi '^x-content-type-options: nosniff'
+
+  docker:
+    name: Docker target
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3008
+      UIORA_BIND_HOST: 0.0.0.0
+      UIORA_WEB_PORT: 3008
+    steps:
+      - uses: actions/checkout@v7
+
       - name: Validate Compose configuration
         run: docker compose config --quiet
+
+      - name: Build and start
+        run: docker compose up -d --build
+
+      - name: Wait for the app
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3008/ > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs web
+          exit 1
+
+      - name: Verify one runtime process
+        run: |
+          count="$(docker compose top web | tail -n +2 | wc -l)"
+          echo "runtime_processes=$count"
+          test "$count" -eq 1
+
+      - name: Smoke test Docker target
+        run: |
+          base=http://127.0.0.1:3008
+          registry=/r
+          curl -fsS "$base$registry/catalog.json" -o /tmp/catalog.json
+          jq -e '.name == "uiora" and (.items | length > 0)' /tmp/catalog.json
+          curl -fsS "$base$registry/uiora-skill.json" -o /tmp/uiora-skill.json
+          jq -e '.name == "uiora-skill" and (.files | length > 0)' /tmp/uiora-skill.json
+          curl -fsS "$base/skills/uiora/SKILL.md" | grep -q '^---$'
+          curl -fsSI "$base/" | grep -qi '^x-content-type-options: nosniff'
+
+      - name: Stop
+        if: always()
+        run: docker compose down --volumes --remove-orphans

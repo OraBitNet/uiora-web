@@ -32,4 +32,5 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 USER nextjs
 EXPOSE 3000
 
+# 直接让 Node 成为 PID 1，避免 npm、shell 或 init 包装进程。
 CMD ["node", "server.js"]
