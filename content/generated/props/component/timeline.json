@@ -1,0 +1,137 @@
+{
+  "typeName": "TimelineProps",
+  "props": [
+    {
+      "name": "events",
+      "type": "TimelineEvent[]",
+      "required": true,
+      "description": "Updates in any order; the newest shows first."
+    },
+    {
+      "name": "now",
+      "type": "number",
+      "required": true,
+      "description": "Reference time for relative labels and day groups, in epoch milliseconds. Pass a ticking clock to keep labels fresh."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name for the feed."
+    },
+    {
+      "name": "timeZone",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"UTC\"",
+      "description": "Time zone for day groups and clock times. Fixed by default so server and client agree."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": ""
+    },
+    {
+      "name": "maxHeight",
+      "type": "number | string",
+      "required": false,
+      "description": "Height of the scrolling area. Without it the feed grows with the page and reveals on page scroll."
+    },
+    {
+      "name": "scrollToNew",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Scroll back to the top when a new update arrives while the feed is scrolled down."
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "headingLevel",
+      "type": "2 | 3 | 4 | 5 | 6",
+      "required": false,
+      "defaultValue": "3",
+      "description": "Heading level for the day labels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TimelineProps": {
+      "members": [
+        {
+          "name": "events",
+          "type": "TimelineEvent[]",
+          "optional": false,
+          "description": "Updates in any order; the newest shows first."
+        },
+        {
+          "name": "now",
+          "type": "number",
+          "optional": false,
+          "description": "Reference time for relative labels and day groups, in epoch milliseconds. Pass a ticking clock to keep labels fresh."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name for the feed."
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "optional": true,
+          "description": "Time zone for day groups and clock times. Fixed by default so server and client agree."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "optional": true,
+          "description": "Height of the scrolling area. Without it the feed grows with the page and reveals on page scroll."
+        },
+        {
+          "name": "scrollToNew",
+          "type": "boolean",
+          "optional": true,
+          "description": "Scroll back to the top when a new update arrives while the feed is scrolled down."
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "headingLevel",
+          "type": "2 | 3 | 4 | 5 | 6",
+          "optional": true,
+          "description": "Heading level for the day labels."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

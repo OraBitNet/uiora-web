@@ -1,0 +1,160 @@
+{
+  "typeName": "RichTextEditorProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Controlled HTML. The surface only rewrites itself when this differs from what the editor last emitted."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": "Initial HTML when uncontrolled."
+    },
+    {
+      "name": "defaultMarkdown",
+      "type": "string",
+      "required": false,
+      "description": "Initial content as Markdown, used when no HTML value is given."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: RichTextValue) => void",
+      "required": false,
+      "description": "Called after each edit with the clean HTML, Markdown, and text."
+    },
+    {
+      "name": "onHistoryChange",
+      "type": "(state: RichTextHistory) => void",
+      "required": false,
+      "description": "Reports whether the editor's own history can step back or forward."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Start typing\"",
+      "description": "Shown while the editor is empty."
+    },
+    {
+      "name": "blockHint",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Type / to open the insert menu\"",
+      "description": "Hint on the empty line that holds the caret."
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "RichTextEditorProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled HTML. The surface only rewrites itself when this differs from what the editor last emitted."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": "Initial HTML when uncontrolled."
+        },
+        {
+          "name": "defaultMarkdown",
+          "type": "string",
+          "optional": true,
+          "description": "Initial content as Markdown, used when no HTML value is given."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: RichTextValue) => void",
+          "optional": true,
+          "description": "Called after each edit with the clean HTML, Markdown, and text."
+        },
+        {
+          "name": "onHistoryChange",
+          "type": "(state: RichTextHistory) => void",
+          "optional": true,
+          "description": "Reports whether the editor's own history can step back or forward."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Shown while the editor is empty."
+        },
+        {
+          "name": "blockHint",
+          "type": "string",
+          "optional": true,
+          "description": "Hint on the empty line that holds the caret."
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

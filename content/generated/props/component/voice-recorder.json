@@ -1,0 +1,100 @@
+{
+  "typeName": "VoiceRecorderProps",
+  "props": [
+    {
+      "name": "defaultMessages",
+      "type": "VoiceMessage[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Messages already in the thread, oldest first."
+    },
+    {
+      "name": "onSend",
+      "type": "(message: VoiceMessage) => void",
+      "required": false,
+      "description": "Called with each take sent into the thread."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when a take is discarded with the trash button or Escape."
+    },
+    {
+      "name": "maxDuration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "60",
+      "description": "Seconds before simulated recording stops automatically."
+    },
+    {
+      "name": "sentMeta",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Just now\"",
+      "description": "Meta line under messages sent from this recorder."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Voice messages\"",
+      "description": "Accessible name of the recorder and its thread."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "VoiceRecorderProps": {
+      "members": [
+        {
+          "name": "defaultMessages",
+          "type": "VoiceMessage[]",
+          "optional": true,
+          "description": "Messages already in the thread, oldest first."
+        },
+        {
+          "name": "onSend",
+          "type": "(message: VoiceMessage) => void",
+          "optional": true,
+          "description": "Called with each take sent into the thread."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when a take is discarded with the trash button or Escape."
+        },
+        {
+          "name": "maxDuration",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds before simulated recording stops automatically."
+        },
+        {
+          "name": "sentMeta",
+          "type": "string",
+          "optional": true,
+          "description": "Meta line under messages sent from this recorder."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the recorder and its thread."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

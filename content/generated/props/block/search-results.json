@@ -1,0 +1,165 @@
+{
+  "typeName": "SearchResultsProps",
+  "props": [
+    {
+      "name": "results",
+      "type": "SearchResult[]",
+      "required": false,
+      "defaultValue": "sampleSearchResults",
+      "description": "Everything that can be found in the workspace index."
+    },
+    {
+      "name": "teams",
+      "type": "SearchTeam[]",
+      "required": false,
+      "defaultValue": "sampleSearchTeams",
+      "description": "Team facet options in display order."
+    },
+    {
+      "name": "recentSearches",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "searchRecentSearches",
+      "description": "Recent queries shown first in the suggestions."
+    },
+    {
+      "name": "suggestedSearches",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "searchSuggestedSearches",
+      "description": "Suggested queries shown under recent ones."
+    },
+    {
+      "name": "defaultQuery",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"onboarding\"",
+      "description": "Query shown and run on first render."
+    },
+    {
+      "name": "defaultSort",
+      "type": "\"relevance\" | \"newest\" | \"title\"",
+      "required": false,
+      "defaultValue": "\"relevance\"",
+      "description": "Initial sort order."
+    },
+    {
+      "name": "today",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"2026-09-24\"",
+      "description": "ISO day used for relative dates and the edited range."
+    },
+    {
+      "name": "workspace",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Northwind\"",
+      "description": "Workspace name used in the placeholder and region label."
+    },
+    {
+      "name": "latency",
+      "type": "number",
+      "required": false,
+      "defaultValue": "650",
+      "description": "Simulated query time in milliseconds while skeletons show. Set 0 to skip."
+    },
+    {
+      "name": "onSearch",
+      "type": "(query: string) => void",
+      "required": false,
+      "description": "Called each time a query runs."
+    },
+    {
+      "name": "onOpen",
+      "type": "(result: SearchResult) => void",
+      "required": false,
+      "description": "Called when the preview's primary action is taken."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SearchResultsProps": {
+      "members": [
+        {
+          "name": "results",
+          "type": "SearchResult[]",
+          "optional": true,
+          "description": "Everything that can be found in the workspace index."
+        },
+        {
+          "name": "teams",
+          "type": "SearchTeam[]",
+          "optional": true,
+          "description": "Team facet options in display order."
+        },
+        {
+          "name": "recentSearches",
+          "type": "string[]",
+          "optional": true,
+          "description": "Recent queries shown first in the suggestions."
+        },
+        {
+          "name": "suggestedSearches",
+          "type": "string[]",
+          "optional": true,
+          "description": "Suggested queries shown under recent ones."
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "optional": true,
+          "description": "Query shown and run on first render."
+        },
+        {
+          "name": "defaultSort",
+          "type": "\"relevance\" | \"newest\" | \"title\"",
+          "optional": true,
+          "description": "Initial sort order."
+        },
+        {
+          "name": "today",
+          "type": "string",
+          "optional": true,
+          "description": "ISO day used for relative dates and the edited range."
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": true,
+          "description": "Workspace name used in the placeholder and region label."
+        },
+        {
+          "name": "latency",
+          "type": "number",
+          "optional": true,
+          "description": "Simulated query time in milliseconds while skeletons show. Set 0 to skip."
+        },
+        {
+          "name": "onSearch",
+          "type": "(query: string) => void",
+          "optional": true,
+          "description": "Called each time a query runs."
+        },
+        {
+          "name": "onOpen",
+          "type": "(result: SearchResult) => void",
+          "optional": true,
+          "description": "Called when the preview's primary action is taken."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

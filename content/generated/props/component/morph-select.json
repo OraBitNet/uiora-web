@@ -1,0 +1,200 @@
+{
+  "typeName": "MorphSelectProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible label, also the accessible name of the trigger and the list."
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Keeps the label for assistive technology only."
+    },
+    {
+      "name": "items",
+      "type": "MorphSelectItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string, option: MorphSelectOption) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Select\"",
+      "description": ""
+    },
+    {
+      "name": "searchable",
+      "type": "boolean | \"auto\"",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": "Shows a search field in place of the trigger when open. \"auto\" turns it on above eight options."
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "panelWidth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "272",
+      "description": "Width of the open surface in px. It never gets narrower than the trigger. Defaults to 272."
+    },
+    {
+      "name": "maxListHeight",
+      "type": "number",
+      "required": false,
+      "defaultValue": "296",
+      "description": "Tallest the option list gets before it scrolls, in px. Defaults to 296."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"start\"",
+      "description": "Which edge of the trigger stays put while the surface grows."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Adds a hidden input for native form submission."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "MorphSelectProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Visible label, also the accessible name of the trigger and the list."
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keeps the label for assistive technology only."
+        },
+        {
+          "name": "items",
+          "type": "MorphSelectItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, option: MorphSelectOption) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "searchable",
+          "type": "boolean | \"auto\"",
+          "optional": true,
+          "description": "Shows a search field in place of the trigger when open. \"auto\" turns it on above eight options."
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "panelWidth",
+          "type": "number",
+          "optional": true,
+          "description": "Width of the open surface in px. It never gets narrower than the trigger. Defaults to 272."
+        },
+        {
+          "name": "maxListHeight",
+          "type": "number",
+          "optional": true,
+          "description": "Tallest the option list gets before it scrolls, in px. Defaults to 296."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "optional": true,
+          "description": "Which edge of the trigger stays put while the surface grows."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Adds a hidden input for native form submission."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

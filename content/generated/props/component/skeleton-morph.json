@@ -1,0 +1,157 @@
+{
+  "typeName": "SkeletonMorphProps",
+  "props": [
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.04",
+      "description": ""
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Loading\"",
+      "description": ""
+    },
+    {
+      "name": "as",
+      "type": "React.ElementType",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SkeletonMorphProps": {
+      "members": [
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "as",
+          "type": "React.ElementType",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "MorphBlockProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "string | number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "string | number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "lineHeight",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "as",
+          "type": "\"div\" | \"span\" | \"p\" | \"li\" | \"section\" | \"article\" | \"header\" | \"footer\" | \"h2\" | \"h3\" | \"h4\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

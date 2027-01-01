@@ -1,0 +1,165 @@
+{
+  "typeName": "NotificationPreferencesProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Notifications\"",
+      "description": "Block heading."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Choose where each event reaches you. Changes save as you go.\"",
+      "description": "Line under the heading. Pass an empty string to hide it."
+    },
+    {
+      "name": "categories",
+      "type": "EventCategory[]",
+      "required": false,
+      "defaultValue": "notificationCategories",
+      "description": "Event groups in display order."
+    },
+    {
+      "name": "channels",
+      "type": "Channel[]",
+      "required": false,
+      "defaultValue": "notificationChannels",
+      "description": "Columns, each with an id, a label, and a short label for narrow layouts."
+    },
+    {
+      "name": "routing",
+      "type": "Routing",
+      "required": false,
+      "defaultValue": "notificationRouting",
+      "description": "Initial workspace default: which channels each event goes to."
+    },
+    {
+      "name": "muted",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "notificationMuted",
+      "description": "Event ids that start muted. A muted event keeps its channel choices but sends nothing."
+    },
+    {
+      "name": "projects",
+      "type": "Project[]",
+      "required": false,
+      "defaultValue": "notificationProjects",
+      "description": "Projects that can override the default, each with an id, name, and lead."
+    },
+    {
+      "name": "overrides",
+      "type": "Overrides",
+      "required": false,
+      "defaultValue": "notificationOverrides",
+      "description": "Initial per-project cells, keyed by project then event. Only cells that differ from the default count as overrides."
+    },
+    {
+      "name": "recipient",
+      "type": "{ name: string; email: string; workspace: string }",
+      "required": false,
+      "defaultValue": "notificationRecipient",
+      "description": "Who the preview is addressed to: the email destination and the sender name on every channel."
+    },
+    {
+      "name": "defaultEvent",
+      "type": "string",
+      "required": false,
+      "description": "Event shown in the preview on first render. Defaults to the first event."
+    },
+    {
+      "name": "onChange",
+      "type": "(state: { routing: Routing; muted: string[]; overrides: Overrides; }) => void | Promise<void>",
+      "required": false,
+      "description": "Called once changes settle (debounced) with the full routing, muted list, and overrides. Return a promise to drive Saving, saved, and retry states."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Class on the root section."
+    }
+  ],
+  "interfaces": {
+    "NotificationPreferencesProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Block heading."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "Line under the heading. Pass an empty string to hide it."
+        },
+        {
+          "name": "categories",
+          "type": "EventCategory[]",
+          "optional": true,
+          "description": "Event groups in display order."
+        },
+        {
+          "name": "channels",
+          "type": "Channel[]",
+          "optional": true,
+          "description": "Columns, each with an id, a label, and a short label for narrow layouts."
+        },
+        {
+          "name": "routing",
+          "type": "Routing",
+          "optional": true,
+          "description": "Initial workspace default: which channels each event goes to."
+        },
+        {
+          "name": "muted",
+          "type": "string[]",
+          "optional": true,
+          "description": "Event ids that start muted. A muted event keeps its channel choices but sends nothing."
+        },
+        {
+          "name": "projects",
+          "type": "Project[]",
+          "optional": true,
+          "description": "Projects that can override the default, each with an id, name, and lead."
+        },
+        {
+          "name": "overrides",
+          "type": "Overrides",
+          "optional": true,
+          "description": "Initial per-project cells, keyed by project then event. Only cells that differ from the default count as overrides."
+        },
+        {
+          "name": "recipient",
+          "type": "{ name: string; email: string; workspace: string }",
+          "optional": true,
+          "description": "Who the preview is addressed to: the email destination and the sender name on every channel."
+        },
+        {
+          "name": "defaultEvent",
+          "type": "string",
+          "optional": true,
+          "description": "Event shown in the preview on first render. Defaults to the first event."
+        },
+        {
+          "name": "onChange",
+          "type": "(state: { routing: Routing; muted: string[]; overrides: Overrides; }) => void | Promise<void>",
+          "optional": true,
+          "description": "Called once changes settle (debounced) with the full routing, muted list, and overrides. Return a promise to drive Saving, saved, and retry states."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Class on the root section."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "typeName": "AgentOrchestratorProps",
+  "props": [
+    {
+      "name": "goal",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Compare our pricing page with four competitors and suggest changes\"",
+      "description": "What the lead agent is asked to do."
+    },
+    {
+      "name": "plan",
+      "type": "OrchestratorSubtask[]",
+      "required": false,
+      "description": "Subtasks passed to the run hook."
+    },
+    {
+      "name": "workers",
+      "type": "OrchestratorWorker[]",
+      "required": false,
+      "description": "Worker lanes in order."
+    },
+    {
+      "name": "lead",
+      "type": "{ name: string; mark?: React.ReactNode }",
+      "required": false,
+      "defaultValue": "{ name: \"Claude Opus 5.5\", mark: leadMark() }",
+      "description": "Lead agent shown above the flow and on the summary."
+    },
+    {
+      "name": "run",
+      "type": "( context: OrchestratorRunContext, ) => AsyncIterable<OrchestratorEvent>",
+      "required": false,
+      "defaultValue": "simulateOrchestration",
+      "description": "Async event source. Defaults to the built-in simulation."
+    },
+    {
+      "name": "concurrency",
+      "type": "number",
+      "required": false,
+      "description": "Controlled concurrency limit from 1 to 4."
+    },
+    {
+      "name": "defaultConcurrency",
+      "type": "number",
+      "required": false,
+      "description": "Starting limit when uncontrolled."
+    },
+    {
+      "name": "onConcurrencyChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoStart",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Starts the first run when the block scrolls into view."
+    },
+    {
+      "name": "onComplete",
+      "type": "(result: OrchestratorResult) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentOrchestratorProps": {
+      "members": [
+        {
+          "name": "goal",
+          "type": "string",
+          "optional": true,
+          "description": "What the lead agent is asked to do."
+        },
+        {
+          "name": "plan",
+          "type": "OrchestratorSubtask[]",
+          "optional": true,
+          "description": "Subtasks passed to the run hook."
+        },
+        {
+          "name": "workers",
+          "type": "OrchestratorWorker[]",
+          "optional": true,
+          "description": "Worker lanes in order."
+        },
+        {
+          "name": "lead",
+          "type": "{ name: string; mark?: React.ReactNode }",
+          "optional": true,
+          "description": "Lead agent shown above the flow and on the summary."
+        },
+        {
+          "name": "run",
+          "type": "( context: OrchestratorRunContext, ) => AsyncIterable<OrchestratorEvent>",
+          "optional": true,
+          "description": "Async event source. Defaults to the built-in simulation."
+        },
+        {
+          "name": "concurrency",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled concurrency limit from 1 to 4."
+        },
+        {
+          "name": "defaultConcurrency",
+          "type": "number",
+          "optional": true,
+          "description": "Starting limit when uncontrolled."
+        },
+        {
+          "name": "onConcurrencyChange",
+          "type": "(value: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoStart",
+          "type": "boolean",
+          "optional": true,
+          "description": "Starts the first run when the block scrolls into view."
+        },
+        {
+          "name": "onComplete",
+          "type": "(result: OrchestratorResult) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+      ]
+    }
+  }
+}

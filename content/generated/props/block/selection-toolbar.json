@@ -1,0 +1,73 @@
+{
+  "typeName": "SelectionToolbarProps",
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "required": true,
+      "description": "Number of selected items. The bar mounts above 0 and leaves at 0."
+    },
+    {
+      "name": "actions",
+      "type": "SelectionAction[]",
+      "required": true,
+      "description": "Bulk actions rendered after the count. Keep labels unique."
+    },
+    {
+      "name": "onClear",
+      "type": "() => void",
+      "required": true,
+      "description": "Called by the clear button. Reset your selection here."
+    },
+    {
+      "name": "noun",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"item\"",
+      "description": "Singular noun; an s is added when count is not 1."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SelectionToolbarProps": {
+      "members": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": false,
+          "description": "Number of selected items. The bar mounts above 0 and leaves at 0."
+        },
+        {
+          "name": "actions",
+          "type": "SelectionAction[]",
+          "optional": false,
+          "description": "Bulk actions rendered after the count. Keep labels unique."
+        },
+        {
+          "name": "onClear",
+          "type": "() => void",
+          "optional": false,
+          "description": "Called by the clear button. Reset your selection here."
+        },
+        {
+          "name": "noun",
+          "type": "string",
+          "optional": true,
+          "description": "Singular noun; an s is added when count is not 1."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

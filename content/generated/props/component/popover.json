@@ -1,0 +1,25 @@
+{
+  "typeName": "PopoverTriggerProps",
+  "props": [
+    {
+      "name": "...props",
+      "type": "ComponentPropsWithoutRef",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "PopoverTriggerProps": {
+      "members": [],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof PopoverPrimitive.Trigger>"
+      ]
+    },
+    "PopoverContentProps": {
+      "members": [],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof PopoverPrimitive.Content>"
+      ]
+    }
+  }
+}

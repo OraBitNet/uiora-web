@@ -1,0 +1,128 @@
+{
+  "typeName": "CopyButtonProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Copy\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"outline\" | \"plain\"",
+      "required": false,
+      "defaultValue": "\"outline\"",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCopied",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CopyButtonProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"outline\" | \"plain\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCopied",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "CopyGlyphProps": {
+      "members": [
+        {
+          "name": "state",
+          "type": "CopyFeedbackState",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pulse",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

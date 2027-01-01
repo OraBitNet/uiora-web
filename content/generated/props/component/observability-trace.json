@@ -1,0 +1,144 @@
+{
+  "typeName": "ObservabilityTraceProps",
+  "props": [
+    {
+      "name": "spans",
+      "type": "TraceSpan[]",
+      "required": false,
+      "defaultValue": "DEFAULT_SPANS",
+      "description": ""
+    },
+    {
+      "name": "services",
+      "type": "TraceService[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "TraceLabels",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hideMap",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "caption",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ObservabilityTraceProps": {
+      "members": [
+        {
+          "name": "spans",
+          "type": "TraceSpan[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "services",
+          "type": "TraceService[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "TraceLabels",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hideMap",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "caption",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+      ]
+    }
+  }
+}

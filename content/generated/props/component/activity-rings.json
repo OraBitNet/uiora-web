@@ -1,0 +1,146 @@
+{
+  "typeName": "ActivityRingsProps",
+  "props": [
+    {
+      "name": "metrics",
+      "type": "ActivityRingMetric[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "days",
+      "type": "ActivityRingDay[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "day",
+      "type": "string",
+      "required": false,
+      "description": "Controlled selected day id."
+    },
+    {
+      "name": "defaultDay",
+      "type": "string",
+      "required": false,
+      "description": "Initial day when uncontrolled. Defaults to the last day."
+    },
+    {
+      "name": "onDayChange",
+      "type": "(day: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "focused",
+      "type": "string | null",
+      "required": false,
+      "description": "Controlled isolated metric id."
+    },
+    {
+      "name": "defaultFocused",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": "Initial isolated metric when uncontrolled."
+    },
+    {
+      "name": "onFocusedChange",
+      "type": "(metric: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRingClose",
+      "type": "(metric: string, day: string) => void",
+      "required": false,
+      "description": "Fires once per day and metric when its value reaches or passes the goal."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Activity\"",
+      "description": "Accessible name of the region."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ActivityRingsProps": {
+      "members": [
+        {
+          "name": "metrics",
+          "type": "ActivityRingMetric[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "days",
+          "type": "ActivityRingDay[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "day",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled selected day id."
+        },
+        {
+          "name": "defaultDay",
+          "type": "string",
+          "optional": true,
+          "description": "Initial day when uncontrolled. Defaults to the last day."
+        },
+        {
+          "name": "onDayChange",
+          "type": "(day: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "focused",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled isolated metric id."
+        },
+        {
+          "name": "defaultFocused",
+          "type": "string | null",
+          "optional": true,
+          "description": "Initial isolated metric when uncontrolled."
+        },
+        {
+          "name": "onFocusedChange",
+          "type": "(metric: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRingClose",
+          "type": "(metric: string, day: string) => void",
+          "optional": true,
+          "description": "Fires once per day and metric when its value reaches or passes the goal."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the region."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

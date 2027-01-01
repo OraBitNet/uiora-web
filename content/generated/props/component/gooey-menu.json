@@ -1,0 +1,170 @@
+{
+  "typeName": "GooeyMenuProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "GooeyMenuItem[]",
+      "required": true,
+      "description": "Actions with label, icon, onSelect, and optional disabled. The first sits nearest the button."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Initial open state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called when the menu opens or closes."
+    },
+    {
+      "name": "direction",
+      "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+      "required": false,
+      "defaultValue": "\"up\"",
+      "description": "Where the bubbles travel."
+    },
+    {
+      "name": "labelSide",
+      "type": "\"start\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"start\"",
+      "description": "Side of the labels when bubbles travel up or down."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Create\"",
+      "description": "Accessible name of the trigger and the menu."
+    },
+    {
+      "name": "icon",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Trigger icon. Turns 45 degrees when open, so a plus becomes a close mark."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "56",
+      "description": "Trigger diameter in px. Items are 80% of it."
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "defaultValue": "14",
+      "description": "Space between bubbles in px."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "GooeyMenuProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "GooeyMenuItem[]",
+          "optional": false,
+          "description": "Actions with label, icon, onSelect, and optional disabled. The first sits nearest the button."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": "Called when the menu opens or closes."
+        },
+        {
+          "name": "direction",
+          "type": "\"up\" | \"down\" | \"left\" | \"right\"",
+          "optional": true,
+          "description": "Where the bubbles travel."
+        },
+        {
+          "name": "labelSide",
+          "type": "\"start\" | \"end\"",
+          "optional": true,
+          "description": "Side of the labels when bubbles travel up or down."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the trigger and the menu."
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Trigger icon. Turns 45 degrees when open, so a plus becomes a close mark."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Trigger diameter in px. Items are 80% of it."
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "optional": true,
+          "description": "Space between bubbles in px."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+      ]
+    }
+  }
+}

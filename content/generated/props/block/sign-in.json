@@ -1,0 +1,37 @@
+{
+  "typeName": "SignInProps",
+  "props": [
+    {
+      "name": "demoCode",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"123456\"",
+      "description": "The code the simulated email contains."
+    },
+    {
+      "name": "onSignIn",
+      "type": "(account: SignInAccount, method: SignInMethod) => void",
+      "required": false,
+      "description": "Called once the simulated sign in succeeds."
+    }
+  ],
+  "interfaces": {
+    "SignInProps": {
+      "members": [
+        {
+          "name": "demoCode",
+          "type": "string",
+          "optional": true,
+          "description": "The code the simulated email contains."
+        },
+        {
+          "name": "onSignIn",
+          "type": "(account: SignInAccount, method: SignInMethod) => void",
+          "optional": true,
+          "description": "Called once the simulated sign in succeeds."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

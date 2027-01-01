@@ -1,0 +1,109 @@
+{
+  "typeName": "BadgeProps",
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"success\" | \"info\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"neutral\"",
+      "description": "Status role. Each tone is a soft tint of a semantic token, with text in the same hue."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": "Height 20 / 24 / 28px, text 11 / 12 / 14px."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Leading icon, scaled to 12 / 14 / 16px by size and painted in the tone color. Cross-fades when the icon component changes."
+    },
+    {
+      "name": "dot",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Leading status dot in the tone color. Ignored when icon is set."
+    },
+    {
+      "name": "color",
+      "type": "\"teal\" | \"sky\" | \"orchid\" | \"violet\" | \"rose\" | \"amber\"",
+      "required": false,
+      "description": "Category color from the shared --tone-* palette, for things like method tags. Overrides tone."
+    },
+    {
+      "name": "outline",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Draws a hairline border in the tone color. Off by default."
+    },
+    {
+      "name": "pill",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Fully rounds both ends instead of the default 5 / 6 / 7px radius."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "BadgeProps": {
+      "members": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"success\" | \"info\" | \"warning\" | \"danger\"",
+          "optional": true,
+          "description": "Status role. Each tone is a soft tint of a semantic token, with text in the same hue."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": "Height 20 / 24 / 28px, text 11 / 12 / 14px."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Leading icon, scaled to 12 / 14 / 16px by size and painted in the tone color. Cross-fades when the icon component changes."
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "optional": true,
+          "description": "Leading status dot in the tone color. Ignored when icon is set."
+        },
+        {
+          "name": "color",
+          "type": "\"teal\" | \"sky\" | \"orchid\" | \"violet\" | \"rose\" | \"amber\"",
+          "optional": true,
+          "description": "Category color from the shared --tone-* palette, for things like method tags. Overrides tone."
+        },
+        {
+          "name": "outline",
+          "type": "boolean",
+          "optional": true,
+          "description": "Draws a hairline border in the tone color. Off by default."
+        },
+        {
+          "name": "pill",
+          "type": "boolean",
+          "optional": true,
+          "description": "Fully rounds both ends instead of the default 5 / 6 / 7px radius."
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLSpanElement>"
+      ]
+    }
+  }
+}

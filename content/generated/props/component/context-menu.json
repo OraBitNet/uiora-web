@@ -1,0 +1,49 @@
+{
+  "typeName": "ContextMenuProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "items",
+      "type": "ContextMenuItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Context menu\"",
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ContextMenuProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "items",
+          "type": "ContextMenuItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

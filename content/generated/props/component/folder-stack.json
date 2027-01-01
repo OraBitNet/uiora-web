@@ -1,0 +1,131 @@
+{
+  "typeName": "FolderStackProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "FolderStackItem[]",
+      "required": true,
+      "description": "Files in the folder. The first maxVisible are fanned; the label counts all of them."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Folder name, shown under the folder and used for its accessible name."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Initial open state when uncontrolled."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called when hover, click, or Escape asks to open or close."
+    },
+    {
+      "name": "openOnHover",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Opens while a mouse rests on the folder and closes when it leaves, unless clicked open."
+    },
+    {
+      "name": "onPreview",
+      "type": "(item: FolderStackItem | null) => void",
+      "required": false,
+      "description": "Called with the file that opened as a preview, and with null when the preview closes."
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "required": false,
+      "defaultValue": "5",
+      "description": "Most files fanned at once."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "FolderStackProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "FolderStackItem[]",
+          "optional": false,
+          "description": "Files in the folder. The first maxVisible are fanned; the label counts all of them."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Folder name, shown under the folder and used for its accessible name."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial open state when uncontrolled."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": "Called when hover, click, or Escape asks to open or close."
+        },
+        {
+          "name": "openOnHover",
+          "type": "boolean",
+          "optional": true,
+          "description": "Opens while a mouse rests on the folder and closes when it leaves, unless clicked open."
+        },
+        {
+          "name": "onPreview",
+          "type": "(item: FolderStackItem | null) => void",
+          "optional": true,
+          "description": "Called with the file that opened as a preview, and with null when the preview closes."
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "optional": true,
+          "description": "Most files fanned at once."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ]
+    }
+  }
+}

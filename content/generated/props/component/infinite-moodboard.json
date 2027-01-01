@@ -1,0 +1,106 @@
+{
+  "typeName": "InfiniteMoodboardProps",
+  "props": [
+    {
+      "name": "photos",
+      "type": "MoodboardPhoto[]",
+      "required": true,
+      "description": "Photos to scatter. They repeat in a pattern that never places a photo beside a copy of itself with 20 or more photos."
+    },
+    {
+      "name": "cellSize",
+      "type": "number",
+      "required": false,
+      "description": "Grid cell size in px. Each cell holds one photo. Defaults to about a quarter of the frame width, between 130 and 240."
+    },
+    {
+      "name": "onFocusChange",
+      "type": "(photo: MoodboardPhoto | null) => void",
+      "required": false,
+      "description": "Called when a photo opens or closes."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Moodboard\"",
+      "description": "Accessible name for the board."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"16 / 11\"",
+      "description": "CSS aspect ratio of the frame."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "InfiniteMoodboardProps": {
+      "members": [
+        {
+          "name": "photos",
+          "type": "MoodboardPhoto[]",
+          "optional": false,
+          "description": "Photos to scatter. They repeat in a pattern that never places a photo beside a copy of itself with 20 or more photos."
+        },
+        {
+          "name": "cellSize",
+          "type": "number",
+          "optional": true,
+          "description": "Grid cell size in px. Each cell holds one photo. Defaults to about a quarter of the frame width, between 130 and 240."
+        },
+        {
+          "name": "onFocusChange",
+          "type": "(photo: MoodboardPhoto | null) => void",
+          "optional": true,
+          "description": "Called when a photo opens or closes."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the board."
+        },
+        {
+          "name": "aspectRatio",
+          "type": "string",
+          "optional": true,
+          "description": "CSS aspect ratio of the frame."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ]
+    }
+  }
+}

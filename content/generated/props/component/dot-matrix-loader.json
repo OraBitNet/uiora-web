@@ -1,0 +1,151 @@
+{
+  "typeName": "DotMatrixLoaderProps",
+  "props": [
+    {
+      "name": "variant",
+      "type": "| \"wave\" | \"spiral\" | \"rain\" | \"ripple\" | \"snake\" | \"scan\" | \"bars\" | \"spin\" | \"orbit\"",
+      "required": false,
+      "defaultValue": "\"wave\"",
+      "description": "Pattern the dots play while loading, and the order they fill in once progress arrives."
+    },
+    {
+      "name": "state",
+      "type": "\"loading\" | \"success\" | \"error\"",
+      "required": false,
+      "defaultValue": "\"loading\"",
+      "description": "\"success\" draws a check, \"error\" draws a cross and gives the grid a short damped shake."
+    },
+    {
+      "name": "progress",
+      "type": "number",
+      "required": false,
+      "description": "Progress from 0 to 1. Leave undefined while the amount of work is unknown."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "48",
+      "description": "Rendered width and height in px."
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": "Any CSS color for the dots while loading. Defaults to the accent."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Loading\"",
+      "description": "Accessible name of the progress bar while loading."
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Done\"",
+      "description": "Announced and used as the accessible name when the state becomes success."
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Failed\"",
+      "description": "Announced and used as the accessible name when the state becomes error."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Hides the loader and its live region from assistive technology."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DotMatrixLoaderProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "| \"wave\" | \"spiral\" | \"rain\" | \"ripple\" | \"snake\" | \"scan\" | \"bars\" | \"spin\" | \"orbit\"",
+          "optional": true,
+          "description": "Pattern the dots play while loading, and the order they fill in once progress arrives."
+        },
+        {
+          "name": "state",
+          "type": "\"loading\" | \"success\" | \"error\"",
+          "optional": true,
+          "description": "\"success\" draws a check, \"error\" draws a cross and gives the grid a short damped shake."
+        },
+        {
+          "name": "progress",
+          "type": "number",
+          "optional": true,
+          "description": "Progress from 0 to 1. Leave undefined while the amount of work is unknown."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Rendered width and height in px."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Any CSS color for the dots while loading. Defaults to the accent."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the progress bar while loading."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Announced and used as the accessible name when the state becomes success."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Announced and used as the accessible name when the state becomes error."
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "optional": true,
+          "description": "Hides the loader and its live region from assistive technology."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

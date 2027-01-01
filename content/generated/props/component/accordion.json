@@ -1,0 +1,50 @@
+{
+  "typeName": "AccordionProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "AccordionItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "defaultOpen",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": "\"lg\" suits page-level FAQs: questions at the large text size, answers at body size."
+    }
+  ],
+  "interfaces": {
+    "AccordionProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "AccordionItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"lg\"",
+          "optional": true,
+          "description": "\"lg\" suits page-level FAQs: questions at the large text size, answers at body size."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "typeName": "AvatarGroupProps",
+  "props": [
+    {
+      "name": "members",
+      "type": "AvatarGroupMember[]",
+      "required": true,
+      "description": "People in display order. name is also the key, so keep it unique."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4",
+      "description": "Number of avatars shown before folding into the overflow count."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Team members\"",
+      "description": "Accessible name for the group, also used to describe the overflow count."
+    }
+  ],
+  "interfaces": {
+    "AvatarGroupProps": {
+      "members": [
+        {
+          "name": "members",
+          "type": "AvatarGroupMember[]",
+          "optional": false,
+          "description": "People in display order. name is also the key, so keep it unique."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Number of avatars shown before folding into the overflow count."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the group, also used to describe the overflow count."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

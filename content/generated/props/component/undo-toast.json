@@ -1,0 +1,354 @@
+{
+  "typeName": "UndoToastProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the list."
+    },
+    {
+      "name": "getKey",
+      "type": "(item: T) => string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "renderItem",
+      "type": "(item: T, context: UndoRowContext) => ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "items",
+      "type": "T[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultItems",
+      "type": "T[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onItemsChange",
+      "type": "(items: T[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "actions",
+      "type": "UndoAction[]",
+      "required": false,
+      "defaultValue": "DEFAULT_ACTIONS",
+      "description": "Row actions, in menu order. Defaults to Archive and Delete."
+    },
+    {
+      "name": "noun",
+      "type": "[string, string]",
+      "required": false,
+      "defaultValue": "[\"item\", \"items\"]",
+      "description": ""
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6000",
+      "description": "Milliseconds the toast stays before the removal is kept. Defaults to 6000."
+    },
+    {
+      "name": "onRemove",
+      "type": "(item: T, kind: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onUndo",
+      "type": "(entries: UndoEntry<T>[]) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCommit",
+      "type": "(entries: UndoEntry<T>[]) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "undoShortcut",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Global undo shortcut. Defaults to true."
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "empty",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "\"Nothing left.\"",
+      "description": ""
+    },
+    {
+      "name": "toastPlacement",
+      "type": "\"container\" | \"viewport\"",
+      "required": false,
+      "defaultValue": "\"container\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<UndoToastHandle>",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "UndoToastProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name of the list."
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T, context: UndoRowContext) => ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "items",
+          "type": "T[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultItems",
+          "type": "T[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onItemsChange",
+          "type": "(items: T[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "UndoAction[]",
+          "optional": true,
+          "description": "Row actions, in menu order. Defaults to Archive and Delete."
+        },
+        {
+          "name": "noun",
+          "type": "[string, string]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds the toast stays before the removal is kept. Defaults to 6000."
+        },
+        {
+          "name": "onRemove",
+          "type": "(item: T, kind: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onUndo",
+          "type": "(entries: UndoEntry<T>[]) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCommit",
+          "type": "(entries: UndoEntry<T>[]) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "undoShortcut",
+          "type": "boolean",
+          "optional": true,
+          "description": "Global undo shortcut. Defaults to true."
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "empty",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "toastPlacement",
+          "type": "\"container\" | \"viewport\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<UndoToastHandle>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "UndoToastRowProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Secondary text shown on the title line, after the title."
+        },
+        {
+          "name": "snippet",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Third line under the title, such as a message preview."
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "shortcuts",
+          "type": "Record<string, string>",
+          "optional": true,
+          "description": "Actions that fire on a single key press while the row is focused, keyed by action id."
+        },
+        {
+          "name": "onShortcut",
+          "type": "(actionId: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the row. Defaults to the title."
+        },
+        {
+          "name": "unread",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "UndoToastRowActionProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "shortcut",
+          "type": "string",
+          "optional": true,
+          "description": "Key hint shown in the tooltip and used by the row shortcut map."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

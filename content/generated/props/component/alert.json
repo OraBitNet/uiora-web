@@ -1,0 +1,100 @@
+{
+  "typeName": "AlertProps",
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"info\"",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controls presence. Hiding the alert collapses its height and fades it out."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Shows a dismiss button. An uncontrolled alert collapses first, then calls this."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AlertProps": {
+      "members": [
+        {
+          "name": "tone",
+          "type": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controls presence. Hiding the alert collapses its height and fades it out."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "optional": true,
+          "description": "Shows a dismiss button. An uncontrolled alert collapses first, then calls this."
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLDivElement>"
+      ]
+    },
+    "AlertBoxProps": {
+      "members": [
+        {
+          "name": "reduce",
+          "type": "boolean | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "animateIcon",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<AlertProps, \"open\">"
+      ]
+    }
+  }
+}

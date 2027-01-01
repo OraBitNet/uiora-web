@@ -1,0 +1,187 @@
+{
+  "typeName": "FormFieldProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Visible label, tied to the control."
+    },
+    {
+      "name": "children",
+      "type": "ReactElement | ((control: FormFieldControlProps) => ReactNode)",
+      "required": true,
+      "description": "One control element, wired automatically, or a render function that receives the control props."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Helper copy under the control. An error or success message takes its place on the same line."
+    },
+    {
+      "name": "error",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Validation message. Any truthy value marks the control invalid."
+    },
+    {
+      "name": "success",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Positive confirmation, such as an available username. Ignored while there is an error."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": "Marks the control required and shows a quiet Required marker."
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows a quiet Optional marker instead."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "description": "Shows a character count against this limit. The limit is soft: going over marks the control invalid."
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "description": "Current length, when it cannot be read from the control. By default the field counts what is typed."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Control id. Generated when omitted."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "FormFieldControlProps": {
+      "members": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "aria-describedby",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "aria-invalid",
+          "type": "true",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "aria-required",
+          "type": "true",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "FormFieldProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "Visible label, tied to the control."
+        },
+        {
+          "name": "children",
+          "type": "ReactElement | ((control: FormFieldControlProps) => ReactNode)",
+          "optional": false,
+          "description": "One control element, wired automatically, or a render function that receives the control props."
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Helper copy under the control. An error or success message takes its place on the same line."
+        },
+        {
+          "name": "error",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Validation message. Any truthy value marks the control invalid."
+        },
+        {
+          "name": "success",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Positive confirmation, such as an available username. Ignored while there is an error."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "description": "Marks the control required and shows a quiet Required marker."
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows a quiet Optional marker instead."
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "optional": true,
+          "description": "Shows a character count against this limit. The limit is soft: going over marks the control invalid."
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "Current length, when it cannot be read from the control. By default the field counts what is typed."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": "Control id. Generated when omitted."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"children\">"
+      ]
+    }
+  }
+}

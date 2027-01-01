@@ -1,0 +1,186 @@
+{
+  "typeName": "TocProgressProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "TocProgressItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "scrollContainer",
+      "type": "RefObject<HTMLElement | null> | HTMLElement | null",
+      "required": false,
+      "description": "The element that scrolls the article. Defaults to the nearest scrolling ancestor of the first heading, or the page."
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "required": false,
+      "defaultValue": "96",
+      "description": "Distance in px from the top of the scroll viewport at which a heading counts as reached."
+    },
+    {
+      "name": "activeId",
+      "type": "string",
+      "required": false,
+      "description": "The current heading, controlled. By default it follows the reading position."
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onNavigate",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called with the heading id when a heading in the list is chosen, before the article scrolls."
+    },
+    {
+      "name": "readingTime",
+      "type": "number",
+      "required": false,
+      "description": "Reading time of the whole article in minutes. Defaults to an estimate from the words in the scroll container."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"On this page\"",
+      "description": "Heading above the list and the accessible name of the navigation. Pass an empty string to hide it."
+    },
+    {
+      "name": "showTimeLeft",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows the minutes left beside the title."
+    },
+    {
+      "name": "formatTimeLeft",
+      "type": "(minutes: number) => string",
+      "required": false,
+      "defaultValue": "(minutes) => `${minutes} min left`",
+      "description": "Label for the minutes left. Defaults to the English copy."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Finished\"",
+      "description": "Label shown once the whole article has been read."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"On this page\"",
+      "description": "Accessible name of the navigation when title is empty."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TocProgressProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "TocProgressItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "scrollContainer",
+          "type": "RefObject<HTMLElement | null> | HTMLElement | null",
+          "optional": true,
+          "description": "The element that scrolls the article. Defaults to the nearest scrolling ancestor of the first heading, or the page."
+        },
+        {
+          "name": "offset",
+          "type": "number",
+          "optional": true,
+          "description": "Distance in px from the top of the scroll viewport at which a heading counts as reached."
+        },
+        {
+          "name": "activeId",
+          "type": "string",
+          "optional": true,
+          "description": "The current heading, controlled. By default it follows the reading position."
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onNavigate",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": "Called with the heading id when a heading in the list is chosen, before the article scrolls."
+        },
+        {
+          "name": "readingTime",
+          "type": "number",
+          "optional": true,
+          "description": "Reading time of the whole article in minutes. Defaults to an estimate from the words in the scroll container."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Heading above the list and the accessible name of the navigation. Pass an empty string to hide it."
+        },
+        {
+          "name": "showTimeLeft",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows the minutes left beside the title."
+        },
+        {
+          "name": "formatTimeLeft",
+          "type": "(minutes: number) => string",
+          "optional": true,
+          "description": "Label for the minutes left. Defaults to the English copy."
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Label shown once the whole article has been read."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the navigation when title is empty."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

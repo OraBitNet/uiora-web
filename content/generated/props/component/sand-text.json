@@ -1,0 +1,98 @@
+{
+  "typeName": "SandTextProps",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "grain",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2",
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "required": false,
+      "defaultValue": "14",
+      "description": ""
+    },
+    {
+      "name": "palette",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "as",
+      "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SandTextProps": {
+      "members": [
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "grain",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "palette",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

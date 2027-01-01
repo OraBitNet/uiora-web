@@ -1,0 +1,253 @@
+{
+  "typeName": "CardStackProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "T[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "getKey",
+      "type": "(item: T) => string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "getLabel",
+      "type": "(item: T) => string",
+      "required": true,
+      "description": "A short name for the card, used in its accessible label and announcements, such as \"Lisbon\"."
+    },
+    {
+      "name": "renderCard",
+      "type": "(item: T) => ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onDecide",
+      "type": "(item: T, decision: CardDecision) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onUndo",
+      "type": "(item: T, decision: CardDecision) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onReset",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "{ left: string; right: string }",
+      "required": false,
+      "defaultValue": "{ left: \"Pass\", right: \"Keep\" }",
+      "description": "Action names for each side, used on the buttons and the stamps that appear while dragging."
+    },
+    {
+      "name": "outcomes",
+      "type": "{ left: string; right: string }",
+      "required": false,
+      "description": "Past tense of each action for announcements, such as \"skipped\" and \"shortlisted\"."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Cards\"",
+      "description": "Accessible name for the stack."
+    },
+    {
+      "name": "renderEmpty",
+      "type": "(reset: () => void) => ReactNode",
+      "required": false,
+      "description": "Shown once every card has been decided. Receives a function that brings all cards back."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CardStackProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "T[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "getLabel",
+          "type": "(item: T) => string",
+          "optional": false,
+          "description": "A short name for the card, used in its accessible label and announcements, such as \"Lisbon\"."
+        },
+        {
+          "name": "renderCard",
+          "type": "(item: T) => ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onDecide",
+          "type": "(item: T, decision: CardDecision) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onUndo",
+          "type": "(item: T, decision: CardDecision) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onReset",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "{ left: string; right: string }",
+          "optional": true,
+          "description": "Action names for each side, used on the buttons and the stamps that appear while dragging."
+        },
+        {
+          "name": "outcomes",
+          "type": "{ left: string; right: string }",
+          "optional": true,
+          "description": "Past tense of each action for announcements, such as \"skipped\" and \"shortlisted\"."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the stack."
+        },
+        {
+          "name": "renderEmpty",
+          "type": "(reset: () => void) => ReactNode",
+          "optional": true,
+          "description": "Shown once every card has been decided. Receives a function that brings all cards back."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "CardProps": {
+      "members": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "decision",
+          "type": "CardDecision | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "returnFrom",
+          "type": "Return",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "{ left: string; right: string }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "lift",
+          "type": "MotionValue<number>",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "fling",
+          "type": "(id: string) => Point | undefined",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRelease",
+          "type": "(id: string, offset: Point, velocity: Point, width: number) => boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onThrown",
+          "type": "(id: string, exit: Exit) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onGone",
+          "type": "(id: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

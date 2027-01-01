@@ -1,0 +1,71 @@
+{
+  "typeName": "LightboxGalleryProps",
+  "props": [
+    {
+      "name": "images",
+      "type": "LightboxImage[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "minColumnWidth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "150",
+      "description": ""
+    },
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "defaultValue": "8",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Photo gallery\"",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LightboxGalleryProps": {
+      "members": [
+        {
+          "name": "images",
+          "type": "LightboxImage[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "minColumnWidth",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "gap",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"onChange\">"
+      ]
+    }
+  }
+}

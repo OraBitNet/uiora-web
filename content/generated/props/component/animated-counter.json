@@ -1,0 +1,101 @@
+{
+  "typeName": "AnimatedCounterProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "prefix",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "animateOnView",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Roll every digit up from zero the first time the counter scrolls into view."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Formatting locale. Fixed by default so server and client render the same digits."
+    }
+  ],
+  "interfaces": {
+    "AnimatedCounterProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "animateOnView",
+          "type": "boolean",
+          "optional": true,
+          "description": "Roll every digit up from zero the first time the counter scrolls into view."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Formatting locale. Fixed by default so server and client render the same digits."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

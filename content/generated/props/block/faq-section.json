@@ -1,0 +1,198 @@
+{
+  "typeName": "FaqSectionProps",
+  "props": [
+    {
+      "name": "variant",
+      "type": "FaqSectionVariant",
+      "required": false,
+      "defaultValue": "\"accordion\"",
+      "description": "`accordion` is one centered list, `columns` groups questions beside a category rail, `search` filters as you type."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Frequently asked questions\"",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Installation, customization and licensing.\"",
+      "description": ""
+    },
+    {
+      "name": "items",
+      "type": "FaqItem[]",
+      "required": false,
+      "defaultValue": "faqExampleItems",
+      "description": ""
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Allow several answers open at once. Defaults to false."
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": false,
+      "description": "Open item ids (controlled)."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string[]",
+      "required": false,
+      "description": "Initially open item ids when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "required": false,
+      "description": "Active category in the columns variant (controlled)."
+    },
+    {
+      "name": "onCategoryChange",
+      "type": "(category: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Search text in the search variant (controlled)."
+    },
+    {
+      "name": "onQueryChange",
+      "type": "(query: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "contact",
+      "type": "{ label: string; description?: string; /** Button label. Defaults to \"Contact us\". */ action?: string; href?: string; onClick?: () => void } | null",
+      "required": false,
+      "defaultValue": "{ label: \"Still have a question?\", description: \"Our team replies within a day.\" }",
+      "description": "A way to reach a person when the answer isn't here. Pass null to hide it."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "FaqSectionProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "FaqSectionVariant",
+          "optional": true,
+          "description": "`accordion` is one centered list, `columns` groups questions beside a category rail, `search` filters as you type."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "items",
+          "type": "FaqItem[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "description": "Allow several answers open at once. Defaults to false."
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "optional": true,
+          "description": "Open item ids (controlled)."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string[]",
+          "optional": true,
+          "description": "Initially open item ids when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "optional": true,
+          "description": "Active category in the columns variant (controlled)."
+        },
+        {
+          "name": "onCategoryChange",
+          "type": "(category: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "optional": true,
+          "description": "Search text in the search variant (controlled)."
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "contact",
+          "type": "{ label: string; description?: string; /** Button label. Defaults to \"Contact us\". */ action?: string; href?: string; onClick?: () => void } | null",
+          "optional": true,
+          "description": "A way to reach a person when the answer isn't here. Pass null to hide it."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "FaqSectionBlockProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "FaqSectionVariant",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

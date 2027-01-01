@@ -1,0 +1,253 @@
+{
+  "typeName": "UserMenuProps",
+  "props": [
+    {
+      "name": "user",
+      "type": "UserMenuUser",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "status",
+      "type": "\"available\" | \"busy\" | \"away\"",
+      "required": false,
+      "description": "Presence status. Passing `status` or `onStatusChange` shows the presence dot and an inline status switch."
+    },
+    {
+      "name": "defaultStatus",
+      "type": "\"available\" | \"busy\" | \"away\"",
+      "required": false,
+      "defaultValue": "\"available\"",
+      "description": ""
+    },
+    {
+      "name": "onStatusChange",
+      "type": "(status: UserStatus) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "theme",
+      "type": "\"light\" | \"dark\" | \"system\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultTheme",
+      "type": "\"light\" | \"dark\" | \"system\"",
+      "required": false,
+      "defaultValue": "\"system\"",
+      "description": ""
+    },
+    {
+      "name": "onThemeChange",
+      "type": "(theme: ThemePreference) => void",
+      "required": false,
+      "description": "Reports the choice. Applying it to the page is up to the app."
+    },
+    {
+      "name": "showTheme",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows the inline light, dark, and system switch."
+    },
+    {
+      "name": "items",
+      "type": "UserMenuItem[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Account destinations with optional shortcut hints, such as [\"⌘\", \",\"]. Keep it to three or four."
+    },
+    {
+      "name": "onSignOut",
+      "type": "() => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "signOutKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"end\"",
+      "description": ""
+    },
+    {
+      "name": "showName",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Shows the name and a chevron beside the avatar from 640px up."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "portal",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Renders the desktop panel in a portal on the body. Pass false to keep it inside the trigger's wrapper."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "UserMenuProps": {
+      "members": [
+        {
+          "name": "user",
+          "type": "UserMenuUser",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "\"available\" | \"busy\" | \"away\"",
+          "optional": true,
+          "description": "Presence status. Passing `status` or `onStatusChange` shows the presence dot and an inline status switch."
+        },
+        {
+          "name": "defaultStatus",
+          "type": "\"available\" | \"busy\" | \"away\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStatusChange",
+          "type": "(status: UserStatus) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "theme",
+          "type": "\"light\" | \"dark\" | \"system\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultTheme",
+          "type": "\"light\" | \"dark\" | \"system\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onThemeChange",
+          "type": "(theme: ThemePreference) => void",
+          "optional": true,
+          "description": "Reports the choice. Applying it to the page is up to the app."
+        },
+        {
+          "name": "showTheme",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows the inline light, dark, and system switch."
+        },
+        {
+          "name": "items",
+          "type": "UserMenuItem[]",
+          "optional": true,
+          "description": "Account destinations with optional shortcut hints, such as [\"⌘\", \",\"]. Keep it to three or four."
+        },
+        {
+          "name": "onSignOut",
+          "type": "() => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "signOutKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showName",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows the name and a chevron beside the avatar from 640px up."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "portal",
+          "type": "boolean",
+          "optional": true,
+          "description": "Renders the desktop panel in a portal on the body. Pass false to keep it inside the trigger's wrapper."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "PresenceDotProps": {
+      "members": [
+        {
+          "name": "status",
+          "type": "UserStatus | \"offline\"",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

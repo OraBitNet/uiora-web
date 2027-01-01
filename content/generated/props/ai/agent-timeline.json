@@ -1,0 +1,179 @@
+{
+  "typeName": "AgentTimelineProps",
+  "props": [
+    {
+      "name": "run",
+      "type": "AgentTimelineRun",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "agents",
+      "type": "AgentTimelineAgent[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "spans",
+      "type": "AgentTimelineSpan[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "handoffs",
+      "type": "AgentTimelineHandoff[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "speeds",
+      "type": "number[]",
+      "required": false,
+      "defaultValue": "[1, 2]",
+      "description": ""
+    },
+    {
+      "name": "live",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onSpanSelect",
+      "type": "(span: AgentTimelineSpan | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentTimelineProps": {
+      "members": [
+        {
+          "name": "run",
+          "type": "AgentTimelineRun",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "agents",
+          "type": "AgentTimelineAgent[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "spans",
+          "type": "AgentTimelineSpan[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "handoffs",
+          "type": "AgentTimelineHandoff[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speeds",
+          "type": "number[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "live",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSpanSelect",
+          "type": "(span: AgentTimelineSpan | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+      ]
+    }
+  }
+}

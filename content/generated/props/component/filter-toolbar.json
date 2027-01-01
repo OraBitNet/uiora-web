@@ -1,0 +1,161 @@
+{
+  "typeName": "FilterToolbarProps",
+  "props": [
+    {
+      "name": "filters",
+      "type": "FilterChip[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onRemove",
+      "type": "(id: string) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onClearAll",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Active filters\"",
+      "description": ""
+    },
+    {
+      "name": "addFilter",
+      "type": "{ fields: FilterField[]; onAdd: (filter: FilterChip, field: FilterField) => void; label?: string; align?: \"start\" | \"end\"; }",
+      "required": false,
+      "description": "加入 Add filter 触发器，点开后先选字段再选取值。"
+    }
+  ],
+  "interfaces": {
+    "FilterMenuProps": {
+      "members": [
+        {
+          "name": "fields",
+          "type": "FilterField[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(filter: FilterChip, field: FilterField) => void",
+          "optional": false,
+          "description": "收到 id 为字段 id 的 chip，因此同一字段再次选择会替换前一个值。"
+        },
+        {
+          "name": "active",
+          "type": "FilterChip[]",
+          "optional": true,
+          "description": "已生效的筛选；每个字段显示当前值，取值步骤会把它标记为选中。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "optional": true,
+          "description": "面板对齐触发器的哪一侧；空间不足时会翻转或平移。"
+        }
+      ],
+      "heritage": []
+    },
+    "FilterToolbarProps": {
+      "members": [
+        {
+          "name": "filters",
+          "type": "FilterChip[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRemove",
+          "type": "(id: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onClearAll",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "addFilter",
+          "type": "{ fields: FilterField[]; onAdd: (filter: FilterChip, field: FilterField) => void; label?: string; align?: \"start\" | \"end\"; }",
+          "optional": true,
+          "description": "加入 Add filter 触发器，点开后先选字段再选取值。"
+        }
+      ],
+      "heritage": []
+    },
+    "MenuListProps": {
+      "members": [
+        {
+          "name": "rows",
+          "type": "Row[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "labelledBy",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onChoose",
+          "type": "(row: Row, keyboard: boolean) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onBack",
+          "type": "(keyboard: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onLeave",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "radio",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

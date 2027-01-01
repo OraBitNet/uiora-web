@@ -1,0 +1,48 @@
+{
+  "typeName": "OnboardingIllustrationProps",
+  "props": [
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when Get started is pressed on the final step."
+    },
+    {
+      "name": "onSkip",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when Skip is pressed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "OnboardingIllustrationProps": {
+      "members": [
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when Get started is pressed on the final step."
+        },
+        {
+          "name": "onSkip",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when Skip is pressed."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

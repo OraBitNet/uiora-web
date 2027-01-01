@@ -1,0 +1,72 @@
+{
+  "typeName": "MetricCardProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Metric label."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": "Current value."
+    },
+    {
+      "name": "suffix",
+      "type": "string",
+      "required": false,
+      "description": "Value suffix, such as % or k."
+    },
+    {
+      "name": "context",
+      "type": "string",
+      "required": true,
+      "description": "One-line explanation of what the value means."
+    },
+    {
+      "name": "change",
+      "type": "string",
+      "required": false,
+      "description": "Signed change, such as +12.4% or -0.8%."
+    }
+  ],
+  "interfaces": {
+    "MetricCardProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Metric label."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": "Current value."
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "optional": true,
+          "description": "Value suffix, such as % or k."
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "optional": false,
+          "description": "One-line explanation of what the value means."
+        },
+        {
+          "name": "change",
+          "type": "string",
+          "optional": true,
+          "description": "Signed change, such as +12.4% or -0.8%."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

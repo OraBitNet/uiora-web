@@ -1,0 +1,213 @@
+{
+  "typeName": "SpendAlertProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "spendAlertFixture.title",
+      "description": "Card title."
+    },
+    {
+      "name": "project",
+      "type": "string",
+      "required": false,
+      "defaultValue": "spendAlertFixture.project",
+      "description": "Project or workspace the budget applies to, used in the subtitle and the Slack message."
+    },
+    {
+      "name": "scope",
+      "type": "string",
+      "required": false,
+      "defaultValue": "spendAlertFixture.scope",
+      "description": "What is being metered, shown in the subtitle."
+    },
+    {
+      "name": "spend",
+      "type": "number",
+      "required": false,
+      "defaultValue": "spendAlertFixture.spend",
+      "description": "Spend so far this period, drawn as the solid fill on the bar."
+    },
+    {
+      "name": "forecast",
+      "type": "number",
+      "required": false,
+      "description": "Projected spend at period end, drawn as the lighter fill. Defaults to a linear projection from spend and period."
+    },
+    {
+      "name": "period",
+      "type": "SpendAlertPeriod",
+      "required": false,
+      "defaultValue": "spendAlertPeriod",
+      "description": "Billing period used for the forecast, the crossing date, and the reset copy."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"USD\"",
+      "description": "ISO 4217 currency code for formatting."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Partial<SpendAlertSettings>",
+      "required": false,
+      "description": "Initial settings. Missing fields fall back to the demo defaults."
+    },
+    {
+      "name": "markers",
+      "type": "number[]",
+      "required": false,
+      "defaultValue": "[50, 80, 100]",
+      "description": "Threshold markers on the bar. The thumb snaps to them within 2% while dragging, and PageUp or PageDown jumps between them."
+    },
+    {
+      "name": "destinations",
+      "type": "Partial<Record<SpendChannelId, string>>",
+      "required": false,
+      "description": "Where each channel delivers. PagerDuty pages only at 100%."
+    },
+    {
+      "name": "appName",
+      "type": "string",
+      "required": false,
+      "defaultValue": "spendAlertFixture.appName",
+      "description": "Sender name in the Slack preview."
+    },
+    {
+      "name": "lastSaved",
+      "type": "string",
+      "required": false,
+      "defaultValue": "spendAlertFixture.lastSaved",
+      "description": "Footer copy while nothing has changed."
+    },
+    {
+      "name": "onChange",
+      "type": "(settings: SpendAlertSettings) => void",
+      "required": false,
+      "description": "Called on every edit."
+    },
+    {
+      "name": "onSave",
+      "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+      "required": false,
+      "description": "Persist the settings. Without it the save is simulated. Reject to show the error state."
+    },
+    {
+      "name": "onSendTest",
+      "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+      "required": false,
+      "description": "Send a test alert to the enabled channels. Without it the send is simulated."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class on the card."
+    }
+  ],
+  "interfaces": {
+    "SpendAlertProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Card title."
+        },
+        {
+          "name": "project",
+          "type": "string",
+          "optional": true,
+          "description": "Project or workspace the budget applies to, used in the subtitle and the Slack message."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "optional": true,
+          "description": "What is being metered, shown in the subtitle."
+        },
+        {
+          "name": "spend",
+          "type": "number",
+          "optional": true,
+          "description": "Spend so far this period, drawn as the solid fill on the bar."
+        },
+        {
+          "name": "forecast",
+          "type": "number",
+          "optional": true,
+          "description": "Projected spend at period end, drawn as the lighter fill. Defaults to a linear projection from spend and period."
+        },
+        {
+          "name": "period",
+          "type": "SpendAlertPeriod",
+          "optional": true,
+          "description": "Billing period used for the forecast, the crossing date, and the reset copy."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true,
+          "description": "ISO 4217 currency code for formatting."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Partial<SpendAlertSettings>",
+          "optional": true,
+          "description": "Initial settings. Missing fields fall back to the demo defaults."
+        },
+        {
+          "name": "markers",
+          "type": "number[]",
+          "optional": true,
+          "description": "Threshold markers on the bar. The thumb snaps to them within 2% while dragging, and PageUp or PageDown jumps between them."
+        },
+        {
+          "name": "destinations",
+          "type": "Partial<Record<SpendChannelId, string>>",
+          "optional": true,
+          "description": "Where each channel delivers. PagerDuty pages only at 100%."
+        },
+        {
+          "name": "appName",
+          "type": "string",
+          "optional": true,
+          "description": "Sender name in the Slack preview."
+        },
+        {
+          "name": "lastSaved",
+          "type": "string",
+          "optional": true,
+          "description": "Footer copy while nothing has changed."
+        },
+        {
+          "name": "onChange",
+          "type": "(settings: SpendAlertSettings) => void",
+          "optional": true,
+          "description": "Called on every edit."
+        },
+        {
+          "name": "onSave",
+          "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+          "optional": true,
+          "description": "Persist the settings. Without it the save is simulated. Reject to show the error state."
+        },
+        {
+          "name": "onSendTest",
+          "type": "(settings: SpendAlertSettings, signal: AbortSignal) => Promise<void>",
+          "optional": true,
+          "description": "Send a test alert to the enabled channels. Without it the send is simulated."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra class on the card."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

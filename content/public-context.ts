@@ -5,17 +5,23 @@
  */
 import { buildBlockMarkdown, buildComponentMarkdown } from "@/content/markdown";
 import { itemDocPath, KIND_LABELS } from "@/content/library";
-import type { Locale } from "@/content/i18n";
-import { KIND_ORDER, libraryItems, type RegistryItem } from "@/content/generated/registry";
+import type { Locale } from "@/content/item-docs";
+import { libraryKindItems } from "./kind-counts.ts";
+import {
+  KIND_ORDER,
+  kindCounts,
+  libraryItems,
+  type RegistryItem,
+} from "@/content/generated/registry";
 import { installCommandFor, MCP_URL, REGISTRY_TEMPLATE, registryItemUrl, siteUrl } from "@/lib/config";
 
 /** 公开 Markdown 的唯一入口。 */
-export function buildPublicComponentMarkdown(
+export async function buildPublicComponentMarkdown(
   item: RegistryItem,
   locale: Locale = "en",
-): string {
-  if (item.kind === "block") return buildBlockMarkdown(item, locale);
-  return buildComponentMarkdown(item, locale);
+): Promise<string> {
+  if (item.kind === "block") return await buildBlockMarkdown(item, locale);
+  return await buildComponentMarkdown(item, locale);
 }
 
 /** 三种文本索引都提供独立可用的安装说明和 AI 入口。 */
@@ -27,6 +33,7 @@ export function libraryLinks() {
     `- Migration skill: ${site}/skills/migrate-from-shadcn/SKILL.md`,
     `- Registry index: ${registryItemUrl("registry")}`,
     `- Catalog: ${registryItemUrl("catalog")}`,
+    `- Library: ${libraryKindItems.join(" · ")}`,
     "",
     `Set registries["@uiora"] to "${REGISTRY_TEMPLATE}" in components.json.`,
     `Run ${installCommandFor("foundation")} once and import "@/components/uiora/foundation.css".`,
@@ -57,6 +64,15 @@ export function librarySections(render: (item: RegistryItem) => string, locale: 
   return KIND_ORDER.flatMap((kind) => {
     const items = libraryItems.filter((item) => item.kind === kind);
     const empty = locale === "zh" ? "暂无条目。" : "No items yet.";
-    return [`## ${titles[kind]}`, "", ...(items.length ? items.map(render) : [empty]), ""];
+    const heading =
+      locale === "zh"
+        ? `${titles[kind]}（${kindCounts[kind]}）`
+        : `${titles[kind]} (${kindCounts[kind]})`;
+    return [
+      `## ${heading}`,
+      "",
+      ...(items.length ? items.map(render) : [empty]),
+      "",
+    ];
   });
 }

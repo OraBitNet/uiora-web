@@ -1,0 +1,246 @@
+{
+  "typeName": "LensRangeProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Range\"",
+      "description": "Visible label above the scale. It names the group and, unless thumbLabels is set, the two thumbs."
+    },
+    {
+      "name": "value",
+      "type": "[number, number]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Starting range when uncontrolled. Defaults to the middle half."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: [number, number]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueCommit",
+      "type": "(value: [number, number]) => void",
+      "required": false,
+      "description": "Runs once a drag is released, a key changes the value or a preset is pressed."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "100",
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": "Values snap to this step, counted from min. A preset may sit between steps and is then taken exactly."
+    },
+    {
+      "name": "largeStep",
+      "type": "number",
+      "required": false,
+      "description": "PageUp, PageDown, and Shift with an arrow move a thumb this far. Defaults to a tenth of the span."
+    },
+    {
+      "name": "minStepsBetweenThumbs",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "The closest the two values may sit, in steps."
+    },
+    {
+      "name": "presets",
+      "type": "readonly LensPreset[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Values with a soft detent, shown as stops on the track and labels under it."
+    },
+    {
+      "name": "magnet",
+      "type": "number",
+      "required": false,
+      "defaultValue": "16",
+      "description": "How far a preset reaches, in px. Inside it the thumb lingers near the preset and lets go at the edge. 0 turns the detents off."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats the bubbles, the preset names and the spoken values."
+    },
+    {
+      "name": "thumbLabels",
+      "type": "[string, string]",
+      "required": false,
+      "description": "Accessible names of the two thumbs."
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": "Any CSS color for the held preset dot and the ticks inside the range."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submits the range with a form as two hidden inputs of this name, minimum first."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LensRangeProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Visible label above the scale. It names the group and, unless thumbLabels is set, the two thumbs."
+        },
+        {
+          "name": "value",
+          "type": "[number, number]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "Starting range when uncontrolled. Defaults to the middle half."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: [number, number]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: [number, number]) => void",
+          "optional": true,
+          "description": "Runs once a drag is released, a key changes the value or a preset is pressed."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "Values snap to this step, counted from min. A preset may sit between steps and is then taken exactly."
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "optional": true,
+          "description": "PageUp, PageDown, and Shift with an arrow move a thumb this far. Defaults to a tenth of the span."
+        },
+        {
+          "name": "minStepsBetweenThumbs",
+          "type": "number",
+          "optional": true,
+          "description": "The closest the two values may sit, in steps."
+        },
+        {
+          "name": "presets",
+          "type": "readonly LensPreset[]",
+          "optional": true,
+          "description": "Values with a soft detent, shown as stops on the track and labels under it."
+        },
+        {
+          "name": "magnet",
+          "type": "number",
+          "optional": true,
+          "description": "How far a preset reaches, in px. Inside it the thumb lingers near the preset and lets go at the edge. 0 turns the detents off."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": "Formats the bubbles, the preset names and the spoken values."
+        },
+        {
+          "name": "thumbLabels",
+          "type": "[string, string]",
+          "optional": true,
+          "description": "Accessible names of the two thumbs."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Any CSS color for the held preset dot and the ticks inside the range."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Submits the range with a form as two hidden inputs of this name, minimum first."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

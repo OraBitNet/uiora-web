@@ -1,0 +1,87 @@
+{
+  "typeName": "MultiStepFormProps",
+  "props": [
+    {
+      "name": "steps",
+      "type": "FormStep[]",
+      "required": true,
+      "description": "Steps in order. Renders nothing when empty."
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when the last step is submitted."
+    },
+    {
+      "name": "nextLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Continue\"",
+      "description": "Submit label on every step except the last."
+    },
+    {
+      "name": "completeLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Finish\"",
+      "description": "Submit label on the last step."
+    },
+    {
+      "name": "initialStep",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Zero-based starting step, clamped to the range."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "MultiStepFormProps": {
+      "members": [
+        {
+          "name": "steps",
+          "type": "FormStep[]",
+          "optional": false,
+          "description": "Steps in order. Renders nothing when empty."
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when the last step is submitted."
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Submit label on every step except the last."
+        },
+        {
+          "name": "completeLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Submit label on the last step."
+        },
+        {
+          "name": "initialStep",
+          "type": "number",
+          "optional": true,
+          "description": "Zero-based starting step, clamped to the range."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

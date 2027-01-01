@@ -1,0 +1,176 @@
+{
+  "typeName": "OnboardingChecklistProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "doneTitle",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"You’re all set\"",
+      "description": "Title once every step is done."
+    },
+    {
+      "name": "steps",
+      "type": "OnboardingStep[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "defaultCompleted",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onCompletedChange",
+      "type": "(completed: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultHidden",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onHiddenChange",
+      "type": "(hidden: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "OnboardingChecklistProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "doneTitle",
+          "type": "string",
+          "optional": true,
+          "description": "Title once every step is done."
+        },
+        {
+          "name": "steps",
+          "type": "OnboardingStep[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "defaultCompleted",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCompletedChange",
+          "type": "(completed: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultHidden",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onHiddenChange",
+          "type": "(hidden: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "StepItemProps": {
+      "members": [
+        {
+          "name": "step",
+          "type": "OnboardingStep",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "baseId",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "done",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onToggle",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onExpand",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRun",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

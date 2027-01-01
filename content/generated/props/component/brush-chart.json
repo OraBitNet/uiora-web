@@ -1,0 +1,213 @@
+{
+  "typeName": "BrushChartProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "BrushChartDatum[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured, such as \"Daily active users\". Names the chart for assistive technology."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Unit after each value, such as \"users\"."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "defaultValue": "value => grouped.format(value)",
+      "description": ""
+    },
+    {
+      "name": "formatTick",
+      "type": "(value: number) => string",
+      "required": false,
+      "defaultValue": "value => compact.format(value)",
+      "description": "Formats the value axis. Defaults to a compact number, such as 12K."
+    },
+    {
+      "name": "formatDate",
+      "type": "(date: Date) => string",
+      "required": false,
+      "defaultValue": "date => fullDate.format(date)",
+      "description": "Formats a date in the tooltip and announcements."
+    },
+    {
+      "name": "annotations",
+      "type": "BrushChartAnnotation[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Events drawn as markers on both charts."
+    },
+    {
+      "name": "range",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Controlled window as [start, end] epoch milliseconds. A new value glides the window there."
+    },
+    {
+      "name": "defaultRange",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Initial window when uncontrolled. Defaults to the whole series."
+    },
+    {
+      "name": "onRangeChange",
+      "type": "(range: [number, number]) => void",
+      "required": false,
+      "description": "Called while the window is dragged, resized, stepped, or reset."
+    },
+    {
+      "name": "minSpan",
+      "type": "number",
+      "required": false,
+      "defaultValue": "7 * DAY",
+      "description": "Smallest window in milliseconds. Defaults to seven days."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "240",
+      "description": "Main plot height in pixels."
+    },
+    {
+      "name": "overviewHeight",
+      "type": "number",
+      "required": false,
+      "defaultValue": "52",
+      "description": "Overview strip height in pixels."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data yet\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "BrushChartProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "BrushChartDatum[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured, such as \"Daily active users\". Names the chart for assistive technology."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit after each value, such as \"users\"."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "formatTick",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": "Formats the value axis. Defaults to a compact number, such as 12K."
+        },
+        {
+          "name": "formatDate",
+          "type": "(date: Date) => string",
+          "optional": true,
+          "description": "Formats a date in the tooltip and announcements."
+        },
+        {
+          "name": "annotations",
+          "type": "BrushChartAnnotation[]",
+          "optional": true,
+          "description": "Events drawn as markers on both charts."
+        },
+        {
+          "name": "range",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "Controlled window as [start, end] epoch milliseconds. A new value glides the window there."
+        },
+        {
+          "name": "defaultRange",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "Initial window when uncontrolled. Defaults to the whole series."
+        },
+        {
+          "name": "onRangeChange",
+          "type": "(range: [number, number]) => void",
+          "optional": true,
+          "description": "Called while the window is dragged, resized, stepped, or reset."
+        },
+        {
+          "name": "minSpan",
+          "type": "number",
+          "optional": true,
+          "description": "Smallest window in milliseconds. Defaults to seven days."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Main plot height in pixels."
+        },
+        {
+          "name": "overviewHeight",
+          "type": "number",
+          "optional": true,
+          "description": "Overview strip height in pixels."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

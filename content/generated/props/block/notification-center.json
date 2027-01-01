@@ -1,0 +1,98 @@
+{
+  "typeName": "NotificationCenterProps",
+  "props": [
+    {
+      "name": "notifications",
+      "type": "NotificationItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Notifications\"",
+      "description": ""
+    },
+    {
+      "name": "onReadChange",
+      "type": "(notification: NotificationItem, read: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDismiss",
+      "type": "(notification: NotificationItem) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "avoidCollisions",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "NotificationCenterProps": {
+      "members": [
+        {
+          "name": "notifications",
+          "type": "NotificationItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onReadChange",
+          "type": "(notification: NotificationItem, read: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDismiss",
+          "type": "(notification: NotificationItem) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "avoidCollisions",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "typeName": "IconMorphProps",
+  "props": [
+    {
+      "name": "name",
+      "type": "\"menu\" | \"play\" | \"plus\" | \"copy\" | \"theme\" | \"chevron\" | \"bell\" | \"heart\"",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "state",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "The second state of the icon. menu: close, play: pause, plus: check, copy: check, theme: moon, chevron: turned, bell: notifications on, heart: liked."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "24",
+      "description": "Rendered size in px. Defaults to 24."
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1.75",
+      "description": "Stroke width in the 24 unit grid. Defaults to 1.75."
+    },
+    {
+      "name": "...props",
+      "type": "SVGProps",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "IconMorphIconProps": {
+      "members": [
+        {
+          "name": "state",
+          "type": "boolean",
+          "optional": true,
+          "description": "The second state of the icon. menu: close, play: pause, plus: check, copy: check, theme: moon, chevron: turned, bell: notifications on, heart: liked."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Rendered size in px. Defaults to 24."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "optional": true,
+          "description": "Stroke width in the 24 unit grid. Defaults to 1.75."
+        }
+      ],
+      "heritage": [
+        "Omit<SVGProps<SVGSVGElement>, \"ref\" | \"children\">"
+      ]
+    },
+    "IconMorphProps": {
+      "members": [
+        {
+          "name": "name",
+          "type": "\"menu\" | \"play\" | \"plus\" | \"copy\" | \"theme\" | \"chevron\" | \"bell\" | \"heart\"",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "state",
+          "type": "boolean",
+          "optional": true,
+          "description": "The second state of the icon. menu: close, play: pause, plus: check, copy: check, theme: moon, chevron: turned, bell: notifications on, heart: liked."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Rendered size in px. Defaults to 24."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "optional": true,
+          "description": "Stroke width in the 24 unit grid. Defaults to 1.75."
+        }
+      ],
+      "heritage": [
+        "Omit<SVGProps<SVGSVGElement>, \"ref\" | \"children\">"
+      ]
+    },
+    "ChevronIconProps": {
+      "members": [
+        {
+          "name": "turn",
+          "type": "number",
+          "optional": true,
+          "description": "Degrees the chevron turns when `state` is true. 180 flips down to up; 90 turns right to down."
+        },
+        {
+          "name": "pointing",
+          "type": "\"down\" | \"right\"",
+          "optional": true,
+          "description": "Where the chevron points at rest."
+        },
+        {
+          "name": "state",
+          "type": "boolean",
+          "optional": true,
+          "description": "The second state of the icon. menu: close, play: pause, plus: check, copy: check, theme: moon, chevron: turned, bell: notifications on, heart: liked."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Rendered size in px. Defaults to 24."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "optional": true,
+          "description": "Stroke width in the 24 unit grid. Defaults to 1.75."
+        }
+      ],
+      "heritage": [
+        "Omit<SVGProps<SVGSVGElement>, \"ref\" | \"children\">"
+      ]
+    }
+  }
+}

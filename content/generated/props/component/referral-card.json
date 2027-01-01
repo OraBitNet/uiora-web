@@ -1,0 +1,198 @@
+{
+  "typeName": "ReferralCardProps",
+  "props": [
+    {
+      "name": "link",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"https://northwind.app/r/emma20\"",
+      "description": ""
+    },
+    {
+      "name": "reward",
+      "type": "number",
+      "required": false,
+      "defaultValue": "20",
+      "description": ""
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"USD\"",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "referrals",
+      "type": "Referral[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "milestone",
+      "type": "ReferralMilestone",
+      "required": false,
+      "defaultValue": "program",
+      "description": ""
+    },
+    {
+      "name": "shareMessage",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxInvites",
+      "type": "number",
+      "required": false,
+      "defaultValue": "10",
+      "description": ""
+    },
+    {
+      "name": "simulate",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "referrals === undefined",
+      "description": ""
+    },
+    {
+      "name": "onCopy",
+      "type": "(link: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onShare",
+      "type": "(channel: ReferralChannel, url: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onInvite",
+      "type": "(emails: string[], options: { signal: AbortSignal }) => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onMilestone",
+      "type": "(milestone: ReferralMilestone) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ReferralCardProps": {
+      "members": [
+        {
+          "name": "link",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "reward",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "referrals",
+          "type": "Referral[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "milestone",
+          "type": "ReferralMilestone",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "shareMessage",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxInvites",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "simulate",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCopy",
+          "type": "(link: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onShare",
+          "type": "(channel: ReferralChannel, url: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onInvite",
+          "type": "(emails: string[], options: { signal: AbortSignal }) => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onMilestone",
+          "type": "(milestone: ReferralMilestone) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

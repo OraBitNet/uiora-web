@@ -1,0 +1,189 @@
+{
+  "typeName": "ToastStackProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Notifications\"",
+      "description": "Accessible name of the notification region."
+    },
+    {
+      "name": "position",
+      "type": "\"bottom-right\" | \"bottom-center\" | \"bottom-left\"",
+      "required": false,
+      "defaultValue": "\"bottom-right\"",
+      "description": ""
+    },
+    {
+      "name": "contained",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Pins the stack inside the nearest positioned ancestor instead of the window, for panels and previews."
+    },
+    {
+      "name": "visibleToasts",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": "How many toasts show at once. Older ones wait behind and return as the front ones close."
+    },
+    {
+      "name": "hotkey",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Alt+T moves focus into the stack."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ToastStackProviderProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "Base lifetime in milliseconds. Warnings and errors stay 1.6 times longer."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "optional": true,
+          "description": "Oldest toasts beyond this count are dropped from the queue."
+        }
+      ],
+      "heritage": []
+    },
+    "ToastStackProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the notification region."
+        },
+        {
+          "name": "position",
+          "type": "\"bottom-right\" | \"bottom-center\" | \"bottom-left\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "contained",
+          "type": "boolean",
+          "optional": true,
+          "description": "Pins the stack inside the nearest positioned ancestor instead of the window, for panels and previews."
+        },
+        {
+          "name": "visibleToasts",
+          "type": "number",
+          "optional": true,
+          "description": "How many toasts show at once. Older ones wait behind and return as the front ones close."
+        },
+        {
+          "name": "hotkey",
+          "type": "boolean",
+          "optional": true,
+          "description": "Alt+T moves focus into the stack."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ToastItemProps": {
+      "members": [
+        {
+          "name": "toast",
+          "type": "ToastRecord",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "target",
+          "type": "Target",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "front",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduce",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "store",
+          "type": "ToastStore",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onMeasure",
+          "type": "(id: string, height: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onDragChange",
+          "type": "(dragging: boolean) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onTap",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onHandOff",
+          "type": "(leaving: HTMLElement, keyboard: boolean) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

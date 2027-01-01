@@ -1,0 +1,119 @@
+{
+  "typeName": "AgentRoutinesProps",
+  "props": [
+    {
+      "name": "routines",
+      "type": "Routine[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRun",
+      "type": "( routine: Routine, ) => RoutineRunResult | void | Promise<RoutineRunResult | void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onToggle",
+      "type": "(id: string, enabled: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSave",
+      "type": "( routine: Routine, meta: { created: boolean }, ) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "now",
+      "type": "number | Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultOpenId",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Routines\"",
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentRoutinesProps": {
+      "members": [
+        {
+          "name": "routines",
+          "type": "Routine[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRun",
+          "type": "( routine: Routine, ) => RoutineRunResult | void | Promise<RoutineRunResult | void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onToggle",
+          "type": "(id: string, enabled: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSave",
+          "type": "( routine: Routine, meta: { created: boolean }, ) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "now",
+          "type": "number | Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultOpenId",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit< HTMLAttributes<HTMLDivElement>, \"onChange\" | \"onToggle\" | \"title\" >"
+      ]
+    }
+  }
+}

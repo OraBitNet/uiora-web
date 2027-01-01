@@ -1,0 +1,294 @@
+{
+  "typeName": "ProductGalleryProps",
+  "props": [
+    {
+      "name": "colors",
+      "type": "ProductGalleryColor[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "sizes",
+      "type": "ProductGallerySize[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultColor",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onColorChange",
+      "type": "(color: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "string | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSize",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onSizeChange",
+      "type": "(size: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "zoom",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2.4",
+      "description": ""
+    },
+    {
+      "name": "magnifier",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "aspectRatio",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4 / 5",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Product photos\"",
+      "description": ""
+    },
+    {
+      "name": "header",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "footer",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ProductGalleryProps": {
+      "members": [
+        {
+          "name": "colors",
+          "type": "ProductGalleryColor[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "sizes",
+          "type": "ProductGallerySize[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultColor",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onColorChange",
+          "type": "(color: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSize",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSizeChange",
+          "type": "(size: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "magnifier",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "header",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "footer",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "StageProps": {
+      "members": [
+        {
+          "name": "images",
+          "type": "ProductGalleryImage[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "fullscreen",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "zoomed",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "zoom",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "magnifier",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "layoutId",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "action",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "select",
+          "type": "(index: number) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

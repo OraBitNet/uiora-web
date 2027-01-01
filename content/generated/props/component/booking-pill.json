@@ -1,0 +1,226 @@
+{
+  "typeName": "BookingPillProps",
+  "props": [
+    {
+      "name": "venue",
+      "type": "string",
+      "required": true,
+      "description": "Venue name printed on the ticket."
+    },
+    {
+      "name": "venueDetail",
+      "type": "string",
+      "required": false,
+      "description": "Second ticket line, such as the address."
+    },
+    {
+      "name": "startDate",
+      "type": "string",
+      "required": true,
+      "description": "First day on the strip, as an ISO date."
+    },
+    {
+      "name": "days",
+      "type": "number",
+      "required": false,
+      "defaultValue": "14",
+      "description": "Days shown on the strip."
+    },
+    {
+      "name": "times",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "DEFAULT_TIMES",
+      "description": "Seating times as \"HH:MM\", in order."
+    },
+    {
+      "name": "isAvailable",
+      "type": "(date: string, time: string, partySize: number) => boolean",
+      "required": false,
+      "description": "Whether a time is free. Everything is free by default."
+    },
+    {
+      "name": "preferredTime",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"19:30\"",
+      "description": "Preselected when free, otherwise the nearest free time."
+    },
+    {
+      "name": "minPartySize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "maxPartySize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "8",
+      "description": ""
+    },
+    {
+      "name": "defaultPartySize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2",
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedIndex",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Day selected when the date step opens. Defaults to the first available date."
+    },
+    {
+      "name": "onConfirm",
+      "type": "(booking: Booking) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onStepChange",
+      "type": "(step: BookingStep) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hourCycle",
+      "type": "12 | 24",
+      "required": false,
+      "defaultValue": "12",
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Locale used for month, weekday, and date labels."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Book a table\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "BookingPillProps": {
+      "members": [
+        {
+          "name": "venue",
+          "type": "string",
+          "optional": false,
+          "description": "Venue name printed on the ticket."
+        },
+        {
+          "name": "venueDetail",
+          "type": "string",
+          "optional": true,
+          "description": "Second ticket line, such as the address."
+        },
+        {
+          "name": "startDate",
+          "type": "string",
+          "optional": false,
+          "description": "First day on the strip, as an ISO date."
+        },
+        {
+          "name": "days",
+          "type": "number",
+          "optional": true,
+          "description": "Days shown on the strip."
+        },
+        {
+          "name": "times",
+          "type": "string[]",
+          "optional": true,
+          "description": "Seating times as \"HH:MM\", in order."
+        },
+        {
+          "name": "isAvailable",
+          "type": "(date: string, time: string, partySize: number) => boolean",
+          "optional": true,
+          "description": "Whether a time is free. Everything is free by default."
+        },
+        {
+          "name": "preferredTime",
+          "type": "string",
+          "optional": true,
+          "description": "Preselected when free, otherwise the nearest free time."
+        },
+        {
+          "name": "minPartySize",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxPartySize",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultPartySize",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSelectedIndex",
+          "type": "number",
+          "optional": true,
+          "description": "Day selected when the date step opens. Defaults to the first available date."
+        },
+        {
+          "name": "onConfirm",
+          "type": "(booking: Booking) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStepChange",
+          "type": "(step: BookingStep) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Locale used for month, weekday, and date labels."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

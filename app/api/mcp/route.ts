@@ -145,10 +145,10 @@ async function createServer() {
     description: "Get Markdown for a registry item, including installation, usage, props, accessibility and integration contract when available. Accepts foundation and utilities.",
     annotations,
     inputSchema: z.strictObject({ name: itemName }),
-  }, ({ name }) => {
+  }, async ({ name }) => {
     const item = getRegistryItem(name);
     if (!item) return textResult(`Unknown component "${name}". Use search_components or list_components.`, true);
-    return textResult(buildPublicComponentMarkdown(item, "en"));
+    return textResult(await buildPublicComponentMarkdown(item, "en"));
   });
 
   server.registerTool("get_install_command", {

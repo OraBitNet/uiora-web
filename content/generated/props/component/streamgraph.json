@@ -1,0 +1,223 @@
+{
+  "typeName": "StreamgraphProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "StreamgraphDatum[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "series",
+      "type": "StreamgraphSeries[]",
+      "required": true,
+      "description": "Layers from the centre out: the first runs through the middle of the stream, the rest alternate above and below it."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured, such as \"Support tickets by topic\". Names the chart for assistive technology."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Unit after each value, such as \"tickets\"."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "260",
+      "description": "Plot height in pixels. The width follows the container."
+    },
+    {
+      "name": "offset",
+      "type": "\"wiggle\" | \"silhouette\" | \"zero\"",
+      "required": false,
+      "defaultValue": "\"wiggle\"",
+      "description": "\"wiggle\" minimises layer slopes for a flowing stream, \"silhouette\" centres the stack, \"zero\" stacks from a flat baseline."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number, series: StreamgraphSeries) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hiddenSeries",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled hidden layer keys. A hidden layer thins to nothing and the rest reflow."
+    },
+    {
+      "name": "defaultHiddenSeries",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onHiddenSeriesChange",
+      "type": "(hidden: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(index: number | null, seriesKey: string | null) => void",
+      "required": false,
+      "description": "Called as the reading moves, and with nulls when it leaves."
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Layer toggles above the plot."
+    },
+    {
+      "name": "directLabels",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Names each layer inside its widest stretch when it is thick enough to hold the text."
+    },
+    {
+      "name": "categoryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Date\"",
+      "description": "Header of the first column in the screen reader table."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data for this range\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "StreamgraphProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "StreamgraphDatum[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "series",
+          "type": "StreamgraphSeries[]",
+          "optional": false,
+          "description": "Layers from the centre out: the first runs through the middle of the stream, the rest alternate above and below it."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured, such as \"Support tickets by topic\". Names the chart for assistive technology."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit after each value, such as \"tickets\"."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Plot height in pixels. The width follows the container."
+        },
+        {
+          "name": "offset",
+          "type": "\"wiggle\" | \"silhouette\" | \"zero\"",
+          "optional": true,
+          "description": "\"wiggle\" minimises layer slopes for a flowing stream, \"silhouette\" centres the stack, \"zero\" stacks from a flat baseline."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, series: StreamgraphSeries) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hiddenSeries",
+          "type": "string[]",
+          "optional": true,
+          "description": "Controlled hidden layer keys. A hidden layer thins to nothing and the rest reflow."
+        },
+        {
+          "name": "defaultHiddenSeries",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onHiddenSeriesChange",
+          "type": "(hidden: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(index: number | null, seriesKey: string | null) => void",
+          "optional": true,
+          "description": "Called as the reading moves, and with nulls when it leaves."
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "optional": true,
+          "description": "Layer toggles above the plot."
+        },
+        {
+          "name": "directLabels",
+          "type": "boolean",
+          "optional": true,
+          "description": "Names each layer inside its widest stretch when it is thick enough to hold the text."
+        },
+        {
+          "name": "categoryLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Header of the first column in the screen reader table."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

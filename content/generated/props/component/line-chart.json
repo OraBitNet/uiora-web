@@ -1,0 +1,235 @@
+{
+  "typeName": "LineChartProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "LineChartDatum[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "series",
+      "type": "LineChartSeries[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured, such as \"Signups\". Names the chart for assistive technology."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Unit after each value in the tooltip, such as \"ms\"."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "220",
+      "description": "Plot height in pixels. The width follows the container."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number, series: LineChartSeries) => string",
+      "required": false,
+      "description": "Formats values in the tooltip and data table."
+    },
+    {
+      "name": "formatTick",
+      "type": "(value: number) => string",
+      "required": false,
+      "defaultValue": "value => compact.format(value)",
+      "description": "Formats the value axis. Defaults to a compact number, such as 1.2K."
+    },
+    {
+      "name": "hiddenSeries",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled hidden series keys."
+    },
+    {
+      "name": "defaultHiddenSeries",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onHiddenSeriesChange",
+      "type": "(hidden: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(index: number | null, datum: LineChartDatum | null) => void",
+      "required": false,
+      "description": "Called as the crosshair moves, and with null when it leaves. Use it to drive a headline readout."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Keeps the current lines on screen, dimmed, while the next range loads."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data for this range\"",
+      "description": "Shown when there are no points."
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "description": "Series toggles above the plot. Shown by default when there is more than one series."
+    },
+    {
+      "name": "categoryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Date\"",
+      "description": "Header of the first column in the data table read by screen readers."
+    },
+    {
+      "name": "curve",
+      "type": "\"smooth\" | \"linear\"",
+      "required": false,
+      "defaultValue": "\"smooth\"",
+      "description": "Smooth monotone curves that never swing past the data, or straight segments."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LineChartProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "LineChartDatum[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "series",
+          "type": "LineChartSeries[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured, such as \"Signups\". Names the chart for assistive technology."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit after each value in the tooltip, such as \"ms\"."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Plot height in pixels. The width follows the container."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, series: LineChartSeries) => string",
+          "optional": true,
+          "description": "Formats values in the tooltip and data table."
+        },
+        {
+          "name": "formatTick",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": "Formats the value axis. Defaults to a compact number, such as 1.2K."
+        },
+        {
+          "name": "hiddenSeries",
+          "type": "string[]",
+          "optional": true,
+          "description": "Controlled hidden series keys."
+        },
+        {
+          "name": "defaultHiddenSeries",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onHiddenSeriesChange",
+          "type": "(hidden: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(index: number | null, datum: LineChartDatum | null) => void",
+          "optional": true,
+          "description": "Called as the crosshair moves, and with null when it leaves. Use it to drive a headline readout."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keeps the current lines on screen, dimmed, while the next range loads."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Shown when there are no points."
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "optional": true,
+          "description": "Series toggles above the plot. Shown by default when there is more than one series."
+        },
+        {
+          "name": "categoryLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Header of the first column in the data table read by screen readers."
+        },
+        {
+          "name": "curve",
+          "type": "\"smooth\" | \"linear\"",
+          "optional": true,
+          "description": "Smooth monotone curves that never swing past the data, or straight segments."
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

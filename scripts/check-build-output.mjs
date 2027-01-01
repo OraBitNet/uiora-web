@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { glob, readFile } from "node:fs/promises";
-import { libraryItems } from "../content/generated/registry.ts";
+import { kindCounts, libraryItems } from "../content/generated/registry.ts";
 import { itemDocPath } from "../content/library.ts";
 import { readSkill, SKILL_NAMES, skillFiles } from "../content/skill.ts";
 import {
@@ -62,6 +62,17 @@ for (const page of ["/components", "/blocks", "/screens", "/docs/theming", "/doc
 const home = await staticContent("/");
 assert.match(home, /npx shadcn@latest add @uiora\/[a-z0-9-]+/);
 assert(home.includes('href="/docs/ai"') && home.includes('href="/docs"') && home.includes('href="/components"'));
+for (const [kind, label] of [
+  ["component", "组件"],
+  ["block", "区块"],
+  ["screen", "屏幕"],
+  ["ai", "AI"],
+]) {
+  assert(
+    home.includes(`<dt>${label}</dt><dd>${kindCounts[kind]}</dd>`),
+    `首页缺少 ${label} 数量 ${kindCounts[kind]}`,
+  );
+}
 const changelog = await staticContent("/changelog");
 for (const [, link] of changelog.matchAll(/href="(\/(?:components|blocks|screens|changelog)\/[a-z0-9-]+)"/g)) {
   assert(routes[link], `更新日志中的链接无效：${link}`);
@@ -85,12 +96,25 @@ assert.deepEqual(JSON.parse(decodeURIComponent(vscode[1])), { name: "uiora", typ
 const index = await staticContent("/llms.txt");
 const full = await staticContent("/llms-full.txt");
 const small = await staticContent("/llms-small.txt");
+const screenLabel = kindCounts.screen === 1 ? "screen" : "screens";
+const aiLabel = kindCounts.ai === 1 ? "AI item" : "AI items";
+const librarySummary = `Library: ${kindCounts.component} components · ${kindCounts.block} blocks · ${kindCounts.screen} ${screenLabel} · ${kindCounts.ai} ${aiLabel}`;
 for (const text of [index, full, small]) {
   for (const expected of [MCP_URL, REGISTRY_TEMPLATE, registryItemUrl("registry"), registryItemUrl("catalog"),
-    ...SKILL_NAMES.map((name) => `${siteUrl()}/skills/${name}/SKILL.md`), "## AI\n"]) {
+    ...SKILL_NAMES.map((name) => `${siteUrl()}/skills/${name}/SKILL.md`), librarySummary]) {
     assert(text.includes(expected), `文本索引缺少 ${expected}`);
   }
 }
+for (const text of [full, small]) {
+  assert(text.includes(`## Components (${kindCounts.component})`), "英文文本索引缺少组件数量");
+  assert(text.includes(`## Blocks (${kindCounts.block})`), "英文文本索引缺少区块数量");
+  assert(text.includes(`## Screens (${kindCounts.screen})`), "英文文本索引缺少屏幕数量");
+  assert(text.includes(`## AI (${kindCounts.ai})`), "英文文本索引缺少 AI 数量");
+}
+assert(index.includes(`## 组件（${kindCounts.component}）`), "中文文本索引缺少组件数量");
+assert(index.includes(`## 区块（${kindCounts.block}）`), "中文文本索引缺少区块数量");
+assert(index.includes(`## 屏幕（${kindCounts.screen}）`), "中文文本索引缺少屏幕数量");
+assert(index.includes(`## AI（${kindCounts.ai}）`), "中文文本索引缺少 AI 数量");
 const names = libraryItems.map((item) => item.name);
 assert.deepEqual(Array.from(index.matchAll(/安装: npx shadcn@latest add @uiora\/([a-z0-9-]+) ·/g), (m) => m[1]), names);
 assert.deepEqual(Array.from(index.matchAll(/\[markdown\]\(([^)]+)\)/g), (m) => m[1]),
@@ -119,7 +143,11 @@ for (const name of SKILL_NAMES) {
   assert.equal(item.type, "registry:file");
   assert.equal(item.contentHash, contentHash);
   assert.equal(item.files.length, files.size);
+  const skillLibrarySummary = `Current library: ${kindCounts.component} components, ${kindCounts.block} blocks, ${kindCounts.screen} ${screenLabel}, and ${kindCounts.ai} ${aiLabel}.`;
   for (const [file, content] of files) {
+    if (name === "uiora" && (file === "SKILL.md" || file === "components.md")) {
+      assert(content.includes(skillLibrarySummary), `Skill 文件缺少分类数量：${file}`);
+    }
     const path = `skills/${name}/${file}`;
     const target = `.claude/${path}`;
     const entry = item.files.find((entry) => entry.target === target);
@@ -139,4 +167,6 @@ for (const name of SKILL_NAMES) {
   }
 }
 
-console.log(`构建产物 OK（${isVercel ? "Vercel" : "standalone"}）：${libraryItems.length} 个详情页和 Markdown、三个文本索引、MCP 配置与 ${SKILL_NAMES.length} 个 Skill 包。`);
+console.log(
+  `构建产物 OK（${isVercel ? "Vercel" : "standalone"}）：${libraryItems.length} 个详情页和 Markdown（${kindCounts.component} 组件 / ${kindCounts.block} 区块 / ${kindCounts.screen} 屏幕 / ${kindCounts.ai} AI）、三个文本索引、MCP 配置与 ${SKILL_NAMES.length} 个 Skill 包。`,
+);

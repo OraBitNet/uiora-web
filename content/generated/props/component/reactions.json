@@ -1,0 +1,86 @@
+{
+  "typeName": "ReactionsProps",
+  "props": [
+    {
+      "name": "options",
+      "type": "ReactionOption[]",
+      "required": true,
+      "description": "Every reaction the picker offers, in picker order."
+    },
+    {
+      "name": "value",
+      "type": "Reaction[]",
+      "required": false,
+      "description": "Controlled reactions. Pills keep this order, and a reaction whose count reaches zero leaves the bar."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Reaction[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(next: Reaction[], change: { id: string; reacted: boolean }) => void",
+      "required": false,
+      "description": "Called with the next reactions and the change that produced them."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Reactions\"",
+      "description": "Accessible name for the bar."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ReactionsProps": {
+      "members": [
+        {
+          "name": "options",
+          "type": "ReactionOption[]",
+          "optional": false,
+          "description": "Every reaction the picker offers, in picker order."
+        },
+        {
+          "name": "value",
+          "type": "Reaction[]",
+          "optional": true,
+          "description": "Controlled reactions. Pills keep this order, and a reaction whose count reaches zero leaves the bar."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Reaction[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(next: Reaction[], change: { id: string; reacted: boolean }) => void",
+          "optional": true,
+          "description": "Called with the next reactions and the change that produced them."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the bar."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

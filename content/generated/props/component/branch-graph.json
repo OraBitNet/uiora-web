@@ -1,0 +1,221 @@
+{
+  "typeName": "BranchGraphProps",
+  "props": [
+    {
+      "name": "commits",
+      "type": "BranchGraphCommit[]",
+      "required": true,
+      "description": "Commits newest first."
+    },
+    {
+      "name": "branches",
+      "type": "BranchGraphBranch[]",
+      "required": true,
+      "description": "Lanes in display order. The first branch is the merge target."
+    },
+    {
+      "name": "pullRequest",
+      "type": "BranchGraphPullRequest",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "strategy",
+      "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultStrategy",
+      "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+      "required": false,
+      "defaultValue": "\"open\"",
+      "description": ""
+    },
+    {
+      "name": "onStrategyChange",
+      "type": "(strategy: BranchGraphStrategy) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "strategies",
+      "type": "BranchGraphStrategy[]",
+      "required": false,
+      "defaultValue": "ALL_STRATEGIES",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "ahead",
+      "type": "number",
+      "required": false,
+      "description": "Overrides the computed number of commits ahead in the footer."
+    },
+    {
+      "name": "behind",
+      "type": "number",
+      "required": false,
+      "description": "Overrides the computed number of commits behind in the footer."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "BranchGraphProps": {
+      "members": [
+        {
+          "name": "commits",
+          "type": "BranchGraphCommit[]",
+          "optional": false,
+          "description": "Commits newest first."
+        },
+        {
+          "name": "branches",
+          "type": "BranchGraphBranch[]",
+          "optional": false,
+          "description": "Lanes in display order. The first branch is the merge target."
+        },
+        {
+          "name": "pullRequest",
+          "type": "BranchGraphPullRequest",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "strategy",
+          "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultStrategy",
+          "type": "\"open\" | \"merge\" | \"rebase\" | \"squash\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStrategyChange",
+          "type": "(strategy: BranchGraphStrategy) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "strategies",
+          "type": "BranchGraphStrategy[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ahead",
+          "type": "number",
+          "optional": true,
+          "description": "Overrides the computed number of commits ahead in the footer."
+        },
+        {
+          "name": "behind",
+          "type": "number",
+          "optional": true,
+          "description": "Overrides the computed number of commits behind in the footer."
+        },
+        {
+          "name": "autoplay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

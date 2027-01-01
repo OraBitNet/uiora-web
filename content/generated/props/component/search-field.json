@@ -1,0 +1,56 @@
+{
+  "typeName": "SearchFieldProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "InputHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SearchFieldProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<InputHTMLAttributes<HTMLInputElement>, \"type\">"
+      ]
+    }
+  }
+}

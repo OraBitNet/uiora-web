@@ -1,0 +1,187 @@
+{
+  "typeName": "PresenceStackProps",
+  "props": [
+    {
+      "name": "people",
+      "type": "PresencePerson[]",
+      "required": true,
+      "description": "Everyone here right now, in display order."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4",
+      "description": "Number of avatars shown before folding into +N."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": "Avatar diameter: 28 / 36 / 44px."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"start\"",
+      "description": "Whether the group grows from the left or the right."
+    },
+    {
+      "name": "selfId",
+      "type": "string",
+      "required": false,
+      "description": "Id of the current user, marked \"You\" in the label and roster."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"People here now\"",
+      "description": "Accessible name for the whole group button."
+    },
+    {
+      "name": "heading",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Here now\"",
+      "description": "Title of the roster popover."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPersonSelect",
+      "type": "(person: PresencePerson) => void",
+      "required": false,
+      "description": "Make each roster row a button that closes automatically after selection."
+    },
+    {
+      "name": "announce",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Announce joins and leaves in a polite live region."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "PresenceStackProps": {
+      "members": [
+        {
+          "name": "people",
+          "type": "PresencePerson[]",
+          "optional": false,
+          "description": "Everyone here right now, in display order."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Number of avatars shown before folding into +N."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": "Avatar diameter: 28 / 36 / 44px."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "optional": true,
+          "description": "Whether the group grows from the left or the right."
+        },
+        {
+          "name": "selfId",
+          "type": "string",
+          "optional": true,
+          "description": "Id of the current user, marked \"You\" in the label and roster."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the whole group button."
+        },
+        {
+          "name": "heading",
+          "type": "string",
+          "optional": true,
+          "description": "Title of the roster popover."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPersonSelect",
+          "type": "(person: PresencePerson) => void",
+          "optional": true,
+          "description": "Make each roster row a button that closes automatically after selection."
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "optional": true,
+          "description": "Announce joins and leaves in a polite live region."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

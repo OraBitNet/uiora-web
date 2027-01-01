@@ -1,0 +1,269 @@
+{
+  "typeName": "WindowRangeProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "readonly number[]",
+      "required": true,
+      "description": "The series behind the window, one number per point, spread evenly from min to max."
+    },
+    {
+      "name": "value",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Controlled window as [start, end] in domain units. A new value from outside glides the frame there."
+    },
+    {
+      "name": "defaultValue",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Starting window when uncontrolled. Defaults to the last quarter of the domain."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: [number, number]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueCommit",
+      "type": "(value: [number, number]) => void",
+      "required": false,
+      "description": "Runs once the window has settled after a drag, a flick or a key."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Start of the domain, for example day 0."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "data.length - 1",
+      "description": "End of the domain. Defaults to the last data index."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": "Both ends snap to this step, counted from min."
+    },
+    {
+      "name": "largeStep",
+      "type": "number",
+      "required": false,
+      "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to a tenth of the domain."
+    },
+    {
+      "name": "minSpan",
+      "type": "number",
+      "required": false,
+      "description": "The narrowest window as end minus start, in domain units."
+    },
+    {
+      "name": "maxSpan",
+      "type": "number",
+      "required": false,
+      "description": "The widest window as end minus start, in domain units."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats the start and end readouts and the spoken values."
+    },
+    {
+      "name": "formatSpan",
+      "type": "((span: number) => string) | null",
+      "required": false,
+      "description": "Formats the middle readout from end minus start. Pass null to hide it."
+    },
+    {
+      "name": "ticks",
+      "type": "readonly WindowRangeTick[]",
+      "required": false,
+      "description": "Labels under the chart, such as the first day of each month."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Date range\"",
+      "description": "Names the group and prefixes the names of the start, window and end sliders."
+    },
+    {
+      "name": "live",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Pulses a dot on the latest point to show that the series is still arriving."
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": "Any CSS color for the frame. The line keeps the first chart series color."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "112",
+      "description": "Height of the chart in px, from 64 to 240."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "WindowRangeProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "readonly number[]",
+          "optional": false,
+          "description": "The series behind the window, one number per point, spread evenly from min to max."
+        },
+        {
+          "name": "value",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "Controlled window as [start, end] in domain units. A new value from outside glides the frame there."
+        },
+        {
+          "name": "defaultValue",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "Starting window when uncontrolled. Defaults to the last quarter of the domain."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: [number, number]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: [number, number]) => void",
+          "optional": true,
+          "description": "Runs once the window has settled after a drag, a flick or a key."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": "Start of the domain, for example day 0."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "End of the domain. Defaults to the last data index."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "Both ends snap to this step, counted from min."
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "optional": true,
+          "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to a tenth of the domain."
+        },
+        {
+          "name": "minSpan",
+          "type": "number",
+          "optional": true,
+          "description": "The narrowest window as end minus start, in domain units."
+        },
+        {
+          "name": "maxSpan",
+          "type": "number",
+          "optional": true,
+          "description": "The widest window as end minus start, in domain units."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": "Formats the start and end readouts and the spoken values."
+        },
+        {
+          "name": "formatSpan",
+          "type": "((span: number) => string) | null",
+          "optional": true,
+          "description": "Formats the middle readout from end minus start. Pass null to hide it."
+        },
+        {
+          "name": "ticks",
+          "type": "readonly WindowRangeTick[]",
+          "optional": true,
+          "description": "Labels under the chart, such as the first day of each month."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Names the group and prefixes the names of the start, window and end sliders."
+        },
+        {
+          "name": "live",
+          "type": "boolean",
+          "optional": true,
+          "description": "Pulses a dot on the latest point to show that the series is still arriving."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Any CSS color for the frame. The line keeps the first chart series color."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Height of the chart in px, from 64 to 240."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

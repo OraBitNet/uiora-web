@@ -1,0 +1,161 @@
+{
+  "typeName": "OnboardingSurveyProps",
+  "props": [
+    {
+      "name": "questions",
+      "type": "OnboardingSurveyQuestion[]",
+      "required": false,
+      "defaultValue": "onboardingSurveySampleQuestions",
+      "description": "One question per step: id, title, description, label, and two to four options."
+    },
+    {
+      "name": "defaultAnswers",
+      "type": "Record<string, string>",
+      "required": false,
+      "defaultValue": "{}",
+      "description": "Answers to start from, keyed by question id. Start over resets to these."
+    },
+    {
+      "name": "setupSteps",
+      "type": "string[] | ((answers: Record<string, string>) => string[])",
+      "required": false,
+      "description": "Checklist labels for the personalization step. Defaults to steps derived from the sample answers."
+    },
+    {
+      "name": "personalize",
+      "type": "(answers: Record<string, string>, signal: AbortSignal) => Promise<void>",
+      "required": false,
+      "description": "Your real setup work, started when the last question is answered. The signal aborts when the person goes back or the card unmounts."
+    },
+    {
+      "name": "onAnswer",
+      "type": "(questionId: string, value: string | undefined, answers: Record<string, string>) => void",
+      "required": false,
+      "description": "Fires on every pick. value is undefined when a question is skipped."
+    },
+    {
+      "name": "onComplete",
+      "type": "(answers: Record<string, string>) => void | Promise<void>",
+      "required": false,
+      "description": "Runs when the finish button is pressed; the button shows a spinner while a returned promise is pending."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Plays a sample run and loops. Stops for good on the first pointer or key press and never runs with reduced motion."
+    },
+    {
+      "name": "doneTitle",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"You're all set\"",
+      "description": "Title of the final step."
+    },
+    {
+      "name": "doneDescription",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Your workspace is ready. Change any answer below.\"",
+      "description": "Line under the final title."
+    },
+    {
+      "name": "finishLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Open workspace\"",
+      "description": "Label of the finish button."
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name of the card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class on the card."
+    }
+  ],
+  "interfaces": {
+    "OnboardingSurveyProps": {
+      "members": [
+        {
+          "name": "questions",
+          "type": "OnboardingSurveyQuestion[]",
+          "optional": true,
+          "description": "One question per step: id, title, description, label, and two to four options."
+        },
+        {
+          "name": "defaultAnswers",
+          "type": "Record<string, string>",
+          "optional": true,
+          "description": "Answers to start from, keyed by question id. Start over resets to these."
+        },
+        {
+          "name": "setupSteps",
+          "type": "string[] | ((answers: Record<string, string>) => string[])",
+          "optional": true,
+          "description": "Checklist labels for the personalization step. Defaults to steps derived from the sample answers."
+        },
+        {
+          "name": "personalize",
+          "type": "(answers: Record<string, string>, signal: AbortSignal) => Promise<void>",
+          "optional": true,
+          "description": "Your real setup work, started when the last question is answered. The signal aborts when the person goes back or the card unmounts."
+        },
+        {
+          "name": "onAnswer",
+          "type": "(questionId: string, value: string | undefined, answers: Record<string, string>) => void",
+          "optional": true,
+          "description": "Fires on every pick. value is undefined when a question is skipped."
+        },
+        {
+          "name": "onComplete",
+          "type": "(answers: Record<string, string>) => void | Promise<void>",
+          "optional": true,
+          "description": "Runs when the finish button is pressed; the button shows a spinner while a returned promise is pending."
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": "Plays a sample run and loops. Stops for good on the first pointer or key press and never runs with reduced motion."
+        },
+        {
+          "name": "doneTitle",
+          "type": "string",
+          "optional": true,
+          "description": "Title of the final step."
+        },
+        {
+          "name": "doneDescription",
+          "type": "string",
+          "optional": true,
+          "description": "Line under the final title."
+        },
+        {
+          "name": "finishLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Label of the finish button."
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra class on the card."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

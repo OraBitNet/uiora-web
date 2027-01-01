@@ -1,0 +1,74 @@
+{
+  "typeName": "LoginSplitProps",
+  "props": [
+    {
+      "name": "onSignIn",
+      "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
+      "required": false,
+      "description": "Called once the simulated sign in finishes."
+    },
+    {
+      "name": "demoPassword",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"uiora-demo\"",
+      "description": "The password the simulated account accepts."
+    },
+    {
+      "name": "links",
+      "type": "Partial<Record<\"signUp\" | \"terms\" | \"privacy\", string>>",
+      "required": false,
+      "description": "Real destinations for the small links. Without them each link announces a simulated action."
+    },
+    {
+      "name": "photoSrc",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"/media/photos/terracotta-waves.jpg\"",
+      "description": "Background photo for the right column."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LoginSplitProps": {
+      "members": [
+        {
+          "name": "onSignIn",
+          "type": "(account: LoginSplitAccount, method: LoginSplitMethod) => void",
+          "optional": true,
+          "description": "Called once the simulated sign in finishes."
+        },
+        {
+          "name": "demoPassword",
+          "type": "string",
+          "optional": true,
+          "description": "The password the simulated account accepts."
+        },
+        {
+          "name": "links",
+          "type": "Partial<Record<\"signUp\" | \"terms\" | \"privacy\", string>>",
+          "optional": true,
+          "description": "Real destinations for the small links. Without them each link announces a simulated action."
+        },
+        {
+          "name": "photoSrc",
+          "type": "string",
+          "optional": true,
+          "description": "Background photo for the right column."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

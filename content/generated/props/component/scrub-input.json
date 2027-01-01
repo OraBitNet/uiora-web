@@ -1,0 +1,292 @@
+{
+  "typeName": "ScrubInputProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Text or a 16px icon. Icon labels need `aria-label` so the field keeps an accessible name."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number, details: ScrubInputChangeDetails) => void",
+      "required": false,
+      "description": "Fires for every change, including each step of a scrub."
+    },
+    {
+      "name": "onValueCommit",
+      "type": "(value: number, details: ScrubInputChangeDetails) => void",
+      "required": false,
+      "description": "Fires once when a change settles: a scrub ends, Enter or blur commits typing, or a key step lands."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "-Infinity",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "Infinity",
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "One step for arrows and scrubbing. Defaults to 1."
+    },
+    {
+      "name": "fineStep",
+      "type": "number",
+      "required": false,
+      "description": "Step with Alt held. Defaults to a tenth of `step`."
+    },
+    {
+      "name": "coarseStep",
+      "type": "number",
+      "required": false,
+      "description": "Step with Shift held. Defaults to ten times `step`."
+    },
+    {
+      "name": "precision",
+      "type": "number",
+      "required": false,
+      "description": "Decimal places kept. Defaults to the precision of `fineStep`."
+    },
+    {
+      "name": "pixelsPerStep",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2",
+      "description": "Pointer travel in px for one step while scrubbing. Defaults to 2."
+    },
+    {
+      "name": "wrap",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Values wrap around from `max` to `min` instead of stopping, as rotation does. Needs both limits."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "The unit shown after the number. With more than one entry in `units`, it becomes a button that cycles them."
+    },
+    {
+      "name": "defaultUnit",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "units",
+      "type": "readonly string[]",
+      "required": false,
+      "description": "Units a typed value may carry, such as [\"px\", \"%\"]. Defaults to the current unit."
+    },
+    {
+      "name": "onUnitChange",
+      "type": "(unit: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "resetValue",
+      "type": "number",
+      "required": false,
+      "description": "Double click the label to return here."
+    },
+    {
+      "name": "track",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows how far the value sits between `min` and `max` as a quiet fill. On by default when both limits are set."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "pointerLock",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Locks the pointer while scrubbing when the browser allows it. On by default."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "InputHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ScrubInputProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "Text or a 16px icon. Icon labels need `aria-label` so the field keeps an accessible name."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number, details: ScrubInputChangeDetails) => void",
+          "optional": true,
+          "description": "Fires for every change, including each step of a scrub."
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: number, details: ScrubInputChangeDetails) => void",
+          "optional": true,
+          "description": "Fires once when a change settles: a scrub ends, Enter or blur commits typing, or a key step lands."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "One step for arrows and scrubbing. Defaults to 1."
+        },
+        {
+          "name": "fineStep",
+          "type": "number",
+          "optional": true,
+          "description": "Step with Alt held. Defaults to a tenth of `step`."
+        },
+        {
+          "name": "coarseStep",
+          "type": "number",
+          "optional": true,
+          "description": "Step with Shift held. Defaults to ten times `step`."
+        },
+        {
+          "name": "precision",
+          "type": "number",
+          "optional": true,
+          "description": "Decimal places kept. Defaults to the precision of `fineStep`."
+        },
+        {
+          "name": "pixelsPerStep",
+          "type": "number",
+          "optional": true,
+          "description": "Pointer travel in px for one step while scrubbing. Defaults to 2."
+        },
+        {
+          "name": "wrap",
+          "type": "boolean",
+          "optional": true,
+          "description": "Values wrap around from `max` to `min` instead of stopping, as rotation does. Needs both limits."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "The unit shown after the number. With more than one entry in `units`, it becomes a button that cycles them."
+        },
+        {
+          "name": "defaultUnit",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "units",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "Units a typed value may carry, such as [\"px\", \"%\"]. Defaults to the current unit."
+        },
+        {
+          "name": "onUnitChange",
+          "type": "(unit: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "resetValue",
+          "type": "number",
+          "optional": true,
+          "description": "Double click the label to return here."
+        },
+        {
+          "name": "track",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows how far the value sits between `min` and `max` as a quiet fill. On by default when both limits are set."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pointerLock",
+          "type": "boolean",
+          "optional": true,
+          "description": "Locks the pointer while scrubbing when the browser allows it. On by default."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<InputHTMLAttributes<HTMLInputElement>, \"value\" | \"defaultValue\" | \"onChange\" | \"type\" | \"size\" | \"min\" | \"max\" | \"step\" | \"prefix\">"
+      ]
+    }
+  }
+}

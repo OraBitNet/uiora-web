@@ -1,0 +1,126 @@
+{
+  "typeName": "SpoilerDustProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "density",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SpoilerDustProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "density",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"children\">"
+      ]
+    },
+    "SpoilerProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "revealed",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultRevealed",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRevealedChange",
+          "type": "(revealed: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "media",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit< React.HTMLAttributes<HTMLSpanElement>, \"children\" | \"onClick\" | \"onKeyDown\" | \"role\" | \"tabIndex\" >"
+      ]
+    }
+  }
+}

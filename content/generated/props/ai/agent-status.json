@@ -1,0 +1,292 @@
+{
+  "typeName": "AgentStatusProps",
+  "props": [
+    {
+      "name": "status",
+      "type": "| \"idle\" | \"working\" | \"needs-input\" | \"paused\" | \"done\" | \"failed\" | \"stopped\"",
+      "required": false,
+      "description": "The current run state. Omit it to use the built-in local controls."
+    },
+    {
+      "name": "activity",
+      "type": "AgentStatusActivity",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "steps",
+      "type": "AgentStatusStep[]",
+      "required": false,
+      "defaultValue": "sampleSteps",
+      "description": ""
+    },
+    {
+      "name": "startedAt",
+      "type": "number | Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "endedAt",
+      "type": "number | Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "agent",
+      "type": "AgentStatusIdentity",
+      "required": false,
+      "defaultValue": "{ name: \"Agent\" }",
+      "description": ""
+    },
+    {
+      "name": "onPause",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onResume",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onStop",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onApprove",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDeny",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRetry",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenRun",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "settleAfter",
+      "type": "number | null",
+      "required": false,
+      "defaultValue": "4000",
+      "description": ""
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"center\"",
+      "description": ""
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(expanded: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxSteps",
+      "type": "number",
+      "required": false,
+      "defaultValue": "5",
+      "description": ""
+    },
+    {
+      "name": "notice",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentStatusIconProps": {
+      "members": [
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "SVGProps<SVGSVGElement>"
+      ]
+    },
+    "AgentStatusProps": {
+      "members": [
+        {
+          "name": "status",
+          "type": "| \"idle\" | \"working\" | \"needs-input\" | \"paused\" | \"done\" | \"failed\" | \"stopped\"",
+          "optional": true,
+          "description": "The current run state. Omit it to use the built-in local controls."
+        },
+        {
+          "name": "activity",
+          "type": "AgentStatusActivity",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "steps",
+          "type": "AgentStatusStep[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "startedAt",
+          "type": "number | Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "endedAt",
+          "type": "number | Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "agent",
+          "type": "AgentStatusIdentity",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPause",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onResume",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStop",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onApprove",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDeny",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenRun",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "settleAfter",
+          "type": "number | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expanded: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxSteps",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "notice",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ]
+    }
+  }
+}

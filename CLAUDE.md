@@ -70,11 +70,10 @@ app/
   skills/[...slug]/route.ts   两个 Skill 的原文和迁移脚本
 components/uiora/             通过 shadcn CLI 安装的组件源码（消费端）
 components/site/              站点专用组件，不对外分发
-content/generated/            站点清单、变更记录、Props、签名与示例代码
+content/generated/            站点清单、变更记录、按条目的 Props、签名与示例代码
 content/library.ts            四类中文名称、搜索类型匹配与详情路径
-content/props.ts              Props 表：生成数据 + props.data.ts 的人工说明
-content/props.data.ts         各组件 Props 的中文说明与展示分组
-content/a11y.ts               各组件可访问性说明
+content/item-docs/<kind>/<name>.ts  单个条目的中英文 Props、分组与 A11y 人工文案
+content/item-docs/index.ts    按 kind/name 延迟加载并合并源码 Props
 content/skill.ts              Skill 清单、包级哈希与安装包
 lib/config.ts                 站点、registry 公开地址与安装命令
 lib/search/                   进程内的本地检索
@@ -93,7 +92,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 1. **组件源码是已安装的消费端代码。** `components/uiora/` 由 shadcn CLI 从 `@uiora` 安装并随仓库提交；需要改组件行为、样式、API 时，先改 uiora 仓库，再重新安装或同步，不在这里凭空修改。
 2. **`content/generated/registry.ts` 是组件清单的唯一来源。** 侧边栏、组件总览、详情页、Skill 与 MCP 都从它派生；它由 `npm run generate:registry` 从发布产物生成，不要手写第二份清单。
 3. **站点与库严格分离。** `components/site/**` 与 `app/site.css` 只服务站点；它们永远不会被用户安装，因此可以自由使用 `@/` 别名与站点类名。反过来，不要假设库源码能引用站点代码。
-4. **Props 与示例代码使用显式生成命令。** `npm run generate:docs` 从条目源码提取 Props 和签名，从演示生成示例。人工维护 `content/props.data.ts`、`content/a11y.ts`、`components/site/examples/` 中的展示配置和 `content/block-examples/` 中的区块接入代码。
+4. **Props 与示例代码使用显式生成命令。** `npm run generate:docs` 从条目源码提取 Props 和签名，从演示生成示例。人工维护 `content/item-docs/<kind>/<name>.ts` 中的中英文 Props 说明与 A11y、`components/site/examples/` 中的展示配置和 `content/block-examples/` 中的区块接入代码。
 
 ## Next.js 16 与 React 19 注意事项
 

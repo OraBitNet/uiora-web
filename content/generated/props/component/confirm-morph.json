@@ -1,0 +1,365 @@
+{
+  "typeName": "ConfirmMorphProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The resting label, such as \"Delete project\"."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A plain icon before the resting label."
+    },
+    {
+      "name": "prompt",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The question shown while confirming, such as \"Delete 3 files?\". Defaults to the label with a question mark."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Delete\"",
+      "description": ""
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Cancel\"",
+      "description": ""
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Deleting\"",
+      "description": "Shown beside the spinner while `onConfirm` resolves."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Deleted\"",
+      "description": ""
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Couldn’t finish\"",
+      "description": ""
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Retry\"",
+      "description": ""
+    },
+    {
+      "name": "undoLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Undo\"",
+      "description": ""
+    },
+    {
+      "name": "undoingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Restoring\"",
+      "description": "Shown beside the spinner while `onUndo` resolves."
+    },
+    {
+      "name": "tone",
+      "type": "\"danger\" | \"neutral\"",
+      "required": false,
+      "defaultValue": "\"danger\"",
+      "description": "`danger` (default) gives the confirm button the danger colour, for actions that destroy something. `neutral` gives it the accent, for important actions that can be reversed. The resting button is neutral either way."
+    },
+    {
+      "name": "confirmMode",
+      "type": "\"press\" | \"hold\" | \"countdown\"",
+      "required": false,
+      "defaultValue": "\"press\"",
+      "description": "`press` confirms on a press. `hold` asks for a press held for `holdDuration`. `countdown` confirms, then counts down `countdown` seconds that Cancel or Escape can still stop."
+    },
+    {
+      "name": "holdDuration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1000",
+      "description": "Milliseconds the confirm button must be held in `hold` mode."
+    },
+    {
+      "name": "countdown",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": "Seconds counted down before the action runs in `countdown` mode."
+    },
+    {
+      "name": "countdownLabel",
+      "type": "string",
+      "required": false,
+      "description": "Text before the seconds in `countdown` mode, such as \"Deleting in\". Defaults to the pending label followed by \"in\"."
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => void | Promise<unknown>",
+      "required": false,
+      "description": "Runs on confirm. Return a promise to show the pending face; a rejection shows the error face with Retry."
+    },
+    {
+      "name": "onUndo",
+      "type": "() => void | Promise<unknown>",
+      "required": false,
+      "description": "Offering it adds Undo to the result. Return a promise to show a pending face while it runs."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "state",
+      "type": "\"idle\" | \"confirming\" | \"pending\" | \"done\" | \"error\"",
+      "required": false,
+      "description": "Controlled state. Pair it with `onStateChange`."
+    },
+    {
+      "name": "defaultState",
+      "type": "\"idle\" | \"confirming\" | \"pending\" | \"done\" | \"error\"",
+      "required": false,
+      "defaultValue": "\"idle\"",
+      "description": "Starting state when uncontrolled."
+    },
+    {
+      "name": "onStateChange",
+      "type": "(state: ConfirmMorphState) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "confirmTimeout",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6000",
+      "description": "Milliseconds before an unanswered question returns to rest. Resting the pointer on the control pauses it. 0 turns it off."
+    },
+    {
+      "name": "resultTimeout",
+      "type": "number",
+      "required": false,
+      "defaultValue": "5000",
+      "description": "Milliseconds a result stays before returning to rest. Resting the pointer on the control pauses it. 0 turns it off."
+    },
+    {
+      "name": "cancelOnOutsidePress",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "A press outside the control cancels an open question. Defaults to true."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": "Receives the root element, which also takes focus while the action is pending."
+    }
+  ],
+  "interfaces": {
+    "ConfirmMorphProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The resting label, such as \"Delete project\"."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A plain icon before the resting label."
+        },
+        {
+          "name": "prompt",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The question shown while confirming, such as \"Delete 3 files?\". Defaults to the label with a question mark."
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Shown beside the spinner while `onConfirm` resolves."
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "undoLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "undoingLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Shown beside the spinner while `onUndo` resolves."
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\" | \"neutral\"",
+          "optional": true,
+          "description": "`danger` (default) gives the confirm button the danger colour, for actions that destroy something. `neutral` gives it the accent, for important actions that can be reversed. The resting button is neutral either way."
+        },
+        {
+          "name": "confirmMode",
+          "type": "\"press\" | \"hold\" | \"countdown\"",
+          "optional": true,
+          "description": "`press` confirms on a press. `hold` asks for a press held for `holdDuration`. `countdown` confirms, then counts down `countdown` seconds that Cancel or Escape can still stop."
+        },
+        {
+          "name": "holdDuration",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds the confirm button must be held in `hold` mode."
+        },
+        {
+          "name": "countdown",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds counted down before the action runs in `countdown` mode."
+        },
+        {
+          "name": "countdownLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Text before the seconds in `countdown` mode, such as \"Deleting in\". Defaults to the pending label followed by \"in\"."
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void | Promise<unknown>",
+          "optional": true,
+          "description": "Runs on confirm. Return a promise to show the pending face; a rejection shows the error face with Retry."
+        },
+        {
+          "name": "onUndo",
+          "type": "() => void | Promise<unknown>",
+          "optional": true,
+          "description": "Offering it adds Undo to the result. Return a promise to show a pending face while it runs."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "state",
+          "type": "\"idle\" | \"confirming\" | \"pending\" | \"done\" | \"error\"",
+          "optional": true,
+          "description": "Controlled state. Pair it with `onStateChange`."
+        },
+        {
+          "name": "defaultState",
+          "type": "\"idle\" | \"confirming\" | \"pending\" | \"done\" | \"error\"",
+          "optional": true,
+          "description": "Starting state when uncontrolled."
+        },
+        {
+          "name": "onStateChange",
+          "type": "(state: ConfirmMorphState) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "confirmTimeout",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds before an unanswered question returns to rest. Resting the pointer on the control pauses it. 0 turns it off."
+        },
+        {
+          "name": "resultTimeout",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds a result stays before returning to rest. Resting the pointer on the control pauses it. 0 turns it off."
+        },
+        {
+          "name": "cancelOnOutsidePress",
+          "type": "boolean",
+          "optional": true,
+          "description": "A press outside the control cancels an open question. Defaults to true."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "optional": true,
+          "description": "Receives the root element, which also takes focus while the action is pending."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

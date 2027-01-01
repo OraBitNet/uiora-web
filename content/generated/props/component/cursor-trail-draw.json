@@ -1,0 +1,203 @@
+{
+  "typeName": "CursorTrailDrawProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Whiteboard\"",
+      "description": "Heading and accessible name of the board."
+    },
+    {
+      "name": "colors",
+      "type": "WhiteboardColor[]",
+      "required": false,
+      "defaultValue": "DEFAULT_COLORS",
+      "description": "Ink colors in the toolbar."
+    },
+    {
+      "name": "defaultTool",
+      "type": "\"pen\" | \"laser\"",
+      "required": false,
+      "defaultValue": "\"pen\"",
+      "description": ""
+    },
+    {
+      "name": "defaultSnap",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4",
+      "description": "Pen size in CSS pixels at half pressure."
+    },
+    {
+      "name": "smoothing",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.5",
+      "description": "0 leaves the ink raw, 1 makes it trail the pointer heavily."
+    },
+    {
+      "name": "laserFade",
+      "type": "number",
+      "required": false,
+      "defaultValue": "700",
+      "description": "Milliseconds a laser trail takes to fade."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Plays a short sketch the first time the board rests empty."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Multiplies snap, laser and intro speed."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": "Any CSS color for the selected tool, laser and accent ink."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Draw a rough circle, box or line. It snaps clean.\"",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(items: WhiteboardItem[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CursorTrailDrawProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Heading and accessible name of the board."
+        },
+        {
+          "name": "colors",
+          "type": "WhiteboardColor[]",
+          "optional": true,
+          "description": "Ink colors in the toolbar."
+        },
+        {
+          "name": "defaultTool",
+          "type": "\"pen\" | \"laser\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSnap",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Pen size in CSS pixels at half pressure."
+        },
+        {
+          "name": "smoothing",
+          "type": "number",
+          "optional": true,
+          "description": "0 leaves the ink raw, 1 makes it trail the pointer heavily."
+        },
+        {
+          "name": "laserFade",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds a laser trail takes to fade."
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "optional": true,
+          "description": "Plays a short sketch the first time the board rests empty."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": "Multiplies snap, laser and intro speed."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Any CSS color for the selected tool, laser and accent ink."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(items: WhiteboardItem[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

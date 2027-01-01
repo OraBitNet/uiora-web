@@ -1,0 +1,349 @@
+{
+  "typeName": "ConfirmPopoverProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The trigger label, such as \"Delete project\"."
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The question, such as \"Delete Atlas?\". It names the dialog."
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": "The consequence in one or two short sentences."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "A plain 16px icon before the trigger label."
+    },
+    {
+      "name": "confirmText",
+      "type": "string",
+      "required": false,
+      "description": "A phrase to type before Confirm unlocks, such as the project name. Matching ignores case and outer spaces."
+    },
+    {
+      "name": "confirmLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Delete\"",
+      "description": ""
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Cancel\"",
+      "description": ""
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Deleting\"",
+      "description": "Label on the confirm button while `onConfirm` runs, followed by the reported percentage."
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Deleted\"",
+      "description": "Shown with a check in the surface's shape once `onConfirm` resolves. Keep it no longer than the trigger label."
+    },
+    {
+      "name": "errorTitle",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "\"That didn't work\"",
+      "description": "Heading of the failure. The rejection's message is shown under it."
+    },
+    {
+      "name": "retryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Try again\"",
+      "description": ""
+    },
+    {
+      "name": "tone",
+      "type": "\"danger\" | \"neutral\"",
+      "required": false,
+      "defaultValue": "\"danger\"",
+      "description": "`danger` tints trigger and confirm, for actions that destroy something. `neutral` uses the foreground."
+    },
+    {
+      "name": "onConfirm",
+      "type": "(ctx: ConfirmPopoverContext) => void | Promise<unknown>",
+      "required": false,
+      "description": "Runs the action. `ctx.setProgress(0..1)` drives the bar; without it the bar sweeps. `ctx.signal` aborts on unmount."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "required": false,
+      "description": "Called once the success state has been shown and the button is back at rest."
+    },
+    {
+      "name": "onError",
+      "type": "(error: unknown) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPhaseChange",
+      "type": "(phase: ConfirmPopoverPhase) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"start\"",
+      "description": "Which edge of the button the card keeps. `end` grows toward the start, for buttons at the end of a row."
+    },
+    {
+      "name": "side",
+      "type": "\"bottom\" | \"top\" | \"auto\"",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": "Grow downward, upward, or upward only when there is not room below."
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "defaultValue": "320",
+      "description": "Width of the open card, never wider than the window less 32px."
+    },
+    {
+      "name": "resultDuration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1600",
+      "description": "Milliseconds the success state holds before the button returns to rest."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ConfirmPopoverProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The trigger label, such as \"Delete project\"."
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The question, such as \"Delete Atlas?\". It names the dialog."
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "The consequence in one or two short sentences."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A plain 16px icon before the trigger label."
+        },
+        {
+          "name": "confirmText",
+          "type": "string",
+          "optional": true,
+          "description": "A phrase to type before Confirm unlocks, such as the project name. Matching ignores case and outer spaces."
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Label on the confirm button while `onConfirm` runs, followed by the reported percentage."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Shown with a check in the surface's shape once `onConfirm` resolves. Keep it no longer than the trigger label."
+        },
+        {
+          "name": "errorTitle",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Heading of the failure. The rejection's message is shown under it."
+        },
+        {
+          "name": "retryLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"danger\" | \"neutral\"",
+          "optional": true,
+          "description": "`danger` tints trigger and confirm, for actions that destroy something. `neutral` uses the foreground."
+        },
+        {
+          "name": "onConfirm",
+          "type": "(ctx: ConfirmPopoverContext) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Runs the action. `ctx.setProgress(0..1)` drives the bar; without it the bar sweeps. `ctx.signal` aborts on unmount."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called once the success state has been shown and the button is back at rest."
+        },
+        {
+          "name": "onError",
+          "type": "(error: unknown) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPhaseChange",
+          "type": "(phase: ConfirmPopoverPhase) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": "Which edge of the button the card keeps. `end` grows toward the start, for buttons at the end of a row."
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"top\" | \"auto\"",
+          "optional": true,
+          "description": "Grow downward, upward, or upward only when there is not room below."
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "optional": true,
+          "description": "Width of the open card, never wider than the window less 32px."
+        },
+        {
+          "name": "resultDuration",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds the success state holds before the button returns to rest."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "typeName": "OrbitMenuProps",
+  "props": [
+    {
+      "name": "actions",
+      "type": "OrbitMenuAction[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onAction",
+      "type": "(id: string) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Actions\"",
+      "description": ""
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "required": false,
+      "defaultValue": "104",
+      "description": ""
+    },
+    {
+      "name": "spread",
+      "type": "number",
+      "required": false,
+      "defaultValue": "150",
+      "description": ""
+    },
+    {
+      "name": "direction",
+      "type": "number",
+      "required": false,
+      "defaultValue": "-90",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "announce",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "OrbitMenuProps": {
+      "members": [
+        {
+          "name": "actions",
+          "type": "OrbitMenuAction[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "spread",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "direction",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+      ]
+    }
+  }
+}

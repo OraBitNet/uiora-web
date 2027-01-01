@@ -1,0 +1,46 @@
+{
+  "typeName": "SpotlightCardProps",
+  "props": [
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"accent\"",
+      "required": false,
+      "defaultValue": "\"accent\"",
+      "description": "Accent tint of the spotlight; neutral keeps the surface monochrome."
+    },
+    {
+      "name": "spotlight",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Turn pointer tracking off for static or reduced-motion contexts."
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SpotlightCardProps": {
+      "members": [
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"accent\"",
+          "optional": true,
+          "description": "Accent tint of the spotlight; neutral keeps the surface monochrome."
+        },
+        {
+          "name": "spotlight",
+          "type": "boolean",
+          "optional": true,
+          "description": "Turn pointer tracking off for static or reduced-motion contexts."
+        }
+      ],
+      "heritage": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ]
+    }
+  }
+}

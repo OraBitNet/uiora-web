@@ -1,0 +1,97 @@
+{
+  "typeName": "CoverFlowProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "CoverFlowItem[]",
+      "required": true,
+      "description": "Covers in order."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the rail, such as \"Places to visit this fall\"."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "description": "Controlled front cover. Pair with `onIndexChange`."
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": "Called when a different cover settles in front, and while a drag passes over one."
+    },
+    {
+      "name": "renderCaption",
+      "type": "(item: CoverFlowItem, index: number) => ReactNode",
+      "required": false,
+      "description": "Replaces the caption under the rail. It follows the front cover."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CoverFlowProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "CoverFlowItem[]",
+          "optional": false,
+          "description": "Covers in order."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name of the rail, such as \"Places to visit this fall\"."
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled front cover. Pair with `onIndexChange`."
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": "Called when a different cover settles in front, and while a drag passes over one."
+        },
+        {
+          "name": "renderCaption",
+          "type": "(item: CoverFlowItem, index: number) => ReactNode",
+          "optional": true,
+          "description": "Replaces the caption under the rail. It follows the front cover."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

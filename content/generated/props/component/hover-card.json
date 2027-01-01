@@ -1,0 +1,160 @@
+{
+  "typeName": "HoverCardProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactElement",
+      "required": true,
+      "description": "The trigger, such as a mention button or a link. It must accept a ref and be focusable."
+    },
+    {
+      "name": "content",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The preview. `HoverCardProfile` covers people; any read only content works."
+    },
+    {
+      "name": "side",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "required": false,
+      "defaultValue": "\"bottom\"",
+      "description": ""
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"start\"",
+      "description": ""
+    },
+    {
+      "name": "openDelay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "OPEN_DELAY",
+      "description": "Milliseconds of hover before the first card opens."
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "CLOSE_DELAY",
+      "description": "Milliseconds of grace after the pointer leaves, so it can travel into the card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "HoverCardProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactElement",
+          "optional": false,
+          "description": "The trigger, such as a mention button or a link. It must accept a ref and be focusable."
+        },
+        {
+          "name": "content",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The preview. `HoverCardProfile` covers people; any read only content works."
+        },
+        {
+          "name": "side",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds of hover before the first card opens."
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds of grace after the pointer leaves, so it can travel into the card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "SurfaceProps": {
+      "members": [
+        {
+          "name": "instant",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onDrag\" | \"onDragStart\" | \"onDragEnd\" | \"onAnimationStart\">"
+      ]
+    },
+    "HoverCardProfileProps": {
+      "members": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "optional": true,
+          "description": "Role and team, such as \"Product designer, Payments\"."
+        },
+        {
+          "name": "avatar",
+          "type": "string | ReactNode",
+          "optional": true,
+          "description": "A portrait URL, or your own image element such as next/image. Initials show when it is missing."
+        },
+        {
+          "name": "bio",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "stats",
+          "type": "HoverCardStat[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "A footer line, such as a location and local time."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "typeName": "DataFlowProps",
+  "props": [
+    {
+      "name": "sources",
+      "type": "DataFlowNode[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "destinations",
+      "type": "DataFlowNode[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "core",
+      "type": "DataFlowCore",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Multiplies the flow speed. 0 holds the illustration still."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "caption",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DataFlowProps": {
+      "members": [
+        {
+          "name": "sources",
+          "type": "DataFlowNode[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "destinations",
+          "type": "DataFlowNode[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "core",
+          "type": "DataFlowCore",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": "Multiplies the flow speed. 0 holds the illustration still."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "caption",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

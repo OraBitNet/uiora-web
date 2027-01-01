@@ -1,0 +1,69 @@
+{
+  "typeName": "AvatarProps",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Full name. Used for the accessible name and the first two initials."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "Image URL. Falls back to initials when it fails to load."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "status",
+      "type": "\"online\" | \"offline\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AvatarProps": {
+      "members": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": "Full name. Used for the accessible name and the first two initials."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "Image URL. Falls back to initials when it fails to load."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "\"online\" | \"offline\"",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLSpanElement>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "typeName": "ShareAccessProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Q3 launch plan\"",
+      "description": "Name of what is being shared. The heading reads Share “title”, and the panel takes the same accessible name."
+    },
+    {
+      "name": "members",
+      "type": "ShareAccessMember[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultMembers",
+      "type": "ShareAccessMember[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onMembersChange",
+      "type": "(members: ShareAccessMember[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "access",
+      "type": "\"restricted\" | \"link\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultAccess",
+      "type": "\"restricted\" | \"link\"",
+      "required": false,
+      "defaultValue": "\"restricted\"",
+      "description": ""
+    },
+    {
+      "name": "onAccessChange",
+      "type": "(access: ShareGeneralAccess) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "linkRole",
+      "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+      "required": false,
+      "description": "The role granted through the link once general access is open."
+    },
+    {
+      "name": "defaultLinkRole",
+      "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+      "required": false,
+      "defaultValue": "\"viewer\"",
+      "description": ""
+    },
+    {
+      "name": "onLinkRoleChange",
+      "type": "(role: ShareRole) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "directory",
+      "type": "ShareAccessContact[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "People the field suggests as the user types."
+    },
+    {
+      "name": "link",
+      "type": "string",
+      "required": false,
+      "description": "The address the Copy link button puts on the clipboard."
+    },
+    {
+      "name": "selfId",
+      "type": "string",
+      "required": false,
+      "description": "The id of the signed-in member, marked as \"you\" and never removable."
+    },
+    {
+      "name": "defaultInviteRole",
+      "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+      "required": false,
+      "defaultValue": "\"editor\"",
+      "description": "The role pre-selected for new invitations."
+    },
+    {
+      "name": "onInvite",
+      "type": "(contacts: ShareAccessContact[], role: ShareRole) => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCopyLink",
+      "type": "() => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "required": false,
+      "description": "When provided, a Done button closes the panel."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ShareAccessProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Name of what is being shared. The heading reads Share “title”, and the panel takes the same accessible name."
+        },
+        {
+          "name": "members",
+          "type": "ShareAccessMember[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultMembers",
+          "type": "ShareAccessMember[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onMembersChange",
+          "type": "(members: ShareAccessMember[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "access",
+          "type": "\"restricted\" | \"link\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultAccess",
+          "type": "\"restricted\" | \"link\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAccessChange",
+          "type": "(access: ShareGeneralAccess) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "linkRole",
+          "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+          "optional": true,
+          "description": "The role granted through the link once general access is open."
+        },
+        {
+          "name": "defaultLinkRole",
+          "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onLinkRoleChange",
+          "type": "(role: ShareRole) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "directory",
+          "type": "ShareAccessContact[]",
+          "optional": true,
+          "description": "People the field suggests as the user types."
+        },
+        {
+          "name": "link",
+          "type": "string",
+          "optional": true,
+          "description": "The address the Copy link button puts on the clipboard."
+        },
+        {
+          "name": "selfId",
+          "type": "string",
+          "optional": true,
+          "description": "The id of the signed-in member, marked as \"you\" and never removable."
+        },
+        {
+          "name": "defaultInviteRole",
+          "type": "\"owner\" | \"editor\" | \"commenter\" | \"viewer\"",
+          "optional": true,
+          "description": "The role pre-selected for new invitations."
+        },
+        {
+          "name": "onInvite",
+          "type": "(contacts: ShareAccessContact[], role: ShareRole) => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCopyLink",
+          "type": "() => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "optional": true,
+          "description": "When provided, a Done button closes the panel."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "typeName": "ActionSwapProps",
+  "props": [
+    {
+      "name": "states",
+      "type": "ActionSwapState[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string, state: ActionSwapState) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onAction",
+      "type": "(next: ActionSwapState, current: ActionSwapState) => void | PromiseLike<unknown>",
+      "required": false,
+      "description": "Runs on press before the control moves on. Return a promise to show the working phase; a rejection shows `failureLabel`, then returns to the current state."
+    },
+    {
+      "name": "failureLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Try again\"",
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "ButtonHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ActionSwapProps": {
+      "members": [
+        {
+          "name": "states",
+          "type": "ActionSwapState[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, state: ActionSwapState) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAction",
+          "type": "(next: ActionSwapState, current: ActionSwapState) => void | PromiseLike<unknown>",
+          "optional": true,
+          "description": "Runs on press before the control moves on. Return a promise to show the working phase; a rejection shows `failureLabel`, then returns to the current state."
+        },
+        {
+          "name": "failureLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"onChange\" | \"onClick\" | \"value\" | \"onDrag\" | \"onDragEnd\" | \"onDragStart\" | \"onAnimationStart\">"
+      ]
+    }
+  }
+}

@@ -11,8 +11,9 @@ import { defaultApiTitle } from "@/content/doc-template";
 import { componentCodeExampleFor } from "@/content/component-examples";
 import { blockCodeExampleFor } from "@/content/block-examples";
 import generatedExamples from "@/content/generated/examples.json";
-import { resolveA11y, resolvePropRows, type Locale } from "@/content/i18n";
 import type { RegistryItem } from "@/content/generated/registry";
+import { resolveItemDocs } from "@/content/item-docs";
+import type { Locale, ResolvedItemDocs } from "@/content/item-docs";
 import { itemDocPath } from "@/content/library";
 import { installCommandFor, registryItemUrl, siteUrl } from "@/lib/config";
 import { formatContractMarkdown } from "@/lib/contract";
@@ -41,9 +42,14 @@ export function importSnippetFor(item: RegistryItem) {
  * 拼装单个组件的 Markdown。英文摘要在前，事实章节沿用 content/ 里的中文文案。
  * 同一份字符串既用于站点「复制页面」，也用于 AI 可读接口，避免两套逻辑漂移。
  */
-export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
-  const rows = resolvePropRows(item.name, locale);
-  const notes = resolveA11y(item.name, locale);
+export async function buildComponentMarkdown(
+  item: RegistryItem,
+  locale: Locale = "zh",
+  resolved?: ResolvedItemDocs,
+): Promise<string> {
+  const documentation = resolved ?? (await resolveItemDocs(item, locale));
+  const rows = documentation.props;
+  const notes = documentation.a11y;
   const detail = getDetail(item.name);
 
   const summary = locale === "zh" ? (item.descriptionZh ?? item.description) : item.description;
@@ -158,8 +164,12 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
 }
 
 /** 区块 Markdown：在组件 Markdown 基础上补上可直接复制的完整代码。 */
-export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): string {
-  const base = buildComponentMarkdown(item, locale);
+export async function buildBlockMarkdown(
+  item: RegistryItem,
+  locale: Locale = "zh",
+  resolved?: ResolvedItemDocs,
+): Promise<string> {
+  const base = await buildComponentMarkdown(item, locale, resolved);
   const example = blockCodeExampleFor(item.name);
   const codes = (generatedExamples as { items: Record<string, Record<string, string>> }).items[
     item.name
@@ -178,6 +188,10 @@ export function buildBlockMarkdown(item: RegistryItem, locale: Locale = "zh"): s
 }
 
 /** 屏幕 Markdown 与详情页沿用同一份内容。 */
-export function buildScreenMarkdown(item: RegistryItem, locale: Locale = "en"): string {
-  return buildComponentMarkdown(item, locale);
+export async function buildScreenMarkdown(
+  item: RegistryItem,
+  locale: Locale = "en",
+  resolved?: ResolvedItemDocs,
+): Promise<string> {
+  return buildComponentMarkdown(item, locale, resolved);
 }

@@ -1,0 +1,169 @@
+{
+  "typeName": "CelebrateButtonProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The resting label."
+    },
+    {
+      "name": "onAction",
+      "type": "() => void | Promise<unknown>",
+      "required": false,
+      "description": "Runs on press. Return a promise to show the pending state honestly."
+    },
+    {
+      "name": "status",
+      "type": "\"idle\" | \"pending\" | \"success\" | \"error\"",
+      "required": false,
+      "description": "Controlled status. Moving to success plays the burst."
+    },
+    {
+      "name": "onStatusChange",
+      "type": "(status: CelebrateStatus) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "successLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "\"Done\"",
+      "description": "Label after success, shown beside a check."
+    },
+    {
+      "name": "pendingLabel",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Label while the action runs; defaults to the resting label."
+    },
+    {
+      "name": "errorLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "\"Try again\"",
+      "description": "Label after a failure."
+    },
+    {
+      "name": "resetAfter",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2400",
+      "description": "Milliseconds a result stays before returning to rest. 0 keeps it."
+    },
+    {
+      "name": "cooldown",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1200",
+      "description": "Shortest time between two bursts, in milliseconds."
+    },
+    {
+      "name": "colors",
+      "type": "string[]",
+      "required": false,
+      "description": "Confetti colours. Defaults to theme roles read when the burst starts."
+    },
+    {
+      "name": "particles",
+      "type": "number",
+      "required": false,
+      "defaultValue": "44",
+      "description": "Pieces per burst."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "ButtonHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CelebrateButtonProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The resting label."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void | Promise<unknown>",
+          "optional": true,
+          "description": "Runs on press. Return a promise to show the pending state honestly."
+        },
+        {
+          "name": "status",
+          "type": "\"idle\" | \"pending\" | \"success\" | \"error\"",
+          "optional": true,
+          "description": "Controlled status. Moving to success plays the burst."
+        },
+        {
+          "name": "onStatusChange",
+          "type": "(status: CelebrateStatus) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "successLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Label after success, shown beside a check."
+        },
+        {
+          "name": "pendingLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Label while the action runs; defaults to the resting label."
+        },
+        {
+          "name": "errorLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Label after a failure."
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds a result stays before returning to rest. 0 keeps it."
+        },
+        {
+          "name": "cooldown",
+          "type": "number",
+          "optional": true,
+          "description": "Shortest time between two bursts, in milliseconds."
+        },
+        {
+          "name": "colors",
+          "type": "string[]",
+          "optional": true,
+          "description": "Confetti colours. Defaults to theme roles read when the burst starts."
+        },
+        {
+          "name": "particles",
+          "type": "number",
+          "optional": true,
+          "description": "Pieces per burst."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit< ButtonHTMLAttributes<HTMLButtonElement>, | \"children\" | \"onAnimationStart\" | \"onAnimationEnd\" | \"onAnimationIteration\" | \"onDrag\" | \"onDragStart\" | \"onDragEnd\" >"
+      ]
+    }
+  }
+}

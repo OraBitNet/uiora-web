@@ -1,0 +1,270 @@
+{
+  "typeName": "DateRangePickerProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "DateRange | null",
+      "required": false,
+      "description": "Controlled value. Pass `null` for no selection."
+    },
+    {
+      "name": "defaultValue",
+      "type": "DateRange | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": "Uncontrolled starting value."
+    },
+    {
+      "name": "onChange",
+      "type": "(range: DateRange) => void",
+      "required": false,
+      "description": "Called with the applied range."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Date range\"",
+      "description": "Accessible name of the trigger and the dialog. Defaults to \"Date range\"."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Select dates\"",
+      "description": ""
+    },
+    {
+      "name": "presets",
+      "type": "DateRangePreset[]",
+      "required": false,
+      "defaultValue": "defaultDateRangePresets",
+      "description": ""
+    },
+    {
+      "name": "minDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "weekStartsOn",
+      "type": "0 | 1",
+      "required": false,
+      "defaultValue": "0",
+      "description": "0 is Sunday, 1 is Monday. Defaults to 0."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": ""
+    },
+    {
+      "name": "months",
+      "type": "\"auto\" | 1 | 2",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": "Force one or two months. `auto` picks two when the boundary is wide enough."
+    },
+    {
+      "name": "boundary",
+      "type": "() => HTMLElement | null",
+      "required": false,
+      "description": "The element the panel should stay inside. Defaults to the viewport."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DateRangePickerProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "DateRange | null",
+          "optional": true,
+          "description": "Controlled value. Pass `null` for no selection."
+        },
+        {
+          "name": "defaultValue",
+          "type": "DateRange | null",
+          "optional": true,
+          "description": "Uncontrolled starting value."
+        },
+        {
+          "name": "onChange",
+          "type": "(range: DateRange) => void",
+          "optional": true,
+          "description": "Called with the applied range."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the trigger and the dialog. Defaults to \"Date range\"."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "presets",
+          "type": "DateRangePreset[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "optional": true,
+          "description": "0 is Sunday, 1 is Monday. Defaults to 0."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "months",
+          "type": "\"auto\" | 1 | 2",
+          "optional": true,
+          "description": "Force one or two months. `auto` picks two when the boundary is wide enough."
+        },
+        {
+          "name": "boundary",
+          "type": "() => HTMLElement | null",
+          "optional": true,
+          "description": "The element the panel should stay inside. Defaults to the viewport."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "MonthProps": {
+      "members": [
+        {
+          "name": "month",
+          "type": "Date",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "range",
+          "type": "DateRange | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tabbable",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "today",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "instant",
+          "type": "boolean",
+          "optional": true,
+          "description": "The last move came from the keyboard, so range highlights land instantly instead of gliding."
+        },
+        {
+          "name": "formatters",
+          "type": "{ title: Intl.DateTimeFormat; day: Intl.DateTimeFormat; weekday: Intl.DateTimeFormat; weekdayLong: Intl.DateTimeFormat }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onPick",
+          "type": "(date: Date) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onHover",
+          "type": "(date: Date) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onKey",
+          "type": "(event: ReactKeyboardEvent<HTMLButtonElement>, date: Date) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onFocusDay",
+          "type": "(date: Date) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "idBase",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

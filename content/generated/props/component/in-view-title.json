@@ -1,0 +1,99 @@
+{
+  "typeName": "InViewTitleProps",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The heading copy. Word based variants split it on spaces."
+    },
+    {
+      "name": "variant",
+      "type": "\"word\" | \"line\" | \"blur\" | \"tracking\" | \"wipe\"",
+      "required": false,
+      "defaultValue": "\"blur\"",
+      "description": ""
+    },
+    {
+      "name": "as",
+      "type": "\"h1\" | \"h2\" | \"h3\"",
+      "required": false,
+      "defaultValue": "\"h2\"",
+      "description": ""
+    },
+    {
+      "name": "lines",
+      "type": "string[]",
+      "required": false,
+      "description": "Explicit breaks for the `line` variant; without it `text` is revealed as one line."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "once",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Replay on every entry into the viewport instead of only the first one."
+    }
+  ],
+  "interfaces": {
+    "InViewTitleProps": {
+      "members": [
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false,
+          "description": "The heading copy. Word based variants split it on spaces."
+        },
+        {
+          "name": "variant",
+          "type": "\"word\" | \"line\" | \"blur\" | \"tracking\" | \"wipe\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "lines",
+          "type": "string[]",
+          "optional": true,
+          "description": "Explicit breaks for the `line` variant; without it `text` is revealed as one line."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "once",
+          "type": "boolean",
+          "optional": true,
+          "description": "Replay on every entry into the viewport instead of only the first one."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

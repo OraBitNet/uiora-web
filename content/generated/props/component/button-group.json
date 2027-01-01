@@ -1,0 +1,137 @@
+{
+  "typeName": "ButtonGroupProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "ButtonGroupItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "menu",
+      "type": "ButtonGroupMenu",
+      "required": false,
+      "description": "Adds a trailing chevron segment that opens these actions in a menu aligned to the group's edge."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the group, such as \"Document actions\"."
+    },
+    {
+      "name": "variant",
+      "type": "\"outline\" | \"solid\"",
+      "required": false,
+      "defaultValue": "\"outline\"",
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "defaultValue": "\"horizontal\"",
+      "description": ""
+    },
+    {
+      "name": "collapseLabels",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "When the row does not fit its container, segments with an icon drop their label and keep the icon. Horizontal only."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Disables every segment and the menu."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ButtonGroupProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "ButtonGroupItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "menu",
+          "type": "ButtonGroupMenu",
+          "optional": true,
+          "description": "Adds a trailing chevron segment that opens these actions in a menu aligned to the group's edge."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name of the group, such as \"Document actions\"."
+        },
+        {
+          "name": "variant",
+          "type": "\"outline\" | \"solid\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "collapseLabels",
+          "type": "boolean",
+          "optional": true,
+          "description": "When the row does not fit its container, segments with an icon drop their label and keep the icon. Horizontal only."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disables every segment and the menu."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

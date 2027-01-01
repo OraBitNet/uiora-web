@@ -1,0 +1,260 @@
+{
+  "typeName": "RatingProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": "Receives the committed value; 0 means the rating was cleared."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "5",
+      "description": ""
+    },
+    {
+      "name": "readOnly",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "allowHalf",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Pointer, touch, and arrow keys move in half stars."
+    },
+    {
+      "name": "allowClear",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Choosing the current value again clears it; Backspace and Delete clear from the keyboard."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Show the word or number for the previewed value beside the stars."
+    },
+    {
+      "name": "valueLabels",
+      "type": "readonly string[]",
+      "required": false,
+      "description": "One word per whole star. Five whole stars default to \"Poor\" through \"Excellent\"; anything else reads \"4 out of 5\"."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Not rated\"",
+      "description": "Shown beside empty stars."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submits the value with a surrounding form."
+    }
+  ],
+  "interfaces": {
+    "RatingProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "optional": true,
+          "description": "Receives the committed value; 0 means the rating was cleared."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "allowHalf",
+          "type": "boolean",
+          "optional": true,
+          "description": "Pointer, touch, and arrow keys move in half stars."
+        },
+        {
+          "name": "allowClear",
+          "type": "boolean",
+          "optional": true,
+          "description": "Choosing the current value again clears it; Backspace and Delete clear from the keyboard."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the word or number for the previewed value beside the stars."
+        },
+        {
+          "name": "valueLabels",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": "One word per whole star. Five whole stars default to \"Poor\" through \"Excellent\"; anything else reads \"4 out of 5\"."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Shown beside empty stars."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Submits the value with a surrounding form."
+        }
+      ],
+      "heritage": []
+    },
+    "GlyphProps": {
+      "members": [
+        {
+          "name": "fill",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "kept",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "soft",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pop",
+          "type": "{ key: number; delay: number } | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

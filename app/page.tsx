@@ -4,13 +4,13 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/uiora/button/button";
 import { HomePlayground } from "@/components/site/home-playground";
 import { HomeLibrary } from "@/components/site/home-library";
-import { componentItems, libraryItems } from "@/content/generated/registry";
+import { componentItems, kindCounts } from "@/content/generated/registry";
 import { installCommandFor, siteUrl } from "@/lib/config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   description:
-    "浏览 uiora 的 React 组件、区块和屏幕，查看交互预览、Props 与代码示例，使用 shadcn CLI 安装源码。",
+    "浏览 uiora 的 React 组件、区块、屏幕和 AI 组件，查看交互预览、Props 与代码示例，使用 shadcn CLI 安装源码。",
 };
 
 const SITE = siteUrl();
@@ -84,9 +84,6 @@ const FAQ = [
 ];
 
 export default function HomePage() {
-  const blockCount = libraryItems.filter((item) => item.kind === "block").length;
-  const componentCount = componentItems.length;
-
   return (
     <>
       <script
@@ -100,7 +97,16 @@ export default function HomePage() {
               uiora 组件文档
             </h1>
             <p className="s-home-lede">
-              {componentCount} 个 React 组件和 {blockCount} 个区块，附交互预览、Props 和示例代码。
+              <span className="s-home-count">
+                {kindCounts.component} 个 React 组件
+              </span>
+              、
+              <span className="s-home-count">{kindCounts.block} 个区块</span>、
+              <span className="s-home-count">{kindCounts.screen} 个屏幕</span>和{" "}
+              <span className="s-home-count">
+                {kindCounts.ai} 个 AI 组件
+              </span>
+              ，附交互预览、Props 和示例代码。
               <br />
               用 shadcn CLI 把源码安装到你的项目。
             </p>
@@ -125,7 +131,7 @@ export default function HomePage() {
             <div className="s-home-section-head">
               <h2 className="s-home-h2">精选组件</h2>
               <Link href="/components" className="s-home-link">
-                全部 {componentCount} 个组件
+                全部 {kindCounts.component} 个组件
                 <ArrowRight aria-hidden="true" size={14} strokeWidth={1.8} />
               </Link>
             </div>
@@ -149,15 +155,19 @@ export default function HomePage() {
             <dl className="s-home-public-stats">
               <div>
                 <dt>组件</dt>
-                <dd>{componentCount}</dd>
+                <dd>{kindCounts.component}</dd>
               </div>
               <div>
                 <dt>区块</dt>
-                <dd>{blockCount}</dd>
+                <dd>{kindCounts.block}</dd>
               </div>
               <div>
-                <dt>许可</dt>
-                <dd>MIT</dd>
+                <dt>屏幕</dt>
+                <dd>{kindCounts.screen}</dd>
+              </div>
+              <div>
+                <dt>AI</dt>
+                <dd>{kindCounts.ai}</dd>
               </div>
             </dl>
           </section>

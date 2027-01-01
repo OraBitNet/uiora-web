@@ -1,0 +1,113 @@
+{
+  "typeName": "SignaturePadProps",
+  "props": [
+    {
+      "name": "signer",
+      "type": "string",
+      "required": false,
+      "description": "Printed under the baseline, such as the signer's name."
+    },
+    {
+      "name": "hint",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Sign here\"",
+      "description": "Resting hint on the baseline before the first stroke."
+    },
+    {
+      "name": "defaultColor",
+      "type": "\"black\" | \"blue\" | \"violet\"",
+      "required": false,
+      "defaultValue": "\"black\"",
+      "description": ""
+    },
+    {
+      "name": "defaultWidth",
+      "type": "\"fine\" | \"medium\" | \"bold\"",
+      "required": false,
+      "defaultValue": "\"medium\"",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(strokes: InkStroke[]) => void",
+      "required": false,
+      "description": "Receives the strokes after every change."
+    },
+    {
+      "name": "fileName",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"signature\"",
+      "description": "File name for exports, without extension."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Signature pad\"",
+      "description": "Accessible name of the drawing surface."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SignaturePadProps": {
+      "members": [
+        {
+          "name": "signer",
+          "type": "string",
+          "optional": true,
+          "description": "Printed under the baseline, such as the signer's name."
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "optional": true,
+          "description": "Resting hint on the baseline before the first stroke."
+        },
+        {
+          "name": "defaultColor",
+          "type": "\"black\" | \"blue\" | \"violet\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultWidth",
+          "type": "\"fine\" | \"medium\" | \"bold\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(strokes: InkStroke[]) => void",
+          "optional": true,
+          "description": "Receives the strokes after every change."
+        },
+        {
+          "name": "fileName",
+          "type": "string",
+          "optional": true,
+          "description": "File name for exports, without extension."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the drawing surface."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

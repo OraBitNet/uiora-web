@@ -1,0 +1,177 @@
+{
+  "typeName": "SlotTextProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "string | number",
+      "required": true,
+      "description": "The value to show. Numbers pass through format; strings render as they are."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats a number value. Defaults to en-US grouping, so 12480 reads 12,480."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.9",
+      "description": "Seconds the first reel spins. Later reels add stagger."
+    },
+    {
+      "name": "stagger",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.07",
+      "description": "Seconds between reels stopping, left to right."
+    },
+    {
+      "name": "spins",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Extra full turns a digit makes before it lands. 0 rolls straight to the new digit."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "required": false,
+      "description": "Which end reels are matched from when the length changes. Numbers default to end, so 999 to 1,000 grows on the left."
+    },
+    {
+      "name": "announce",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Announce new values politely to screen readers."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SlotTextProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "string | number",
+          "optional": false,
+          "description": "The value to show. Numbers pass through format; strings render as they are."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": "Formats a number value. Defaults to en-US grouping, so 12480 reads 12,480."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds the first reel spins. Later reels add stagger."
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds between reels stopping, left to right."
+        },
+        {
+          "name": "spins",
+          "type": "number",
+          "optional": true,
+          "description": "Extra full turns a digit makes before it lands. 0 rolls straight to the new digit."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "optional": true,
+          "description": "Which end reels are matched from when the length changes. Numbers default to end, so 999 to 1,000 grows on the left."
+        },
+        {
+          "name": "announce",
+          "type": "boolean",
+          "optional": true,
+          "description": "Announce new values politely to screen readers."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ReelProps": {
+      "members": [
+        {
+          "name": "char",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "order",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "entering",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "rising",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "stagger",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "spins",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

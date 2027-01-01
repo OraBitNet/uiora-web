@@ -1,0 +1,223 @@
+{
+  "typeName": "RealtimeStreamProps",
+  "props": [
+    {
+      "name": "points",
+      "type": "RealtimeStreamPoint[]",
+      "required": true,
+      "description": "Readings in chronological order. New readings scroll the window forward."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured. Names the chart, controls, and hidden table."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "windowMs",
+      "type": "number",
+      "required": false,
+      "defaultValue": "30000",
+      "description": "Visible time span in milliseconds."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1000",
+      "description": "Expected milliseconds between readings. Used to pace the scroll and time ticks."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "200",
+      "description": "Height of the plot in pixels."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatTime",
+      "type": "(timestamp: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled pause."
+    },
+    {
+      "name": "defaultPaused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onPausedChange",
+      "type": "(paused: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "pauseOnHover",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Freezes the view while a pointer rests on the plot."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": "Fixed bottom of the value axis."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Fixed top of the value axis."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Waiting for readings\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "RealtimeStreamProps": {
+      "members": [
+        {
+          "name": "points",
+          "type": "RealtimeStreamPoint[]",
+          "optional": false,
+          "description": "Readings in chronological order. New readings scroll the window forward."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured. Names the chart, controls, and hidden table."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "windowMs",
+          "type": "number",
+          "optional": true,
+          "description": "Visible time span in milliseconds."
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "optional": true,
+          "description": "Expected milliseconds between readings. Used to pace the scroll and time ticks."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Height of the plot in pixels."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "formatTime",
+          "type": "(timestamp: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled pause."
+        },
+        {
+          "name": "defaultPaused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPausedChange",
+          "type": "(paused: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pauseOnHover",
+          "type": "boolean",
+          "optional": true,
+          "description": "Freezes the view while a pointer rests on the plot."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": "Fixed bottom of the value axis."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Fixed top of the value axis."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

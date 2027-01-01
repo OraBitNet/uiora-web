@@ -33,6 +33,8 @@ const isVercel = process.env.VERCEL === "1";
 
 const nextConfig: NextConfig = {
   ...(isVercel ? {} : { output: "standalone" }),
+  // 本机预览可能以 127.0.0.1 打开；Next 16 默认只放行启动时使用的 localhost。
+  allowedDevOrigins: ["127.0.0.1"],
   // MCP 在运行时读取分册和迁移脚本，静态 Skill 包在构建时生成。
   outputFileTracingIncludes: {
     "/api/mcp": ["./content/skills/**/*"],

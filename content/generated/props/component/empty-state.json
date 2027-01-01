@@ -1,0 +1,84 @@
+{
+  "typeName": "EmptyStateProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Main copy explaining why this is empty right now."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true,
+      "description": "Supporting copy telling the user what they can do next."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Guiding action, such as a create button."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Custom icon; defaults to a folder."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name for the region."
+    }
+  ],
+  "interfaces": {
+    "EmptyStateProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "Main copy explaining why this is empty right now."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": false,
+          "description": "Supporting copy telling the user what they can do next."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Guiding action, such as a create button."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Custom icon; defaults to a folder."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the region."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

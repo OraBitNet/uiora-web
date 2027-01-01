@@ -1,0 +1,173 @@
+{
+  "typeName": "EmojiPickerProps",
+  "props": [
+    {
+      "name": "onSelect",
+      "type": "( selection: EmojiSelection, event: globalThis.MouseEvent | globalThis.KeyboardEvent, ) => void",
+      "required": false,
+      "description": "Called by click, Enter, or Space. Check event.shiftKey to stay open for several picks."
+    },
+    {
+      "name": "skinTone",
+      "type": "0 | 1 | 2 | 3 | 4 | 5",
+      "required": false,
+      "description": "Controlled skin tone: 0 is the default yellow, 1 to 5 go from light to dark."
+    },
+    {
+      "name": "defaultSkinTone",
+      "type": "0 | 1 | 2 | 3 | 4 | 5",
+      "required": false,
+      "description": "Tone before anything has been stored."
+    },
+    {
+      "name": "onSkinToneChange",
+      "type": "(tone: SkinTone) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "storageKey",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "\"arc-emoji-picker\"",
+      "description": "localStorage key for recent emoji and the tone. Pass null to keep them in memory for this page only."
+    },
+    {
+      "name": "recentLimit",
+      "type": "number",
+      "required": false,
+      "defaultValue": "27",
+      "description": "How many recently used emoji to keep."
+    },
+    {
+      "name": "defaultRecent",
+      "type": "string[]",
+      "required": false,
+      "description": "Shown under Popular until something has been picked."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "required": false,
+      "description": "Emoji per row. Defaults to as many 36px cells as fit, at least 6."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "searchPlaceholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Search emoji\"",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Emoji picker\"",
+      "description": "Accessible name of the picker group."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "EmojiPickerProps": {
+      "members": [
+        {
+          "name": "onSelect",
+          "type": "( selection: EmojiSelection, event: globalThis.MouseEvent | globalThis.KeyboardEvent, ) => void",
+          "optional": true,
+          "description": "Called by click, Enter, or Space. Check event.shiftKey to stay open for several picks."
+        },
+        {
+          "name": "skinTone",
+          "type": "0 | 1 | 2 | 3 | 4 | 5",
+          "optional": true,
+          "description": "Controlled skin tone: 0 is the default yellow, 1 to 5 go from light to dark."
+        },
+        {
+          "name": "defaultSkinTone",
+          "type": "0 | 1 | 2 | 3 | 4 | 5",
+          "optional": true,
+          "description": "Tone before anything has been stored."
+        },
+        {
+          "name": "onSkinToneChange",
+          "type": "(tone: SkinTone) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "storageKey",
+          "type": "string | null",
+          "optional": true,
+          "description": "localStorage key for recent emoji and the tone. Pass null to keep them in memory for this page only."
+        },
+        {
+          "name": "recentLimit",
+          "type": "number",
+          "optional": true,
+          "description": "How many recently used emoji to keep."
+        },
+        {
+          "name": "defaultRecent",
+          "type": "string[]",
+          "optional": true,
+          "description": "Shown under Popular until something has been picked."
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "optional": true,
+          "description": "Emoji per row. Defaults to as many 36px cells as fit, at least 6."
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the picker group."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "typeName": "ControlCenterProps",
+  "props": [
+    {
+      "name": "focusModes",
+      "type": "FocusMode[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "channels",
+      "type": "ControlCenterChannel[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "people",
+      "type": "ControlCenterPerson[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "defaultVolume",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.6",
+      "description": "Initial alert volume, where 1 is full."
+    },
+    {
+      "name": "defaultTextSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.5",
+      "description": "Initial text size, where 0.5 is the default size."
+    },
+    {
+      "name": "formatTime",
+      "type": "(date: Date) => string",
+      "required": false,
+      "defaultValue": "defaultFormatTime",
+      "description": "Formats the end of a focus session."
+    },
+    {
+      "name": "onStateChange",
+      "type": "(state: ControlCenterState) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Quick settings\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ControlCenterProps": {
+      "members": [
+        {
+          "name": "focusModes",
+          "type": "FocusMode[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "channels",
+          "type": "ControlCenterChannel[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "people",
+          "type": "ControlCenterPerson[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultVolume",
+          "type": "number",
+          "optional": true,
+          "description": "Initial alert volume, where 1 is full."
+        },
+        {
+          "name": "defaultTextSize",
+          "type": "number",
+          "optional": true,
+          "description": "Initial text size, where 0.5 is the default size."
+        },
+        {
+          "name": "formatTime",
+          "type": "(date: Date) => string",
+          "optional": true,
+          "description": "Formats the end of a focus session."
+        },
+        {
+          "name": "onStateChange",
+          "type": "(state: ControlCenterState) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "MeterProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "trailing",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "formatAria",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCommit",
+          "type": "(value: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pageStep",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "DialProps": {
+      "members": [
+        {
+          "name": "minutes",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "untilText",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(minutes: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCommit",
+          "type": "(minutes: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "DetailFrameProps": {
+      "members": [
+        {
+          "name": "detail",
+          "type": "\"focus\" | \"channels\" | \"sound\" | \"display\"",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onBack",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "register",
+          "type": "(node: HTMLDivElement | null) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

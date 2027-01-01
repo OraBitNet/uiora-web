@@ -1,0 +1,226 @@
+{
+  "typeName": "ColorPickerProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": "Any color the picker can read: hex, rgb(), hsl(), or oklch()."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"#2F6BFF\"",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(hex: string) => void",
+      "required": false,
+      "description": "Receives the color as hex, with two alpha digits when it is not opaque."
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"#FFFFFF\"",
+      "description": "The background the color will sit on, for the contrast readout."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Color\"",
+      "description": "Name shown on the swatch, such as \"Accent\"."
+    },
+    {
+      "name": "swatches",
+      "type": "ColorSwatch[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSwatches",
+      "type": "ColorSwatch[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSwatchesChange",
+      "type": "(swatches: ColorSwatch[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxSwatches",
+      "type": "number",
+      "required": false,
+      "defaultValue": "7",
+      "description": "Most saved swatches. Saving past it drops the oldest."
+    },
+    {
+      "name": "defaultFormat",
+      "type": "\"hex\" | \"rgb\" | \"hsl\" | \"oklch\"",
+      "required": false,
+      "defaultValue": "\"hex\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ColorPickerProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Any color the picker can read: hex, rgb(), hsl(), or oklch()."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(hex: string) => void",
+          "optional": true,
+          "description": "Receives the color as hex, with two alpha digits when it is not opaque."
+        },
+        {
+          "name": "background",
+          "type": "string",
+          "optional": true,
+          "description": "The background the color will sit on, for the contrast readout."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Name shown on the swatch, such as \"Accent\"."
+        },
+        {
+          "name": "swatches",
+          "type": "ColorSwatch[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSwatches",
+          "type": "ColorSwatch[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSwatchesChange",
+          "type": "(swatches: ColorSwatch[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxSwatches",
+          "type": "number",
+          "optional": true,
+          "description": "Most saved swatches. Saving past it drops the oldest."
+        },
+        {
+          "name": "defaultFormat",
+          "type": "\"hex\" | \"rgb\" | \"hsl\" | \"oklch\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "SliderProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "valueText",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "unit",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(value: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "fill",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onActive",
+          "type": "(active: boolean) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

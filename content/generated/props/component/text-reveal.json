@@ -1,0 +1,74 @@
+{
+  "typeName": "TextRevealProps",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true,
+      "description": "The sentence to reveal. `\\n` forces a line break."
+    },
+    {
+      "name": "as",
+      "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+      "required": false,
+      "defaultValue": "\"h2\"",
+      "description": "Element the text renders as."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "delay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Seconds to wait before the first word rises. Defaults to 0."
+    }
+  ],
+  "interfaces": {
+    "TextRevealProps": {
+      "members": [
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false,
+          "description": "The sentence to reveal. `\\n` forces a line break."
+        },
+        {
+          "name": "as",
+          "type": "\"h1\" | \"h2\" | \"h3\" | \"p\"",
+          "optional": true,
+          "description": "Element the text renders as."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds to wait before the first word rises. Defaults to 0."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

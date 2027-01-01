@@ -1,0 +1,203 @@
+{
+  "typeName": "SocialProofToastProps",
+  "props": [
+    {
+      "name": "events",
+      "type": "SocialProofEvent[]",
+      "required": false,
+      "defaultValue": "sampleSocialProofEvents",
+      "description": ""
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4000",
+      "description": ""
+    },
+    {
+      "name": "initialDelay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "800",
+      "description": ""
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": ""
+    },
+    {
+      "name": "prefill",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "position",
+      "type": "\"inline\" | \"bottom-left\" | \"bottom-right\" | \"top-left\" | \"top-right\"",
+      "required": false,
+      "defaultValue": "\"inline\"",
+      "description": ""
+    },
+    {
+      "name": "expandOnHover",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "required": false,
+      "defaultValue": "Infinity",
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onShow",
+      "type": "(event: SocialProofEvent) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDismiss",
+      "type": "(event: SocialProofEvent) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(event: SocialProofEvent) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Recent activity\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SocialProofToastProps": {
+      "members": [
+        {
+          "name": "events",
+          "type": "SocialProofEvent[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "initialDelay",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "prefill",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "position",
+          "type": "\"inline\" | \"bottom-left\" | \"bottom-right\" | \"top-left\" | \"top-right\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "expandOnHover",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onShow",
+          "type": "(event: SocialProofEvent) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDismiss",
+          "type": "(event: SocialProofEvent) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(event: SocialProofEvent) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

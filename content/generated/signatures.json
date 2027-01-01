@@ -585,6 +585,431 @@
         }
       ]
     },
+    "agent-routines": {
+      "typeName": "AgentRoutinesProps",
+      "props": [
+        {
+          "name": "routines",
+          "type": "Routine[]",
+          "required": false
+        },
+        {
+          "name": "onRun",
+          "type": "( routine: Routine, ) => RoutineRunResult | void | Promise<RoutineRunResult | void>",
+          "required": false
+        },
+        {
+          "name": "onToggle",
+          "type": "(id: string, enabled: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "onSave",
+          "type": "( routine: Routine, meta: { created: boolean }, ) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "now",
+          "type": "number | Date",
+          "required": false
+        },
+        {
+          "name": "defaultOpenId",
+          "type": "string | null",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "agent-run": {
+      "typeName": "AgentRunProps",
+      "props": [
+        {
+          "name": "task",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "AgentRunModel",
+          "required": false
+        },
+        {
+          "name": "script",
+          "type": "AgentRunScript",
+          "required": false
+        },
+        {
+          "name": "run",
+          "type": "AgentRunState",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onApprove",
+          "type": "(change: AgentRunChange) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onReject",
+          "type": "( change: AgentRunChange, reason: string, ) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onOpenPullRequest",
+          "type": "() => | AgentRunPullRequest | void | Promise<AgentRunPullRequest | void>",
+          "required": false
+        },
+        {
+          "name": "onRestart",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "agent-status": {
+      "typeName": "AgentStatusProps",
+      "props": [
+        {
+          "name": "status",
+          "type": "| \"idle\" | \"working\" | \"needs-input\" | \"paused\" | \"done\" | \"failed\" | \"stopped\"",
+          "required": false
+        },
+        {
+          "name": "activity",
+          "type": "AgentStatusActivity",
+          "required": false
+        },
+        {
+          "name": "steps",
+          "type": "AgentStatusStep[]",
+          "required": false
+        },
+        {
+          "name": "startedAt",
+          "type": "number | Date",
+          "required": false
+        },
+        {
+          "name": "endedAt",
+          "type": "number | Date",
+          "required": false
+        },
+        {
+          "name": "agent",
+          "type": "AgentStatusIdentity",
+          "required": false
+        },
+        {
+          "name": "onPause",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onResume",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onStop",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onApprove",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onDeny",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onOpenRun",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "settleAfter",
+          "type": "number | null",
+          "required": false
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "required": false
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expanded: boolean) => void",
+          "required": false
+        },
+        {
+          "name": "maxSteps",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "notice",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "agent-tasks": {
+      "typeName": "AgentTasksProps",
+      "props": [
+        {
+          "name": "tasks",
+          "type": "AgentTask[]",
+          "required": false
+        },
+        {
+          "name": "repositories",
+          "type": "AgentRepository[]",
+          "required": false
+        },
+        {
+          "name": "models",
+          "type": "AgentModel[]",
+          "required": false
+        },
+        {
+          "name": "onStart",
+          "type": "( request: AgentTaskStartRequest, ) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onCreatePullRequest",
+          "type": "( task: AgentTask, ) => AgentTaskPullRequest | Promise<AgentTaskPullRequest>",
+          "required": false
+        },
+        {
+          "name": "onCancel",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onRetry",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onArchive",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onRestoreArchived",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "defaultFilter",
+          "type": "\"all\" | \"running\" | \"review\" | \"merged\"",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "agent-timeline": {
+      "typeName": "AgentTimelineProps",
+      "props": [
+        {
+          "name": "run",
+          "type": "AgentTimelineRun",
+          "required": false
+        },
+        {
+          "name": "agents",
+          "type": "AgentTimelineAgent[]",
+          "required": false
+        },
+        {
+          "name": "spans",
+          "type": "AgentTimelineSpan[]",
+          "required": false
+        },
+        {
+          "name": "handoffs",
+          "type": "AgentTimelineHandoff[]",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "speeds",
+          "type": "number[]",
+          "required": false
+        },
+        {
+          "name": "live",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onSpanSelect",
+          "type": "(span: AgentTimelineSpan | null) => void",
+          "required": false
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "ai-answer": {
+      "typeName": "AiAnswerProps",
+      "props": [
+        {
+          "name": "question",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "answer",
+          "type": "AnswerBlock[]",
+          "required": false
+        },
+        {
+          "name": "sources",
+          "type": "AnswerSource[]",
+          "required": false
+        },
+        {
+          "name": "reasoning",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "usage",
+          "type": "AnswerUsage",
+          "required": false
+        },
+        {
+          "name": "followUps",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "suggestions",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "AnswerModel",
+          "required": false
+        },
+        {
+          "name": "models",
+          "type": "AnswerModel[]",
+          "required": false
+        },
+        {
+          "name": "respond",
+          "type": "( request: AnswerRequest, ) => AsyncIterable<AnswerEvent>",
+          "required": false
+        },
+        {
+          "name": "onFeedback",
+          "type": "(feedback: AnswerFeedback) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onFollowUp",
+          "type": "(question: string) => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "onShare",
+          "type": "(info: { question: string; answer: string; version?: number; }) => string | Promise<string>",
+          "required": false
+        },
+        {
+          "name": "onNewThread",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
     "alert": {
       "typeName": "AlertProps",
       "props": [

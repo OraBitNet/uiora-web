@@ -1,0 +1,99 @@
+{
+  "typeName": "CardToArticleProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "ArticleItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": false,
+      "description": "Id of the open article. Leave it out for uncontrolled use."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(id: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "aspectRatio",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1.33",
+      "description": "Ratio of the card and article hero. Keep source images at the same ratio for a pure scale."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Close\"",
+      "description": "Accessible name of the close button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CardToArticleProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "ArticleItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": "Id of the open article. Leave it out for uncontrolled use."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(id: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "optional": true,
+          "description": "Ratio of the card and article hero. Keep source images at the same ratio for a pure scale."
+        },
+        {
+          "name": "closeLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the close button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

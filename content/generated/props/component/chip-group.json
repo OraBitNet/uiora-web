@@ -1,0 +1,198 @@
+{
+  "typeName": "ChipGroupProps",
+  "props": [
+    {
+      "name": "options",
+      "type": "ChipOption[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string[]) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the group, such as “Topics”."
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Allow several chips at once. In single mode the selected chip can still be cleared."
+    },
+    {
+      "name": "maxVisible",
+      "type": "number",
+      "required": false,
+      "defaultValue": "Infinity",
+      "description": "Chips shown before the rest fold behind a “+N more” chip. Chips selected when it folds stay in view."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ChipGroupProps": {
+      "members": [
+        {
+          "name": "options",
+          "type": "ChipOption[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string[]) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name of the group, such as “Topics”."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "description": "Allow several chips at once. In single mode the selected chip can still be cleared."
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "optional": true,
+          "description": "Chips shown before the rest fold behind a “+N more” chip. Chips selected when it folds stay in view."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ChipProps": {
+      "members": [
+        {
+          "name": "option",
+          "type": "ChipOption",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tabbable",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduce",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onToggle",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onFocusChip",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLButtonElement>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "MoreChipProps": {
+      "members": [
+        {
+          "name": "hidden",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tabbable",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduce",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onToggle",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onFocusChip",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLButtonElement>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

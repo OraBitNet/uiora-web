@@ -1,0 +1,261 @@
+{
+  "typeName": "AiAnswerProps",
+  "props": [
+    {
+      "name": "question",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "answer",
+      "type": "AnswerBlock[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "sources",
+      "type": "AnswerSource[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "reasoning",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "usage",
+      "type": "AnswerUsage",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "followUps",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "suggestions",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "model",
+      "type": "AnswerModel",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "models",
+      "type": "AnswerModel[]",
+      "required": false,
+      "defaultValue": "defaultModels",
+      "description": ""
+    },
+    {
+      "name": "respond",
+      "type": "( request: AnswerRequest, ) => AsyncIterable<AnswerEvent>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onFeedback",
+      "type": "(feedback: AnswerFeedback) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onFollowUp",
+      "type": "(question: string) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onShare",
+      "type": "(info: { question: string; answer: string; version?: number; }) => string | Promise<string>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onNewThread",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AiAnswerProps": {
+      "members": [
+        {
+          "name": "question",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "answer",
+          "type": "AnswerBlock[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "sources",
+          "type": "AnswerSource[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "reasoning",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "usage",
+          "type": "AnswerUsage",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "followUps",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "suggestions",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "AnswerModel",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "models",
+          "type": "AnswerModel[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "respond",
+          "type": "( request: AnswerRequest, ) => AsyncIterable<AnswerEvent>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFeedback",
+          "type": "(feedback: AnswerFeedback) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFollowUp",
+          "type": "(question: string) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onShare",
+          "type": "(info: { question: string; answer: string; version?: number; }) => string | Promise<string>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onNewThread",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onSubmit\">"
+      ]
+    },
+    "InlineProps": {
+      "members": [
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "sources",
+          "type": "AnswerSource[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "activeCitation",
+          "type": "number | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCitation",
+          "type": "(index: number | null) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCitationRelease",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCitationKeep",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "streaming",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "typeName": "NumberFieldProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "Number.MAX_SAFE_INTEGER",
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "largeStep",
+      "type": "number",
+      "required": false,
+      "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to ten steps."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "prefix",
+      "type": "string | ((value: number) => string)",
+      "required": false,
+      "description": "Text before the number, such as \"$\"."
+    },
+    {
+      "name": "suffix",
+      "type": "string | ((value: number) => string)",
+      "required": false,
+      "description": "Text after the number, such as \" seats\"."
+    },
+    {
+      "name": "scrub",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Drag the label sideways to scrub the value, one step every few pixels."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Formatting locale. Fixed by default so server and client render the same digits."
+    },
+    {
+      "name": "formatOptions",
+      "type": "{ minimumFractionDigits?: number; maximumFractionDigits?: number; useGrouping?: boolean }",
+      "required": false,
+      "description": "Fraction digits and grouping. Fraction digits follow the precision of `step` by default."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": "Control height, type size, and default width."
+    },
+    {
+      "name": "limitHint",
+      "type": "boolean | ((edge: \"min\" | \"max\", limit: number) => string)",
+      "required": false,
+      "defaultValue": "true",
+      "description": "A short note beside the label when a press meets a limit or a typed value passes one. `false` hides it; a function writes the copy."
+    }
+  ],
+  "interfaces": {
+    "NumberFieldProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "optional": true,
+          "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to ten steps."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "prefix",
+          "type": "string | ((value: number) => string)",
+          "optional": true,
+          "description": "Text before the number, such as \"$\"."
+        },
+        {
+          "name": "suffix",
+          "type": "string | ((value: number) => string)",
+          "optional": true,
+          "description": "Text after the number, such as \" seats\"."
+        },
+        {
+          "name": "scrub",
+          "type": "boolean",
+          "optional": true,
+          "description": "Drag the label sideways to scrub the value, one step every few pixels."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Formatting locale. Fixed by default so server and client render the same digits."
+        },
+        {
+          "name": "formatOptions",
+          "type": "{ minimumFractionDigits?: number; maximumFractionDigits?: number; useGrouping?: boolean }",
+          "optional": true,
+          "description": "Fraction digits and grouping. Fraction digits follow the precision of `step` by default."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": "Control height, type size, and default width."
+        },
+        {
+          "name": "limitHint",
+          "type": "boolean | ((edge: \"min\" | \"max\", limit: number) => string)",
+          "optional": true,
+          "description": "A short note beside the label when a press meets a limit or a typed value passes one. `false` hides it; a function writes the copy."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

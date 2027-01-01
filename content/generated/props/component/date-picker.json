@@ -1,0 +1,155 @@
+{
+  "typeName": "DatePickerProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(date: Date | undefined) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Select a date\"",
+      "description": ""
+    },
+    {
+      "name": "minDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabledDates",
+      "type": "CalendarDateMatcher",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "Intl.DateTimeFormatOptions",
+      "required": false,
+      "defaultValue": "{ month: \"short\", day: \"numeric\", year: \"numeric\" }",
+      "description": ""
+    },
+    {
+      "name": "showToday",
+      "type": "boolean",
+      "required": false,
+      "description": "Adds a Today button to the calendar header."
+    },
+    {
+      "name": "...props",
+      "type": "ButtonHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DatePickerProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date | undefined) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabledDates",
+          "type": "CalendarDateMatcher",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "format",
+          "type": "Intl.DateTimeFormatOptions",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showToday",
+          "type": "boolean",
+          "optional": true,
+          "description": "Adds a Today button to the calendar header."
+        }
+      ],
+      "heritage": [
+        "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"value\" | \"onChange\">"
+      ]
+    }
+  }
+}

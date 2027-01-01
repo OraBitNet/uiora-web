@@ -1,0 +1,238 @@
+{
+  "typeName": "FileDropzoneProps",
+  "props": [
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "multiple",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "maxFiles",
+      "type": "number",
+      "required": false,
+      "defaultValue": "5",
+      "description": ""
+    },
+    {
+      "name": "onFilesChange",
+      "type": "(files: File[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Add files\"",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Drag files here, or choose from your device\"",
+      "description": ""
+    },
+    {
+      "name": "defaultItems",
+      "type": "FileDropzoneItem[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onUpload",
+      "type": "(item: FileDropzoneItem, options: FileDropzoneUploadOptions) => Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "listPlacement",
+      "type": "\"below\" | \"inside\"",
+      "required": false,
+      "defaultValue": "\"below\"",
+      "description": ""
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dropLabel",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "compactAt",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "FileDropzoneProps": {
+      "members": [
+        {
+          "name": "accept",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFilesChange",
+          "type": "(files: File[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultItems",
+          "type": "FileDropzoneItem[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onUpload",
+          "type": "(item: FileDropzoneItem, options: FileDropzoneUploadOptions) => Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "listPlacement",
+          "type": "\"below\" | \"inside\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "dropLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "compactAt",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "RowProps": {
+      "members": [
+        {
+          "name": "item",
+          "type": "FileDropzoneItem",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduce",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "delay",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "fresh",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "canRetry",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRetry",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "removeRef",
+          "type": "(node: HTMLButtonElement | null) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

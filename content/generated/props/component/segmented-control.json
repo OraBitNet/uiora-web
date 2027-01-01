@@ -1,0 +1,96 @@
+{
+  "typeName": "SegmentedControlProps",
+  "props": [
+    {
+      "name": "options",
+      "type": "Segment[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOptionIntent",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called when the pointer or focus reaches an option, before it is chosen. Use it to start loading what that option shows."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "required": false,
+      "description": "Stretch to the container's width and share it equally between the segments, like an iOS segmented control on a phone."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SegmentedControlProps": {
+      "members": [
+        {
+          "name": "options",
+          "type": "Segment[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOptionIntent",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Called when the pointer or focus reaches an option, before it is chosen. Use it to start loading what that option shows."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "optional": true,
+          "description": "Stretch to the container's width and share it equally between the segments, like an iOS segmented control on a phone."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

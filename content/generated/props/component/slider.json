@@ -1,0 +1,345 @@
+{
+  "typeName": "SliderProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible label. Range thumbs are named from it unless `thumbLabels` says otherwise."
+    },
+    {
+      "name": "value",
+      "type": "T",
+      "required": false,
+      "description": "A number for one thumb, a pair for a range."
+    },
+    {
+      "name": "defaultValue",
+      "type": "T",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: T) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueCommit",
+      "type": "(value: T) => void",
+      "required": false,
+      "description": "Runs once a drag is released or a key changes the value, for work too heavy for every step."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "100",
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "largeStep",
+      "type": "number",
+      "required": false,
+      "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to a tenth of the range."
+    },
+    {
+      "name": "marks",
+      "type": "(number | SliderMark)[]",
+      "required": false,
+      "description": "Ticks on the track. A number draws a tick; a mark with a label also prints it under the track, and clicking it moves there."
+    },
+    {
+      "name": "minStepsBetweenThumbs",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "The closest two range thumbs may sit, in steps."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats the readout, the bubble, and the spoken value."
+    },
+    {
+      "name": "showValue",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Show the value beside the label. The bubble over the thumb still appears while dragging or focused."
+    },
+    {
+      "name": "thumbLabels",
+      "type": "[string, string]",
+      "required": false,
+      "description": "Accessible names for the two range thumbs."
+    },
+    {
+      "name": "start",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content beside the track, such as an icon or a mute button."
+    },
+    {
+      "name": "end",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submits the value with a form, one hidden input per thumb."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SliderProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Visible label. Range thumbs are named from it unless `thumbLabels` says otherwise."
+        },
+        {
+          "name": "value",
+          "type": "T",
+          "optional": true,
+          "description": "A number for one thumb, a pair for a range."
+        },
+        {
+          "name": "defaultValue",
+          "type": "T",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: T) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: T) => void",
+          "optional": true,
+          "description": "Runs once a drag is released or a key changes the value, for work too heavy for every step."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "optional": true,
+          "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to a tenth of the range."
+        },
+        {
+          "name": "marks",
+          "type": "(number | SliderMark)[]",
+          "optional": true,
+          "description": "Ticks on the track. A number draws a tick; a mark with a label also prints it under the track, and clicking it moves there."
+        },
+        {
+          "name": "minStepsBetweenThumbs",
+          "type": "number",
+          "optional": true,
+          "description": "The closest two range thumbs may sit, in steps."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": "Formats the readout, the bubble, and the spoken value."
+        },
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the value beside the label. The bubble over the thumb still appears while dragging or focused."
+        },
+        {
+          "name": "thumbLabels",
+          "type": "[string, string]",
+          "optional": true,
+          "description": "Accessible names for the two range thumbs."
+        },
+        {
+          "name": "start",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Content beside the track, such as an icon or a mute button."
+        },
+        {
+          "name": "end",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Submits the value with a form, one hidden input per thumb."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ThumbProps": {
+      "members": [
+        {
+          "name": "quiet",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "shown",
+          "type": "MotionValue<number>",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "low",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "high",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labelledBy",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "lifted",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "bubble",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(event: KeyboardEvent<HTMLDivElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onFocus",
+          "type": "(event: FocusEvent<HTMLDivElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

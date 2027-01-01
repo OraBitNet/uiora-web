@@ -1,0 +1,139 @@
+{
+  "typeName": "BarChartProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "BarChartDatum[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured, such as \"Active minutes\". Names the chart for assistive technology."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "The range on show, such as \"Sep 15–21, 2026\". It rests under the headline."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Unit after each value, such as \"min\"."
+    },
+    {
+      "name": "averageLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Daily average\"",
+      "description": "Headline label at rest, above the average."
+    },
+    {
+      "name": "valueLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Total\"",
+      "description": "Headline label while a bar is scrubbed."
+    },
+    {
+      "name": "categoryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Day\"",
+      "description": "Header of the first column in the data table read by screen readers."
+    },
+    {
+      "name": "showAverage",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Draws the average as a reference line that springs to each new range."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "176",
+      "description": "Plot height in pixels."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "defaultValue": "value => grouped.format(value)",
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "BarChartProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "BarChartDatum[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured, such as \"Active minutes\". Names the chart for assistive technology."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "optional": false,
+          "description": "The range on show, such as \"Sep 15–21, 2026\". It rests under the headline."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit after each value, such as \"min\"."
+        },
+        {
+          "name": "averageLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Headline label at rest, above the average."
+        },
+        {
+          "name": "valueLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Headline label while a bar is scrubbed."
+        },
+        {
+          "name": "categoryLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Header of the first column in the data table read by screen readers."
+        },
+        {
+          "name": "showAverage",
+          "type": "boolean",
+          "optional": true,
+          "description": "Draws the average as a reference line that springs to each new range."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Plot height in pixels."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

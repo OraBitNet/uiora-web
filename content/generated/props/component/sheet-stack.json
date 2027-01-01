@@ -1,0 +1,166 @@
+{
+  "typeName": "SheetStackProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "stack",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultStack",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onStackChange",
+      "type": "(stack: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "mode",
+      "type": "\"auto\" | \"dialog\" | \"sheet\"",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": ""
+    },
+    {
+      "name": "breakpoint",
+      "type": "number",
+      "required": false,
+      "defaultValue": "640",
+      "description": ""
+    },
+    {
+      "name": "contained",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SheetStackProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "stack",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultStack",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStackChange",
+          "type": "(stack: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "mode",
+          "type": "\"auto\" | \"dialog\" | \"sheet\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "breakpoint",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "contained",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "SheetProps": {
+      "members": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "footer",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "backLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "SheetTriggerProps": {
+      "members": [
+        {
+          "name": "sheet",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "React.ButtonHTMLAttributes<HTMLButtonElement>"
+      ]
+    }
+  }
+}

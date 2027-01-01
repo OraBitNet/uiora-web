@@ -1,0 +1,148 @@
+{
+  "typeName": "StretchRefreshProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Feed title. It also names the scrollable region."
+    },
+    {
+      "name": "subtitle",
+      "type": "string",
+      "required": false,
+      "description": "Supporting line below the title; changing it animates in place."
+    },
+    {
+      "name": "items",
+      "type": "readonly T[]",
+      "required": true,
+      "description": "Rows rendered inside the pullable viewport. New keys enter and shift the list elastically."
+    },
+    {
+      "name": "getKey",
+      "type": "(item: T) => string",
+      "required": true,
+      "description": "Stable identity for each row; also drives insertion, exit, and layout animation."
+    },
+    {
+      "name": "renderItem",
+      "type": "(item: T) => React.ReactNode",
+      "required": true,
+      "description": "Render the row content. The component owns row padding, separators, and motion."
+    },
+    {
+      "name": "onRefresh",
+      "type": "() => Promise<string | void>",
+      "required": true,
+      "description": "Async refresh. Resolve with a short result message, or leave it empty for `doneLabel`."
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "required": false,
+      "defaultValue": "72",
+      "description": "Visual pull distance, in pixels, required to arm the refresh."
+    },
+    {
+      "name": "doneLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Up to date\"",
+      "description": "Status shown after a successful refresh without a custom message."
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Couldn’t refresh\"",
+      "description": "Status shown when `onRefresh` rejects."
+    },
+    {
+      "name": "refreshLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Refresh\"",
+      "description": "Accessible label for the header refresh button."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional class names for the outer card."
+    }
+  ],
+  "interfaces": {
+    "StretchRefreshProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "Feed title. It also names the scrollable region."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "optional": true,
+          "description": "Supporting line below the title; changing it animates in place."
+        },
+        {
+          "name": "items",
+          "type": "readonly T[]",
+          "optional": false,
+          "description": "Rows rendered inside the pullable viewport. New keys enter and shift the list elastically."
+        },
+        {
+          "name": "getKey",
+          "type": "(item: T) => string",
+          "optional": false,
+          "description": "Stable identity for each row; also drives insertion, exit, and layout animation."
+        },
+        {
+          "name": "renderItem",
+          "type": "(item: T) => React.ReactNode",
+          "optional": false,
+          "description": "Render the row content. The component owns row padding, separators, and motion."
+        },
+        {
+          "name": "onRefresh",
+          "type": "() => Promise<string | void>",
+          "optional": false,
+          "description": "Async refresh. Resolve with a short result message, or leave it empty for `doneLabel`."
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "optional": true,
+          "description": "Visual pull distance, in pixels, required to arm the refresh."
+        },
+        {
+          "name": "doneLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Status shown after a successful refresh without a custom message."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Status shown when `onRefresh` rejects."
+        },
+        {
+          "name": "refreshLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible label for the header refresh button."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Additional class names for the outer card."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

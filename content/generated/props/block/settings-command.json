@@ -1,0 +1,113 @@
+{
+  "typeName": "SettingsCommandProps",
+  "props": [
+    {
+      "name": "sections",
+      "type": "SettingsSection[]",
+      "required": false,
+      "defaultValue": "settingsSections",
+      "description": "Sections in page order: id, label, and a one line description."
+    },
+    {
+      "name": "settings",
+      "type": "SettingDefinition[]",
+      "required": false,
+      "defaultValue": "settingDefinitions",
+      "description": "Every setting: id, section, label, description, kind, options, keywords, placeholder, prefix, and required."
+    },
+    {
+      "name": "defaultValues",
+      "type": "Record<string, string | boolean>",
+      "required": false,
+      "defaultValue": "savedSettings",
+      "description": "Saved values keyed by setting id. Edits are compared against these to count unsaved changes."
+    },
+    {
+      "name": "suggested",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "suggestedSettingIds",
+      "description": "Setting ids listed in the palette before anything is typed."
+    },
+    {
+      "name": "onSave",
+      "type": "(values: Record<string, string | boolean>, changedIds: string[]) => void | Promise<void>",
+      "required": false,
+      "description": "Persists the draft. Resolve to confirm; reject to keep the bar open with Retry. Without it the save is simulated."
+    },
+    {
+      "name": "onValuesChange",
+      "type": "(values: Record<string, string | boolean>) => void",
+      "required": false,
+      "description": "Called on every edit with the full draft."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Settings\"",
+      "description": "Heading beside the search field."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Extra class on the root."
+    }
+  ],
+  "interfaces": {
+    "SettingsCommandProps": {
+      "members": [
+        {
+          "name": "sections",
+          "type": "SettingsSection[]",
+          "optional": true,
+          "description": "Sections in page order: id, label, and a one line description."
+        },
+        {
+          "name": "settings",
+          "type": "SettingDefinition[]",
+          "optional": true,
+          "description": "Every setting: id, section, label, description, kind, options, keywords, placeholder, prefix, and required."
+        },
+        {
+          "name": "defaultValues",
+          "type": "Record<string, string | boolean>",
+          "optional": true,
+          "description": "Saved values keyed by setting id. Edits are compared against these to count unsaved changes."
+        },
+        {
+          "name": "suggested",
+          "type": "string[]",
+          "optional": true,
+          "description": "Setting ids listed in the palette before anything is typed."
+        },
+        {
+          "name": "onSave",
+          "type": "(values: Record<string, string | boolean>, changedIds: string[]) => void | Promise<void>",
+          "optional": true,
+          "description": "Persists the draft. Resolve to confirm; reject to keep the bar open with Retry. Without it the save is simulated."
+        },
+        {
+          "name": "onValuesChange",
+          "type": "(values: Record<string, string | boolean>) => void",
+          "optional": true,
+          "description": "Called on every edit with the full draft."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Heading beside the search field."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Extra class on the root."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

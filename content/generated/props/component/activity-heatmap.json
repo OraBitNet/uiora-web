@@ -1,0 +1,147 @@
+{
+  "typeName": "ActivityHeatmapProps",
+  "props": [
+    {
+      "name": "days",
+      "type": "ActivityDay[]",
+      "required": true,
+      "description": "One entry per day, oldest first. Days missing inside the range count as zero."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name for the grid, such as \"Contributions in 2025\"."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": true,
+      "description": "Finishes the summary line: \"1,284 contributions in {period}\"."
+    },
+    {
+      "name": "unit",
+      "type": "{ one: string; other: string }",
+      "required": false,
+      "description": "Nouns for the count."
+    },
+    {
+      "name": "thresholds",
+      "type": "[number, number, number]",
+      "required": false,
+      "description": "Upper bounds for levels one to three; anything above the last is level four. Defaults to quarters of the busiest day."
+    },
+    {
+      "name": "weekStartsOn",
+      "type": "0 | 1",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "selectedDate",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onSelectDate",
+      "type": "(date: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "actions",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Controls beside the summary, such as a range switch."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Formatting locale. Fixed by default so server and client render the same labels."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ActivityHeatmapProps": {
+      "members": [
+        {
+          "name": "days",
+          "type": "ActivityDay[]",
+          "optional": false,
+          "description": "One entry per day, oldest first. Days missing inside the range count as zero."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name for the grid, such as \"Contributions in 2025\"."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "optional": false,
+          "description": "Finishes the summary line: \"1,284 contributions in {period}\"."
+        },
+        {
+          "name": "unit",
+          "type": "{ one: string; other: string }",
+          "optional": true,
+          "description": "Nouns for the count."
+        },
+        {
+          "name": "thresholds",
+          "type": "[number, number, number]",
+          "optional": true,
+          "description": "Upper bounds for levels one to three; anything above the last is level four. Defaults to quarters of the busiest day."
+        },
+        {
+          "name": "weekStartsOn",
+          "type": "0 | 1",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "selectedDate",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelectDate",
+          "type": "(date: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Controls beside the summary, such as a range switch."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Formatting locale. Fixed by default so server and client render the same labels."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}
