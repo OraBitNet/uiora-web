@@ -8,7 +8,6 @@ import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { ItemHistory } from "@/components/site/changelog";
 import { FallbackNotice } from "@/components/site/fallback-notice";
-import { SourceLanguage } from "@/components/site/source-language";
 import { PageActions } from "@/components/site/page-actions";
 import { Preview } from "@/components/site/preview";
 import { PreviewHints } from "@/components/site/preview-hints";
@@ -112,12 +111,20 @@ export async function LibraryDetail({
     hasPerformance: Boolean(detail?.performance),
     hasAi: Boolean(detail?.notesForAi),
   };
-  const blocks = docBlocksFor(context);
+  const blocks = docBlocksFor(context, locale);
   const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
-  if (item.contract) toc.push({ id: "contract", label: "接入契约" });
-  if (hasSampleData) toc.push({ id: "sample-data", label: "初始数据" });
-  if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
-  if (related.length > 0) toc.push({ id: "related", label: "相关条目" });
+  if (item.contract) {
+    toc.push({ id: "contract", label: t("docBlocks.contract") });
+  }
+  if (hasSampleData) {
+    toc.push({ id: "sample-data", label: t("docBlocks.sampleData") });
+  }
+  if (changeCount > 0) {
+    toc.push({ id: "history", label: t("docBlocks.history") });
+  }
+  if (related.length > 0) {
+    toc.push({ id: "related", label: t("docBlocks.relatedItem") });
+  }
 
   function blockBody(id: string) {
     switch (id) {
@@ -292,30 +299,35 @@ export async function LibraryDetail({
         <PageActions markdown={markdown} name={item.name} locale={locale} />
       </div>
 
-      <SourceLanguage locale={locale}>
-        {blocks.map((block) => (
-          <DocSection
-            key={block.id}
-            id={block.id}
-            title={block.label}
-            description={block.description}
-          >
-            {blockBody(block.id)}
-          </DocSection>
-        ))}
+      {blocks.map((block) => (
+        <DocSection
+          key={block.id}
+          id={block.id}
+          title={block.label}
+          description={block.description}
+          contentLocale={locale === "zh-CN" ? undefined : "zh-CN"}
+        >
+          {blockBody(block.id)}
+        </DocSection>
+      ))}
 
       {item.contract ? (
-        <DocSection id="contract" title="接入契约">
-          <p className="s-body">
-            契约说明回调签名、状态归属与失败默认行为；接入前按这里的约定实现，不要从截图推断。
-          </p>
+        <DocSection
+          id="contract"
+          title={t("docBlocks.contract")}
+          description={t("docBlocks.contractDescription")}
+          contentLocale={locale === "zh-CN" ? undefined : "zh-CN"}
+        >
           <ContractDetails contract={item.contract} />
         </DocSection>
       ) : null}
 
       {hasSampleData ? (
-        <DocSection id="sample-data" title="初始数据">
-          <p className="s-body">安装后附带以下初始数据，保证区块首次渲染不是空白：</p>
+        <DocSection
+          id="sample-data"
+          title={t("docBlocks.sampleData")}
+          description={t("docBlocks.sampleDataDescription")}
+        >
           <ul className="s-list">
             {item.sampleData.map((file) => (
               <li key={file}>
@@ -327,13 +339,17 @@ export async function LibraryDetail({
       ) : null}
 
       {changeCount > 0 ? (
-        <DocSection id="history" title="更新历史">
+        <DocSection
+          id="history"
+          title={t("docBlocks.history")}
+          contentLocale={locale === "zh-CN" ? undefined : "zh-CN"}
+        >
           <ItemHistory name={item.name} locale={locale} />
         </DocSection>
       ) : null}
 
       {related.length > 0 ? (
-        <DocSection id="related" title="相关条目">
+        <DocSection id="related" title={t("docBlocks.relatedItem")}>
           <div className="s-related-grid">
             {related.map((entry) => (
               <Link
@@ -352,7 +368,6 @@ export async function LibraryDetail({
           </div>
         </DocSection>
       ) : null}
-      </SourceLanguage>
     </DocsShell>
   );
 }

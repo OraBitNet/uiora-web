@@ -257,6 +257,32 @@ const zhCNMessages = {
     betaDescription: "可用，测试与文档覆盖仍在补齐",
     experimentalDescription: "接口可能调整，采用前先评估",
   },
+  docBlocks: {
+    preview: "预览",
+    whenToUse: "何时使用",
+    whenNotToUse: "何时不要使用",
+    installation: "安装",
+    installationDescription: "一条命令把源码装进项目，文件落点与依赖列在下面。",
+    usage: "用法",
+    api: "API 参考",
+    apiDescription: "全部 props、类型与默认值；类型过长时在表格内横向滚动。",
+    keyboard: "键盘交互",
+    accessibility: "可访问性",
+    motion: "动效",
+    responsive: "响应式",
+    performance: "性能",
+    ai: "AI 说明",
+    contract: "接入契约",
+    contractDescription:
+      "契约说明回调签名、状态归属与失败默认行为；接入前按这里的约定实现，不要从截图推断。",
+    sampleData: "初始数据",
+    sampleDataDescription:
+      "安装后附带以下初始数据，保证区块首次渲染不是空白：",
+    history: "更新历史",
+    relatedComponent: "相关组件",
+    relatedItem: "相关条目",
+    noRelatedComponents: "暂无同类组件。",
+  },
 } as const;
 
 type MessageShape<T> = {
@@ -529,6 +555,34 @@ const enMessages = {
     stableDescription: "Accessibility and keyboard test coverage is in place",
     betaDescription: "Usable, with test and documentation coverage still expanding",
     experimentalDescription: "The API may change; evaluate it before adoption",
+  },
+  docBlocks: {
+    preview: "Preview",
+    whenToUse: "When to use",
+    whenNotToUse: "When not to use",
+    installation: "Installation",
+    installationDescription:
+      "Install the source with one command; file locations and dependencies are listed below.",
+    usage: "Usage",
+    api: "API reference",
+    apiDescription:
+      "All props, types, and defaults; long types scroll horizontally inside the table.",
+    keyboard: "Keyboard",
+    accessibility: "Accessibility",
+    motion: "Motion",
+    responsive: "Responsive",
+    performance: "Performance",
+    ai: "AI notes",
+    contract: "Integration contract",
+    contractDescription:
+      "The contract documents callback signatures, state ownership, and default failure behavior. Follow it instead of inferring behavior from screenshots.",
+    sampleData: "Initial data",
+    sampleDataDescription:
+      "The following sample data ships with the installation so the block is not empty on first render:",
+    history: "History",
+    relatedComponent: "Related components",
+    relatedItem: "Related items",
+    noRelatedComponents: "No related components yet.",
   },
 } satisfies PartialMessageShape<typeof zhCNMessages>;
 
