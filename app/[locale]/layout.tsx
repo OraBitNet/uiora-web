@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../globals.css";
 import { PreviewPrefetch } from "@/components/site/preview-prefetch";
 import { SiteIntlProvider } from "@/components/site/site-intl-provider";
@@ -111,6 +113,8 @@ async function LocaleLayout({
           <SiteHeader />
           {children}
         </SiteIntlProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
