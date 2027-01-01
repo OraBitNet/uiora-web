@@ -4,6 +4,9 @@
     "accordion": {
       "Faq": "<div className=\"s-expand-narrow\">\n  <Accordion items={faqItems} defaultOpen={0} size=\"lg\" />\n</div>"
     },
+    "account-health": {
+      "AccountHealthDemo": "<AccountHealth\n  asOf=\"2026-10-27T00:00:00Z\"\n  className=\"account-health-demo\"\n/>"
+    },
     "action-button": {
       "AsyncAction": "<ActionButton\n  label=\"发布版本\"\n  pendingLabel=\"发布中\"\n  successLabel=\"已发布\"\n  onAction={async () => {\n    await new Promise((resolve) => setTimeout(resolve, 900));\n  }}\n/>"
     },
@@ -18,6 +21,25 @@
     },
     "activity-rings": {
       "WeeklyActivity": "<div className=\"activity-rings-demo\">\n  <ActivityRings\n    metrics={metrics}\n    days={days}\n    defaultDay=\"sun\"\n    label=\"Maya's activity\"\n    onRingClose={(metric, day) => {\n      setCelebrated((current) =>\n        [...new Set([...current, `${metric}:${day}`])].slice(-4),\n      );\n    }}\n  />\n  <p className=\"activity-rings-demo-note\" aria-live=\"polite\">\n    {celebrated.length ? `Goals reached: ${celebrated.join(\", \")}` : \"\"}\n  </p>\n</div>"
+    },
+    "agent-approvals": {
+      "AgentApprovalsDemo": "<div className=\"agent-approvals-demo\">\n  <AgentApprovals />\n</div>",
+      "AgentApprovalsDeliveryError": "<div className=\"agent-approvals-demo\">\n  <AgentApprovals\n    onDecision={() => {\n      throw new Error(\"The agent did not get your decision. Nothing ran.\");\n    }}\n  />\n</div>"
+    },
+    "agent-console": {
+      "AgentConsoleDemo": "<AgentConsole\n  title=\"Why did refunds spike?\"\n  runId={runId}\n  steps={steps}\n  status={status}\n  tokens={tokens[tick]}\n  cost={costs[tick]}\n  onStop={() => setStatus(\"stopped\")}\n  onResume={() => setStatus(\"running\")}\n  onRestart={() => {\n    setTick(0);\n    setRunId((value) => value + 1);\n    setStatus(\"running\");\n  }}\n/>",
+      "FinishedRun": "<AgentConsole\n  title=\"Why did refunds spike?\"\n  steps={finishedSteps}\n  status=\"done\"\n  tokens={48_212}\n  cost={0.38}\n  onRestart={() => undefined}\n/>"
+    },
+    "agent-cursor": {
+      "AgentCursorDemo": "<div className=\"agent-cursor-demo\">\n  <AgentCursor\n    key={`${scenario}-${run}`}\n    run={scenario === \"error\" ? waitForFailure : undefined}\n    loop={scenario === \"success\"}\n    simulated\n    collaborator={{\n      name: \"Emma Collins\",\n      avatar: \"/preview/media/people/emma-collins.svg\",\n    }}\n    meta=\"Emma Collins · Target Nov 18, 2026\"\n  />\n  <fieldset className=\"agent-cursor-scenario\">\n    <legend className=\"agent-cursor-scenario-label\">Run outcome</legend>\n    {([\"success\", \"error\"] as const).map((value) => (\n      <button\n        key={value}\n        type=\"button\"\n        aria-pressed={scenario === value}\n        onClick={() => {\n          setScenario(value);\n          setRun((current) => current + 1);\n        }}\n      >\n        {value === \"success\" ? \"Success\" : \"Connection error\"}\n      </button>\n    ))}\n  </fieldset>\n</div>",
+      "AgentCursorStopped": "<div className=\"agent-cursor-demo\">\n  <AgentCursor\n    autoPlay={false}\n    loop={false}\n    collaborator={{\n      name: \"Emma Collins\",\n      avatar: \"/preview/media/people/emma-collins.svg\",\n    }}\n  />\n</div>"
+    },
+    "agent-orchestrator": {
+      "CompetitorReview": "<AgentOrchestrator\n  goal=\"Compare pricing across four competitors\"\n  defaultConcurrency={4}\n/>"
+    },
+    "agent-plan": {
+      "AgentPlanDemo": "<div className=\"agent-plan-demo\">\n  <AgentPlan />\n</div>",
+      "AgentPlanRunning": "<div className=\"agent-plan-demo\">\n  <AgentPlan\n    status=\"running\"\n    steps={[\n      {\n        id: \"routes\",\n        title: \"Map public API routes\",\n        state: \"done\",\n        duration: 34,\n      },\n      {\n        id: \"limiter\",\n        title: \"Add a sliding window limiter\",\n        state: \"done\",\n        duration: 51,\n      },\n      {\n        id: \"redis\",\n        title: \"Store counts in Redis\",\n        state: \"active\",\n        substeps: [\"Read lib/redis.ts\", \"Ran 6 tests\"],\n      },\n      { id: \"retry\", title: \"Set retry headers on 429s\", state: \"pending\" },\n      { id: \"tests\", title: \"Test bursts and resets\", state: \"pending\" },\n      { id: \"docs\", title: \"Update the API reference\", state: \"pending\" },\n    ]}\n  />\n</div>"
     },
     "alert": {
       "SyncStatus": "<div className=\"s-msg-canvas\">\n  <div className=\"s-msg-alert-demo\">\n    <Alert\n      tone={synced ? \"success\" : \"warning\"}\n      title={synced ? \"All changes synced\" : \"Sync paused\"}\n    >\n      {synced\n        ? \"3 changes uploaded to the shared workspace just now.\"\n        : \"3 changes are saved on this device. Reconnect to upload them.\"}\n    </Alert>\n    <div>\n      <Button\n        variant=\"secondary\"\n        size=\"sm\"\n        onClick={() => setSynced(value => !value)}\n      >\n        {synced ? \"Pause sync\" : \"Reconnect\"}\n      </Button>\n    </div>\n  </div>\n</div>"

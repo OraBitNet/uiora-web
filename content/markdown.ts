@@ -116,7 +116,7 @@ export function buildComponentMarkdown(item: RegistryItem, locale: Locale = "zh"
 
   if (rows.length > 0) {
     lines.push(
-      `## ${detail?.apiTitle ?? defaultApiTitle}`,
+      `## ${defaultApiTitle}`,
       "",
       "| 属性 | 类型 | 默认 | 说明 |",
       "| --- | --- | --- | --- |",

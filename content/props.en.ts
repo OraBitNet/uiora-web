@@ -6,6 +6,79 @@
  * 覆盖层为空时行为与迁移前完全一致；按组件逐步补充。
  */
 export const propsEn: Record<string, Record<string, string>> = {
+  "account-health": {
+    account: "Customer name, plan, ARR, mark, term start, and renewal date.",
+    periods: "One entry per range with score, previous score, signals, summary, and recommended action. Keep the same number of trend points across ranges.",
+    "period / defaultPeriod / onPeriodChange": "Controlled or uncontrolled range selection. Changing it aborts the previous summary and action request.",
+    summarize: "Returns the risk summary text. The card streams it and aborts on range change, regeneration, or unmount.",
+    onAction: "Runs the recommended action. Reject the promise to show the failure and retry state.",
+    model: "Model name and 14px mark credited on the summary.",
+    asOf: "Reference date for the renewal countdown, useful for deterministic server and test renders.",
+    className: "Class name appended to the root."
+  },
+  "agent-approvals": {
+    requests: "Pending tool calls in queue order. The first one is focused by default.",
+    rules: "Existing standing rules. Rules match tool.id, and agent-scoped rules also match agent.id.",
+    resolved: "Previous decisions, newest first, for the Resolved audit log.",
+    reviewer: "Person recorded in decisions and the audit log.",
+    workspace: "Workspace name used by workspace-wide rules.",
+    title: "Card heading.",
+    onDecision: "Submits approval, denial, or a rule-covered outcome. A promise keeps the sending state; rejection shows error, Retry, and Deny.",
+    onRuleChange: "Called when a standing rule is added or removed so it can be persisted.",
+    className: "Class name appended to the root."
+  },
+  "agent-console": {
+    title: "The task given to the agent, also used as the card heading.",
+    steps: "Ordered thoughts, tool calls, and the answer. Keep ids stable as steps are appended or updated.",
+    status: "Controls the running edge and whether Stop, Resume, or Run again is shown.",
+    tokens: "Current token usage, with rolling digits.",
+    cost: "Current cost in US dollars.",
+    runId: "Change it when a new run starts so the previous log fades out.",
+    onStop: "Adds Stop while running. Set status to stopped from the callback.",
+    onResume: "Adds Resume once stopped.",
+    onRestart: "Adds Run again when done.",
+    className: "Class name appended to the root."
+  },
+  "agent-cursor": {
+    blocks: "Read-only title, heading, and paragraph blocks with stable ids.",
+    meta: "Muted line under the title, such as owner and target date.",
+    edits: "Rewrite, insert, and fix edits played in order. Ignored when run is set.",
+    run: "Fetches edits from a real agent. Stop, rerun, and unmount abort the signal; rejection shows retry.",
+    agent: "Agent name, 24px mark, and color used for its cursor, selection, and change tint.",
+    collaborator: "Human collaborator shown as a second cursor; null hides it.",
+    autoPlay: "Starts a run when the card enters view.",
+    loop: "Replays the sample run, pausing while the card is hovered or contains focus.",
+    speed: "Playback multiplier for cursor travel, streaming, and pauses.",
+    onAccept: "Returns the edited document to persist.",
+    onUndo: "Returns the restored document.",
+    onPhaseChange: "Fires when the card enters idle, thinking, editing, review, accepted, reverted, stopped, empty, or error.",
+    simulated: "Adds a screen-reader note that nothing was saved.",
+    className: "Class name appended to the root."
+  },
+  "agent-orchestrator": {
+    goal: "The goal given to the lead agent, also used as the card heading.",
+    plan: "Subtasks passed to the run hook, each with an id, title, instruction, and optional worker id.",
+    workers: "Worker lanes in order. Up to four sit side by side; more stack.",
+    lead: "Lead agent name and mark shown above the lanes and on the summary.",
+    run: "Emits plan, dispatch, tool, output, usage, error, retry, result, summary, and done events.",
+    "concurrency / defaultConcurrency / onConcurrencyChange": "Controlled or uncontrolled limit from 1 to 4. The run hook reads the live value from context.",
+    autoStart: "Starts when the card enters view. Reduced motion always requires a manual start.",
+    onComplete: "Receives summary, usage, timings, speedup, and lane results after a run finishes.",
+    className: "Class name appended to the root."
+  },
+  "agent-plan": {
+    steps: "Plan steps with title, state, activity lines, agent note, error, and completion duration.",
+    status: "When supplied, steps and status drive the plan and the component does not advance itself.",
+    goal: "Goal shown under the header and used in the accessible name.",
+    model: "Model name and 16px mark that wrote the plan.",
+    summary: "One line shown after completion; total time is the sum of completed step durations.",
+    onApprove: "Returns the final ordered plan with trimmed titles and empty steps removed.",
+    onChange: "Called after every completed draft edit.",
+    onStepAction: "Called when a failed step is retried or skipped.",
+    onKeepPlanning: "Requests one more suggested step from the agent.",
+    onPauseChange: "Pauses or resumes the run.",
+    className: "Class name appended to the root."
+  },
   "button": {
     "variant": "Visual weight. primary fills with the foreground color, secondary and danger use surface and border, ghost is fully transparent.",
     "size": "Control height: 32 / 38 / 42. Prefer lg for primary touch actions.",

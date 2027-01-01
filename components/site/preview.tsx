@@ -100,7 +100,9 @@ function PreviewContent({ definition, mode, fullscreen = false }: {
   if (mode === "mobile" || (!fullscreen && strategy === "screen")) {
     return <ScreenStage key={mode} definition={definition} mobile={mode === "mobile"} />;
   }
-  if (fullscreen || strategy === "isolated") return <IframePreview definition={definition} />;
+  if (fullscreen || strategy === "isolated") {
+    return <IframePreview definition={definition} autoHeight={!fullscreen} />;
+  }
   return (
     <div className={canvas ? "s-preview-fit s-chart-canvas" : "s-preview-fit"}>
       <RemotePreview entry={slug} demo={demo} preview={preview} />

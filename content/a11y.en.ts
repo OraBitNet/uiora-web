@@ -832,5 +832,49 @@ export const a11yEn: Record<string, string[]> = {
     "The visible count is hidden from screen readers; a role=\"status\" live region announces the selected count with correct singular or plural wording.",
     "Every bulk action is a native button, destructive actions pair color with text, and the clear button has a readable name and returns focus to the collection.",
     "Under reduced motion, number rolling, plural width, and bar lift complete instantly."
+  ],
+  "account-health": [
+    "The card is a section named by the customer; the score gauge is one image with its score and band in the accessible name, while the SVG itself is hidden.",
+    "Good, Watch, and At risk always pair an icon with text, while trend lines and sparklines are visual supplements.",
+    "Signal sources have readable names and the sparklines are hidden from assistive technology; values and status keep stable columns and never rely on color alone.",
+    "The card sets aria-busy while the summary is written and keeps the recommended action inert until it appears; failures provide a keyboard-accessible retry.",
+    "Action results go to a polite live region, and simulated runs state that no invitation or event was actually created."
+  ],
+  "agent-approvals": [
+    "The focused request is a group named by its title inside a focusable region; after each decision focus returns to the region so the disappearing button never strands the keyboard user.",
+    "J, K, A, D, and Enter work throughout the card but stay quiet in fields, menus, and the rules popover, so editing an argument never approves it.",
+    "Risk and outcomes always pair an icon with words; Approved, Denied, Allowed by rule, and Not sent are written in the accessible text.",
+    "Editable arguments are buttons named with their label, value, and edit intent; a click places the caret at the pointer, named save and cancel buttons appear, and an edited row adds a hidden edited note and a named restore control.",
+    "Queue rows are buttons named with the agent, summary, and risk; the Resolved toggle connects to the log with aria-expanded and aria-controls.",
+    "Decisions, edits, rule changes, and failures are announced in a polite live region, and simulated delivery states that nothing reached a real agent."
+  ],
+  "agent-console": [
+    "Each tool call is a button named with the tool, action, and result, and exposes aria-expanded for its input and output.",
+    "Tool starts, completions, and the final answer are announced through a polite status region; streaming text is not read word by word.",
+    "The top edge, status dots, and tool marks are decorative and hidden from assistive technology.",
+    "Under reduced motion the top edge holds one still frame and rows and text change immediately, while focus and result feedback remain intact."
+  ],
+  "agent-cursor": [
+    "A polite live region announces reading, the current edit, review readiness, acceptance, undo, stop, and errors; simulated runs state that nothing was saved.",
+    "Agent and collaborator cursors, selections, and the visual status line are decorative; the document keeps real headings and paragraphs and sets aria-busy while editing.",
+    "Every terminal state pairs an icon with a label, and the review bar names the number of pending changes instead of relying on tint.",
+    "Focus inside the card or a hovering pointer pauses the loop, so a person never loses the bar just before accepting; Stop and Accept are ordinary focusable buttons."
+  ],
+  "agent-orchestrator": [
+    "The goal is the card heading, and the lead, plan, and summary are sections named in text so the reading order follows the work.",
+    "Each lane is a button with aria-expanded and aria-controls named by its subtask, model, and state; a closed transcript is inert and leaves the reading order.",
+    "Every lane state pairs a shape with words, including waiting, queued, running tool, failed with retry countdown, returned, and stopped.",
+    "Planning, dispatch, errors, retries, returned lanes, the summary, and totals are announced in a polite status region, and the default simulation says so.",
+    "Connectors, pulses, and plan dots are visual copies hidden from assistive technology because lane titles already carry the information.",
+    "With reduced motion no run starts automatically, and pulses, spinners, streaming, and height travel are removed."
+  ],
+  "agent-plan": [
+    "The plan is a section named by the model and goal, and the steps are an ordered list so a screen reader announces the count and each position.",
+    "Every step announces Pending, In progress, Done, Failed, or Skipped before its title and reinforces the state with a distinct shape.",
+    "A failed step shows Failed, its reason, and named Retry and Skip buttons; skipped steps say Skipped beside the title.",
+    "Titles are text fields described by a hidden hint for Alt plus arrow keys and Escape; grips and remove buttons are named with their step and position.",
+    "Edits, approval, completion, insertion, failure, pause, and the final summary are announced through one polite status region that also names simulation.",
+    "Focus follows the action: a moved step keeps focus, a removed step hands focus to its neighbour, Approve hands it to Pause, and Retry or Skip return it to the run controls.",
+    "Draft shows an empty progress track; after approval it becomes a progressbar with a text value. Keyboard focus uses the shared foundation ring, and reduced motion keeps every state and focus move."
   ]
 };

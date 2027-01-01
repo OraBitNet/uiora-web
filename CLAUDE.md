@@ -132,6 +132,13 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 - 不使用 Tailwind 工具类。`components.json` 里的 tailwind 字段只是 shadcn CLI 的兼容元数据。
 - 站点组件用 kebab-case 文件名：`hero-preview.tsx`、`code-block.tsx`。
 
+### 预览外壳
+
+- 工具栏 `.s-view-bar` 和舞台 `.s-preview-canvas` 必须占满正文列。不得在预览 section、fit layer 或 iframe 内容层用 `max-width`、`margin-inline: auto` 收窄或居中预览窗口；宽度限制只放在演示内容本身。
+- 舞台是单一的 `--surface-muted` 圆角面。`.s-preview-canvas`、`.s-frame-host` 和 iframe 内的 `.s-frame-page` 必须使用同一底色；孤立预览不得再把 frame page 覆盖成 `--surface`，演示外层背景保持透明。
+- 不按 `data-component` 或 `data-preview` 覆盖舞台背景、边框、内边距，也不要按组件隐藏工具栏控件。组件级差异只用于 `--canvas-height` 等内容尺寸；需要外观差异时先扩展通用机制。
+- 所有 isolated 预览默认随内容自动增高并隐藏 iframe 内部滚动，不为单个组件声明 `autoHeight`。新增步骤、展开内容或切换筛选时只能让舞台在纵向上扩展，不能冒出内部滚动条，也不能因滚动条出现而改变舞台或内容的横向尺寸。
+
 ## 同步与一致性
 
 1. 在 `uiora/` 完成声明、演示和源码变更，构建分发与预览产物。站点直接引用的组件有变更时同步 `components/uiora/`。

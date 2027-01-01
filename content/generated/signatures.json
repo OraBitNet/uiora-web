@@ -20,6 +20,56 @@
         }
       ]
     },
+    "account-health": {
+      "typeName": "AccountHealthProps",
+      "props": [
+        {
+          "name": "account",
+          "type": "AccountHealthAccount",
+          "required": false
+        },
+        {
+          "name": "periods",
+          "type": "AccountHealthPeriod[]",
+          "required": false
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "defaultPeriod",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onPeriodChange",
+          "type": "(period: string) => void",
+          "required": false
+        },
+        {
+          "name": "summarize",
+          "type": "( input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<string>",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "( action: AccountHealthAction, input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<void> | void",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "{ name: string; mark?: ReactNode }",
+          "required": false
+        },
+        {
+          "name": "asOf",
+          "type": "Date | string",
+          "required": false
+        }
+      ]
+    },
     "action-button": {
       "typeName": "ActionButtonProps",
       "props": [
@@ -246,6 +296,291 @@
         {
           "name": "className",
           "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "agent-approvals": {
+      "typeName": "AgentApprovalsProps",
+      "props": [
+        {
+          "name": "requests",
+          "type": "ApprovalRequest[]",
+          "required": false
+        },
+        {
+          "name": "rules",
+          "type": "ApprovalRule[]",
+          "required": false
+        },
+        {
+          "name": "resolved",
+          "type": "ResolvedEntry[]",
+          "required": false
+        },
+        {
+          "name": "reviewer",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onDecision",
+          "type": "(decision: ApprovalDecision) => void | Promise<unknown>",
+          "required": false
+        },
+        {
+          "name": "onRuleChange",
+          "type": "(change: { type: \"added\" | \"removed\"; rule: ApprovalRule; }) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "agent-console": {
+      "typeName": "AgentConsoleProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "steps",
+          "type": "AgentConsoleStep[]",
+          "required": true
+        },
+        {
+          "name": "status",
+          "type": "\"running\" | \"stopped\" | \"done\"",
+          "required": false
+        },
+        {
+          "name": "tokens",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "cost",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "runId",
+          "type": "string | number",
+          "required": false
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onResume",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onRestart",
+          "type": "() => void",
+          "required": false
+        }
+      ]
+    },
+    "agent-cursor": {
+      "typeName": "AgentCursorProps",
+      "props": [
+        {
+          "name": "blocks",
+          "type": "DocBlock[]",
+          "required": false
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "edits",
+          "type": "AgentEdit[]",
+          "required": false
+        },
+        {
+          "name": "run",
+          "type": "(signal: AbortSignal) => Promise<AgentEdit[]>",
+          "required": false
+        },
+        {
+          "name": "agent",
+          "type": "AgentCursorAgent",
+          "required": false
+        },
+        {
+          "name": "collaborator",
+          "type": "AgentCursorCollaborator | null",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onAccept",
+          "type": "(blocks: DocBlock[]) => void",
+          "required": false
+        },
+        {
+          "name": "onUndo",
+          "type": "(blocks: DocBlock[]) => void",
+          "required": false
+        },
+        {
+          "name": "onPhaseChange",
+          "type": "(phase: AgentCursorPhase) => void",
+          "required": false
+        },
+        {
+          "name": "simulated",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "agent-orchestrator": {
+      "typeName": "AgentOrchestratorProps",
+      "props": [
+        {
+          "name": "goal",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "plan",
+          "type": "OrchestratorSubtask[]",
+          "required": false
+        },
+        {
+          "name": "workers",
+          "type": "OrchestratorWorker[]",
+          "required": false
+        },
+        {
+          "name": "lead",
+          "type": "{ name: string; mark?: React.ReactNode }",
+          "required": false
+        },
+        {
+          "name": "run",
+          "type": "( context: OrchestratorRunContext, ) => AsyncIterable<OrchestratorEvent>",
+          "required": false
+        },
+        {
+          "name": "concurrency",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultConcurrency",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onConcurrencyChange",
+          "type": "(value: number) => void",
+          "required": false
+        },
+        {
+          "name": "autoStart",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onComplete",
+          "type": "(result: OrchestratorResult) => void",
+          "required": false
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    "agent-plan": {
+      "typeName": "AgentPlanProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "AgentPlanStep[]",
+          "required": false
+        },
+        {
+          "name": "status",
+          "type": "\"draft\" | \"running\" | \"paused\" | \"done\"",
+          "required": false
+        },
+        {
+          "name": "goal",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "AgentPlanModel",
+          "required": false
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onApprove",
+          "type": "(steps: AgentPlanStep[]) => void",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(steps: AgentPlanStep[]) => void",
+          "required": false
+        },
+        {
+          "name": "onStepAction",
+          "type": "(action: AgentPlanStepAction) => void",
+          "required": false
+        },
+        {
+          "name": "onKeepPlanning",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onPauseChange",
+          "type": "(paused: boolean) => void",
           "required": false
         }
       ]

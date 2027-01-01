@@ -14,9 +14,8 @@ import { PageActions } from "@/components/site/page-actions";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { a11y } from "@/content/a11y";
-import { getItemChangeCount } from "@/content/changelog";
 import { getDetail } from "@/content/details";
-import { docBlocksFor } from "@/content/doc-template";
+import { docBlocksFor, docFallbacks } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
 import { props } from "@/content/props";
@@ -81,31 +80,28 @@ export default async function ComponentPage({
   const detail = getDetail(slug);
   const importSnippet = importSnippetFor(item);
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
-  const changeCount = getItemChangeCount(slug);
 
   const related = componentPageItems
     .filter((entry) => entry.kind === item.kind && entry.name !== item.name)
     .slice(0, 6);
 
   const context: DocBlockContext = {
-    hasWhenToUse: Boolean(whenToUse),
-    hasWhenNotToUse: Boolean(detail?.whenNotToUse?.length),
-    hasUsage: Boolean(importSnippet),
-    hasApi: rows.length > 0,
-    apiTitle: detail?.apiTitle,
-    hasKeyboard: Boolean(detail?.keyboard?.length),
-    hasAccessibility: notes.length > 0,
-    hasMotion: Boolean(detail?.motion),
-    hasResponsive: Boolean(detail?.responsive),
-    hasPerformance: Boolean(detail?.performance),
-    hasAi: Boolean(detail?.notesForAi),
+    hasWhenToUse: true,
+    hasWhenNotToUse: true,
+    hasUsage: true,
+    hasApi: true,
+    hasKeyboard: true,
+    hasAccessibility: true,
+    hasMotion: true,
+    hasResponsive: true,
+    hasPerformance: true,
+    hasAi: true,
   };
   const blocks = docBlocksFor(context);
 
   const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
-  if (item.contract) toc.push({ id: "contract", label: "接入契约" });
-  if (changeCount > 0) toc.push({ id: "history", label: "更新历史" });
-  if (related.length > 0) toc.push({ id: "related", label: "相关组件" });
+  toc.push({ id: "history", label: "更新历史" });
+  toc.push({ id: "related", label: "相关组件" });
 
   const SITE = siteUrl();
   const jsonLd = [
@@ -147,14 +143,20 @@ export default async function ComponentPage({
           </>
         );
       case "when-to-use":
-        return <p className="s-body">{whenToUse}</p>;
-      case "when-not-to-use":
         return (
+          <p className="s-body">
+            {whenToUse || component.descriptionZh || component.description}
+          </p>
+        );
+      case "when-not-to-use":
+        return detail?.whenNotToUse?.length ? (
           <ul className="s-list">
-            {detail?.whenNotToUse?.map((line) => (
+            {detail.whenNotToUse.map((line) => (
               <li key={line}>{line}</li>
             ))}
           </ul>
+        ) : (
+          <p className="s-body">{docFallbacks.whenNotToUse}</p>
         );
       case "installation":
         return (
@@ -193,63 +195,86 @@ export default async function ComponentPage({
           </>
         );
       case "usage":
-        return <ComponentUsage importSnippet={importSnippet} />;
+        return importSnippet ? (
+          <ComponentUsage importSnippet={importSnippet} />
+        ) : (
+          <p className="s-body">{docFallbacks.usage}</p>
+        );
       case "api":
         return (
-          <div className="s-table-wrap">
-            <table className="s-table s-api-table">
-              <thead>
-                <tr>
-                  <th scope="col">属性</th>
-                  <th scope="col">类型</th>
-                  <th scope="col">默认</th>
-                  <th scope="col">说明</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.name}>
-                    <td>
-                      <code>{row.name}</code>
-                    </td>
-                    <td>
-                      <code>{row.type}</code>
-                    </td>
-                    <td>{row.defaultValue ?? "无"}</td>
-                    <td>{row.description}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <>
+            {rows.length ? (
+              <div className="s-table-wrap">
+                <table className="s-table s-api-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">属性</th>
+                      <th scope="col">类型</th>
+                      <th scope="col">默认</th>
+                      <th scope="col">说明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((row) => (
+                      <tr key={row.name}>
+                        <td>
+                          <code>{row.name}</code>
+                        </td>
+                        <td>
+                          <code>{row.type}</code>
+                        </td>
+                        <td>{row.defaultValue ?? "无"}</td>
+                        <td>{row.description}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="s-body">{docFallbacks.api}</p>
+            )}
+            {component.contract ? (
+              <div className="s-stack">
+                <h3 className="s-h3">接入契约</h3>
+                <p className="s-body">
+                  契约说明回调签名、状态归属与失败默认行为；接入前按这里的约定实现，不要从截图推断。
+                </p>
+                <ContractDetails contract={component.contract} />
+              </div>
+            ) : null}
+          </>
         );
       case "keyboard":
-        return (
+        return detail?.keyboard?.length ? (
           <ul className="s-keyboard">
-            {detail?.keyboard?.map((row) => (
+            {detail.keyboard.map((row) => (
               <li key={`${row.keys}-${row.action}`} className="s-keyboard-row">
                 <Kbd size="sm" keys={row.keys} />
                 <span>{row.action}</span>
               </li>
             ))}
           </ul>
+        ) : (
+          <p className="s-body">{docFallbacks.keyboard}</p>
         );
       case "accessibility":
-        return (
+        return notes.length ? (
           <ul className="s-list">
             {notes.map((note) => (
               <li key={note}>{note}</li>
             ))}
           </ul>
+        ) : (
+          <p className="s-body">{docFallbacks.accessibility}</p>
         );
       case "motion":
-        return <p className="s-body">{detail?.motion}</p>;
+        return <p className="s-body">{detail?.motion ?? docFallbacks.motion}</p>;
       case "responsive":
-        return <p className="s-body">{detail?.responsive}</p>;
+        return <p className="s-body">{detail?.responsive ?? docFallbacks.responsive}</p>;
       case "performance":
-        return <p className="s-body">{detail?.performance}</p>;
+        return <p className="s-body">{detail?.performance ?? docFallbacks.performance}</p>;
       case "ai":
-        return <p className="s-body">{detail?.notesForAi}</p>;
+        return <p className="s-body">{detail?.notesForAi ?? docFallbacks.notesForAi}</p>;
       default:
         return null;
     }
@@ -303,23 +328,12 @@ export default async function ComponentPage({
         </DocSection>
       ))}
 
-      {item.contract ? (
-        <DocSection id="contract" title="接入契约">
-          <p className="s-body">
-            契约说明回调签名、状态归属与失败默认行为；接入前按这里的约定实现，不要从截图推断。
-          </p>
-          <ContractDetails contract={item.contract} />
-        </DocSection>
-      ) : null}
+      <DocSection id="history" title="更新历史">
+        <ItemHistory name={item.name} />
+      </DocSection>
 
-      {changeCount > 0 ? (
-        <DocSection id="history" title="更新历史">
-          <ItemHistory name={item.name} />
-        </DocSection>
-      ) : null}
-
-      {related.length > 0 ? (
-        <DocSection id="related" title="相关组件">
+      <DocSection id="related" title="相关组件">
+        {related.length > 0 ? (
           <div className="s-related-grid">
             {related.map((entry) => (
               <Link
@@ -334,8 +348,10 @@ export default async function ComponentPage({
               </Link>
             ))}
           </div>
-        </DocSection>
-      ) : null}
+        ) : (
+          <p className="s-body">暂无同类组件。</p>
+        )}
+      </DocSection>
     </DocsShell>
   );
 }
