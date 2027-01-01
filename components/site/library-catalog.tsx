@@ -5,37 +5,47 @@ import { Badge } from "@/components/uiora/badge/badge";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryKind } from "@/content/generated/registry";
 import { statusMeta } from "@/content/status";
+import { localePath, type Locale } from "@/lib/i18n/config";
+import { translatorFor } from "@/lib/i18n/server";
 
 export function LibraryCatalog({
   kind,
-  title,
-  lede,
+  locale,
 }: {
   kind: Extract<RegistryKind, "block" | "screen">;
-  title: string;
-  lede: string;
+  locale: Locale;
 }) {
+  const t = translatorFor(locale);
   const items = libraryItems.filter((item) => item.kind === kind);
   const basePath = kind === "block" ? "/blocks" : "/screens";
+  const kindLabel = t(kind === "block" ? "sidebar.block" : "sidebar.screen");
 
   return (
     <DocsShell>
       <div className="s-page-head">
         <div className="s-page-head-main">
-          <h1 className="s-h1">{title}</h1>
-          <p className="s-lede">{lede}</p>
+          <h1 className="s-h1">{t(`pages.${kind === "block" ? "blocks" : "screens"}Title`)}</h1>
+          <p className="s-lede">
+            {t(`pages.${kind === "block" ? "blocks" : "screens"}Description`)}
+          </p>
           <p className="s-catalog-meta">
-            <span className="s-catalog-meta-item">{items.length} 个{kind === "block" ? "区块" : "屏幕"}</span>
+            <span className="s-catalog-meta-item">
+              {t("catalog.count", { count: items.length, kind: kindLabel })}
+            </span>
           </p>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <p className="s-body">第一批{kind === "block" ? "区块" : "屏幕"}正在整理中。</p>
+        <p className="s-body">{t("catalog.empty", { kind: kindLabel })}</p>
       ) : (
         <div className="s-catalog-grid">
           {items.map((item) => (
-            <Link key={item.name} href={`${basePath}/${item.name}`} className="s-catalog-card">
+            <Link
+              key={item.name}
+              href={localePath(locale, `${basePath}/${item.name}`)}
+              className="s-catalog-card"
+            >
               <span className="s-catalog-card-head">
                 <span className="s-catalog-card-title">
                   <span className="s-catalog-card-name">{item.title}</span>
@@ -43,7 +53,13 @@ export function LibraryCatalog({
                     size="sm"
                     pill
                     tone={statusMeta(item.status).tone}
-                    title={statusMeta(item.status).description}
+                    title={t(
+                      item.status === "stable"
+                        ? "status.stableDescription"
+                        : item.status === "beta"
+                          ? "status.betaDescription"
+                          : "status.experimentalDescription",
+                    )}
                   >
                     {statusMeta(item.status).label}
                   </Badge>
@@ -56,7 +72,9 @@ export function LibraryCatalog({
                 />
               </span>
               <span className="s-catalog-card-desc">
-                {item.descriptionZh ?? item.description}
+                {locale === "zh-CN"
+                  ? (item.descriptionZh ?? item.description)
+                  : item.description}
               </span>
             </Link>
           ))}

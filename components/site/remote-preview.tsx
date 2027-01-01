@@ -161,6 +161,14 @@ export interface RemotePreviewProps {
   preview?: RegistryPreview;
   /** forwardRef 透传进来的 ref，最终作为 prop 交给包内组件。 */
   forwardedRef?: React.Ref<unknown>;
+  labels?: {
+    loading: string;
+    failed: string;
+    timeout: string;
+    missingDemo: (demo: string) => string;
+    missingEntry: string;
+    retry: string;
+  };
   [key: string]: unknown;
 }
 
@@ -216,6 +224,7 @@ export class RemotePreview extends React.Component<RemotePreviewProps, PreviewSt
       exportName: _exportName,
       preview: _preview,
       forwardedRef,
+      labels: _labels,
       ...rest
     } = this.props;
     return forwardedRef ? { ...rest, ref: forwardedRef } : rest;
@@ -223,16 +232,21 @@ export class RemotePreview extends React.Component<RemotePreviewProps, PreviewSt
 
   private async attach(retry = false) {
     const token = ++this.token;
-    const { entry, preview, demo, exportName } = this.props;
+    const { entry, preview, demo, exportName, labels } = this.props;
     let observer: MutationObserver | undefined;
     const onError = (error: unknown) => {
       if (token !== this.token) return;
       this.detach();
-      const message = error instanceof Error && error.message.startsWith("找不到演示")
-        ? error.message : "预览加载失败，请重试。";
+      const message =
+        error instanceof Error && error.message.startsWith("找不到演示")
+          ? error.message
+          : (labels?.failed ?? "预览加载失败，请重试。");
       this.setState({ status: "error", message });
     };
-    const timeout = window.setTimeout(() => onError(new Error("预览超时")), 25000);
+    const timeout = window.setTimeout(
+      () => onError(new Error(labels?.timeout ?? "预览超时")),
+      25000,
+    );
     this.cleanup = () => {
       clearTimeout(timeout);
       observer?.disconnect();
@@ -253,14 +267,16 @@ export class RemotePreview extends React.Component<RemotePreviewProps, PreviewSt
       observer.observe(this.host, { childList: true, subtree: true });
       if (demo !== undefined) {
         if (!bundle.mountDemo || !bundle.demoNames?.includes(demo)) {
-          throw new Error(`找不到演示 “${demo}”，请检查链接。`);
+          throw new Error(
+            labels?.missingDemo(demo) ?? `找不到演示 “${demo}”，请检查链接。`,
+          );
         }
         this.handle = bundle.mountDemo(this.host, demo, this.collectProps(), { onReady, onError });
         if (this.host.childElementCount > 0) onReady();
       } else if (bundle.mountNamed && exportName) {
         this.handle = bundle.mountNamed(this.host, exportName, this.collectProps());
       } else {
-        throw new Error("缺少预览入口");
+        throw new Error(labels?.missingEntry ?? "缺少预览入口");
       }
     } catch (error) {
       onError(error);
@@ -273,11 +289,17 @@ export class RemotePreview extends React.Component<RemotePreviewProps, PreviewSt
       <>
         <div ref={this.setHost} data-preview={this.props.entry} data-demo={this.props.demo}
           data-state={status} aria-busy={status === "loading"} style={{ display: "contents" }} />
-        {status === "loading" && <p className="s-preview-status" role="status">正在加载预览…</p>}
+        {status === "loading" && (
+          <p className="s-preview-status" role="status">
+            {this.props.labels?.loading ?? "正在加载预览…"}
+          </p>
+        )}
         {status === "error" && (
           <div role="alert" className="s-preview-status">
             {message}
-            <button type="button" onClick={() => void this.attach(true)}>重试</button>
+            <button type="button" onClick={() => void this.attach(true)}>
+              {this.props.labels?.retry ?? "重试"}
+            </button>
           </div>
         )}
       </>

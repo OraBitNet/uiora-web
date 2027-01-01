@@ -15,6 +15,35 @@ const RETIRED_PAGES: Record<string, string> = {
   "/docs/migrate-from-shadcn": "/docs/ai#migration-skill",
 };
 
+const LEGACY_HUMAN_ROUTES: Array<[source: string, destination: string]> = [
+  ["/components", "/zh-CN/components"],
+  ["/components/:slug", "/zh-CN/components/:slug"],
+  ["/components/:slug/changelog", "/zh-CN/components/:slug/changelog"],
+  ["/blocks", "/zh-CN/blocks"],
+  ["/blocks/:slug", "/zh-CN/blocks/:slug"],
+  ["/screens", "/zh-CN/screens"],
+  ["/screens/:slug", "/zh-CN/screens/:slug"],
+  ["/docs", "/zh-CN/docs"],
+  ["/docs/:path*", "/zh-CN/docs/:path*"],
+  ["/design", "/zh-CN/design"],
+  ["/changelog", "/zh-CN/changelog"],
+  ["/changelog/:id((?!markdown$)[^/]+)", "/zh-CN/changelog/:id"],
+  ["/feed.xml", "/zh-CN/feed.xml"],
+];
+
+function finalComponentName(name: string): string {
+  const seen = new Set<string>();
+  let current = name;
+  while (RENAMED_COMPONENTS[current]) {
+    if (seen.has(current)) {
+      throw new Error(`组件改名映射存在循环：${name}`);
+    }
+    seen.add(current);
+    current = RENAMED_COMPONENTS[current];
+  }
+  return current;
+}
+
 const SECURITY_HEADERS = [
   {
     key: "Strict-Transport-Security",
@@ -33,6 +62,9 @@ const isVercel = process.env.VERCEL === "1";
 
 const nextConfig: NextConfig = {
   ...(isVercel ? {} : { output: "standalone" }),
+  experimental: {
+    globalNotFound: true,
+  },
   // 本机预览可能以 127.0.0.1 打开；Next 16 默认只放行启动时使用的 localhost。
   allowedDevOrigins: ["127.0.0.1"],
   // MCP 在运行时读取分册和迁移脚本，静态 Skill 包在构建时生成。
@@ -43,14 +75,34 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
-      ...Object.entries(RENAMED_COMPONENTS).map(([from, to]) => ({
-        source: `/components/${from}`,
-        destination: `/components/${to}`,
+      {
+        source: "/",
+        destination: "/en",
+        statusCode: 301 as const,
+      },
+      ...Object.keys(RENAMED_COMPONENTS).flatMap((from) => {
+        const to = finalComponentName(from);
+        return [
+          {
+            source: `/:locale(zh-CN|en)/components/${from}`,
+            destination: `/:locale/components/${to}`,
+            statusCode: 301 as const,
+          },
+          {
+            source: `/components/${from}`,
+            destination: `/zh-CN/components/${to}`,
+            statusCode: 301 as const,
+          },
+        ];
+      }),
+      ...LEGACY_HUMAN_ROUTES.map(([source, destination]) => ({
+        source,
+        destination,
         statusCode: 301 as const,
       })),
       ...Object.entries(RETIRED_PAGES).map(([source, destination]) => ({
         source,
-        destination,
+        destination: `/zh-CN${destination}`,
         statusCode: 301 as const,
       })),
     ];

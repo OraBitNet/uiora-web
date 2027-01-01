@@ -6,6 +6,7 @@ import { itemDocPath } from "@/content/library";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryPreview } from "@/content/generated/registry";
 import { prefetchPreview } from "./remote-preview";
+import { stripLocale } from "@/lib/i18n/config";
 
 const PREFETCH_DELAY = 80;
 
@@ -21,7 +22,7 @@ function previewFor(target: EventTarget | null) {
   if (!(anchor instanceof HTMLAnchorElement)) return undefined;
   const url = new URL(anchor.getAttribute("href") ?? "", window.location.href);
   if (url.origin !== window.location.origin) return undefined;
-  return PREVIEW_BY_PATH.get(url.pathname);
+  return PREVIEW_BY_PATH.get(stripLocale(url.pathname));
 }
 
 /**

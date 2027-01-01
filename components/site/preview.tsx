@@ -4,6 +4,7 @@ import * as React from "react";
 import { Code2, Eye, Maximize2, Monitor, Scan, Smartphone, X } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import { motionTokens } from "@/components/uiora/lib/motion-tokens";
@@ -96,6 +97,7 @@ function PreviewContent({ definition, mode, fullscreen = false }: {
   mode: PreviewMode;
   fullscreen?: boolean;
 }) {
+  const t = useTranslations("preview");
   const { strategy, slug, demo, preview, canvas } = definition;
   if (mode === "mobile" || (!fullscreen && strategy === "screen")) {
     return <ScreenStage key={mode} definition={definition} mobile={mode === "mobile"} />;
@@ -105,7 +107,19 @@ function PreviewContent({ definition, mode, fullscreen = false }: {
   }
   return (
     <div className={canvas ? "s-preview-fit s-chart-canvas" : "s-preview-fit"}>
-      <RemotePreview entry={slug} demo={demo} preview={preview} />
+      <RemotePreview
+        entry={slug}
+        demo={demo}
+        preview={preview}
+        labels={{
+          loading: t("loading"),
+          failed: t("failed"),
+          timeout: t("timeout"),
+          missingDemo: (missing) => t("missingDemo", { demo: missing }),
+          missingEntry: t("missingEntry"),
+          retry: t("retry"),
+        }}
+      />
     </div>
   );
 }
@@ -115,16 +129,27 @@ function FullscreenPreview({ definition, mode, onClose }: {
   mode: PreviewMode;
   onClose: () => void;
 }) {
+  const t = useTranslations("preview");
   const dialog = React.useRef<HTMLDialogElement>(null);
   React.useLayoutEffect(() => {
     dialog.current?.showModal();
   }, []);
 
   return (
-    <dialog ref={dialog} aria-label={`${definition.title} 全屏预览`} className="s-preview-dialog" onClose={onClose}>
+    <dialog
+      ref={dialog}
+      aria-label={t("fullscreenTitle", { title: definition.title })}
+      className="s-preview-dialog"
+      onClose={onClose}
+    >
       <div className="s-preview-panel-head">
         <span className="s-preview-panel-title">{definition.title}</span>
-        <button type="button" className="s-preview-close" aria-label="Close fullscreen" onClick={() => dialog.current?.close()}>
+        <button
+          type="button"
+          className="s-preview-close"
+          aria-label={t("closeFullscreen")}
+          onClick={() => dialog.current?.close()}
+        >
           <X aria-hidden="true" size={16} strokeWidth={1.8} />
         </button>
       </div>
@@ -141,6 +166,7 @@ function PreviewShell({ code, filename, note, definition }: {
   note?: string;
   definition: PreviewDefinition;
 }) {
+  const t = useTranslations("preview");
   const expand = React.useRef<HTMLButtonElement>(null);
   const desktop = definition.strategy === "screen";
   const FitIcon = desktop ? Monitor : Scan;
@@ -160,12 +186,14 @@ function PreviewShell({ code, filename, note, definition }: {
   return (
     <section className="s-preview-section" data-strategy={definition.strategy}
       data-component={definition.slug}
-      data-fit-canvas={definition.shell && definition.canvas ? "" : undefined} aria-label="Preview">
+      data-fit-canvas={definition.shell && definition.canvas ? "" : undefined}
+      aria-label={t("preview")}
+    >
       <div className="s-view-bar">
         <div
           className="s-view-tabs"
           role="tablist"
-          aria-label="Component preview"
+          aria-label={t("preview")}
           onKeyDown={selectByKey}
         >
           <button
@@ -179,7 +207,7 @@ function PreviewShell({ code, filename, note, definition }: {
           >
             <span>
               <Eye aria-hidden="true" size={14} strokeWidth={1.8} />
-              Preview
+              {t("preview")}
             </span>
             {tab === "preview" ? tabIndicator : null}
           </button>
@@ -194,7 +222,7 @@ function PreviewShell({ code, filename, note, definition }: {
           >
             <span>
               <Code2 aria-hidden="true" size={14} strokeWidth={1.8} />
-              Code
+              {t("code")}
             </span>
             {tab === "code" ? tabIndicator : null}
           </button>
@@ -203,13 +231,13 @@ function PreviewShell({ code, filename, note, definition }: {
         {tab === "preview" && (
           <div className="s-view-tools">
             {definition.strategy === "isolated" ? (
-              <span className="s-view-hint">实时 · 支持键盘</span>
+              <span className="s-view-hint">{t("liveKeyboard")}</span>
             ) : null}
             <div className="s-shell-tools">
               <div
                 className="s-shell-switch"
                 role="radiogroup"
-                aria-label="Preview size"
+                aria-label={t("previewSize")}
                 onKeyDown={selectByKey}
               >
                 {/* biome-ignore lint/a11y/useSemanticElements: 预览尺寸切换保持 ARIA radio 语义，与控件一致 */}
@@ -218,8 +246,8 @@ function PreviewShell({ code, filename, note, definition }: {
                   role="radio"
                   tabIndex={mode === "fit" ? 0 : -1}
                   aria-checked={mode === "fit"}
-                  aria-label={desktop ? "Desktop" : "Fit"}
-                  title={desktop ? "Desktop" : "Fit"}
+                  aria-label={desktop ? t("desktop") : t("fit")}
+                  title={desktop ? t("desktop") : t("fit")}
                   className="s-shell-option"
                   onClick={() => setMode("fit")}
                 >
@@ -232,8 +260,8 @@ function PreviewShell({ code, filename, note, definition }: {
                   role="radio"
                   tabIndex={mode === "mobile" ? 0 : -1}
                   aria-checked={mode === "mobile"}
-                  aria-label="Mobile"
-                  title="Mobile"
+                  aria-label={t("mobile")}
+                  title={t("mobile")}
                   className="s-shell-option"
                   onClick={() => setMode("mobile")}
                 >
@@ -246,8 +274,8 @@ function PreviewShell({ code, filename, note, definition }: {
                 ref={expand}
                 aria-haspopup="dialog"
                 className="s-shell-expand"
-                aria-label="Fullscreen preview"
-                title="Fullscreen"
+                aria-label={t("fullscreen")}
+                title={t("fullscreen")}
                 onClick={() => setFullscreen(true)}
               >
                 <Maximize2 aria-hidden="true" size={14} strokeWidth={1.8} />

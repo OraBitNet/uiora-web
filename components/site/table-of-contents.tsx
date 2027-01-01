@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FileText } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { TocItem } from "./docs-shell";
 
 /**
@@ -15,6 +16,7 @@ export function TableOfContents({
   items: TocItem[];
   markdownHref?: string;
 }) {
+  const t = useTranslations("toc");
   const [active, setActive] = useState(items[0]?.id ?? "");
   const tocRef = useRef<HTMLElement>(null);
   const signature = items.map((item) => item.id).join("|");
@@ -68,8 +70,8 @@ export function TableOfContents({
   }, [signature]);
 
   return (
-    <aside ref={tocRef} className="s-toc" aria-label="本页目录">
-      <p className="s-toc-title">本页目录</p>
+    <aside ref={tocRef} className="s-toc" aria-label={t("label")}>
+      <p className="s-toc-title">{t("title")}</p>
       <ul className="s-toc-list">
         {items.map((item) => (
           <li key={item.id}>
@@ -92,7 +94,7 @@ export function TableOfContents({
             rel="noopener noreferrer"
           >
             <FileText aria-hidden="true" size={13} strokeWidth={1.8} />
-            View as Markdown
+            {t("markdown")}
           </a>
         </div>
       ) : null}

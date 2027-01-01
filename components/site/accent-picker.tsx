@@ -1,19 +1,21 @@
 "use client";
 
 import * as React from "react";
+import { useTranslations } from "use-intl";
 
 const ACCENTS = [
-  { id: "neutral", label: "中性", swatch: "oklch(33% 0 0)" },
-  { id: "violet", label: "紫", swatch: "#7747ff" },
-  { id: "blue", label: "蓝", swatch: "#0562ef" },
-  { id: "green", label: "绿", swatch: "#0db879" },
-  { id: "amber", label: "琥珀", swatch: "#f3ad20" },
-  { id: "orange", label: "橙", swatch: "#f48120" },
-  { id: "coral", label: "珊瑚", swatch: "#f15f55" },
-  { id: "rose", label: "玫瑰", swatch: "#ed4e9d" },
+  { id: "neutral", swatch: "oklch(33% 0 0)" },
+  { id: "violet", swatch: "#7747ff" },
+  { id: "blue", swatch: "#0562ef" },
+  { id: "green", swatch: "#0db879" },
+  { id: "amber", swatch: "#f3ad20" },
+  { id: "orange", swatch: "#f48120" },
+  { id: "coral", swatch: "#f15f55" },
+  { id: "rose", swatch: "#ed4e9d" },
 ];
 
 export function AccentPicker({ compact = false }: { compact?: boolean }) {
+  const t = useTranslations("accent");
   const [accent, setAccent] = React.useState("blue");
 
   React.useEffect(() => {
@@ -35,14 +37,18 @@ export function AccentPicker({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <fieldset className="s-accent-row" data-compact={compact || undefined} aria-label="强调色">
+    <fieldset
+      className="s-accent-row"
+      data-compact={compact || undefined}
+      aria-label={t("label")}
+    >
       {ACCENTS.map((item) => (
         <button
           key={item.id}
           type="button"
           className="s-accent"
           data-selected={accent === item.id ? "" : undefined}
-          title={compact ? item.label : undefined}
+          title={compact ? t(item.id) : undefined}
           aria-pressed={accent === item.id}
           onClick={() => select(item.id)}
         >
@@ -51,7 +57,9 @@ export function AccentPicker({ compact = false }: { compact?: boolean }) {
             className="s-accent-dot"
             style={{ backgroundColor: item.swatch }}
           />
-          <span className={compact ? "s-sr-only" : undefined}>{item.label}</span>
+          <span className={compact ? "s-sr-only" : undefined}>
+            {t(item.id)}
+          </span>
         </button>
       ))}
     </fieldset>

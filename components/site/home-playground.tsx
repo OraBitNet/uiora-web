@@ -3,30 +3,18 @@
 import { useState } from "react";
 import { ArrowUpRight, ChartSpline } from "lucide-react";
 import Link from "next/link";
+import { useLocale, useTranslations } from "use-intl";
 import { LineChart } from "@/components/uiora/line-chart/line-chart";
 import { SegmentedControl } from "@/components/uiora/segmented-control/segmented-control";
 import { Switch } from "@/components/uiora/switch/switch";
 import { AccentPicker } from "./accent-picker";
 import { InstallCommand } from "./code-block";
+import { isLocale } from "@/lib/i18n/config";
 
 const visits = [
   325, 418, 375, 530, 610, 452, 498, 640, 520, 645,
   775, 710, 820, 676, 615, 753, 842, 730, 915, 980,
   875, 820, 912, 1190, 1050, 1240, 1180, 1360, 1235, 1480,
-];
-
-const ranges = [7, 14, 30].map((days) => ({
-  value: String(days),
-  label: `${days} 天`,
-  data: visits.slice(-days).map((value, index) => {
-    const date = `6 月 ${visits.length - days + index + 1} 日`;
-    return { key: date, label: date, axisLabel: date, values: { visits: value } };
-  }),
-}));
-
-const curves = [
-  { value: "smooth", label: "平滑" },
-  { value: "linear", label: "折线" },
 ];
 
 interface HomePlaygroundProps {
@@ -36,6 +24,29 @@ interface HomePlaygroundProps {
 }
 
 export function HomePlayground({ title, href, command }: HomePlaygroundProps) {
+  const activeLocale = useLocale();
+  const locale = isLocale(activeLocale) ? activeLocale : "en";
+  const t = useTranslations("playground");
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+  const rangeStart = new Date(Date.UTC(2025, 5, 1));
+  const ranges = [7, 14, 30].map((days) => ({
+    value: String(days),
+    label: t("days", { days }),
+    data: visits.slice(-days).map((value, index) => {
+      const date = new Date(rangeStart);
+      date.setUTCDate(date.getUTCDate() + visits.length - days + index);
+      const label = dateFormatter.format(date);
+      return { key: label, label, axisLabel: label, values: { visits: value } };
+    }),
+  }));
+  const curves = [
+    { value: "smooth", label: t("smooth") },
+    { value: "linear", label: t("linear") },
+  ];
   const [period, setPeriod] = useState("30");
   const [curve, setCurve] = useState("smooth");
   const [area, setArea] = useState(true);
@@ -43,20 +54,29 @@ export function HomePlayground({ title, href, command }: HomePlaygroundProps) {
   const total = data.reduce((sum, day) => sum + day.values.visits, 0);
 
   return (
-    <section className="s-playground" aria-label="折线图交互预览" data-preview-prefetch="off">
+    <section
+      className="s-playground"
+      aria-label={t("previewLabel")}
+      data-preview-prefetch="off"
+    >
       <div className="s-playground-plot">
         <div className="s-playground-metrics">
           <div>
-            <h2>访问量</h2>
-            <strong aria-live="polite">{total.toLocaleString("zh-CN")}</strong>
+            <h2>{t("visits")}</h2>
+            <strong aria-live="polite">{total.toLocaleString(locale)}</strong>
           </div>
-          <SegmentedControl label="统计周期" options={ranges} value={period} onValueChange={setPeriod} />
+          <SegmentedControl
+            label={t("period")}
+            options={ranges}
+            value={period}
+            onValueChange={setPeriod}
+          />
         </div>
         <LineChart
-          label="每日访问量"
-          categoryLabel="日期"
+          label={t("dailyVisits")}
+          categoryLabel={t("date")}
           data={data}
-          series={[{ key: "visits", label: "访问量", area }]}
+          series={[{ key: "visits", label: t("visits"), area }]}
           curve={curve === "smooth" ? "smooth" : "linear"}
           height={175}
         />
@@ -68,15 +88,24 @@ export function HomePlayground({ title, href, command }: HomePlaygroundProps) {
           <ArrowUpRight aria-hidden="true" size={16} />
         </Link>
         <div className="s-playground-setting">
-          <span>曲线</span>
-          <SegmentedControl label="曲线" options={curves} value={curve} onValueChange={setCurve} />
+          <span>{t("curve")}</span>
+          <SegmentedControl
+            label={t("curve")}
+            options={curves}
+            value={curve}
+            onValueChange={setCurve}
+          />
         </div>
         <div className="s-playground-setting">
-          <span>区域填充</span>
-          <Switch aria-label="区域填充" checked={area} onCheckedChange={setArea} />
+          <span>{t("area")}</span>
+          <Switch
+            aria-label={t("area")}
+            checked={area}
+            onCheckedChange={setArea}
+          />
         </div>
         <div className="s-playground-colors">
-          <span>全站强调色</span>
+          <span>{t("accent")}</span>
           <AccentPicker compact />
         </div>
       </div>

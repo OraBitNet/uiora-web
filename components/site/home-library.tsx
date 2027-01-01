@@ -3,13 +3,15 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { useLocale, useTranslations } from "use-intl";
+import { isLocale, localePath } from "@/lib/i18n/config";
 import { previews } from "./home-previews";
 
 const filters = [
-  { id: "all", label: "全部" },
-  { id: "controls", label: "控件" },
-  { id: "data", label: "数据" },
-  { id: "composition", label: "组合" },
+  { id: "all", label: "all" },
+  { id: "controls", label: "controls" },
+  { id: "data", label: "data" },
+  { id: "composition", label: "composition" },
 ] as const;
 
 type Filter = (typeof filters)[number]["id"];
@@ -21,12 +23,15 @@ interface GalleryItem {
 }
 
 export function HomeLibrary({ items }: { items: GalleryItem[] }) {
+  const activeLocale = useLocale();
+  const locale = isLocale(activeLocale) ? activeLocale : "en";
+  const t = useTranslations("gallery");
   const [filter, setFilter] = useState<Filter>("all");
   const visible = items.filter((item) => filter === "all" || item.group === filter);
 
   return (
     <div className="s-home-gallery" data-preview-prefetch="off">
-      <fieldset className="s-home-gallery-filters" aria-label="筛选组件">
+      <fieldset className="s-home-gallery-filters" aria-label={t("filterLabel")}>
         {filters.map((option) => (
           <button
             key={option.id}
@@ -34,11 +39,13 @@ export function HomeLibrary({ items }: { items: GalleryItem[] }) {
             aria-pressed={filter === option.id}
             onClick={() => setFilter(option.id)}
           >
-            {option.label}
+            {t(option.label)}
           </button>
         ))}
       </fieldset>
-      <p className="s-sr-only" role="status">显示 {visible.length} 个组件</p>
+      <p className="s-sr-only" role="status">
+        {t("visible", { count: visible.length })}
+      </p>
       <div className="s-home-gallery-grid">
         {visible.map(({ name, title }) => {
           const Preview = previews[name];
@@ -48,7 +55,10 @@ export function HomeLibrary({ items }: { items: GalleryItem[] }) {
                 <Preview />
               </div>
               <h3 className="s-home-gallery-card-title">
-                <Link href={`/components/${name}`} prefetch={false}>
+                <Link
+                  href={localePath(locale, `/components/${name}`)}
+                  prefetch={false}
+                >
                   {title}
                   <ArrowUpRight aria-hidden="true" size={16} />
                 </Link>

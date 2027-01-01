@@ -184,6 +184,10 @@
     display: none;
   }
 
+  .s-header .s-header-github {
+    display: none;
+  }
+
   .s-display {
     font-size: var(--site-text-h2);
   }

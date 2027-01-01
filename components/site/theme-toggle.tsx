@@ -2,8 +2,10 @@
 
 import * as React from "react";
 import { Moon, Sun } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 export function ThemeToggle() {
+  const t = useTranslations("theme");
   const [theme, setTheme] = React.useState<"light" | "dark" | null>(null);
 
   React.useEffect(() => {
@@ -30,7 +32,7 @@ export function ThemeToggle() {
       type="button"
       className="s-icon-button"
       onClick={toggle}
-      aria-label={theme === "dark" ? "切换到浅色主题" : "切换到深色主题"}
+      aria-label={theme === "dark" ? t("light") : t("dark")}
     >
       {theme === "dark" ? (
         <Sun aria-hidden="true" size={16} strokeWidth={1.75} />

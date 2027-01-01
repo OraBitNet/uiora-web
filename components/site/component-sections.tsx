@@ -1,6 +1,8 @@
 import { CopyButton } from "@/components/uiora/copy-button/copy-button";
 import { CodeBlock } from "@/components/uiora/code-block/code-block";
 import type { RegistryPreview } from "@/content/generated/registry";
+import type { Locale } from "@/lib/i18n/config";
+import { translatorFor } from "@/lib/i18n/server";
 import { getExamples } from "./examples";
 import { Preview } from "./preview";
 
@@ -37,21 +39,30 @@ export function ComponentPreview({
 export function ComponentUsage({
   importSnippet,
   usage,
+  locale,
 }: {
   importSnippet: string | null;
   usage?: string;
+  locale: Locale;
 }) {
+  const t = translatorFor(locale);
   if (!importSnippet) return null;
   const code = usage ?? importSnippet;
   return (
     <>
       <CodeBlock code={code} language="tsx" filename={usage ? "usage.tsx" : "import.tsx"} />
-      {!usage ? <p className="s-small">完整示例见上方预览的 Code 标签。</p> : null}
+      {!usage ? <p className="s-small">{t("preview.fullExample")}</p> : null}
     </>
   );
 }
 
 /** 复制页面：把整份组件文档拼成 Markdown 放进剪贴板。 */
-export function CopyPageButton({ markdown }: { markdown: string }) {
-  return <CopyButton value={markdown} label="复制页面" variant="outline" />;
+export function CopyPageButton({
+  markdown,
+  label,
+}: {
+  markdown: string;
+  label: string;
+}) {
+  return <CopyButton value={markdown} label={label} variant="outline" />;
 }
