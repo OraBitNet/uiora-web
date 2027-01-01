@@ -1,3 +1,6 @@
+import type { Locale } from "@/lib/i18n/config";
+import { translatorFor } from "@/lib/i18n/server";
+
 /**
  * 文档页区块模板
  * ---------------------------------------------------------------------------
@@ -89,6 +92,26 @@ const BLOCKS: Array<DocBlock & { show: (context: DocBlockContext) => boolean }> 
   },
 ];
 
+const BLOCK_MESSAGE_KEYS = {
+  preview: "preview",
+  "when-to-use": "whenToUse",
+  "when-not-to-use": "whenNotToUse",
+  installation: "installation",
+  usage: "usage",
+  api: "api",
+  keyboard: "keyboard",
+  accessibility: "accessibility",
+  motion: "motion",
+  responsive: "responsive",
+  performance: "performance",
+  ai: "ai",
+} as const;
+
+const BLOCK_DESCRIPTION_KEYS = {
+  installation: "installationDescription",
+  api: "apiDescription",
+} as const;
+
 export const defaultApiTitle = BLOCKS.find((block) => block.id === "api")?.label ?? "API";
 
 export const docFallbacks = {
@@ -109,10 +132,23 @@ export const docFallbacks = {
     "按上方“何时使用”和 API 参考接入。不要为未声明的状态或行为自行发明 Props。",
 } as const;
 
-export function docBlocksFor(context: DocBlockContext): DocBlock[] {
-  return BLOCKS.filter((block) => block.show(context)).map(({ id, label, description }) => ({
-    id,
-    label,
-    ...(description ? { description } : {}),
-  }));
+export function docBlocksFor(
+  context: DocBlockContext,
+  locale: Locale = "zh-CN",
+): DocBlock[] {
+  const t = translatorFor(locale);
+  return BLOCKS.filter((block) => block.show(context)).map(
+    ({ id }) => {
+      const key = BLOCK_MESSAGE_KEYS[id as keyof typeof BLOCK_MESSAGE_KEYS];
+      const descriptionKey =
+        BLOCK_DESCRIPTION_KEYS[id as keyof typeof BLOCK_DESCRIPTION_KEYS];
+      return {
+        id,
+        label: t(`docBlocks.${key}`),
+        ...(descriptionKey
+          ? { description: t(`docBlocks.${descriptionKey}`) }
+          : {}),
+      };
+    },
+  );
 }

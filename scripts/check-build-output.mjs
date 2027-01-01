@@ -132,6 +132,21 @@ assert(
 const fallbackDocs = await staticContent("/en/docs");
 assert(fallbackDocs.includes("noindex"), "未发布英文文档必须保持 noindex");
 assert(fallbackDocs.includes('lang="zh-CN"'), "英文回退正文缺少源语言标记");
+const fallbackComponent = await staticContent("/en/components/button");
+for (const label of [
+  "Preview",
+  "When to use",
+  "When not to use",
+  "Installation",
+  "API reference",
+  "History",
+  "Related components",
+]) {
+  assert(
+    fallbackComponent.includes(label),
+    `英文组件回退页缺少本地化章节标签：${label}`,
+  );
+}
 
 const sitemap = await staticContent("/sitemap.xml");
 assert(sitemap.includes("/en/components"), "sitemap 缺少已发布英文目录");

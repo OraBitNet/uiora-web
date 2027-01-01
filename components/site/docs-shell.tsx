@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LOCALE_CONFIG, type Locale } from "@/lib/i18n/config";
 import { SideNav } from "./side-nav";
 import { TableOfContents } from "./table-of-contents";
 
@@ -37,12 +38,15 @@ export function DocSection({
   title,
   description,
   children,
+  contentLocale,
 }: {
   id: string;
   title: string;
   /** 可选的章节导语，放在标题与正文之间，只说这一节讲什么。 */
   description?: string;
   children: ReactNode;
+  /** 正文仍回退源文时单独标记语言，不污染已本地化的章节标题。 */
+  contentLocale?: Locale;
 }) {
   return (
     <section id={id} className="s-doc-section" aria-labelledby={`${id}-title`}>
@@ -50,7 +54,12 @@ export function DocSection({
         {title}
       </h2>
       {description ? <p className="s-doc-section-desc">{description}</p> : null}
-      <div className="s-doc-section-body">{children}</div>
+      <div
+        className="s-doc-section-body"
+        lang={contentLocale ? LOCALE_CONFIG[contentLocale].htmlLang : undefined}
+      >
+        {children}
+      </div>
     </section>
   );
 }

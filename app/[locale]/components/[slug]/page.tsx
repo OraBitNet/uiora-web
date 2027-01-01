@@ -10,7 +10,6 @@ import {
 } from "@/components/site/component-sections";
 import { ItemHistory } from "@/components/site/changelog";
 import { FallbackNotice } from "@/components/site/fallback-notice";
-import { SourceLanguage } from "@/components/site/source-language";
 import { PreviewHints } from "@/components/site/preview-hints";
 import { PageActions } from "@/components/site/page-actions";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
@@ -106,11 +105,11 @@ export default async function ComponentPage({
     hasPerformance: true,
     hasAi: true,
   };
-  const blocks = docBlocksFor(context);
+  const blocks = docBlocksFor(context, locale);
 
   const toc: TocItem[] = blocks.map((block) => ({ id: block.id, label: block.label }));
-  toc.push({ id: "history", label: "更新历史" });
-  toc.push({ id: "related", label: "相关组件" });
+  toc.push({ id: "history", label: t("docBlocks.history") });
+  toc.push({ id: "related", label: t("docBlocks.relatedComponent") });
 
   const SITE = siteUrl();
   const jsonLd = [
@@ -338,23 +337,27 @@ export default async function ComponentPage({
         <PageActions markdown={markdown} name={item.name} locale={locale} />
       </div>
 
-      <SourceLanguage locale={locale}>
-        {blocks.map((block) => (
-          <DocSection
-            key={block.id}
-            id={block.id}
-            title={block.label}
-            {...(block.description ? { description: block.description } : {})}
-          >
-            {blockBody(block.id)}
-          </DocSection>
-        ))}
+      {blocks.map((block) => (
+        <DocSection
+          key={block.id}
+          id={block.id}
+          title={block.label}
+          contentLocale={locale === "zh-CN" ? undefined : "zh-CN"}
+          {...(block.description ? { description: block.description } : {})}
+        >
+          {blockBody(block.id)}
+        </DocSection>
+      ))}
 
-      <DocSection id="history" title="更新历史">
+      <DocSection
+        id="history"
+        title={t("docBlocks.history")}
+        contentLocale={locale === "zh-CN" ? undefined : "zh-CN"}
+      >
         <ItemHistory name={item.name} locale={locale} />
       </DocSection>
 
-      <DocSection id="related" title="相关组件">
+      <DocSection id="related" title={t("docBlocks.relatedComponent")}>
         {related.length > 0 ? (
           <div className="s-related-grid">
             {related.map((entry) => (
@@ -373,10 +376,9 @@ export default async function ComponentPage({
             ))}
           </div>
         ) : (
-          <p className="s-body">暂无同类组件。</p>
+          <p className="s-body">{t("docBlocks.noRelatedComponents")}</p>
         )}
       </DocSection>
-      </SourceLanguage>
     </DocsShell>
   );
 }
