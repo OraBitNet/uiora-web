@@ -1,0 +1,208 @@
+{
+  "typeName": "ResizablePanelsProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Names the group for assistive technology."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "`ResizablePanel` elements, in order. The set of panes should stay the same for the life of the group."
+    },
+    {
+      "name": "onLayoutChange",
+      "type": "(sizes: number[]) => void",
+      "required": false,
+      "description": "Called with each pane's share in percent as the layout changes, including while a divider is dragged."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ResizablePanelProps": {
+      "members": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": "Stable id, also used by the dividers' `aria-controls`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Names the pane for its divider, for example \"Folders\"."
+        },
+        {
+          "name": "defaultSize",
+          "type": "number",
+          "optional": false,
+          "description": "Starting share of the group. Shares are relative, so they need not add up to 100."
+        },
+        {
+          "name": "minSize",
+          "type": "number",
+          "optional": true,
+          "description": "Width in px where the pane starts to resist. Its content never reflows below it; it clips and fades instead."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "optional": true,
+          "description": "Dragging well past the minimum, or flicking toward the edge, snaps the pane closed. Its divider then shows a restore tab."
+        },
+        {
+          "name": "defaultCollapsed",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ResizablePanelsProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Names the group for assistive technology."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "`ResizablePanel` elements, in order. The set of panes should stay the same for the life of the group."
+        },
+        {
+          "name": "onLayoutChange",
+          "type": "(sizes: number[]) => void",
+          "optional": true,
+          "description": "Called with each pane's share in percent as the layout changes, including while a divider is dragged."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "HandleProps": {
+      "members": [
+        {
+          "name": "before",
+          "type": "ResizablePanelProps",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "after",
+          "type": "ResizablePanelProps",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "share",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "available",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "limits",
+          "type": "{ lo: number; hi: number } | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "mode",
+          "type": "\"open\" | \"before\" | \"after\"",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onPointerDown",
+          "type": "(event: ReactPointerEvent<HTMLDivElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onPointerMove",
+          "type": "(event: ReactPointerEvent<HTMLDivElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onPointerUp",
+          "type": "(event: ReactPointerEvent<HTMLDivElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onPointerCancel",
+          "type": "(event: ReactPointerEvent<HTMLDivElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "(event: ReactKeyboardEvent<HTMLDivElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onDoubleClick",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

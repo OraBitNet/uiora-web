@@ -1,0 +1,132 @@
+{
+  "typeName": "AccountHealthProps",
+  "props": [
+    {
+      "name": "account",
+      "type": "AccountHealthAccount",
+      "required": false,
+      "defaultValue": "sampleAccount",
+      "description": "The customer statement shown in the card header."
+    },
+    {
+      "name": "periods",
+      "type": "AccountHealthPeriod[]",
+      "required": false,
+      "defaultValue": "samplePeriods",
+      "description": "One entry per time range. Score trends are expected to share a length."
+    },
+    {
+      "name": "period",
+      "type": "string",
+      "required": false,
+      "description": "Controlled selected period id."
+    },
+    {
+      "name": "defaultPeriod",
+      "type": "string",
+      "required": false,
+      "description": "Initial period when uncontrolled."
+    },
+    {
+      "name": "onPeriodChange",
+      "type": "(period: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "summarize",
+      "type": "( input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<string>",
+      "required": false,
+      "description": "Return the complete summary text. The card streams and aborts it."
+    },
+    {
+      "name": "onAction",
+      "type": "( action: AccountHealthAction, input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<void> | void",
+      "required": false,
+      "description": "Run the recommended action. Reject to expose retry."
+    },
+    {
+      "name": "model",
+      "type": "{ name: string; mark?: ReactNode }",
+      "required": false,
+      "defaultValue": "{ name: \"Claude Sonnet 5.5\" }",
+      "description": ""
+    },
+    {
+      "name": "asOf",
+      "type": "Date | string",
+      "required": false,
+      "defaultValue": "SAMPLE_AS_OF",
+      "description": "Deterministic clock for the renewal countdown."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AccountHealthProps": {
+      "members": [
+        {
+          "name": "account",
+          "type": "AccountHealthAccount",
+          "optional": true,
+          "description": "The customer statement shown in the card header."
+        },
+        {
+          "name": "periods",
+          "type": "AccountHealthPeriod[]",
+          "optional": true,
+          "description": "One entry per time range. Score trends are expected to share a length."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled selected period id."
+        },
+        {
+          "name": "defaultPeriod",
+          "type": "string",
+          "optional": true,
+          "description": "Initial period when uncontrolled."
+        },
+        {
+          "name": "onPeriodChange",
+          "type": "(period: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "summarize",
+          "type": "( input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<string>",
+          "optional": true,
+          "description": "Return the complete summary text. The card streams and aborts it."
+        },
+        {
+          "name": "onAction",
+          "type": "( action: AccountHealthAction, input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<void> | void",
+          "optional": true,
+          "description": "Run the recommended action. Reject to expose retry."
+        },
+        {
+          "name": "model",
+          "type": "{ name: string; mark?: ReactNode }",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "asOf",
+          "type": "Date | string",
+          "optional": true,
+          "description": "Deterministic clock for the renewal countdown."
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+      ]
+    }
+  }
+}

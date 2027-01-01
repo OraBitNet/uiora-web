@@ -2,8 +2,8 @@
  * 文档覆盖校验（生成后校验）
  * ---------------------------------------------------------------------------
  * registry 自身的一致性由 uiora 仓库的 check:registry 负责；本脚本只管站点侧：
- * 1. 每个 registry:ui 组件在 content/props.data.ts、content/a11y.ts 与
- *    components/site/examples/ 中都必须有文案条目；
+ * 1. 每个可浏览条目在 content/item-docs/<kind>/<name>.ts 中都必须有文档模块，
+ *    registry:ui 组件还必须提供 Props 与 A11y；
  * 2. 文案里的 prop 必须能在源码签名中找到（Props 接口删除字段时这里会失败）；
  * 3. 每个示例的代码都必须来自 content/generated/examples.json（渲染树序列化）。
  * 4. 每个 block 都必须在 content/block-examples/ 中提供完整、可解析的接入示例。
@@ -14,14 +14,17 @@
  */
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 import ts from "typescript";
-import { a11y } from "../content/a11y.ts";
-import { a11yEn } from "../content/a11y.en.ts";
 import { blockCodeExamples } from "../content/block-examples/index.ts";
-import { props as documentedProps } from "../content/props.data.ts";
-import { propsEn } from "../content/props.en.ts";
-import { KIND_ORDER, componentItems, libraryItems, registry } from "../content/generated/registry.ts";
+import {
+  KIND_ORDER,
+  componentItems,
+  kindCounts,
+  libraryItems,
+  registry,
+} from "../content/generated/registry.ts";
 
 const ROOT = process.cwd();
 const problems = [];
@@ -63,37 +66,103 @@ if (components.length === 0) {
   fail("缺少 registry:ui 条目，请运行 npm run generate:registry。");
 }
 
-let propsSource = "";
-let a11ySource = "";
 let examplesSource = "";
+const itemDocsRoot = path.join(ROOT, "content", "item-docs");
+const itemDocs = new Map();
+
+for (const kind of KIND_ORDER) {
+  let kindDirectory;
+  try {
+    kindDirectory = await readdir(path.join(itemDocsRoot, kind), { withFileTypes: true });
+  } catch (error) {
+    if (error.code === "ENOENT") continue;
+    throw error;
+  }
+  for (const entry of kindDirectory) {
+    if (!entry.isFile() || !entry.name.endsWith(".ts")) continue;
+    const name = entry.name.replace(/\.ts$/, "");
+    const item = libraryItems.find((candidate) => candidate.kind === kind && candidate.name === name);
+    const key = `${kind}/${name}`;
+    if (!item) {
+      fail(`${key}: content/item-docs 中的条目不在 libraryItems 中`);
+      continue;
+    }
+    try {
+      const module = await import(pathToFileURL(path.join(itemDocsRoot, kind, entry.name)).href);
+      const docs = module.default;
+      if (!docs || typeof docs !== "object" || Array.isArray(docs)) {
+        fail(`${key}: 文档模块必须以 ItemDocs 对象作为 default export`);
+        continue;
+      }
+      itemDocs.set(key, { item, docs });
+    } catch (error) {
+      fail(`${key}: 无法读取文档模块：${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+}
+
+for (const item of libraryItems) {
+  const key = `${item.kind}/${item.name}`;
+  const entry = itemDocs.get(key);
+  if (!entry) {
+    fail(`${key}: 缺少 content/item-docs/${key}.ts`);
+    continue;
+  }
+  if (item.type === "registry:ui" && !Array.isArray(entry.docs.props)) {
+    fail(`${key}: registry:ui 条目缺少 props 文案`);
+  }
+  if (!Array.isArray(entry.docs.a11y)) {
+    fail(`${key}: 缺少 a11y 文案`);
+  }
+}
+
+const loaderManifestPath = path.join(ROOT, "content", "generated", "item-docs.ts");
+let loaderManifest = "";
+try {
+  loaderManifest = await readFile(loaderManifestPath, "utf8");
+} catch {
+  fail("content/generated/item-docs.ts 不存在，请运行 npm run generate:docs。");
+}
+const mappedLoaderKeys = new Set(
+  [...loaderManifest.matchAll(/^\s+"([^"]+)": \(\) => import\(/gm)].map((match) => match[1]),
+);
+for (const key of mappedLoaderKeys) {
+  if (!itemDocs.has(key)) fail(`${key}: content/generated/item-docs.ts 含未知条目加载器`);
+}
+for (const key of itemDocs.keys()) {
+  if (
+    !loaderManifest.includes(
+      `"${key}": () => import("@/content/item-docs/${key}")`,
+    )
+  ) {
+    fail(`${key}: content/generated/item-docs.ts 缺少人工文档加载器`);
+  }
+  if (
+    !loaderManifest.includes(
+      `"${key}": () => import("./props/${key}.json")`,
+    )
+  ) {
+    fail(`${key}: content/generated/item-docs.ts 缺少生成 Props 加载器`);
+  }
+}
 
 // 示例模块由 components/site/examples.tsx 汇总。
 const examplesDir = path.join(ROOT, "components", "site", "examples");
 
 try {
   const exampleFiles = (await readdir(examplesDir)).filter((name) => name.endsWith(".tsx"));
-  const [props, a11y, barrel, ...parts] = await Promise.all([
-    readFile(path.join(ROOT, "content", "props.data.ts"), "utf8"),
-    readFile(path.join(ROOT, "content", "a11y.ts"), "utf8"),
+  const [barrel, ...parts] = await Promise.all([
     readFile(path.join(ROOT, "components", "site", "examples.tsx"), "utf8"),
     ...exampleFiles.map((name) => readFile(path.join(examplesDir, name), "utf8")),
   ]);
-  propsSource = props;
-  a11ySource = a11y;
   examplesSource = [barrel, ...parts].join("\n");
 } catch (error) {
-  console.error("无法读取 content/props.data.ts、content/a11y.ts 或 components/site/examples/。");
+  console.error("无法读取 components/site/examples/。");
   throw error;
 }
 
 for (const item of components) {
   const entry = new RegExp(`\\n  "?${item.name}"?: \\[`);
-  if (!entry.test(propsSource)) {
-    fail(`${item.name}: content/props.data.ts 缺少 props.${item.name}`);
-  }
-  if (!entry.test(a11ySource)) {
-    fail(`${item.name}: content/a11y.ts 缺少 a11y.${item.name}`);
-  }
   if (!entry.test(examplesSource)) {
     fail(`${item.name}: components/site/examples.tsx 缺少 EXAMPLE.${item.name}`);
   }
@@ -111,7 +180,6 @@ async function readGenerated(name) {
   }
 }
 
-const generatedProps = await readGenerated("props.json");
 const generatedExamples = await readGenerated("examples.json");
 const generatedComponentExamples = await readGenerated("component-examples.json");
 const changelog = await readGenerated("changelog.json");
@@ -125,10 +193,24 @@ for (const release of changelog.releases) {
   }
 }
 
+const generatedPropsCache = new Map();
+async function generatedPropsFor(item) {
+  const key = `${item.kind}/${item.name}`;
+  if (generatedPropsCache.has(key)) return generatedPropsCache.get(key);
+  const relative = `content/generated/props/${key}.json`;
+  let generated = null;
+  try {
+    generated = JSON.parse(await readFile(path.join(ROOT, relative), "utf8"));
+  } catch {
+    fail(`${key}: ${relative} 不存在或无法解析，请运行 npm run generate:docs。`);
+  }
+  generatedPropsCache.set(key, generated);
+  return generated;
+}
+
 for (const item of components) {
-  const generated = generatedProps.items?.[item.name];
+  const generated = await generatedPropsFor(item);
   if (!generated) {
-    fail(`${item.name}: content/generated/props.json 缺少该组件的签名。`);
     continue;
   }
   if (generated.props.length === 0) {
@@ -137,8 +219,8 @@ for (const item of components) {
 }
 
 /** 收集某个组件所有 Props 接口的成员名，供文案行与源码签名对账。 */
-function memberNames(item) {
-  const interfaces = generatedProps.items?.[item.name]?.interfaces ?? {};
+async function memberNames(item) {
+  const interfaces = (await generatedPropsFor(item))?.interfaces ?? {};
   const names = new Set();
   let hasHeritage = false;
   for (const entry of Object.values(interfaces)) {
@@ -150,14 +232,25 @@ function memberNames(item) {
 
 const PASSTHROUGH_ROWS = new Set(["className", "style", "ref", "children", "key"]);
 
-for (const [component, rows] of Object.entries(documentedProps)) {
-  const item = libraryItems.find((entry) => entry.name === component);
-  if (!item) {
-    fail(`props.data.ts: 组件 ${component} 在 registry 中不存在。`);
-    continue;
-  }
-  const { names, hasHeritage } = memberNames(item);
+for (const { item, docs } of itemDocs.values()) {
+  const rows = Array.isArray(docs.props) ? docs.props : [];
+  const generatedRows = (await generatedPropsFor(item))?.props ?? [];
+  const { names, hasHeritage } = await memberNames(item);
   for (const row of rows) {
+    const exact = generatedRows.find((prop) => prop.name === row.name);
+    if (exact && row.type !== undefined) {
+      fail(`${item.kind}/${item.name}: props.${row.name}.type 重复了源码类型，请从人工文档删除。`);
+    }
+    if (exact?.defaultValue !== undefined && row.defaultNote !== undefined) {
+      fail(
+        `${item.kind}/${item.name}: props.${row.name}.defaultNote 重复了源码默认值，请从人工文档删除。`,
+      );
+    }
+    if (!exact && (typeof row.type !== "string" || row.type.trim() === "")) {
+      fail(
+        `${item.kind}/${item.name}: props.${row.name} 不是源码精确属性行，必须提供展示 type。`,
+      );
+    }
     if (row.name.startsWith("...") || row.name.startsWith("…")) continue;
     if (PASSTHROUGH_ROWS.has(row.name)) continue;
     if (row.name.includes("(")) continue;
@@ -178,7 +271,9 @@ for (const [component, rows] of Object.entries(documentedProps)) {
     if (hasHeritage) continue;
     // 子组件 / 组合行是人工分组，不在主接口签名中，缺失时不阻断发布。
     if (composite) continue;
-    fail(`props.data.ts: ${component}.${row.name} 在最新源码签名中不存在（可能是删除了字段）。`);
+    fail(
+      `${item.kind}/${item.name}: props.${row.name} 在最新源码签名中不存在（可能是删除了字段）。`,
+    );
   }
 }
 
@@ -499,44 +594,43 @@ for (const item of components) {
 // Phase 0 起覆盖层允许为空：解析时逐条回退中文，因此空覆盖不算失败。
 // 只在「结构对不上」时报错：未知组件、未知 prop、空字符串、可访问性条目数不匹配。
 // ---------------------------------------------------------------------------
-const zhPropNames = new Map(
-  Object.entries(documentedProps).map(([component, rows]) => [component, new Set(rows.map((row) => row.name))]),
-);
-
 let propRowsTotal = 0;
-for (const rows of Object.values(documentedProps)) propRowsTotal += rows.length;
 let propRowsCovered = 0;
+let a11yComponentsCovered = 0;
 
-for (const [component, overrides] of Object.entries(propsEn)) {
-  const names = zhPropNames.get(component);
-  if (!names) {
-    fail(`props.en.ts: 组件 ${component} 在 content/props.data.ts 中不存在。`);
-    continue;
-  }
-  for (const [propName, text] of Object.entries(overrides)) {
-    if (!names.has(propName)) {
-      fail(`props.en.ts: ${component}.${propName} 在中文 Props 源中不存在。`);
-    } else if (typeof text !== "string" || text.trim() === "") {
-      fail(`props.en.ts: ${component}.${propName} 的英文说明为空。`);
+for (const [key, { docs }] of itemDocs) {
+  const rows = Array.isArray(docs.props) ? docs.props : [];
+  const names = new Set(rows.map((row) => row.name));
+  propRowsTotal += rows.length;
+
+  if (docs.en?.props !== undefined) {
+    if (!docs.en.props || typeof docs.en.props !== "object" || Array.isArray(docs.en.props)) {
+      fail(`${key}: en.props 必须是以 Props 行为键的对象`);
     } else {
-      propRowsCovered += 1;
+      for (const [propName, text] of Object.entries(docs.en.props)) {
+        if (!names.has(propName)) {
+          fail(`${key}: en.props.${propName} 在中文 Props 源中不存在`);
+        } else if (typeof text !== "string" || text.trim() === "") {
+          fail(`${key}: en.props.${propName} 的英文说明为空`);
+        } else {
+          propRowsCovered += 1;
+        }
+      }
     }
   }
-}
 
-let a11yComponentsCovered = 0;
-for (const [component, entries] of Object.entries(a11yEn)) {
-  const zh = a11y[component];
-  if (!zh) {
-    fail(`a11y.en.ts: 组件 ${component} 在 content/a11y.ts 中不存在。`);
-    continue;
-  }
-  if (!Array.isArray(entries) || entries.length !== zh.length) {
-    fail(
-      `a11y.en.ts: ${component} 条目数 ${Array.isArray(entries) ? entries.length : 0} 与中文源 ${zh.length} 不一致（覆盖按整组生效，需补齐或删除）。`,
-    );
-  } else {
-    a11yComponentsCovered += 1;
+  if (docs.en?.a11y !== undefined) {
+    const zh = Array.isArray(docs.a11y) ? docs.a11y : [];
+    const entries = docs.en.a11y;
+    if (!Array.isArray(entries) || entries.length !== zh.length) {
+      fail(
+        `${key}: en.a11y 条目数 ${Array.isArray(entries) ? entries.length : 0} 与中文源 ${zh.length} 不一致（覆盖按整组生效，需补齐或删除）`,
+      );
+    } else if (entries.some((entry) => typeof entry !== "string" || entry.trim() === "")) {
+      fail(`${key}: en.a11y 存在空说明`);
+    } else {
+      a11yComponentsCovered += 1;
+    }
   }
 }
 
@@ -547,10 +641,12 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`文档覆盖 OK: ${componentItems.length} 个组件，${blocks.length} 个区块，${libraryItems.length} 个可浏览条目。`);
 console.log(
-  `生成数据: Props ${Object.keys(generatedProps.items ?? {}).length} 个组件，示例代码 ${Object.keys(generatedExamples.items ?? {}).length} 个组件。`,
+  `文档覆盖 OK: ${componentItems.length} 个组件，${blocks.length} 个区块，${libraryItems.length} 个可浏览条目（组件 ${kindCounts.component} / 区块 ${kindCounts.block} / 屏幕 ${kindCounts.screen} / AI ${kindCounts.ai}）。`,
 );
 console.log(
-  `英文覆盖层（缺失回退中文）：Props ${propRowsCovered}/${propRowsTotal} 条，可访问性 ${a11yComponentsCovered}/${components.length} 个 UI 条目。`,
+  `生成数据: Props ${[...generatedPropsCache.values()].filter(Boolean).length} 个条目，示例代码 ${Object.keys(generatedExamples.items ?? {}).length} 个组件。`,
+);
+console.log(
+  `英文覆盖层（缺失回退中文）：Props ${propRowsCovered}/${propRowsTotal} 条，可访问性 ${a11yComponentsCovered}/${libraryItems.length} 个条目。`,
 );

@@ -1,0 +1,210 @@
+{
+  "typeName": "InstallSnippetProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "React.ReactNode",
+      "required": false,
+      "defaultValue": "\"Get started in 30 seconds\"",
+      "description": "Card title."
+    },
+    {
+      "name": "description",
+      "type": "React.ReactNode",
+      "required": false,
+      "defaultValue": "\"Three steps to your first event.\"",
+      "description": "One line under the title."
+    },
+    {
+      "name": "version",
+      "type": "React.ReactNode",
+      "required": false,
+      "defaultValue": "\"v2.4.0\"",
+      "description": "Muted label at the top right, such as the SDK version. Pass null to hide it."
+    },
+    {
+      "name": "frameworks",
+      "type": "InstallSnippetFramework[]",
+      "required": false,
+      "defaultValue": "defaultFrameworks",
+      "description": "One entry per tab. Write {{key}} where the API key goes."
+    },
+    {
+      "name": "framework",
+      "type": "string",
+      "required": false,
+      "description": "Controls the selected framework id. Pair with onFrameworkChange."
+    },
+    {
+      "name": "defaultFramework",
+      "type": "string",
+      "required": false,
+      "description": "Framework selected on mount when uncontrolled."
+    },
+    {
+      "name": "onFrameworkChange",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called when someone picks another framework tab."
+    },
+    {
+      "name": "packageManager",
+      "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+      "required": false,
+      "description": "Controls the package manager used in step 1."
+    },
+    {
+      "name": "defaultPackageManager",
+      "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+      "required": false,
+      "defaultValue": "\"npm\"",
+      "description": "Package manager selected on mount when uncontrolled."
+    },
+    {
+      "name": "onPackageManagerChange",
+      "type": "(id: InstallSnippetPackageManager) => void",
+      "required": false,
+      "description": "Called when the package manager changes."
+    },
+    {
+      "name": "apiKey",
+      "type": "string",
+      "required": false,
+      "description": "Controlled key. When set, the snippets show it and Generate key is hidden."
+    },
+    {
+      "name": "keyPlaceholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"YOUR_PULSE_KEY\"",
+      "description": "Shown, tinted, wherever {{key}} appears until a key exists."
+    },
+    {
+      "name": "generateKey",
+      "type": "(signal: AbortSignal) => Promise<string>",
+      "required": false,
+      "description": "Creates a real key. Resolve with the key and it wipes into step 2; reject to show Try again."
+    },
+    {
+      "name": "onKeyGenerated",
+      "type": "(key: string) => void",
+      "required": false,
+      "description": "Called with each new key."
+    },
+    {
+      "name": "onCopy",
+      "type": "(step: \"install\" | \"key\" | \"code\", value: string) => void",
+      "required": false,
+      "description": "Called after a copy with the exact clipboard text."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "InstallSnippetProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Card title."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "One line under the title."
+        },
+        {
+          "name": "version",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Muted label at the top right, such as the SDK version. Pass null to hide it."
+        },
+        {
+          "name": "frameworks",
+          "type": "InstallSnippetFramework[]",
+          "optional": true,
+          "description": "One entry per tab. Write {{key}} where the API key goes."
+        },
+        {
+          "name": "framework",
+          "type": "string",
+          "optional": true,
+          "description": "Controls the selected framework id. Pair with onFrameworkChange."
+        },
+        {
+          "name": "defaultFramework",
+          "type": "string",
+          "optional": true,
+          "description": "Framework selected on mount when uncontrolled."
+        },
+        {
+          "name": "onFrameworkChange",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": "Called when someone picks another framework tab."
+        },
+        {
+          "name": "packageManager",
+          "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+          "optional": true,
+          "description": "Controls the package manager used in step 1."
+        },
+        {
+          "name": "defaultPackageManager",
+          "type": "\"npm\" | \"pnpm\" | \"yarn\" | \"bun\"",
+          "optional": true,
+          "description": "Package manager selected on mount when uncontrolled."
+        },
+        {
+          "name": "onPackageManagerChange",
+          "type": "(id: InstallSnippetPackageManager) => void",
+          "optional": true,
+          "description": "Called when the package manager changes."
+        },
+        {
+          "name": "apiKey",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled key. When set, the snippets show it and Generate key is hidden."
+        },
+        {
+          "name": "keyPlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": "Shown, tinted, wherever {{key}} appears until a key exists."
+        },
+        {
+          "name": "generateKey",
+          "type": "(signal: AbortSignal) => Promise<string>",
+          "optional": true,
+          "description": "Creates a real key. Resolve with the key and it wipes into step 2; reject to show Try again."
+        },
+        {
+          "name": "onKeyGenerated",
+          "type": "(key: string) => void",
+          "optional": true,
+          "description": "Called with each new key."
+        },
+        {
+          "name": "onCopy",
+          "type": "(step: \"install\" | \"key\" | \"code\", value: string) => void",
+          "optional": true,
+          "description": "Called after a copy with the exact clipboard text."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

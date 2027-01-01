@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { libraryKindSentence } from "./kind-counts.ts";
 
 /** 仅发布清单内的文件。顺序也决定安装包的 contentHash。 */
 const SKILLS = {
@@ -44,10 +45,34 @@ export function skillFiles(name: SkillName): readonly string[] {
   return SKILLS[name].files;
 }
 
+const LIBRARY_COUNTS = `Current library: ${libraryKindSentence}.`;
+
+function withLibraryCounts(
+  name: SkillName,
+  file: string,
+  content: string,
+) {
+  if (name !== "uiora") return content;
+  if (file === "SKILL.md" && content.includes("\n## Read the skill")) {
+    return content.replace(
+      "\n## Read the skill",
+      `\n${LIBRARY_COUNTS}\n\n## Read the skill`,
+    );
+  }
+  if (file === "components.md" && content.includes("\n## Selection guardrails")) {
+    return content.replace(
+      "\n## Selection guardrails",
+      `\n${LIBRARY_COUNTS}\n\n## Selection guardrails`,
+    );
+  }
+  return content;
+}
+
 /** 先对原始文件求包级哈希，再把标记放在 YAML 之后。MCP 按最终内容计算每个资源的摘要。 */
 export async function readSkill(name: SkillName) {
   const entries = await Promise.all(skillFiles(name).map(async (file) => {
-    const content = await readFile(path.join(process.cwd(), "content", "skills", name, file), "utf8");
+    const raw = await readFile(path.join(process.cwd(), "content", "skills", name, file), "utf8");
+    const content = withLibraryCounts(name, file, raw);
     return [file, content] as const;
   }));
   const hash = createHash("sha256");

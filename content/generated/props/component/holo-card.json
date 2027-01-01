@@ -1,0 +1,196 @@
+{
+  "typeName": "HoloCardProps",
+  "props": [
+    {
+      "name": "front",
+      "type": "React.ReactNode",
+      "required": true,
+      "description": "The face. Fill the whole card; it is clipped to the rounded shape."
+    },
+    {
+      "name": "back",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "The back. Leave it out for a tilt-only card that is not a button."
+    },
+    {
+      "name": "flipped",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled flipped state."
+    },
+    {
+      "name": "defaultFlipped",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Initial flipped state when uncontrolled."
+    },
+    {
+      "name": "onFlippedChange",
+      "type": "(flipped: boolean) => void",
+      "required": false,
+      "description": "Called when the card is flipped."
+    },
+    {
+      "name": "maxTilt",
+      "type": "number",
+      "required": false,
+      "defaultValue": "14",
+      "description": "Largest lean in degrees."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Strength of foil, glitter, and glare from 0 to 1."
+    },
+    {
+      "name": "gyroscope",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Follows device tilt on touch screens. On iOS permission is asked on the first tap."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name. Defaults to the text on the card."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPointerMove",
+      "type": "React.PointerEventHandler<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPointerLeave",
+      "type": "React.PointerEventHandler<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClick",
+      "type": "React.MouseEventHandler<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onKeyDown",
+      "type": "React.KeyboardEventHandler<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "HoloCardProps": {
+      "members": [
+        {
+          "name": "front",
+          "type": "React.ReactNode",
+          "optional": false,
+          "description": "The face. Fill the whole card; it is clipped to the rounded shape."
+        },
+        {
+          "name": "back",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "The back. Leave it out for a tilt-only card that is not a button."
+        },
+        {
+          "name": "flipped",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled flipped state."
+        },
+        {
+          "name": "defaultFlipped",
+          "type": "boolean",
+          "optional": true,
+          "description": "Initial flipped state when uncontrolled."
+        },
+        {
+          "name": "onFlippedChange",
+          "type": "(flipped: boolean) => void",
+          "optional": true,
+          "description": "Called when the card is flipped."
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "optional": true,
+          "description": "Largest lean in degrees."
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "optional": true,
+          "description": "Strength of foil, glitter, and glare from 0 to 1."
+        },
+        {
+          "name": "gyroscope",
+          "type": "boolean",
+          "optional": true,
+          "description": "Follows device tilt on touch screens. On iOS permission is asked on the first tap."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name. Defaults to the text on the card."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPointerMove",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPointerLeave",
+          "type": "React.PointerEventHandler<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "React.MouseEventHandler<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onKeyDown",
+          "type": "React.KeyboardEventHandler<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

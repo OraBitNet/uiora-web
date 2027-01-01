@@ -1,0 +1,256 @@
+{
+  "typeName": "TreeTableProps",
+  "props": [
+    {
+      "name": "rows",
+      "type": "TreeTableRow<T>[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "columns",
+      "type": "TreeTableColumn<T>[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "表格的无障碍名称。"
+    },
+    {
+      "name": "expanded",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(ids: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "增加复选框列。勾选父行会勾选其下所有行。"
+    },
+    {
+      "name": "selected",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelected",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "(ids: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "sort",
+      "type": "TreeTableSort | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSort",
+      "type": "TreeTableSort | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onSortChange",
+      "type": "(sort: TreeTableSort | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loadChildren",
+      "type": "(row: TreeTableRow<T>) => Promise<TreeTableRow<T>[]>",
+      "required": false,
+      "description": "带 hasChildren 的行首次展开时加载子行； reject 时显示重试行。"
+    },
+    {
+      "name": "rowLabel",
+      "type": "(data: T) => string",
+      "required": false,
+      "description": "为复选框命名，如文件或团队名称。"
+    },
+    {
+      "name": "onRowActivate",
+      "type": "(row: TreeTableRow<T>) => void",
+      "required": false,
+      "description": "点击无子行的行或在其上按 Enter 时触发；父行则切换展开。"
+    },
+    {
+      "name": "maxHeight",
+      "type": "number | string",
+      "required": false,
+      "description": "限制高度，标题行固定而表体滚动。"
+    },
+    {
+      "name": "emptyState",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TreeTableProps": {
+      "members": [
+        {
+          "name": "rows",
+          "type": "TreeTableRow<T>[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "TreeTableColumn<T>[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "表格的无障碍名称。"
+        },
+        {
+          "name": "expanded",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(ids: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "optional": true,
+          "description": "增加复选框列。勾选父行会勾选其下所有行。"
+        },
+        {
+          "name": "selected",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSelected",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(ids: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "sort",
+          "type": "TreeTableSort | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSort",
+          "type": "TreeTableSort | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: TreeTableSort | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loadChildren",
+          "type": "(row: TreeTableRow<T>) => Promise<TreeTableRow<T>[]>",
+          "optional": true,
+          "description": "带 hasChildren 的行首次展开时加载子行； reject 时显示重试行。"
+        },
+        {
+          "name": "rowLabel",
+          "type": "(data: T) => string",
+          "optional": true,
+          "description": "为复选框命名，如文件或团队名称。"
+        },
+        {
+          "name": "onRowActivate",
+          "type": "(row: TreeTableRow<T>) => void",
+          "optional": true,
+          "description": "点击无子行的行或在其上按 Enter 时触发；父行则切换展开。"
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "optional": true,
+          "description": "限制高度，标题行固定而表体滚动。"
+        },
+        {
+          "name": "emptyState",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

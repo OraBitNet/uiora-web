@@ -1,0 +1,137 @@
+{
+  "typeName": "MorphLoaderProps",
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"dots\" | \"bars\" | \"ring\" | \"square\"",
+      "required": false,
+      "defaultValue": "\"dots\"",
+      "description": "Loading shape. Changing it while loading morphs the strokes into the new shape."
+    },
+    {
+      "name": "status",
+      "type": "\"loading\" | \"success\" | \"error\"",
+      "required": false,
+      "defaultValue": "\"loading\"",
+      "description": "Success folds the strokes into a check, error into a cross, loading gathers them back."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "24",
+      "description": "Rendered size in px. The drawing uses a 24 unit grid."
+    },
+    {
+      "name": "strokeWidth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2.5",
+      "description": "Stroke thickness in grid units."
+    },
+    {
+      "name": "tone",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Colors the result with semantic success and danger roles."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Loading\"",
+      "description": "Announced while loading."
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Done\"",
+      "description": "Announced on success."
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Failed\"",
+      "description": "Announced on failure."
+    },
+    {
+      "name": "decorative",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Drops the status role and text for a loader inside another control."
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "MorphLoaderProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "\"dots\" | \"bars\" | \"ring\" | \"square\"",
+          "optional": true,
+          "description": "Loading shape. Changing it while loading morphs the strokes into the new shape."
+        },
+        {
+          "name": "status",
+          "type": "\"loading\" | \"success\" | \"error\"",
+          "optional": true,
+          "description": "Success folds the strokes into a check, error into a cross, loading gathers them back."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Rendered size in px. The drawing uses a 24 unit grid."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "number",
+          "optional": true,
+          "description": "Stroke thickness in grid units."
+        },
+        {
+          "name": "tone",
+          "type": "boolean",
+          "optional": true,
+          "description": "Colors the result with semantic success and danger roles."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Announced while loading."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Announced on success."
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Announced on failure."
+        },
+        {
+          "name": "decorative",
+          "type": "boolean",
+          "optional": true,
+          "description": "Drops the status role and text for a loader inside another control."
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLSpanElement>, \"children\" | \"role\">"
+      ]
+    }
+  }
+}

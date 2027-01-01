@@ -1,0 +1,85 @@
+{
+  "typeName": "SplitButtonProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "actions",
+      "type": "SplitButtonAction[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onClick",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "variant",
+      "type": "\"primary\" | \"secondary\"",
+      "required": false,
+      "defaultValue": "\"primary\"",
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SplitButtonProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "SplitButtonAction[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "variant",
+          "type": "\"primary\" | \"secondary\"",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

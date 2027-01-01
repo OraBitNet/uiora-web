@@ -1,0 +1,227 @@
+{
+  "typeName": "ExpandingSearchProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the button, the field, and the results, such as \"Search projects and docs\"."
+    },
+    {
+      "name": "items",
+      "type": "ExpandingSearchItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "suggestions",
+      "type": "ExpandingSearchItem[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Shown before anything is typed, such as recent searches."
+    },
+    {
+      "name": "suggestionsLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Recent\"",
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(item: ExpandingSearchItem) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(expanded: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "expandedWidth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "360",
+      "description": "The widest the field grows. It never grows past its container."
+    },
+    {
+      "name": "maxResults",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6",
+      "description": ""
+    },
+    {
+      "name": "anchor",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"end\"",
+      "description": "Where the button sits: on the start or end edge, growing away from it, or in the middle, growing evenly to both sides."
+    },
+    {
+      "name": "emptyHint",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Try a shorter word or check the spelling.\"",
+      "description": "A short tip under the empty state."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ExpandingSearchProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Names the button, the field, and the results, such as \"Search projects and docs\"."
+        },
+        {
+          "name": "items",
+          "type": "ExpandingSearchItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "suggestions",
+          "type": "ExpandingSearchItem[]",
+          "optional": true,
+          "description": "Shown before anything is typed, such as recent searches."
+        },
+        {
+          "name": "suggestionsLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: ExpandingSearchItem) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expanded: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "expandedWidth",
+          "type": "number",
+          "optional": true,
+          "description": "The widest the field grows. It never grows past its container."
+        },
+        {
+          "name": "maxResults",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "anchor",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": "Where the button sits: on the start or end edge, growing away from it, or in the middle, growing evenly to both sides."
+        },
+        {
+          "name": "emptyHint",
+          "type": "string",
+          "optional": true,
+          "description": "A short tip under the empty state."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ListboxProps": {
+      "members": [
+        {
+          "name": "id",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "groups",
+          "type": "Group[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "activeIndex",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "optionId",
+          "type": "(item: ExpandingSearchItem) => string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "keyboard",
+          "type": "RefObject<boolean>",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onHover",
+          "type": "(index: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onChoose",
+          "type": "(item: ExpandingSearchItem) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

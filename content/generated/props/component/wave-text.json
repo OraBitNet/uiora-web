@@ -1,0 +1,112 @@
+{
+  "typeName": "WaveTextProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The label to animate. Keep it to a heading or one short line."
+    },
+    {
+      "name": "variant",
+      "type": "\"wave\" | \"bounce\" | \"scatter\"",
+      "required": false,
+      "defaultValue": "\"wave\"",
+      "description": "The shape the letters ride. Switching it settles the letters instead of replaying. Defaults to \"wave\"."
+    },
+    {
+      "name": "hover",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Ripple on pointer move: entering sends a wave through the line, moving along it pushes a short swell. Defaults to true."
+    },
+    {
+      "name": "playOnView",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Play once when the text scrolls into view. Defaults to true."
+    },
+    {
+      "name": "as",
+      "type": "\"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\"",
+      "required": false,
+      "defaultValue": "\"span\"",
+      "description": "Element rendered as the outer wrapper. Defaults to \"span\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "WaveTextProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "string",
+          "optional": false,
+          "description": "The label to animate. Keep it to a heading or one short line."
+        },
+        {
+          "name": "variant",
+          "type": "\"wave\" | \"bounce\" | \"scatter\"",
+          "optional": true,
+          "description": "The shape the letters ride. Switching it settles the letters instead of replaying. Defaults to \"wave\"."
+        },
+        {
+          "name": "hover",
+          "type": "boolean",
+          "optional": true,
+          "description": "Ripple on pointer move: entering sends a wave through the line, moving along it pushes a short swell. Defaults to true."
+        },
+        {
+          "name": "playOnView",
+          "type": "boolean",
+          "optional": true,
+          "description": "Play once when the text scrolls into view. Defaults to true."
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\"",
+          "optional": true,
+          "description": "Element rendered as the outer wrapper. Defaults to \"span\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

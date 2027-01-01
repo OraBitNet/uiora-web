@@ -1,0 +1,201 @@
+{
+  "typeName": "AgentPlanProps",
+  "props": [
+    {
+      "name": "steps",
+      "type": "AgentPlanStep[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "status",
+      "type": "\"draft\" | \"running\" | \"paused\" | \"done\"",
+      "required": false,
+      "description": "Controlled status. Omit it to run the built-in simulation."
+    },
+    {
+      "name": "goal",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Add rate limiting to the public API\"",
+      "description": ""
+    },
+    {
+      "name": "model",
+      "type": "AgentPlanModel",
+      "required": false,
+      "defaultValue": "{ name: \"Claude Opus 5.5\" }",
+      "description": ""
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onApprove",
+      "type": "(steps: AgentPlanStep[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(steps: AgentPlanStep[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onStepAction",
+      "type": "(action: AgentPlanStepAction) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onKeepPlanning",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPauseChange",
+      "type": "(paused: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentPlanProps": {
+      "members": [
+        {
+          "name": "steps",
+          "type": "AgentPlanStep[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "\"draft\" | \"running\" | \"paused\" | \"done\"",
+          "optional": true,
+          "description": "Controlled status. Omit it to run the built-in simulation."
+        },
+        {
+          "name": "goal",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "AgentPlanModel",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onApprove",
+          "type": "(steps: AgentPlanStep[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(steps: AgentPlanStep[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStepAction",
+          "type": "(action: AgentPlanStepAction) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onKeepPlanning",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPauseChange",
+          "type": "(paused: boolean) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\" | \"onChange\">"
+      ]
+    },
+    "DraftRowProps": {
+      "members": [
+        {
+          "name": "step",
+          "type": "AgentPlanStep",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "registerTitle",
+          "type": "(id: string, node: HTMLTextAreaElement | null) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "registerGrip",
+          "type": "(id: string, node: HTMLButtonElement | null) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCommitTitle",
+          "type": "(id: string, title: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRemove",
+          "type": "(id: string, index: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onMove",
+          "type": "( id: string, direction: -1 | 1, caret?: number, source?: \"title\" | \"grip\", ) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onDragEnd",
+          "type": "(id: string) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

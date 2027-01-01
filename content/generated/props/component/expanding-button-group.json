@@ -1,0 +1,176 @@
+{
+  "typeName": "ExpandingButtonGroupProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "readonly ExpandingButtonGroupItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the toolbar, such as \"Message actions\"."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": "Id of the action whose label shows at rest, usually the primary one. Defaults to the first enabled action: one action is always expanded. Pointing at or focusing another moves the expansion there, and it returns here when the pointer and focus leave."
+    },
+    {
+      "name": "onAction",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called with the item id whenever an action runs, before its own onSelect."
+    },
+    {
+      "name": "confirmDuration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1400",
+      "description": "How long the confirmation stays, in milliseconds."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ExpandingButtonGroupProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "readonly ExpandingButtonGroupItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name of the toolbar, such as \"Message actions\"."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string | null",
+          "optional": true,
+          "description": "Id of the action whose label shows at rest, usually the primary one. Defaults to the first enabled action: one action is always expanded. Pointing at or focusing another moves the expansion there, and it returns here when the pointer and focus leave."
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": "Called with the item id whenever an action runs, before its own onSelect."
+        },
+        {
+          "name": "confirmDuration",
+          "type": "number",
+          "optional": true,
+          "description": "How long the confirmation stays, in milliseconds."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ItemProps": {
+      "members": [
+        {
+          "name": "item",
+          "type": "ExpandingButtonGroupItem",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "done",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "busy",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tabStop",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onPointerDown",
+          "type": "(item: ExpandingButtonGroupItem, event: PointerEvent<HTMLButtonElement>) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onClick",
+          "type": "(item: ExpandingButtonGroupItem) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onFocus",
+          "type": "(item: ExpandingButtonGroupItem, event: FocusEvent<HTMLButtonElement>) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "typeName": "FloatingButtonGroupProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "readonly FloatingButtonGroupItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name of the toolbar, such as \"Board actions\"."
+    },
+    {
+      "name": "variant",
+      "type": "\"muted\" | \"floating\"",
+      "required": false,
+      "defaultValue": "\"muted\"",
+      "description": "muted sits quietly on a page; floating raises the tray with the floating shadow for overlays such as a selection toolbar."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "defaultValue": "\"horizontal\"",
+      "description": ""
+    },
+    {
+      "name": "iconOnly",
+      "type": "boolean",
+      "required": false,
+      "description": "Shows every item as an icon only, with its label in a tooltip. Items with their own iconOnly win."
+    },
+    {
+      "name": "tooltipSide",
+      "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+      "required": false,
+      "description": "Side of the item tooltips. Defaults to top for a row and right for a column."
+    },
+    {
+      "name": "onAction",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Called with the item id after the item's own onSelect."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "FloatingButtonGroupProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "readonly FloatingButtonGroupItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name of the toolbar, such as \"Board actions\"."
+        },
+        {
+          "name": "variant",
+          "type": "\"muted\" | \"floating\"",
+          "optional": true,
+          "description": "muted sits quietly on a page; floating raises the tray with the floating shadow for overlays such as a selection toolbar."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "iconOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows every item as an icon only, with its label in a tooltip. Items with their own iconOnly win."
+        },
+        {
+          "name": "tooltipSide",
+          "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+          "optional": true,
+          "description": "Side of the item tooltips. Defaults to top for a row and right for a column."
+        },
+        {
+          "name": "onAction",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": "Called with the item id after the item's own onSelect."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

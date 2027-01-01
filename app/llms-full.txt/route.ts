@@ -1,4 +1,5 @@
 import type { RegistryItem } from "@/content/generated/registry";
+import { libraryItems } from "@/content/generated/registry";
 import { siteUrl } from "@/lib/config";
 import { buildPublicComponentMarkdown, libraryLinks, librarySections } from "@/content/public-context";
 
@@ -7,8 +8,8 @@ export const dynamic = "force-static";
 const SITE = siteUrl();
 
 /** 把单页标题嵌入类型章节，代码块中的 Markdown 示例保持原样。 */
-function itemSection(item: RegistryItem) {
-  const lines = buildPublicComponentMarkdown(item, "en").split("\n");
+async function itemSection(item: RegistryItem) {
+  const lines = (await buildPublicComponentMarkdown(item, "en")).split("\n");
   let inCode = false;
   const section = lines.map((line) => {
     if (line.startsWith("```")) inCode = !inCode;
@@ -18,7 +19,12 @@ function itemSection(item: RegistryItem) {
   return [...section, "", "---", ""].join("\n");
 }
 
-export function GET() {
+export async function GET() {
+  const sections = new Map(
+    await Promise.all(
+      libraryItems.map(async (item) => [item.name, await itemSection(item)] as const),
+    ),
+  );
   const parts: string[] = [
     "# uiora",
     "",
@@ -32,7 +38,7 @@ export function GET() {
     `- AI and MCP: ${SITE}/docs/ai`,
     ...libraryLinks(),
     "",
-    ...librarySections(itemSection),
+    ...librarySections((item) => sections.get(item.name) ?? ""),
   ];
 
   return new Response(parts.join("\n"), {

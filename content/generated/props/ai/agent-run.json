@@ -1,0 +1,349 @@
+{
+  "typeName": "AgentRunProps",
+  "props": [
+    {
+      "name": "task",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Add rate limiting to the public API\"",
+      "description": ""
+    },
+    {
+      "name": "model",
+      "type": "AgentRunModel",
+      "required": false,
+      "defaultValue": "{ name: \"Claude Sonnet 5.5\" }",
+      "description": ""
+    },
+    {
+      "name": "script",
+      "type": "AgentRunScript",
+      "required": false,
+      "defaultValue": "sampleScript",
+      "description": ""
+    },
+    {
+      "name": "run",
+      "type": "AgentRunState",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "onApprove",
+      "type": "(change: AgentRunChange) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onReject",
+      "type": "( change: AgentRunChange, reason: string, ) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onOpenPullRequest",
+      "type": "() => | AgentRunPullRequest | void | Promise<AgentRunPullRequest | void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRestart",
+      "type": "() => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentRunProps": {
+      "members": [
+        {
+          "name": "task",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "AgentRunModel",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "script",
+          "type": "AgentRunScript",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "run",
+          "type": "AgentRunState",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onApprove",
+          "type": "(change: AgentRunChange) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onReject",
+          "type": "( change: AgentRunChange, reason: string, ) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenPullRequest",
+          "type": "() => | AgentRunPullRequest | void | Promise<AgentRunPullRequest | void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRestart",
+          "type": "() => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+      ]
+    },
+    "DiffViewerProps": {
+      "members": [
+        {
+          "name": "change",
+          "type": "AgentRunChange",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ToolDetailsProps": {
+      "members": [
+        {
+          "name": "tool",
+          "type": "AgentRunTool",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ChangeReviewProps": {
+      "members": [
+        {
+          "name": "change",
+          "type": "AgentRunChange",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "rejecting",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "error",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onReasonChange",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRejectStart",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRejectCancel",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onApprove",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onReject",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "StepRowProps": {
+      "members": [
+        {
+          "name": "step",
+          "type": "AgentRunStep",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "change",
+          "type": "AgentRunChange | undefined",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "rejecting",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reviewError",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onReasonChange",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRejectStart",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRejectCancel",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onApprove",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onReject",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "registerButton",
+          "type": "(id: string, node: HTMLButtonElement | null) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "StreamingSummaryProps": {
+      "members": [
+        {
+          "name": "summary",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ResultViewProps": {
+      "members": [
+        {
+          "name": "result",
+          "type": "AgentRunResult",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pendingPullRequest",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pullRequest",
+          "type": "AgentRunPullRequest | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onOpenPullRequest",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

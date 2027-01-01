@@ -1,0 +1,153 @@
+{
+  "typeName": "CardProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Card title, which is also the trigger label for the quick view."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "One-line description under the title."
+    },
+    {
+      "name": "media",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Top visual, such as an image or graphic; it scales up slightly on hover."
+    },
+    {
+      "name": "action",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Control at the end of the footer, such as a button."
+    },
+    {
+      "name": "avatar",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Small visual leading the footer, such as the owner's avatar."
+    },
+    {
+      "name": "meta",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Card attribution, such as the owner's name."
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "description": "Short status below the attribution row, such as \"Updated 2 hours ago\"; changes rise word by word and are announced politely."
+    },
+    {
+      "name": "details",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Quick view content. Once set, the whole card can expand into a larger view; Escape or the close control puts it back."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CardProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "Card title, which is also the trigger label for the quick view."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "One-line description under the title."
+        },
+        {
+          "name": "media",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Top visual, such as an image or graphic; it scales up slightly on hover."
+        },
+        {
+          "name": "action",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Control at the end of the footer, such as a button."
+        },
+        {
+          "name": "avatar",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Small visual leading the footer, such as the owner's avatar."
+        },
+        {
+          "name": "meta",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Card attribution, such as the owner's name."
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "optional": true,
+          "description": "Short status below the attribution row, such as \"Updated 2 hours ago\"; changes rise word by word and are announced politely."
+        },
+        {
+          "name": "details",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Quick view content. Once set, the whole card can expand into a larger view; Escape or the close control puts it back."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLElement>"
+      ]
+    }
+  }
+}

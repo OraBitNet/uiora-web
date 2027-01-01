@@ -1,0 +1,199 @@
+{
+  "typeName": "FunnelChartProps",
+  "props": [
+    {
+      "name": "stages",
+      "type": "FunnelStage[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "segments",
+      "type": "FunnelSegment[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is counted. Names the chart, summary, tooltip, and table."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "view",
+      "type": "\"total\" | \"split\" | string",
+      "required": false,
+      "defaultValue": "\"total\"",
+      "description": ""
+    },
+    {
+      "name": "flow",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Streams dots through the funnel."
+    },
+    {
+      "name": "orientation",
+      "type": "\"auto\" | \"horizontal\" | \"vertical\"",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "200",
+      "description": "Thickness of the funnel area in horizontal mode."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "activeIndex",
+      "type": "number | null",
+      "required": false,
+      "description": "Controlled step in focus."
+    },
+    {
+      "name": "defaultActiveIndex",
+      "type": "number | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(index: number | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "FunnelChartProps": {
+      "members": [
+        {
+          "name": "stages",
+          "type": "FunnelStage[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "segments",
+          "type": "FunnelSegment[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is counted. Names the chart, summary, tooltip, and table."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "view",
+          "type": "\"total\" | \"split\" | string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "flow",
+          "type": "boolean",
+          "optional": true,
+          "description": "Streams dots through the funnel."
+        },
+        {
+          "name": "orientation",
+          "type": "\"auto\" | \"horizontal\" | \"vertical\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Thickness of the funnel area in horizontal mode."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "activeIndex",
+          "type": "number | null",
+          "optional": true,
+          "description": "Controlled step in focus."
+        },
+        {
+          "name": "defaultActiveIndex",
+          "type": "number | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(index: number | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

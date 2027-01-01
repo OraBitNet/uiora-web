@@ -1,0 +1,175 @@
+{
+  "typeName": "SiteFooterProps",
+  "props": [
+    {
+      "name": "variant",
+      "type": "SiteFooterVariant",
+      "required": false,
+      "defaultValue": "\"columns\"",
+      "description": "`columns` pairs a newsletter with link columns, `minimal` is one quiet row, `logo` ends in a large fading brand mark."
+    },
+    {
+      "name": "brand",
+      "type": "{ name: string; href?: string; mark?: ReactNode }",
+      "required": false,
+      "defaultValue": "{ name: \"Northwind\" }",
+      "description": ""
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"React components with motion.\"",
+      "description": "One short line under the brand."
+    },
+    {
+      "name": "columns",
+      "type": "SiteFooterColumn[]",
+      "required": false,
+      "defaultValue": "siteFooterExampleColumns",
+      "description": ""
+    },
+    {
+      "name": "links",
+      "type": "SiteFooterLink[]",
+      "required": false,
+      "description": "Links for the minimal variant. Defaults to the first link of each column."
+    },
+    {
+      "name": "legal",
+      "type": "SiteFooterLink[]",
+      "required": false,
+      "defaultValue": "siteFooterExampleLegal",
+      "description": "Small links beside the copyright, such as Privacy and Terms."
+    },
+    {
+      "name": "socials",
+      "type": "SiteFooterLink[]",
+      "required": false,
+      "defaultValue": "siteFooterExampleSocials",
+      "description": ""
+    },
+    {
+      "name": "newsletter",
+      "type": "SiteFooterNewsletter | null",
+      "required": false,
+      "defaultValue": "{ title: \"Monthly release notes\", description: \"One email a month. Unsubscribe anytime.\" }",
+      "description": "Newsletter signup. Pass null to hide it."
+    },
+    {
+      "name": "status",
+      "type": "{ label: string; tone?: \"success\" | \"warning\" | \"danger\"; href?: string } | null",
+      "required": false,
+      "defaultValue": "{ label: \"All systems normal\", tone: \"success\" }",
+      "description": "A system status link. Pass null to hide it."
+    },
+    {
+      "name": "year",
+      "type": "number",
+      "required": false,
+      "description": "Year in the copyright line."
+    },
+    {
+      "name": "onNavigate",
+      "type": "(link: SiteFooterLink) => void",
+      "required": false,
+      "description": "Called for every link that is pressed. Links without an href render as buttons and only call this."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SiteFooterProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "SiteFooterVariant",
+          "optional": true,
+          "description": "`columns` pairs a newsletter with link columns, `minimal` is one quiet row, `logo` ends in a large fading brand mark."
+        },
+        {
+          "name": "brand",
+          "type": "{ name: string; href?: string; mark?: ReactNode }",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tagline",
+          "type": "string",
+          "optional": true,
+          "description": "One short line under the brand."
+        },
+        {
+          "name": "columns",
+          "type": "SiteFooterColumn[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "links",
+          "type": "SiteFooterLink[]",
+          "optional": true,
+          "description": "Links for the minimal variant. Defaults to the first link of each column."
+        },
+        {
+          "name": "legal",
+          "type": "SiteFooterLink[]",
+          "optional": true,
+          "description": "Small links beside the copyright, such as Privacy and Terms."
+        },
+        {
+          "name": "socials",
+          "type": "SiteFooterLink[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "newsletter",
+          "type": "SiteFooterNewsletter | null",
+          "optional": true,
+          "description": "Newsletter signup. Pass null to hide it."
+        },
+        {
+          "name": "status",
+          "type": "{ label: string; tone?: \"success\" | \"warning\" | \"danger\"; href?: string } | null",
+          "optional": true,
+          "description": "A system status link. Pass null to hide it."
+        },
+        {
+          "name": "year",
+          "type": "number",
+          "optional": true,
+          "description": "Year in the copyright line."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(link: SiteFooterLink) => void",
+          "optional": true,
+          "description": "Called for every link that is pressed. Links without an href render as buttons and only call this."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "SiteFooterBlockProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "SiteFooterVariant",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

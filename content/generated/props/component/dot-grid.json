@@ -1,0 +1,158 @@
+{
+  "typeName": "DotGridProps",
+  "props": [
+    {
+      "name": "gap",
+      "type": "number",
+      "required": false,
+      "defaultValue": "22",
+      "description": "Distance between dots in px. Lower is denser."
+    },
+    {
+      "name": "dotSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1.4",
+      "description": "Dot radius in px at rest."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "required": false,
+      "defaultValue": "150",
+      "description": "Lens radius around the pointer in px."
+    },
+    {
+      "name": "strength",
+      "type": "number",
+      "required": false,
+      "defaultValue": "16",
+      "description": "How far dots are pushed at the strongest point of the lens, in px."
+    },
+    {
+      "name": "ripple",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Clicks and taps send a ripple through the field."
+    },
+    {
+      "name": "fade",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Fades the field toward its edges."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "required": false,
+      "description": "Dot color at rest. Defaults to the strong border token."
+    },
+    {
+      "name": "activeColor",
+      "type": "string",
+      "required": false,
+      "description": "Color dots take under the lens and in ripples. Defaults to the accent token."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DotGridProps": {
+      "members": [
+        {
+          "name": "gap",
+          "type": "number",
+          "optional": true,
+          "description": "Distance between dots in px. Lower is denser."
+        },
+        {
+          "name": "dotSize",
+          "type": "number",
+          "optional": true,
+          "description": "Dot radius in px at rest."
+        },
+        {
+          "name": "radius",
+          "type": "number",
+          "optional": true,
+          "description": "Lens radius around the pointer in px."
+        },
+        {
+          "name": "strength",
+          "type": "number",
+          "optional": true,
+          "description": "How far dots are pushed at the strongest point of the lens, in px."
+        },
+        {
+          "name": "ripple",
+          "type": "boolean",
+          "optional": true,
+          "description": "Clicks and taps send a ripple through the field."
+        },
+        {
+          "name": "fade",
+          "type": "boolean",
+          "optional": true,
+          "description": "Fades the field toward its edges."
+        },
+        {
+          "name": "color",
+          "type": "string",
+          "optional": true,
+          "description": "Dot color at rest. Defaults to the strong border token."
+        },
+        {
+          "name": "activeColor",
+          "type": "string",
+          "optional": true,
+          "description": "Color dots take under the lens and in ripples. Defaults to the accent token."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ]
+    }
+  }
+}

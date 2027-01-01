@@ -1,0 +1,159 @@
+{
+  "typeName": "ContactSectionProps",
+  "props": [
+    {
+      "name": "variant",
+      "type": "ContactSectionVariant",
+      "required": false,
+      "defaultValue": "\"form\"",
+      "description": "`form` validates and morphs into a confirmation, `channels` lists ways to reach you, `offices` shows live local times."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "topics",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[\"Sales\", \"Support\", \"Partnerships\", \"Press\"]",
+      "description": "Topics offered in the form."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(message: ContactMessage) => void | Promise<void>",
+      "required": false,
+      "description": "Called with a valid message. Reject to keep the form and show an error; resolve to show the confirmation."
+    },
+    {
+      "name": "channels",
+      "type": "ContactChannel[]",
+      "required": false,
+      "defaultValue": "contactExampleChannels",
+      "description": ""
+    },
+    {
+      "name": "channel",
+      "type": "string",
+      "required": false,
+      "description": "Selected channel (controlled)."
+    },
+    {
+      "name": "defaultChannel",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChannelChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "offices",
+      "type": "ContactOffice[]",
+      "required": false,
+      "defaultValue": "contactExampleOffices",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ContactSectionProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "ContactSectionVariant",
+          "optional": true,
+          "description": "`form` validates and morphs into a confirmation, `channels` lists ways to reach you, `offices` shows live local times."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "topics",
+          "type": "string[]",
+          "optional": true,
+          "description": "Topics offered in the form."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(message: ContactMessage) => void | Promise<void>",
+          "optional": true,
+          "description": "Called with a valid message. Reject to keep the form and show an error; resolve to show the confirmation."
+        },
+        {
+          "name": "channels",
+          "type": "ContactChannel[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "optional": true,
+          "description": "Selected channel (controlled)."
+        },
+        {
+          "name": "defaultChannel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChannelChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "offices",
+          "type": "ContactOffice[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ContactSectionBlockProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "ContactSectionVariant",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

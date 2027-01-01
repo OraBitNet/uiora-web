@@ -1,0 +1,93 @@
+{
+  "typeName": "SelectProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible label tied to the combobox trigger."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Helper copy linked to the trigger through aria-describedby."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Select an option\"",
+      "description": "Shown inside the trigger until a value is selected."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Id for the trigger; generated when omitted."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "options",
+      "type": "{ value: string; label: string; disabled?: boolean }[]",
+      "required": true,
+      "description": "Options rendered in the listbox; disabled entries stay visible but cannot be chosen."
+    },
+    {
+      "name": "...props",
+      "type": "ComponentPropsWithoutRef",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SelectProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Visible label tied to the combobox trigger."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "Helper copy linked to the trigger through aria-describedby."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Shown inside the trigger until a value is selected."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": "Id for the trigger; generated when omitted."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "{ value: string; label: string; disabled?: boolean }[]",
+          "optional": false,
+          "description": "Options rendered in the listbox; disabled entries stay visible but cannot be chosen."
+        }
+      ],
+      "heritage": [
+        "Omit<ComponentPropsWithoutRef<typeof SelectPrimitive.Root>, \"children\">"
+      ]
+    }
+  }
+}

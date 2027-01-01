@@ -183,6 +183,13 @@ export const libraryItems = registry.filter((item) =>
 
 export const componentItems = libraryItems.filter((item) => item.kind === "component");
 
+export const kindCounts = Object.fromEntries(
+  KIND_ORDER.map((kind) => [
+    kind,
+    libraryItems.filter((item) => item.kind === kind).length,
+  ]),
+) as Record<RegistryKind, number>;
+
 /** AI 条目沿用组件详情路径，目录和数量单独统计。 */
 export const componentPageItems = libraryItems.filter(
   (item) => item.kind === "component" || item.kind === "ai",
@@ -225,4 +232,15 @@ for (const [file, content] of Object.entries(outputs)) {
   }
 }
 
-console.log(`${CHECK ? "核对" : "生成"}站点清单与更新日志完成，共 ${items.length} 个条目。`);
+const visibleItems = items.filter((item) =>
+  item.kind === "block" ? item.type === "registry:block" : item.type === "registry:ui",
+);
+const counts = Object.fromEntries(
+  kindOrder.map((kind) => [
+    kind,
+    visibleItems.filter((item) => item.kind === kind).length,
+  ]),
+);
+console.log(
+  `${CHECK ? "核对" : "生成"}站点清单与更新日志完成，共 ${items.length} 个条目；可浏览 ${visibleItems.length} 个（${counts.component} 组件 / ${counts.block} 区块 / ${counts.screen} 屏幕 / ${counts.ai} AI）。`,
+);

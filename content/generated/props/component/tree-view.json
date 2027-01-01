@@ -1,0 +1,85 @@
+{
+  "typeName": "TreeViewProps",
+  "props": [
+    {
+      "name": "nodes",
+      "type": "TreeNode[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "defaultExpandedIds",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "初始展开的分支，仅在非受控时生效。"
+    },
+    {
+      "name": "expandedIds",
+      "type": "string[]",
+      "required": false,
+      "description": "受控的展开集合；传入后必须同时处理 onExpandedChange。"
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(expandedIds: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(node: TreeNode) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "aria-label",
+      "type": "string",
+      "required": false,
+      "description": "树的可见名称，默认 \"File tree\"。"
+    }
+  ],
+  "interfaces": {
+    "TreeViewProps": {
+      "members": [
+        {
+          "name": "nodes",
+          "type": "TreeNode[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "defaultExpandedIds",
+          "type": "string[]",
+          "optional": true,
+          "description": "初始展开的分支，仅在非受控时生效。"
+        },
+        {
+          "name": "expandedIds",
+          "type": "string[]",
+          "optional": true,
+          "description": "受控的展开集合；传入后必须同时处理 onExpandedChange。"
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expandedIds: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(node: TreeNode) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "aria-label",
+          "type": "string",
+          "optional": true,
+          "description": "树的可见名称，默认 \"File tree\"。"
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

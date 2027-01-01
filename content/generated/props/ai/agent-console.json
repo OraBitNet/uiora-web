@@ -1,0 +1,130 @@
+{
+  "typeName": "AgentConsoleProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "The task the agent was given."
+    },
+    {
+      "name": "steps",
+      "type": "AgentConsoleStep[]",
+      "required": true,
+      "description": "Thoughts, tool calls, and the answer in display order."
+    },
+    {
+      "name": "status",
+      "type": "\"running\" | \"stopped\" | \"done\"",
+      "required": false,
+      "defaultValue": "\"running\"",
+      "description": ""
+    },
+    {
+      "name": "tokens",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "cost",
+      "type": "number",
+      "required": false,
+      "description": "Cost in US dollars."
+    },
+    {
+      "name": "runId",
+      "type": "string | number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Change this when a new run begins."
+    },
+    {
+      "name": "onStop",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onResume",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRestart",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentConsoleProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "The task the agent was given."
+        },
+        {
+          "name": "steps",
+          "type": "AgentConsoleStep[]",
+          "optional": false,
+          "description": "Thoughts, tool calls, and the answer in display order."
+        },
+        {
+          "name": "status",
+          "type": "\"running\" | \"stopped\" | \"done\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tokens",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "cost",
+          "type": "number",
+          "optional": true,
+          "description": "Cost in US dollars."
+        },
+        {
+          "name": "runId",
+          "type": "string | number",
+          "optional": true,
+          "description": "Change this when a new run begins."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onResume",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRestart",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+      ]
+    }
+  }
+}

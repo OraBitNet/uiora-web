@@ -1,0 +1,48 @@
+{
+  "typeName": "DropdownMenuProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "items",
+      "type": "DropdownItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DropdownMenuProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "items",
+          "type": "DropdownItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

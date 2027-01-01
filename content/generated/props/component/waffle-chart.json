@@ -1,0 +1,199 @@
+{
+  "typeName": "WaffleChartProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "WaffleCategory[]",
+      "required": true,
+      "description": "Categories in fill order. The first fills from the bottom-left corner, column by column."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What the whole is, such as \"Electricity generation, 2023\". Names the chart for assistive technology."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Unit after each raw value in the tooltip and table, such as \"TWh\"."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number, category: WaffleCategory) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "required": false,
+      "defaultValue": "10",
+      "description": "Grid rows. rows × columns cells make the whole; 10 × 10 means one cell per percent."
+    },
+    {
+      "name": "columns",
+      "type": "number",
+      "required": false,
+      "defaultValue": "10",
+      "description": ""
+    },
+    {
+      "name": "accentKey",
+      "type": "string | null",
+      "required": false,
+      "description": "The category painted in the accent. Pass null to keep every category neutral. Defaults to the first category."
+    },
+    {
+      "name": "activeKey",
+      "type": "string | null",
+      "required": false,
+      "description": "Controlled focused category. Others dim while one is focused."
+    },
+    {
+      "name": "defaultActiveKey",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(key: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Category list with shares that roll to their new value."
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Decimal places for shares."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "WaffleChartProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "WaffleCategory[]",
+          "optional": false,
+          "description": "Categories in fill order. The first fills from the bottom-left corner, column by column."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What the whole is, such as \"Electricity generation, 2023\". Names the chart for assistive technology."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit after each raw value in the tooltip and table, such as \"TWh\"."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, category: WaffleCategory) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "optional": true,
+          "description": "Grid rows. rows × columns cells make the whole; 10 × 10 means one cell per percent."
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accentKey",
+          "type": "string | null",
+          "optional": true,
+          "description": "The category painted in the accent. Pass null to keep every category neutral. Defaults to the first category."
+        },
+        {
+          "name": "activeKey",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled focused category. Others dim while one is focused."
+        },
+        {
+          "name": "defaultActiveKey",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(key: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "optional": true,
+          "description": "Category list with shares that roll to their new value."
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "optional": true,
+          "description": "Decimal places for shares."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

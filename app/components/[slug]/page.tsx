@@ -13,12 +13,11 @@ import { PreviewHints } from "@/components/site/preview-hints";
 import { PageActions } from "@/components/site/page-actions";
 import { DocsShell, DocSection } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
-import { a11y } from "@/content/a11y";
 import { getDetail } from "@/content/details";
 import { docBlocksFor, docFallbacks } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
+import { loadItemDocs } from "@/content/item-docs";
 import { buildComponentMarkdown, importSnippetFor } from "@/content/markdown";
-import { props } from "@/content/props";
 import { KIND_LABELS } from "@/content/library";
 import { componentPageItems, getComponentPageItem } from "@/content/generated/registry";
 import { statusMeta } from "@/content/status";
@@ -26,8 +25,6 @@ import { installCommandFor, siteUrl } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/components/uiora/kbd/kbd";
-
-type PropRow = (typeof props)[string][number];
 
 function fileLabel(type: string) {
   if (type === "registry:ui") return "组件源码";
@@ -75,8 +72,10 @@ export default async function ComponentPage({
   }
   const component = item;
 
-  const rows: PropRow[] = props[slug] ?? [];
-  const notes = a11y[slug] ?? [];
+  const documentation = await loadItemDocs(item);
+  const rows = documentation.zh.props;
+  const notes = documentation.zh.a11y;
+  const markdown = await buildComponentMarkdown(item, "zh", documentation.zh);
   const detail = getDetail(slug);
   const importSnippet = importSnippetFor(item);
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
@@ -314,7 +313,7 @@ export default async function ComponentPage({
             <InstallCommand command={installCommandFor(item.name)} />
           </div>
         </div>
-        <PageActions markdown={buildComponentMarkdown(item)} name={item.name} />
+        <PageActions markdown={markdown} name={item.name} />
       </div>
 
       {blocks.map((block) => (

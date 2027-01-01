@@ -1,0 +1,202 @@
+{
+  "typeName": "MagicLinkProps",
+  "props": [
+    {
+      "name": "appName",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Uiora\"",
+      "description": "Your product's name, used in the title and the card's accessible name."
+    },
+    {
+      "name": "sender",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"login@uiora.app\"",
+      "description": "The address the link comes from, shown on the inbox step."
+    },
+    {
+      "name": "defaultEmail",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Prefills the email field."
+    },
+    {
+      "name": "emailLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Work email\"",
+      "description": "Label above the email field."
+    },
+    {
+      "name": "providers",
+      "type": "MagicLinkProvider[]",
+      "required": false,
+      "defaultValue": "[\"google\", \"github\"]",
+      "description": "Social sign in buttons, in order. Pass [] to hide them."
+    },
+    {
+      "name": "mailApps",
+      "type": "MagicLinkMailApp[]",
+      "required": false,
+      "defaultValue": "[\"gmail\", \"outlook\"]",
+      "description": "Inbox shortcuts on the Check your inbox step. Pass [] to hide them."
+    },
+    {
+      "name": "resendAfter",
+      "type": "number",
+      "required": false,
+      "defaultValue": "30",
+      "description": "Seconds before the link can be sent again."
+    },
+    {
+      "name": "expiresInMinutes",
+      "type": "number",
+      "required": false,
+      "defaultValue": "15",
+      "description": "How long the link stays valid, in minutes. Display only."
+    },
+    {
+      "name": "onSendLink",
+      "type": "(email: string, signal: AbortSignal) => Promise<void> | void",
+      "required": false,
+      "description": "Sends the magic link. Throw to show an error state."
+    },
+    {
+      "name": "onProviderSignIn",
+      "type": "(provider: MagicLinkProvider, signal: AbortSignal) => Promise<void> | void",
+      "required": false,
+      "description": "Starts a social sign in. Throw to show an inline error."
+    },
+    {
+      "name": "onOpenMail",
+      "type": "(app: MagicLinkMailApp, email: string) => void",
+      "required": false,
+      "description": "Handles the inbox shortcuts."
+    },
+    {
+      "name": "validateEmail",
+      "type": "(email: string) => string | null | undefined",
+      "required": false,
+      "description": "Extra validation after the format check. Return an error message to show."
+    },
+    {
+      "name": "termsHref",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"#\"",
+      "description": ""
+    },
+    {
+      "name": "privacyHref",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"#\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "MagicLinkProps": {
+      "members": [
+        {
+          "name": "appName",
+          "type": "string",
+          "optional": true,
+          "description": "Your product's name, used in the title and the card's accessible name."
+        },
+        {
+          "name": "sender",
+          "type": "string",
+          "optional": true,
+          "description": "The address the link comes from, shown on the inbox step."
+        },
+        {
+          "name": "defaultEmail",
+          "type": "string",
+          "optional": true,
+          "description": "Prefills the email field."
+        },
+        {
+          "name": "emailLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Label above the email field."
+        },
+        {
+          "name": "providers",
+          "type": "MagicLinkProvider[]",
+          "optional": true,
+          "description": "Social sign in buttons, in order. Pass [] to hide them."
+        },
+        {
+          "name": "mailApps",
+          "type": "MagicLinkMailApp[]",
+          "optional": true,
+          "description": "Inbox shortcuts on the Check your inbox step. Pass [] to hide them."
+        },
+        {
+          "name": "resendAfter",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds before the link can be sent again."
+        },
+        {
+          "name": "expiresInMinutes",
+          "type": "number",
+          "optional": true,
+          "description": "How long the link stays valid, in minutes. Display only."
+        },
+        {
+          "name": "onSendLink",
+          "type": "(email: string, signal: AbortSignal) => Promise<void> | void",
+          "optional": true,
+          "description": "Sends the magic link. Throw to show an error state."
+        },
+        {
+          "name": "onProviderSignIn",
+          "type": "(provider: MagicLinkProvider, signal: AbortSignal) => Promise<void> | void",
+          "optional": true,
+          "description": "Starts a social sign in. Throw to show an inline error."
+        },
+        {
+          "name": "onOpenMail",
+          "type": "(app: MagicLinkMailApp, email: string) => void",
+          "optional": true,
+          "description": "Handles the inbox shortcuts."
+        },
+        {
+          "name": "validateEmail",
+          "type": "(email: string) => string | null | undefined",
+          "optional": true,
+          "description": "Extra validation after the format check. Return an error message to show."
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

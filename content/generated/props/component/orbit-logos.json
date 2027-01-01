@@ -1,0 +1,145 @@
+{
+  "typeName": "OrbitLogosProps",
+  "props": [
+    {
+      "name": "logos",
+      "type": "OrbitLogo[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "center",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(logo: OrbitLogo | null, index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onConnect",
+      "type": "(logo: OrbitLogo, index: number) => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelected",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "selected",
+      "type": "string | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "allLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"All\"",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Integrations\"",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "OrbitLogosProps": {
+      "members": [
+        {
+          "name": "logos",
+          "type": "OrbitLogo[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "center",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(logo: OrbitLogo | null, index: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onConnect",
+          "type": "(logo: OrbitLogo, index: number) => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSelected",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "selected",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "allLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+      ]
+    }
+  }
+}

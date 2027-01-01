@@ -1,0 +1,209 @@
+{
+  "typeName": "QuantityMorphProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": "Controlled quantity. Zero or a value below the minimum shows the add button."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Starting quantity when uncontrolled. Defaults to zero, which shows the add button."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "10",
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "removable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "At the minimum, the minus button removes the item instead of refusing."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name. A hidden input carries the quantity while it is above zero."
+    },
+    {
+      "name": "addLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Add\"",
+      "description": ""
+    },
+    {
+      "name": "limitMessage",
+      "type": "string",
+      "required": false,
+      "description": "Announced when a step would pass the minimum or maximum."
+    },
+    {
+      "name": "onRefuse",
+      "type": "(reason: \"min\" | \"max\") => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Quantity\"",
+      "description": "Accessible name for the spinbutton."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "QuantityMorphProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled quantity. Zero or a value below the minimum shows the add button."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": "Starting quantity when uncontrolled. Defaults to zero, which shows the add button."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "removable",
+          "type": "boolean",
+          "optional": true,
+          "description": "At the minimum, the minus button removes the item instead of refusing."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Form field name. A hidden input carries the quantity while it is above zero."
+        },
+        {
+          "name": "addLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "limitMessage",
+          "type": "string",
+          "optional": true,
+          "description": "Announced when a step would pass the minimum or maximum."
+        },
+        {
+          "name": "onRefuse",
+          "type": "(reason: \"min\" | \"max\") => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the spinbutton."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit< HTMLAttributes<HTMLDivElement>, | \"onChange\" | \"defaultValue\" | \"onAnimationStart\" | \"onDrag\" | \"onDragEnd\" | \"onDragStart\" >"
+      ]
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "typeName": "CookieConsentProps",
+  "props": [
+    {
+      "name": "categories",
+      "type": "CookieCategory[]",
+      "required": false,
+      "defaultValue": "defaultCookieCategories",
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "CookieConsentValue | null",
+      "required": false,
+      "description": "The saved choice. `null` means the visitor has not decided yet. Leave it out to let the component manage it."
+    },
+    {
+      "name": "defaultValue",
+      "type": "CookieConsentValue | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(value: CookieConsentValue | null, detail: { action: CookieConsentAction; updatedAt: Date }) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "storageKey",
+      "type": "string",
+      "required": false,
+      "description": "Remembers the choice in `localStorage` under this key. Read it elsewhere with `readCookieConsent`."
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"1\"",
+      "description": "Bump when your categories or policy change to ask again."
+    },
+    {
+      "name": "preferencesOpen",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the preferences panel is open."
+    },
+    {
+      "name": "defaultPreferencesOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onPreferencesOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "policy",
+      "type": "{ label: string; href?: string; onClick?: () => void }",
+      "required": false,
+      "description": "Link to the full policy, shown in the bar and panel."
+    },
+    {
+      "name": "position",
+      "type": "\"bottom\" | \"bottom-left\" | \"bottom-right\"",
+      "required": false,
+      "defaultValue": "\"bottom\"",
+      "description": ""
+    },
+    {
+      "name": "strategy",
+      "type": "\"fixed\" | \"absolute\"",
+      "required": false,
+      "defaultValue": "\"fixed\"",
+      "description": "`fixed` pins to the viewport; `absolute` fills the nearest positioned ancestor, useful for previews."
+    },
+    {
+      "name": "showReopenButton",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Keep a small button after a choice so visitors can change their mind. Defaults to true."
+    },
+    {
+      "name": "reopenSide",
+      "type": "\"left\" | \"right\"",
+      "required": false,
+      "description": "Corner for the reopen button. Defaults to the bar's side, or left when the bar is centered."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<CookieConsentLabels>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CookieConsentProps": {
+      "members": [
+        {
+          "name": "categories",
+          "type": "CookieCategory[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "CookieConsentValue | null",
+          "optional": true,
+          "description": "The saved choice. `null` means the visitor has not decided yet. Leave it out to let the component manage it."
+        },
+        {
+          "name": "defaultValue",
+          "type": "CookieConsentValue | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(value: CookieConsentValue | null, detail: { action: CookieConsentAction; updatedAt: Date }) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "storageKey",
+          "type": "string",
+          "optional": true,
+          "description": "Remembers the choice in `localStorage` under this key. Read it elsewhere with `readCookieConsent`."
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "optional": true,
+          "description": "Bump when your categories or policy change to ask again."
+        },
+        {
+          "name": "preferencesOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether the preferences panel is open."
+        },
+        {
+          "name": "defaultPreferencesOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPreferencesOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "policy",
+          "type": "{ label: string; href?: string; onClick?: () => void }",
+          "optional": true,
+          "description": "Link to the full policy, shown in the bar and panel."
+        },
+        {
+          "name": "position",
+          "type": "\"bottom\" | \"bottom-left\" | \"bottom-right\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "strategy",
+          "type": "\"fixed\" | \"absolute\"",
+          "optional": true,
+          "description": "`fixed` pins to the viewport; `absolute` fills the nearest positioned ancestor, useful for previews."
+        },
+        {
+          "name": "showReopenButton",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keep a small button after a choice so visitors can change their mind. Defaults to true."
+        },
+        {
+          "name": "reopenSide",
+          "type": "\"left\" | \"right\"",
+          "optional": true,
+          "description": "Corner for the reopen button. Defaults to the bar's side, or left when the bar is centered."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<CookieConsentLabels>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

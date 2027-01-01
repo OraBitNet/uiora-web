@@ -1,0 +1,61 @@
+{
+  "typeName": "TextMorphProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The current label. Keep it short: one or two words that fit on a single line."
+    },
+    {
+      "name": "as",
+      "type": "\"span\" | \"div\" | \"p\" | \"strong\" | \"h1\" | \"h2\" | \"h3\"",
+      "required": false,
+      "defaultValue": "\"span\"",
+      "description": "Element rendered as the outer wrapper. Defaults to \"span\"."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TextMorphProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "string",
+          "optional": false,
+          "description": "The current label. Keep it short: one or two words that fit on a single line."
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"div\" | \"p\" | \"strong\" | \"h1\" | \"h2\" | \"h3\"",
+          "optional": true,
+          "description": "Element rendered as the outer wrapper. Defaults to \"span\"."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

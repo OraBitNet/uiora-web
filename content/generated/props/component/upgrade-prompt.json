@@ -1,0 +1,205 @@
+{
+  "typeName": "UpgradePromptProps",
+  "props": [
+    {
+      "name": "used",
+      "type": "number",
+      "required": false,
+      "defaultValue": "50",
+      "description": "How much of the allowance is used."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "required": false,
+      "defaultValue": "50",
+      "description": "The current plan's allowance. At or above it, the card reads Limit reached."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"exports\"",
+      "description": "What is counted, always plural, such as exports, seats or projects."
+    },
+    {
+      "name": "resetsOn",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Nov 1\"",
+      "description": "When the current allowance resets."
+    },
+    {
+      "name": "plan",
+      "type": "UpgradePlan",
+      "required": false,
+      "description": "The one next plan offered by the prompt."
+    },
+    {
+      "name": "interval",
+      "type": "\"monthly\" | \"yearly\"",
+      "required": false,
+      "description": "Controlled billing interval."
+    },
+    {
+      "name": "defaultInterval",
+      "type": "\"monthly\" | \"yearly\"",
+      "required": false,
+      "defaultValue": "\"yearly\"",
+      "description": "Billing interval on mount when interval is left uncontrolled."
+    },
+    {
+      "name": "onIntervalChange",
+      "type": "(interval: \"monthly\" | \"yearly\") => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onUpgrade",
+      "type": "( selection: UpgradeSelection, signal: AbortSignal, ) => Promise<void>",
+      "required": false,
+      "description": "Starts the upgrade. Rejecting shows the error under the price."
+    },
+    {
+      "name": "onUpgraded",
+      "type": "(selection: UpgradeSelection) => void",
+      "required": false,
+      "description": "Called after the success state becomes visible."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Called by Maybe later."
+    },
+    {
+      "name": "onContinue",
+      "type": "() => void",
+      "required": false,
+      "description": "Called by Continue after an upgrade."
+    },
+    {
+      "name": "title",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Replaces the default limit title."
+    },
+    {
+      "name": "description",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Replaces the default line under the title."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "UpgradePromptProps": {
+      "members": [
+        {
+          "name": "used",
+          "type": "number",
+          "optional": true,
+          "description": "How much of the allowance is used."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "optional": true,
+          "description": "The current plan's allowance. At or above it, the card reads Limit reached."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "What is counted, always plural, such as exports, seats or projects."
+        },
+        {
+          "name": "resetsOn",
+          "type": "string",
+          "optional": true,
+          "description": "When the current allowance resets."
+        },
+        {
+          "name": "plan",
+          "type": "UpgradePlan",
+          "optional": true,
+          "description": "The one next plan offered by the prompt."
+        },
+        {
+          "name": "interval",
+          "type": "\"monthly\" | \"yearly\"",
+          "optional": true,
+          "description": "Controlled billing interval."
+        },
+        {
+          "name": "defaultInterval",
+          "type": "\"monthly\" | \"yearly\"",
+          "optional": true,
+          "description": "Billing interval on mount when interval is left uncontrolled."
+        },
+        {
+          "name": "onIntervalChange",
+          "type": "(interval: \"monthly\" | \"yearly\") => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onUpgrade",
+          "type": "( selection: UpgradeSelection, signal: AbortSignal, ) => Promise<void>",
+          "optional": true,
+          "description": "Starts the upgrade. Rejecting shows the error under the price."
+        },
+        {
+          "name": "onUpgraded",
+          "type": "(selection: UpgradeSelection) => void",
+          "optional": true,
+          "description": "Called after the success state becomes visible."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called by Maybe later."
+        },
+        {
+          "name": "onContinue",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called by Continue after an upgrade."
+        },
+        {
+          "name": "title",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Replaces the default limit title."
+        },
+        {
+          "name": "description",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Replaces the default line under the title."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+      ]
+    }
+  }
+}

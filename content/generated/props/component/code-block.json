@@ -1,0 +1,61 @@
+{
+  "typeName": "CodeBlockProps",
+  "props": [
+    {
+      "name": "code",
+      "type": "string",
+      "required": true,
+      "description": "展示与复制的源码。"
+    },
+    {
+      "name": "filename",
+      "type": "string",
+      "required": false,
+      "description": "头部显示的文件名。"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"tsx\"",
+      "description": "头部语言标签与轻量语法高亮使用的语言标识。"
+    },
+    {
+      "name": "maxLines",
+      "type": "number",
+      "required": false,
+      "description": "超过该行数时折叠，并在原位提供展开其余行的开关。"
+    }
+  ],
+  "interfaces": {
+    "CodeBlockProps": {
+      "members": [
+        {
+          "name": "code",
+          "type": "string",
+          "optional": false,
+          "description": "展示与复制的源码。"
+        },
+        {
+          "name": "filename",
+          "type": "string",
+          "optional": true,
+          "description": "头部显示的文件名。"
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "optional": true,
+          "description": "头部语言标签与轻量语法高亮使用的语言标识。"
+        },
+        {
+          "name": "maxLines",
+          "type": "number",
+          "optional": true,
+          "description": "超过该行数时折叠，并在原位提供展开其余行的开关。"
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

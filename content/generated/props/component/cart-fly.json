@@ -1,0 +1,137 @@
+{
+  "typeName": "CartFlyProps",
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "description": "Controlled cart count."
+    },
+    {
+      "name": "defaultCount",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onCountChange",
+      "type": "(count: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onAdd",
+      "type": "(item: CartFlyItem) => void",
+      "required": false,
+      "description": "Called after the flying copy lands and the count changes."
+    },
+    {
+      "name": "countLabel",
+      "type": "(count: number) => string",
+      "required": false,
+      "description": "Reads the count for screen readers."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CartFlyProps": {
+      "members": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled cart count."
+        },
+        {
+          "name": "defaultCount",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCountChange",
+          "type": "(count: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAdd",
+          "type": "(item: CartFlyItem) => void",
+          "optional": true,
+          "description": "Called after the flying copy lands and the count changes."
+        },
+        {
+          "name": "countLabel",
+          "type": "(count: number) => string",
+          "optional": true,
+          "description": "Reads the count for screen readers."
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLDivElement>"
+      ]
+    },
+    "CartFlyCartProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the cart target."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Optional custom cart mark."
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLDivElement>"
+      ]
+    },
+    "CartFlyButtonProps": {
+      "members": [
+        {
+          "name": "item",
+          "type": "CartFlyItem",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "addLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "addedLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "sourceSelector",
+          "type": "string",
+          "optional": true,
+          "description": "Selector inside the nearest `data-cart-fly-item` card."
+        },
+        {
+          "name": "onClick",
+          "type": "(event: MouseEvent<HTMLButtonElement>) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"onClick\">"
+      ]
+    }
+  }
+}

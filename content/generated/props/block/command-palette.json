@@ -1,0 +1,87 @@
+{
+  "typeName": "CommandPaletteProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "CommandItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Search commands\"",
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(item: CommandItem) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Command palette\"",
+      "description": ""
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CommandPaletteProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "CommandItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: CommandItem) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

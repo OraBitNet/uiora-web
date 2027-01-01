@@ -1,0 +1,87 @@
+{
+  "typeName": "TextShimmerProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "string",
+      "required": true,
+      "description": "The status text. Keep it to one short line."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Sweep while work is ongoing. Defaults to true."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1.8",
+      "description": "Seconds for one sweep across the text. Defaults to 1.8."
+    },
+    {
+      "name": "as",
+      "type": "\"span\" | \"p\" | \"div\" | \"h2\" | \"h3\" | \"h4\"",
+      "required": false,
+      "defaultValue": "\"span\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TextShimmerProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "string",
+          "optional": false,
+          "description": "The status text. Keep it to one short line."
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": true,
+          "description": "Sweep while work is ongoing. Defaults to true."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds for one sweep across the text. Defaults to 1.8."
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"p\" | \"div\" | \"h2\" | \"h3\" | \"h4\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

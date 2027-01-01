@@ -1,0 +1,190 @@
+{
+  "typeName": "UsageBillingProps",
+  "props": [
+    {
+      "name": "period",
+      "type": "BillingPeriod",
+      "required": false,
+      "defaultValue": "usageBillingPeriod",
+      "description": "The current billing period and which day it is."
+    },
+    {
+      "name": "daily",
+      "type": "number[]",
+      "required": false,
+      "defaultValue": "usageBillingDaily",
+      "description": "Usage charges per day so far. Its length is the number of days elapsed."
+    },
+    {
+      "name": "budget",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2000",
+      "description": "Monthly budget drawn on the chart."
+    },
+    {
+      "name": "meters",
+      "type": "Meter[]",
+      "required": false,
+      "defaultValue": "usageBillingMeters",
+      "description": "Metered resources: id, name, unit, used, limit, and an overage price label."
+    },
+    {
+      "name": "plan",
+      "type": "Plan",
+      "required": false,
+      "defaultValue": "usageBillingPlans[0]!",
+      "description": "The current plan: name, monthly price, limits keyed by meter id, and perks."
+    },
+    {
+      "name": "upgrade",
+      "type": "Plan | null",
+      "required": false,
+      "defaultValue": "usageBillingPlans[1]!",
+      "description": "The plan offered in the upgrade card. Pass null to hide the offer."
+    },
+    {
+      "name": "defaultAlerts",
+      "type": "SpendAlert[]",
+      "required": false,
+      "defaultValue": "usageBillingAlerts",
+      "description": "Initial alerts: amount, email, and slack."
+    },
+    {
+      "name": "onAlertsChange",
+      "type": "(alerts: SpendAlert[]) => void",
+      "required": false,
+      "description": "Called whenever alerts are added, edited, or removed."
+    },
+    {
+      "name": "invoices",
+      "type": "Invoice[]",
+      "required": false,
+      "defaultValue": "usageBillingInvoices",
+      "description": "Past invoices with number, period, issue date, amount, and status."
+    },
+    {
+      "name": "payment",
+      "type": "PaymentMethod",
+      "required": false,
+      "defaultValue": "usageBillingPayment",
+      "description": "Card shown on the plan card, the invoices header, and the confirm sheet."
+    },
+    {
+      "name": "onUpgrade",
+      "type": "(plan: Plan) => void | Promise<void>",
+      "required": false,
+      "description": "Runs the upgrade. Resolve to switch plans, reject to show a declined message. Without it the upgrade is simulated."
+    },
+    {
+      "name": "onDownloadInvoice",
+      "type": "(invoice: Invoice) => void | Promise<void>",
+      "required": false,
+      "description": "Fetches an invoice PDF. Without it the download is simulated."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"EUR\"",
+      "description": "ISO currency code for every amount."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Class on the root."
+    }
+  ],
+  "interfaces": {
+    "UsageBillingProps": {
+      "members": [
+        {
+          "name": "period",
+          "type": "BillingPeriod",
+          "optional": true,
+          "description": "The current billing period and which day it is."
+        },
+        {
+          "name": "daily",
+          "type": "number[]",
+          "optional": true,
+          "description": "Usage charges per day so far. Its length is the number of days elapsed."
+        },
+        {
+          "name": "budget",
+          "type": "number",
+          "optional": true,
+          "description": "Monthly budget drawn on the chart."
+        },
+        {
+          "name": "meters",
+          "type": "Meter[]",
+          "optional": true,
+          "description": "Metered resources: id, name, unit, used, limit, and an overage price label."
+        },
+        {
+          "name": "plan",
+          "type": "Plan",
+          "optional": true,
+          "description": "The current plan: name, monthly price, limits keyed by meter id, and perks."
+        },
+        {
+          "name": "upgrade",
+          "type": "Plan | null",
+          "optional": true,
+          "description": "The plan offered in the upgrade card. Pass null to hide the offer."
+        },
+        {
+          "name": "defaultAlerts",
+          "type": "SpendAlert[]",
+          "optional": true,
+          "description": "Initial alerts: amount, email, and slack."
+        },
+        {
+          "name": "onAlertsChange",
+          "type": "(alerts: SpendAlert[]) => void",
+          "optional": true,
+          "description": "Called whenever alerts are added, edited, or removed."
+        },
+        {
+          "name": "invoices",
+          "type": "Invoice[]",
+          "optional": true,
+          "description": "Past invoices with number, period, issue date, amount, and status."
+        },
+        {
+          "name": "payment",
+          "type": "PaymentMethod",
+          "optional": true,
+          "description": "Card shown on the plan card, the invoices header, and the confirm sheet."
+        },
+        {
+          "name": "onUpgrade",
+          "type": "(plan: Plan) => void | Promise<void>",
+          "optional": true,
+          "description": "Runs the upgrade. Resolve to switch plans, reject to show a declined message. Without it the upgrade is simulated."
+        },
+        {
+          "name": "onDownloadInvoice",
+          "type": "(invoice: Invoice) => void | Promise<void>",
+          "optional": true,
+          "description": "Fetches an invoice PDF. Without it the download is simulated."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true,
+          "description": "ISO currency code for every amount."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Class on the root."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

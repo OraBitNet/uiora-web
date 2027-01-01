@@ -1,0 +1,185 @@
+{
+  "typeName": "SplitBarProps",
+  "props": [
+    {
+      "name": "segments",
+      "type": "readonly SplitSegment[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "format",
+      "type": "Intl.NumberFormatOptions",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"合计\"",
+      "description": ""
+    },
+    {
+      "name": "hidden",
+      "type": "readonly string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultHidden",
+      "type": "readonly string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onHiddenChange",
+      "type": "(hidden: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name for the root figure and the bar group."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SplitBarProps": {
+      "members": [
+        {
+          "name": "segments",
+          "type": "readonly SplitSegment[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "format",
+          "type": "Intl.NumberFormatOptions",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hidden",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultHidden",
+          "type": "readonly string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onHiddenChange",
+          "type": "(hidden: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the root figure and the bar group."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

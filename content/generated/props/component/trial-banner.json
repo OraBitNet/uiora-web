@@ -1,0 +1,246 @@
+{
+  "typeName": "TrialBannerProps",
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"banner\" | \"card\" | \"pill\"",
+      "required": false,
+      "defaultValue": "\"banner\"",
+      "description": "Banner for the top of an app, card for a sidebar, or a compact header pill."
+    },
+    {
+      "name": "plan",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Pro\"",
+      "description": "Trial plan name used in the status copy and upgrade action."
+    },
+    {
+      "name": "daysLeft",
+      "type": "number",
+      "required": false,
+      "defaultValue": "9",
+      "description": "Whole days remaining; zero or less enters the expired state."
+    },
+    {
+      "name": "trialDays",
+      "type": "number",
+      "required": false,
+      "defaultValue": "14",
+      "description": "Total trial length used by the ring progress."
+    },
+    {
+      "name": "endsAt",
+      "type": "Date | number | string",
+      "required": false,
+      "description": "Trial end date used for billing and urgency copy."
+    },
+    {
+      "name": "warnAt",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": "The final number of days that switch the surface to the warning tone."
+    },
+    {
+      "name": "workspace",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Northwind\"",
+      "description": "Workspace name used in the expired card copy."
+    },
+    {
+      "name": "features",
+      "type": "TrialFeature[]",
+      "required": false,
+      "description": "Trial benefits shown as rows in the card."
+    },
+    {
+      "name": "lossSummary",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Okta SSO and 12 seats\"",
+      "description": "One short phrase naming what the trial unlocks."
+    },
+    {
+      "name": "onAddPayment",
+      "type": "(signal: AbortSignal) => AsyncResult",
+      "required": false,
+      "description": "Opens checkout and resolves after a payment method is on file."
+    },
+    {
+      "name": "onComparePlans",
+      "type": "() => void",
+      "required": false,
+      "description": "Opens the plans page from the current state."
+    },
+    {
+      "name": "onManageBilling",
+      "type": "() => void",
+      "required": false,
+      "description": "Opens billing settings from the upgraded state."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Called when the trial notice is dismissed."
+    },
+    {
+      "name": "onSnooze",
+      "type": "(snooze: TrialSnooze) => void",
+      "required": false,
+      "description": "Called with the chosen reminder time and option."
+    },
+    {
+      "name": "collapseTo",
+      "type": "\"pill\" | \"none\"",
+      "required": false,
+      "defaultValue": "\"pill\"",
+      "description": "Collapse to a reopenable pill or remove the notice."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Whether the dismiss action is available."
+    },
+    {
+      "name": "snoozable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Whether the reminder menu is available."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TrialBannerProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "\"banner\" | \"card\" | \"pill\"",
+          "optional": true,
+          "description": "Banner for the top of an app, card for a sidebar, or a compact header pill."
+        },
+        {
+          "name": "plan",
+          "type": "string",
+          "optional": true,
+          "description": "Trial plan name used in the status copy and upgrade action."
+        },
+        {
+          "name": "daysLeft",
+          "type": "number",
+          "optional": true,
+          "description": "Whole days remaining; zero or less enters the expired state."
+        },
+        {
+          "name": "trialDays",
+          "type": "number",
+          "optional": true,
+          "description": "Total trial length used by the ring progress."
+        },
+        {
+          "name": "endsAt",
+          "type": "Date | number | string",
+          "optional": true,
+          "description": "Trial end date used for billing and urgency copy."
+        },
+        {
+          "name": "warnAt",
+          "type": "number",
+          "optional": true,
+          "description": "The final number of days that switch the surface to the warning tone."
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": true,
+          "description": "Workspace name used in the expired card copy."
+        },
+        {
+          "name": "features",
+          "type": "TrialFeature[]",
+          "optional": true,
+          "description": "Trial benefits shown as rows in the card."
+        },
+        {
+          "name": "lossSummary",
+          "type": "string",
+          "optional": true,
+          "description": "One short phrase naming what the trial unlocks."
+        },
+        {
+          "name": "onAddPayment",
+          "type": "(signal: AbortSignal) => AsyncResult",
+          "optional": true,
+          "description": "Opens checkout and resolves after a payment method is on file."
+        },
+        {
+          "name": "onComparePlans",
+          "type": "() => void",
+          "optional": true,
+          "description": "Opens the plans page from the current state."
+        },
+        {
+          "name": "onManageBilling",
+          "type": "() => void",
+          "optional": true,
+          "description": "Opens billing settings from the upgraded state."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "optional": true,
+          "description": "Called when the trial notice is dismissed."
+        },
+        {
+          "name": "onSnooze",
+          "type": "(snooze: TrialSnooze) => void",
+          "optional": true,
+          "description": "Called with the chosen reminder time and option."
+        },
+        {
+          "name": "collapseTo",
+          "type": "\"pill\" | \"none\"",
+          "optional": true,
+          "description": "Collapse to a reopenable pill or remove the notice."
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether the dismiss action is available."
+        },
+        {
+          "name": "snoozable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether the reminder menu is available."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"title\">"
+      ]
+    }
+  }
+}

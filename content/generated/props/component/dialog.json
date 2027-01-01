@@ -1,0 +1,56 @@
+{
+  "typeName": null,
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": "Dialog title; Radix uses it as the accessible name."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Optional description linked with aria-describedby."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "Body content rendered below the title."
+    },
+    {
+      "name": "...props",
+      "type": "ComponentPropsWithoutRef",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DialogContentProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": "Dialog title; Radix uses it as the accessible name."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "Optional description linked with aria-describedby."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "Body content rendered below the title."
+        }
+      ],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof DialogPrimitive.Content>"
+      ]
+    }
+  }
+}

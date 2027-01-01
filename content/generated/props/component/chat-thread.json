@@ -1,0 +1,295 @@
+{
+  "typeName": "ChatThreadProps",
+  "props": [
+    {
+      "name": "participants",
+      "type": "ChatParticipant[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "currentUserId",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "messages",
+      "type": "ChatMessage[]",
+      "required": false,
+      "description": "Controlled messages, oldest first. Leave it out to let the thread keep its own list."
+    },
+    {
+      "name": "defaultMessages",
+      "type": "ChatMessage[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "typing",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Participant ids currently typing."
+    },
+    {
+      "name": "readBy",
+      "type": "Record<string, string>",
+      "required": false,
+      "description": "The last message each participant has read, by participant id. Their avatar sits under that message and glides as it moves."
+    },
+    {
+      "name": "onSend",
+      "type": "(draft: ChatDraft) => void | Promise<void>",
+      "required": false,
+      "description": "Called with the composer's text and files. Uncontrolled threads also append the message themselves."
+    },
+    {
+      "name": "onReact",
+      "type": "(messageId: string, emoji: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRetry",
+      "type": "(messageId: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "reactions",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "DEFAULT_REACTIONS",
+      "description": "Emoji offered by the reaction picker."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Message\"",
+      "description": ""
+    },
+    {
+      "name": "composer",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Show the composer. Defaults to true."
+    },
+    {
+      "name": "allowAttachments",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "accept",
+      "type": "string",
+      "required": false,
+      "description": "File types the attach button offers, as for `<input accept>`."
+    },
+    {
+      "name": "groupWindow",
+      "type": "number",
+      "required": false,
+      "defaultValue": "5 * 60_000",
+      "description": "Messages from one person closer together than this, in ms, share a group. Defaults to five minutes."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Conversation\"",
+      "description": "Accessible name of the message log."
+    },
+    {
+      "name": "labels",
+      "type": "ChatThreadLabels",
+      "required": false,
+      "description": "Words for localization. Leave out any key to keep its English default."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ChatThreadProps": {
+      "members": [
+        {
+          "name": "participants",
+          "type": "ChatParticipant[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "currentUserId",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "messages",
+          "type": "ChatMessage[]",
+          "optional": true,
+          "description": "Controlled messages, oldest first. Leave it out to let the thread keep its own list."
+        },
+        {
+          "name": "defaultMessages",
+          "type": "ChatMessage[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "typing",
+          "type": "string[]",
+          "optional": true,
+          "description": "Participant ids currently typing."
+        },
+        {
+          "name": "readBy",
+          "type": "Record<string, string>",
+          "optional": true,
+          "description": "The last message each participant has read, by participant id. Their avatar sits under that message and glides as it moves."
+        },
+        {
+          "name": "onSend",
+          "type": "(draft: ChatDraft) => void | Promise<void>",
+          "optional": true,
+          "description": "Called with the composer's text and files. Uncontrolled threads also append the message themselves."
+        },
+        {
+          "name": "onReact",
+          "type": "(messageId: string, emoji: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRetry",
+          "type": "(messageId: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "reactions",
+          "type": "string[]",
+          "optional": true,
+          "description": "Emoji offered by the reaction picker."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "composer",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show the composer. Defaults to true."
+        },
+        {
+          "name": "allowAttachments",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "optional": true,
+          "description": "File types the attach button offers, as for `<input accept>`."
+        },
+        {
+          "name": "groupWindow",
+          "type": "number",
+          "optional": true,
+          "description": "Messages from one person closer together than this, in ms, share a group. Defaults to five minutes."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the message log."
+        },
+        {
+          "name": "labels",
+          "type": "ChatThreadLabels",
+          "optional": true,
+          "description": "Words for localization. Leave out any key to keep its English default."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ChatComposerProps": {
+      "members": [
+        {
+          "name": "onSend",
+          "type": "(draft: ChatDraft) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "allowAttachments",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accept",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "ChatComposerLabels",
+          "optional": true,
+          "description": "Words for localization. Leave out any key to keep its English default."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

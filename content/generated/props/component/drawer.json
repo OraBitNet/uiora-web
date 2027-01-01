@@ -1,0 +1,81 @@
+{
+  "typeName": null,
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "side",
+      "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+      "required": false,
+      "defaultValue": "\"right\"",
+      "description": ""
+    },
+    {
+      "name": "container",
+      "type": "HTMLElement | null",
+      "required": false,
+      "description": "Renders the drawer inside this element instead of the page body, anchored to its edges. The element needs position: relative and overflow: hidden."
+    },
+    {
+      "name": "...props",
+      "type": "ComponentPropsWithoutRef",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DrawerContentProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "side",
+          "type": "\"left\" | \"right\" | \"top\" | \"bottom\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "container",
+          "type": "HTMLElement | null",
+          "optional": true,
+          "description": "Renders the drawer inside this element instead of the page body, anchored to its edges. The element needs position: relative and overflow: hidden."
+        }
+      ],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof DialogPrimitive.Content>"
+      ]
+    }
+  }
+}

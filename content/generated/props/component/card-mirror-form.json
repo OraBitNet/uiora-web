@@ -1,0 +1,213 @@
+{
+  "typeName": "CardMirrorFormProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Pay with card\"",
+      "description": "Heading above the fields. An empty string leaves it out and names the form \"Card details\"."
+    },
+    {
+      "name": "issuer",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Fieldnote\"",
+      "description": "Printed top left on the front and bottom left on the back."
+    },
+    {
+      "name": "submitLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Pay $48.00\"",
+      "description": ""
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Processing\"",
+      "description": ""
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Paid\"",
+      "description": ""
+    },
+    {
+      "name": "namePlaceholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Your name\"",
+      "description": ""
+    },
+    {
+      "name": "defaultValues",
+      "type": "Partial<Record<CardField, string>>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSubmit",
+      "type": "(card: CardMirrorSubmit) => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onBrandChange",
+      "type": "(brand: CardBrand) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "testCards",
+      "type": "CardMirrorTestCard[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maskNumber",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "tilt",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CardMirrorFormProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Heading above the fields. An empty string leaves it out and names the form \"Card details\"."
+        },
+        {
+          "name": "issuer",
+          "type": "string",
+          "optional": true,
+          "description": "Printed top left on the front and bottom left on the back."
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "namePlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValues",
+          "type": "Partial<Record<CardField, string>>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSubmit",
+          "type": "(card: CardMirrorSubmit) => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onBrandChange",
+          "type": "(brand: CardBrand) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "testCards",
+          "type": "CardMirrorTestCard[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maskNumber",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tilt",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

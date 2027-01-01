@@ -1,0 +1,218 @@
+{
+  "typeName": "ToneTunerProps",
+  "props": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": false,
+      "description": "Original draft used with rewrite. Blank lines split paragraphs; single line breaks are kept."
+    },
+    {
+      "name": "rewrite",
+      "type": "(request: ToneRewriteRequest, signal: AbortSignal) => Promise<string>",
+      "required": false,
+      "description": "Calls your model and resolves to plain text. Superseded requests are aborted."
+    },
+    {
+      "name": "value",
+      "type": "ToneSettings",
+      "required": false,
+      "description": "Controlled tone settings."
+    },
+    {
+      "name": "defaultValue",
+      "type": "ToneSettings",
+      "required": false,
+      "defaultValue": "defaultSettings",
+      "description": "Starting tone when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: ToneSettings) => void",
+      "required": false,
+      "description": "Runs whenever a preset or slider changes the tone."
+    },
+    {
+      "name": "onRewrite",
+      "type": "(text: string, value: ToneSettings) => void",
+      "required": false,
+      "description": "Runs when a rewrite lands, with the plain text and settings used."
+    },
+    {
+      "name": "onCopy",
+      "type": "(text: string) => void",
+      "required": false,
+      "description": "Runs after Copy succeeds."
+    },
+    {
+      "name": "recipient",
+      "type": "ToneRecipient",
+      "required": false,
+      "defaultValue": "defaultRecipient",
+      "description": "Who the message is for, shown in the header."
+    },
+    {
+      "name": "model",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Claude Sonnet 5.5\"",
+      "description": "Model named in the status while a rewrite runs."
+    },
+    {
+      "name": "presets",
+      "type": "TonePreset[]",
+      "required": false,
+      "defaultValue": "defaultPresets",
+      "description": "Voice chips. Selecting one sets its formality and detail; selecting it again returns to neutral."
+    },
+    {
+      "name": "debounceMs",
+      "type": "number",
+      "required": false,
+      "defaultValue": "220",
+      "description": "Quiet time after the last change before a rewrite starts."
+    },
+    {
+      "name": "showChanges",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled change highlighting. Pair with onShowChangesChange."
+    },
+    {
+      "name": "defaultShowChanges",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Highlights words that differ from the original draft."
+    },
+    {
+      "name": "onShowChangesChange",
+      "type": "(show: boolean) => void",
+      "required": false,
+      "description": "Runs when the Changes switch flips."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": "Tours presets while the card is visible until the first interaction. Defaults to true for the sample."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ToneTunerProps": {
+      "members": [
+        {
+          "name": "text",
+          "type": "string",
+          "optional": true,
+          "description": "Original draft used with rewrite. Blank lines split paragraphs; single line breaks are kept."
+        },
+        {
+          "name": "rewrite",
+          "type": "(request: ToneRewriteRequest, signal: AbortSignal) => Promise<string>",
+          "optional": true,
+          "description": "Calls your model and resolves to plain text. Superseded requests are aborted."
+        },
+        {
+          "name": "value",
+          "type": "ToneSettings",
+          "optional": true,
+          "description": "Controlled tone settings."
+        },
+        {
+          "name": "defaultValue",
+          "type": "ToneSettings",
+          "optional": true,
+          "description": "Starting tone when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: ToneSettings) => void",
+          "optional": true,
+          "description": "Runs whenever a preset or slider changes the tone."
+        },
+        {
+          "name": "onRewrite",
+          "type": "(text: string, value: ToneSettings) => void",
+          "optional": true,
+          "description": "Runs when a rewrite lands, with the plain text and settings used."
+        },
+        {
+          "name": "onCopy",
+          "type": "(text: string) => void",
+          "optional": true,
+          "description": "Runs after Copy succeeds."
+        },
+        {
+          "name": "recipient",
+          "type": "ToneRecipient",
+          "optional": true,
+          "description": "Who the message is for, shown in the header."
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "optional": true,
+          "description": "Model named in the status while a rewrite runs."
+        },
+        {
+          "name": "presets",
+          "type": "TonePreset[]",
+          "optional": true,
+          "description": "Voice chips. Selecting one sets its formality and detail; selecting it again returns to neutral."
+        },
+        {
+          "name": "debounceMs",
+          "type": "number",
+          "optional": true,
+          "description": "Quiet time after the last change before a rewrite starts."
+        },
+        {
+          "name": "showChanges",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled change highlighting. Pair with onShowChangesChange."
+        },
+        {
+          "name": "defaultShowChanges",
+          "type": "boolean",
+          "optional": true,
+          "description": "Highlights words that differ from the original draft."
+        },
+        {
+          "name": "onShowChangesChange",
+          "type": "(show: boolean) => void",
+          "optional": true,
+          "description": "Runs when the Changes switch flips."
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": "Tours presets while the card is visible until the first interaction. Defaults to true for the sample."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"onCopy\" | \"defaultValue\" | \"onChange\">"
+      ]
+    }
+  }
+}

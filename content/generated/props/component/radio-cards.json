@@ -1,0 +1,132 @@
+{
+  "typeName": "RadioCardsProps",
+  "props": [
+    {
+      "name": "options",
+      "type": "RadioCardOption[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "layout",
+      "type": "\"grid\" | \"list\"",
+      "required": false,
+      "defaultValue": "\"grid\"",
+      "description": "\"grid\" places cards in responsive columns; \"list\" stacks full width rows."
+    },
+    {
+      "name": "minColumnWidth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "180",
+      "description": "Narrowest a grid column may get before the grid drops a column, in px."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Form field name. Renders a hidden input with the selected value."
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "RadioCardsProps": {
+      "members": [
+        {
+          "name": "options",
+          "type": "RadioCardOption[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "layout",
+          "type": "\"grid\" | \"list\"",
+          "optional": true,
+          "description": "\"grid\" places cards in responsive columns; \"list\" stacks full width rows."
+        },
+        {
+          "name": "minColumnWidth",
+          "type": "number",
+          "optional": true,
+          "description": "Narrowest a grid column may get before the grid drops a column, in px."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Form field name. Renders a hidden input with the selected value."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\" | \"defaultValue\">"
+      ]
+    }
+  }
+}

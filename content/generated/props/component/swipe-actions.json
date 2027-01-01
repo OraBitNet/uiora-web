@@ -1,0 +1,142 @@
+{
+  "typeName": "SwipeActionsProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SwipeActionsProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "SwipeActionsRowProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Names the row in its menu button, for example the message subject."
+        },
+        {
+          "name": "leading",
+          "type": "SwipeAction[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "trailing",
+          "type": "SwipeAction[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "fullSwipe",
+          "type": "boolean",
+          "optional": true,
+          "description": "Lets a long swipe commit the outermost action without a tap. On by default."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "LayerProps": {
+      "members": [
+        {
+          "name": "action",
+          "type": "SwipeAction",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "side",
+          "type": "\"leading\" | \"trailing\"",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "rank",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "coverRank",
+          "type": "number | null",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "x",
+          "type": "MotionValue<number>",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "cover",
+          "type": "MotionValue<number>",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onPress",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

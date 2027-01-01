@@ -1,0 +1,160 @@
+{
+  "typeName": "SortableDataTableProps",
+  "props": [
+    {
+      "name": "rows",
+      "type": "T[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "columns",
+      "type": "DataColumn<T>[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "rowKey",
+      "type": "keyof T | ((row: T) => string)",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "caption",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Data table\"",
+      "description": ""
+    },
+    {
+      "name": "emptyMessage",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No rows to show\"",
+      "description": ""
+    },
+    {
+      "name": "defaultSort",
+      "type": "SortState",
+      "required": false,
+      "description": "首次渲染时使用的排序。"
+    },
+    {
+      "name": "onSortChange",
+      "type": "(sort: SortState) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "增加复选框列、点击行选择，以及带清除操作的计数行。"
+    },
+    {
+      "name": "selectedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "itemName",
+      "type": "{ one: string; other: string }",
+      "required": false,
+      "defaultValue": "{ one: \"row\", other: \"rows\" }",
+      "description": "计数行里的名词，如 \"6 projects\"。"
+    }
+  ],
+  "interfaces": {
+    "SortableDataTableProps": {
+      "members": [
+        {
+          "name": "rows",
+          "type": "T[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "DataColumn<T>[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "rowKey",
+          "type": "keyof T | ((row: T) => string)",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSort",
+          "type": "SortState",
+          "optional": true,
+          "description": "首次渲染时使用的排序。"
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: SortState) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "optional": true,
+          "description": "增加复选框列、点击行选择，以及带清除操作的计数行。"
+        },
+        {
+          "name": "selectedKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSelectedKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "itemName",
+          "type": "{ one: string; other: string }",
+          "optional": true,
+          "description": "计数行里的名词，如 \"6 projects\"。"
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "typeName": "RidgelineProps",
+  "props": [
+    {
+      "name": "series",
+      "type": "RidgelineSeries[]",
+      "required": true,
+      "description": "One ridge per series, drawn top to bottom."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured, such as \"Daily highs in Zurich\". Names the chart for assistive technology."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Unit after each value, such as \"°C\"."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "domain",
+      "type": "[number, number]",
+      "required": false,
+      "description": "Value range of the axis. Defaults to the data with a little room on each side."
+    },
+    {
+      "name": "overlap",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2.4",
+      "description": "How far a ridge may rise into the rows above, in row heights."
+    },
+    {
+      "name": "rowHeight",
+      "type": "number",
+      "required": false,
+      "defaultValue": "30",
+      "description": "Height of one row in pixels."
+    },
+    {
+      "name": "bandwidth",
+      "type": "number",
+      "required": false,
+      "description": "Smoothing in value units. Defaults to Silverman's rule per series."
+    },
+    {
+      "name": "tint",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shades each ridge by its median, from a light tint to the full first series color, and shows the scale under the axis."
+    },
+    {
+      "name": "active",
+      "type": "string | null",
+      "required": false,
+      "description": "Controlled id of the lifted ridge."
+    },
+    {
+      "name": "defaultActive",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(id: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data yet\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "RidgelineProps": {
+      "members": [
+        {
+          "name": "series",
+          "type": "RidgelineSeries[]",
+          "optional": false,
+          "description": "One ridge per series, drawn top to bottom."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured, such as \"Daily highs in Zurich\". Names the chart for assistive technology."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit after each value, such as \"°C\"."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "domain",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "Value range of the axis. Defaults to the data with a little room on each side."
+        },
+        {
+          "name": "overlap",
+          "type": "number",
+          "optional": true,
+          "description": "How far a ridge may rise into the rows above, in row heights."
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "optional": true,
+          "description": "Height of one row in pixels."
+        },
+        {
+          "name": "bandwidth",
+          "type": "number",
+          "optional": true,
+          "description": "Smoothing in value units. Defaults to Silverman's rule per series."
+        },
+        {
+          "name": "tint",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shades each ridge by its median, from a light tint to the full first series color, and shows the scale under the axis."
+        },
+        {
+          "name": "active",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled id of the lifted ridge."
+        },
+        {
+          "name": "defaultActive",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(id: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

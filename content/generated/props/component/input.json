@@ -1,0 +1,56 @@
+{
+  "typeName": "InputProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible label; always rendered and tied to the control with htmlFor."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Helper copy linked through aria-describedby."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error copy linked through aria-describedby; also sets aria-invalid and role=\"alert\"."
+    },
+    {
+      "name": "...props",
+      "type": "InputHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "InputProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Visible label; always rendered and tied to the control with htmlFor."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "Helper copy linked through aria-describedby."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true,
+          "description": "Error copy linked through aria-describedby; also sets aria-invalid and role=\"alert\"."
+        }
+      ],
+      "heritage": [
+        "InputHTMLAttributes<HTMLInputElement>"
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "typeName": "MegaMenuMorphProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "MegaMenuItem[]",
+      "required": false,
+      "defaultValue": "sampleItems",
+      "description": ""
+    },
+    {
+      "name": "brand",
+      "type": "{ name: string; mark?: ReactNode; href?: string }",
+      "required": false,
+      "defaultValue": "sampleBrand",
+      "description": ""
+    },
+    {
+      "name": "actions",
+      "type": "MegaMenuAction[]",
+      "required": false,
+      "defaultValue": "sampleActions",
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": false,
+      "description": "The open menu, controlled. null keeps every menu closed."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "current",
+      "type": "string",
+      "required": false,
+      "description": "Value of the section that holds the current page."
+    },
+    {
+      "name": "openDelay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "90",
+      "description": "How long in ms the pointer rests on a trigger before the first menu opens."
+    },
+    {
+      "name": "closeDelay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "240",
+      "description": "Grace period in ms after the pointer leaves the page head and the menu."
+    },
+    {
+      "name": "collapseBelow",
+      "type": "number | \"auto\"",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": "Width in px below which the sections fold into the accordion sheet. \"auto\" measures the full row."
+    },
+    {
+      "name": "showSafeArea",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Draws the safe triangle from the pointer to the top corners of the open menu."
+    },
+    {
+      "name": "onNavigate",
+      "type": "(destination: MegaMenuDestination) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Main\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "MegaMenuMorphProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "MegaMenuItem[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "brand",
+          "type": "{ name: string; mark?: ReactNode; href?: string }",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "MegaMenuAction[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": "The open menu, controlled. null keeps every menu closed."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "current",
+          "type": "string",
+          "optional": true,
+          "description": "Value of the section that holds the current page."
+        },
+        {
+          "name": "openDelay",
+          "type": "number",
+          "optional": true,
+          "description": "How long in ms the pointer rests on a trigger before the first menu opens."
+        },
+        {
+          "name": "closeDelay",
+          "type": "number",
+          "optional": true,
+          "description": "Grace period in ms after the pointer leaves the page head and the menu."
+        },
+        {
+          "name": "collapseBelow",
+          "type": "number | \"auto\"",
+          "optional": true,
+          "description": "Width in px below which the sections fold into the accordion sheet. \"auto\" measures the full row."
+        },
+        {
+          "name": "showSafeArea",
+          "type": "boolean",
+          "optional": true,
+          "description": "Draws the safe triangle from the pointer to the top corners of the open menu."
+        },
+        {
+          "name": "onNavigate",
+          "type": "(destination: MegaMenuDestination) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

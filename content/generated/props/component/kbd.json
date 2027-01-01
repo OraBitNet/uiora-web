@@ -1,0 +1,108 @@
+{
+  "typeName": "KbdProps",
+  "props": [
+    {
+      "name": "keys",
+      "type": "string | readonly string[]",
+      "required": false,
+      "description": "Shortcut, written as \"mod+shift+p\" or [\"mod\", \"enter\"]. mod reads as ⌘ on Apple platforms and as Ctrl elsewhere."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Single custom keycap when keys is unset, such as <Kbd>Esc</Kbd>. A plain string also works with listen."
+    },
+    {
+      "name": "size",
+      "type": "\"sm\" | \"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": "Keycap height 18 / 22 / 28px. Use sm in body text, md in menus and lists, lg for prominent hints."
+    },
+    {
+      "name": "platform",
+      "type": "\"auto\" | \"mac\" | \"pc\"",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": "Which platform's symbols to draw. auto corrects itself right after hydration."
+    },
+    {
+      "name": "listen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Presses every cap while the matching keys are held anywhere on the page."
+    },
+    {
+      "name": "pressed",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Presses every cap, for example hold for 150ms after a click fires the same action."
+    },
+    {
+      "name": "onTrigger",
+      "type": "(event: KeyboardEvent) => void",
+      "required": false,
+      "description": "Called when a full shortcut matches with listen on. Browser defaults are prevented and key repeats are ignored."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "KbdProps": {
+      "members": [
+        {
+          "name": "keys",
+          "type": "string | readonly string[]",
+          "optional": true,
+          "description": "Shortcut, written as \"mod+shift+p\" or [\"mod\", \"enter\"]. mod reads as ⌘ on Apple platforms and as Ctrl elsewhere."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Single custom keycap when keys is unset, such as <Kbd>Esc</Kbd>. A plain string also works with listen."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\" | \"lg\"",
+          "optional": true,
+          "description": "Keycap height 18 / 22 / 28px. Use sm in body text, md in menus and lists, lg for prominent hints."
+        },
+        {
+          "name": "platform",
+          "type": "\"auto\" | \"mac\" | \"pc\"",
+          "optional": true,
+          "description": "Which platform's symbols to draw. auto corrects itself right after hydration."
+        },
+        {
+          "name": "listen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Presses every cap while the matching keys are held anywhere on the page."
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Presses every cap, for example hold for 150ms after a click fires the same action."
+        },
+        {
+          "name": "onTrigger",
+          "type": "(event: KeyboardEvent) => void",
+          "optional": true,
+          "description": "Called when a full shortcut matches with listen on. Browser defaults are prevented and key repeats are ignored."
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLElement>, \"children\">"
+      ]
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "typeName": "MoneyInputProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "number | null",
+      "required": false,
+      "description": "Amount in minor units (cents for USD, yen for JPY). `null` is empty."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number | null, details: MoneyInputDetails) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "description": "ISO 4217 code, such as \"USD\"."
+    },
+    {
+      "name": "defaultCurrency",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"USD\"",
+      "description": ""
+    },
+    {
+      "name": "onCurrencyChange",
+      "type": "(currency: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "currencies",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[\"USD\", \"EUR\", \"GBP\", \"JPY\", \"CAD\", \"AUD\", \"CHF\", \"INR\"]",
+      "description": "Codes offered by the currency menu. Pass one code to hide the menu."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "description": "Lowest amount in minor units. Checked when the field loses focus."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "description": "Highest amount in minor units. Typing past it is refused with a nudge."
+    },
+    {
+      "name": "quickAdd",
+      "type": "number[]",
+      "required": false,
+      "defaultValue": "[10, 50, 100]",
+      "description": "Quick add chips in major units. Pass an empty array to hide them."
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": "Arrow keys move by this many minor units. Defaults to one major unit; Shift moves ten times as far."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Formatting locale. Fixed by default so server and client render the same digits."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Replaces the built-in range message."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Adds a hidden input carrying the amount in minor units."
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onBlur",
+      "type": "(event: ReactFocusEvent<HTMLInputElement>) => void",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "MoneyInputProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "number | null",
+          "optional": true,
+          "description": "Amount in minor units (cents for USD, yen for JPY). `null` is empty."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number | null, details: MoneyInputDetails) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true,
+          "description": "ISO 4217 code, such as \"USD\"."
+        },
+        {
+          "name": "defaultCurrency",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCurrencyChange",
+          "type": "(currency: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "currencies",
+          "type": "string[]",
+          "optional": true,
+          "description": "Codes offered by the currency menu. Pass one code to hide the menu."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": "Lowest amount in minor units. Checked when the field loses focus."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Highest amount in minor units. Typing past it is refused with a nudge."
+        },
+        {
+          "name": "quickAdd",
+          "type": "number[]",
+          "optional": true,
+          "description": "Quick add chips in major units. Pass an empty array to hide them."
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "Arrow keys move by this many minor units. Defaults to one major unit; Shift moves ten times as far."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Formatting locale. Fixed by default so server and client render the same digits."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true,
+          "description": "Replaces the built-in range message."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Adds a hidden input carrying the amount in minor units."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onBlur",
+          "type": "(event: ReactFocusEvent<HTMLInputElement>) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

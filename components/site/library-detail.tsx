@@ -10,18 +10,17 @@ import { ItemHistory } from "@/components/site/changelog";
 import { PageActions } from "@/components/site/page-actions";
 import { Preview } from "@/components/site/preview";
 import { PreviewHints } from "@/components/site/preview-hints";
-import { a11y } from "@/content/a11y";
 import { blockCodeExampleFor } from "@/content/block-examples";
 import { getItemChangeCount } from "@/content/changelog";
 import { docBlocksFor } from "@/content/doc-template";
 import type { DocBlockContext } from "@/content/doc-template";
 import { getDetail } from "@/content/details";
 import generatedExamples from "@/content/generated/examples.json";
+import { loadItemDocs } from "@/content/item-docs";
 import { itemDocPath, KIND_LABELS } from "@/content/library";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
 import { buildBlockMarkdown, buildScreenMarkdown, importSnippetFor } from "@/content/markdown";
-import { props } from "@/content/props";
 import { statusMeta } from "@/content/status";
 import { installCommandFor } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
@@ -53,7 +52,7 @@ export function libraryMetadata(item: RegistryItem | undefined): Metadata {
   };
 }
 
-export function LibraryDetail({
+export async function LibraryDetail({
   item,
   kind,
 }: {
@@ -70,13 +69,17 @@ export function LibraryDetail({
   const related = libraryItems
     .filter((entry) => entry.kind === kind && entry.name !== item.name)
     .slice(0, 6);
-  const rows = props[item.name] ?? [];
-  const notes = a11y[item.name] ?? [];
+  const documentation = await loadItemDocs(item);
+  const rows = documentation.zh.props;
+  const notes = documentation.zh.a11y;
   const detail = getDetail(item.name);
   const importSnippet = importSnippetFor(item);
   const whenToUse = item.whenToUseZh ?? item.whenToUse;
   const hasSampleData = (item.sampleData ?? []).length > 0;
-  const markdown = kind === "block" ? buildBlockMarkdown(item, "zh") : buildScreenMarkdown(item, "zh");
+  const markdown =
+    kind === "block"
+      ? await buildBlockMarkdown(item, "zh", documentation.zh)
+      : await buildScreenMarkdown(item, "zh", documentation.zh);
 
   const context: DocBlockContext = {
     hasWhenToUse: Boolean(whenToUse),

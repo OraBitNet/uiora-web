@@ -1,0 +1,214 @@
+{
+  "typeName": "LinkUnfurlProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Message #lisbon-offsite\"",
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Message #lisbon-offsite\"",
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Found a place for the offsite, take a look\"",
+      "description": ""
+    },
+    {
+      "name": "samples",
+      "type": "LinkUnfurlPreview[]",
+      "required": false,
+      "defaultValue": "DEFAULT_SAMPLES",
+      "description": ""
+    },
+    {
+      "name": "resolve",
+      "type": "(url: string, signal: AbortSignal) => Promise<LinkUnfurlPreview | null>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoExpand",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "sendLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Send message\"",
+      "description": ""
+    },
+    {
+      "name": "onSend",
+      "type": "(message: LinkUnfurlMessage) => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LinkUnfurlProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "samples",
+          "type": "LinkUnfurlPreview[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "resolve",
+          "type": "(url: string, signal: AbortSignal) => Promise<LinkUnfurlPreview | null>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoExpand",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "sendLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSend",
+          "type": "(message: LinkUnfurlMessage) => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\" | \"onSubmit\">"
+      ]
+    },
+    "PreviewCardProps": {
+      "members": [
+        {
+          "name": "entry",
+          "type": "LinkEntry & { preview: LinkUnfurlPreview }",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onClosed",
+          "type": "(id: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCollapse",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

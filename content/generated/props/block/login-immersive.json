@@ -1,0 +1,99 @@
+{
+  "typeName": "LoginImmersiveProps",
+  "props": [
+    {
+      "name": "onSignIn",
+      "type": "(email: string, method: LoginImmersiveMethod) => void",
+      "required": false,
+      "description": "Called once the simulated sign in succeeds."
+    },
+    {
+      "name": "resendSeconds",
+      "type": "number",
+      "required": false,
+      "defaultValue": "30",
+      "description": "Seconds before another link can be sent."
+    },
+    {
+      "name": "termsHref",
+      "type": "string",
+      "required": false,
+      "description": "Terms link. Without it the preview explains where the link would go."
+    },
+    {
+      "name": "privacyHref",
+      "type": "string",
+      "required": false,
+      "description": "Privacy link. Without it the preview explains where the link would go."
+    },
+    {
+      "name": "expiresInMinutes",
+      "type": "number",
+      "required": false,
+      "defaultValue": "15",
+      "description": "How long the link stays valid, in minutes. Display only."
+    },
+    {
+      "name": "photoSrc",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"/media/photos/sea-at-dusk.jpg\"",
+      "description": "Background photo for the screen."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LoginImmersiveProps": {
+      "members": [
+        {
+          "name": "onSignIn",
+          "type": "(email: string, method: LoginImmersiveMethod) => void",
+          "optional": true,
+          "description": "Called once the simulated sign in succeeds."
+        },
+        {
+          "name": "resendSeconds",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds before another link can be sent."
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "optional": true,
+          "description": "Terms link. Without it the preview explains where the link would go."
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "optional": true,
+          "description": "Privacy link. Without it the preview explains where the link would go."
+        },
+        {
+          "name": "expiresInMinutes",
+          "type": "number",
+          "optional": true,
+          "description": "How long the link stays valid, in minutes. Display only."
+        },
+        {
+          "name": "photoSrc",
+          "type": "string",
+          "optional": true,
+          "description": "Background photo for the screen."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

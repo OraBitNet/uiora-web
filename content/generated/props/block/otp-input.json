@@ -1,0 +1,137 @@
+{
+  "typeName": "OtpInputProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible label and group name; each slot is labelled with it plus its position."
+    },
+    {
+      "name": "length",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6",
+      "description": "Number of slots."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Current code. Controlled: update it from onChange."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": "Called with the full code after every edit or paste."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": "Helper text below the slots."
+    },
+    {
+      "name": "error",
+      "type": "string",
+      "required": false,
+      "description": "Error text. Sets aria-invalid and nudges the row once when it changes."
+    },
+    {
+      "name": "inputMode",
+      "type": "\"numeric\" | \"text\"",
+      "required": false,
+      "defaultValue": "\"numeric\"",
+      "description": "numeric strips non-digits."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Focuses the first slot on mount."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "OtpInputProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Visible label and group name; each slot is labelled with it plus its position."
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "optional": true,
+          "description": "Number of slots."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": "Current code. Controlled: update it from onChange."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": "Called with the full code after every edit or paste."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": "Helper text below the slots."
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "optional": true,
+          "description": "Error text. Sets aria-invalid and nudges the row once when it changes."
+        },
+        {
+          "name": "inputMode",
+          "type": "\"numeric\" | \"text\"",
+          "optional": true,
+          "description": "numeric strips non-digits."
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": "Focuses the first slot on mount."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

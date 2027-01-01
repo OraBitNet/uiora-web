@@ -1,0 +1,113 @@
+{
+  "typeName": "UsageMeterProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured, such as \"Workspace storage\"."
+    },
+    {
+      "name": "segments",
+      "type": "UsageMeterSegment[]",
+      "required": true,
+      "description": "Used amounts in display order. Up to four read clearly."
+    },
+    {
+      "name": "limit",
+      "type": "number",
+      "required": true,
+      "description": "The plan limit, in the same unit as the segments."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "decimals",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Digits after the decimal point."
+    },
+    {
+      "name": "freeLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Free\"",
+      "description": ""
+    },
+    {
+      "name": "overLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Over limit\"",
+      "description": ""
+    },
+    {
+      "name": "warnAt",
+      "type": "number",
+      "required": false,
+      "defaultValue": ".9",
+      "description": "Share of the limit at which the meter warns that it is almost full."
+    }
+  ],
+  "interfaces": {
+    "UsageMeterProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured, such as \"Workspace storage\"."
+        },
+        {
+          "name": "segments",
+          "type": "UsageMeterSegment[]",
+          "optional": false,
+          "description": "Used amounts in display order. Up to four read clearly."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "optional": false,
+          "description": "The plan limit, in the same unit as the segments."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "optional": true,
+          "description": "Digits after the decimal point."
+        },
+        {
+          "name": "freeLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "overLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "warnAt",
+          "type": "number",
+          "optional": true,
+          "description": "Share of the limit at which the meter warns that it is almost full."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

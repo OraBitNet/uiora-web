@@ -1,0 +1,48 @@
+{
+  "typeName": "SignupFormProps",
+  "props": [
+    {
+      "name": "onSubmit",
+      "type": "(details: SignupDetails) => void | Promise<void>",
+      "required": false,
+      "description": "Receives the details once every field is valid. Throw to show a submit error."
+    },
+    {
+      "name": "serverError",
+      "type": "string | null",
+      "required": false,
+      "description": "An error from your API, shown above the submit button."
+    },
+    {
+      "name": "onProvider",
+      "type": "(provider: Provider) => void",
+      "required": false,
+      "description": "Called when someone picks a single sign-on provider. The preview simulates the redirect."
+    }
+  ],
+  "interfaces": {
+    "SignupFormProps": {
+      "members": [
+        {
+          "name": "onSubmit",
+          "type": "(details: SignupDetails) => void | Promise<void>",
+          "optional": true,
+          "description": "Receives the details once every field is valid. Throw to show a submit error."
+        },
+        {
+          "name": "serverError",
+          "type": "string | null",
+          "optional": true,
+          "description": "An error from your API, shown above the submit button."
+        },
+        {
+          "name": "onProvider",
+          "type": "(provider: Provider) => void",
+          "optional": true,
+          "description": "Called when someone picks a single sign-on provider. The preview simulates the redirect."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

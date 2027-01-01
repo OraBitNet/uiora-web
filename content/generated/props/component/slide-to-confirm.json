@@ -1,0 +1,163 @@
+{
+  "typeName": "SlideToConfirmProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Slide to pay\"",
+      "description": ""
+    },
+    {
+      "name": "confirmedLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Paid\"",
+      "description": ""
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Processing\"",
+      "description": ""
+    },
+    {
+      "name": "errorLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Payment failed, slide to retry\"",
+      "description": ""
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "threshold",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.9",
+      "description": ""
+    },
+    {
+      "name": "resetAfter",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hint",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SlideToConfirmProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "confirmedLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "errorLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "threshold",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hint",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

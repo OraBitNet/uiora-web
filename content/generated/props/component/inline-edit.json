@@ -1,0 +1,123 @@
+{
+  "typeName": "InlineEditProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The saved value. A new value from outside replaces the text while it is not being edited."
+    },
+    {
+      "name": "onSave",
+      "type": "(next: string) => void | Promise<unknown>",
+      "required": true,
+      "description": "Persists the new value. Return a promise to show the saving state, and reject it to roll back."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Accessible name, for example “Project name”."
+    },
+    {
+      "name": "validate",
+      "type": "(next: string) => string | null | undefined",
+      "required": false,
+      "description": "Returns a message when the draft cannot be saved."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Shown when the value is empty."
+    },
+    {
+      "name": "multiline",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Wraps onto several lines and grows in height. Enter still saves; Shift+Enter adds a line break."
+    },
+    {
+      "name": "variant",
+      "type": "\"title\" | \"body\"",
+      "required": false,
+      "defaultValue": "\"title\"",
+      "description": "`title` for names and headings, `body` for descriptions."
+    },
+    {
+      "name": "as",
+      "type": "\"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\"",
+      "required": false,
+      "description": "The element that holds the text, so a title can stay a heading."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "InlineEditProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": "The saved value. A new value from outside replaces the text while it is not being edited."
+        },
+        {
+          "name": "onSave",
+          "type": "(next: string) => void | Promise<unknown>",
+          "optional": false,
+          "description": "Persists the new value. Return a promise to show the saving state, and reject it to roll back."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Accessible name, for example “Project name”."
+        },
+        {
+          "name": "validate",
+          "type": "(next: string) => string | null | undefined",
+          "optional": true,
+          "description": "Returns a message when the draft cannot be saved."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Shown when the value is empty."
+        },
+        {
+          "name": "multiline",
+          "type": "boolean",
+          "optional": true,
+          "description": "Wraps onto several lines and grows in height. Enter still saves; Shift+Enter adds a line break."
+        },
+        {
+          "name": "variant",
+          "type": "\"title\" | \"body\"",
+          "optional": true,
+          "description": "`title` for names and headings, `body` for descriptions."
+        },
+        {
+          "name": "as",
+          "type": "\"span\" | \"p\" | \"h1\" | \"h2\" | \"h3\"",
+          "optional": true,
+          "description": "The element that holds the text, so a title can stay a heading."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

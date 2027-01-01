@@ -1,0 +1,180 @@
+{
+  "typeName": "AgentCursorProps",
+  "props": [
+    {
+      "name": "blocks",
+      "type": "DocBlock[]",
+      "required": false,
+      "description": "The document as title, heading and paragraph blocks. Compared by content."
+    },
+    {
+      "name": "meta",
+      "type": "string",
+      "required": false,
+      "description": "A muted line below the title, such as the owner and target date."
+    },
+    {
+      "name": "edits",
+      "type": "AgentEdit[]",
+      "required": false,
+      "description": "Edits played in order. Ignored when `run` is supplied."
+    },
+    {
+      "name": "run",
+      "type": "(signal: AbortSignal) => Promise<AgentEdit[]>",
+      "required": false,
+      "description": "Produces the edits for this run. The signal aborts on Stop or unmount."
+    },
+    {
+      "name": "agent",
+      "type": "AgentCursorAgent",
+      "required": false,
+      "defaultValue": "{ name: \"Claude\" }",
+      "description": "The agent identity, mark, and cursor color."
+    },
+    {
+      "name": "collaborator",
+      "type": "AgentCursorCollaborator | null",
+      "required": false,
+      "defaultValue": "{ name: \"Emma Collins\" }",
+      "description": "A second, human cursor. Set null to hide it."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Starts once when the card first enters view."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "description": "Replays the built-in sample after review. Off for supplied edits."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Playback speed multiplier."
+    },
+    {
+      "name": "onAccept",
+      "type": "(blocks: DocBlock[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onUndo",
+      "type": "(blocks: DocBlock[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPhaseChange",
+      "type": "(phase: AgentCursorPhase) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "simulated",
+      "type": "boolean",
+      "required": false,
+      "description": "Marks the built-in run as simulated in the live-region announcement."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentCursorProps": {
+      "members": [
+        {
+          "name": "blocks",
+          "type": "DocBlock[]",
+          "optional": true,
+          "description": "The document as title, heading and paragraph blocks. Compared by content."
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "optional": true,
+          "description": "A muted line below the title, such as the owner and target date."
+        },
+        {
+          "name": "edits",
+          "type": "AgentEdit[]",
+          "optional": true,
+          "description": "Edits played in order. Ignored when `run` is supplied."
+        },
+        {
+          "name": "run",
+          "type": "(signal: AbortSignal) => Promise<AgentEdit[]>",
+          "optional": true,
+          "description": "Produces the edits for this run. The signal aborts on Stop or unmount."
+        },
+        {
+          "name": "agent",
+          "type": "AgentCursorAgent",
+          "optional": true,
+          "description": "The agent identity, mark, and cursor color."
+        },
+        {
+          "name": "collaborator",
+          "type": "AgentCursorCollaborator | null",
+          "optional": true,
+          "description": "A second, human cursor. Set null to hide it."
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": "Starts once when the card first enters view."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true,
+          "description": "Replays the built-in sample after review. Off for supplied edits."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": "Playback speed multiplier."
+        },
+        {
+          "name": "onAccept",
+          "type": "(blocks: DocBlock[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onUndo",
+          "type": "(blocks: DocBlock[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPhaseChange",
+          "type": "(phase: AgentCursorPhase) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "simulated",
+          "type": "boolean",
+          "optional": true,
+          "description": "Marks the built-in run as simulated in the live-region announcement."
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+      ]
+    }
+  }
+}

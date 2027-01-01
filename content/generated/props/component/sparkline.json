@@ -1,0 +1,149 @@
+{
+  "typeName": "SparklineProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "number[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "change",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "tone",
+      "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"accent\"",
+      "description": ""
+    },
+    {
+      "name": "width",
+      "type": "number",
+      "required": false,
+      "defaultValue": "160",
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "52",
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "string[]",
+      "required": false,
+      "description": "One label per point, such as a date. It replaces the change while that point is scrubbed."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number, index: number) => string",
+      "required": false,
+      "description": "Formats a scrubbed point for the headline. Defaults to a grouped number."
+    },
+    {
+      "name": "area",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "A quiet neutral fill under the line."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Pointer and keyboard scrubbing through the points."
+    }
+  ],
+  "interfaces": {
+    "SparklineProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "number[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "change",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "width",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "string[]",
+          "optional": true,
+          "description": "One label per point, such as a date. It replaces the change while that point is scrubbed."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, index: number) => string",
+          "optional": true,
+          "description": "Formats a scrubbed point for the headline. Defaults to a grouped number."
+        },
+        {
+          "name": "area",
+          "type": "boolean",
+          "optional": true,
+          "description": "A quiet neutral fill under the line."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "optional": true,
+          "description": "Pointer and keyboard scrubbing through the points."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

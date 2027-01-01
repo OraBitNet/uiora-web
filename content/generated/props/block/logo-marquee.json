@@ -1,0 +1,64 @@
+{
+  "typeName": "LogoMarqueeProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Connected tools\"",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Design, discuss and ship with the apps you use every day.\"",
+      "description": ""
+    },
+    {
+      "name": "brands",
+      "type": "LogoMarqueeBrand[]",
+      "required": false,
+      "defaultValue": "logoMarqueeBrands",
+      "description": ""
+    },
+    {
+      "name": "tone",
+      "type": "LogoMarqueeTone",
+      "required": false,
+      "defaultValue": "\"color\"",
+      "description": "`color` reads each mark at full contrast; `mono` keeps every mark in the secondary text color."
+    }
+  ],
+  "interfaces": {
+    "LogoMarqueeProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "brands",
+          "type": "LogoMarqueeBrand[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "LogoMarqueeTone",
+          "optional": true,
+          "description": "`color` reads each mark at full contrast; `mono` keeps every mark in the secondary text color."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

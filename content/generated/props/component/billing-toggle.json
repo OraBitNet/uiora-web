@@ -1,0 +1,128 @@
+{
+  "typeName": "BillingToggleProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "options",
+      "type": "BillingToggleOption[]",
+      "required": false,
+      "defaultValue": "DEFAULT_OPTIONS",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Billing period\"",
+      "description": "Accessible name of the group."
+    },
+    {
+      "name": "size",
+      "type": "\"md\" | \"lg\"",
+      "required": false,
+      "defaultValue": "\"md\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "BillingToggleProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "BillingToggleOption[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the group."
+        },
+        {
+          "name": "size",
+          "type": "\"md\" | \"lg\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "BillingPriceProps": {
+      "members": [
+        {
+          "name": "amount",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "optional": true,
+          "description": "Period after the price, e.g. \"per month\". Swaps in place when it changes."
+        },
+        {
+          "name": "was",
+          "type": "number",
+          "optional": true,
+          "description": "Previous price, shown struck through when it is higher than `amount`."
+        },
+        {
+          "name": "decimals",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

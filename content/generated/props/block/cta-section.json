@@ -1,0 +1,146 @@
+{
+  "typeName": "CtaSectionProps",
+  "props": [
+    {
+      "name": "variant",
+      "type": "\"centered\" | \"split\" | \"banner\"",
+      "required": false,
+      "defaultValue": "\"centered\"",
+      "description": "`centered` is a closing section, `split` sits beside a product visual, `banner` is one dismissible line."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "primaryAction",
+      "type": "CtaAction",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "secondaryAction",
+      "type": "CtaAction | null",
+      "required": false,
+      "description": "Not shown in the banner variant. Pass null to hide it."
+    },
+    {
+      "name": "note",
+      "type": "string",
+      "required": false,
+      "description": "Small print under the actions in the centered variant, such as \"No credit card required\"."
+    },
+    {
+      "name": "faces",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "ctaFaces",
+      "description": "Faces beside the note in the centered variant. Pass an empty array to hide them."
+    },
+    {
+      "name": "points",
+      "type": "string[]",
+      "required": false,
+      "description": "Short benefit lines in the split variant."
+    },
+    {
+      "name": "visual",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Replaces the split variant's setup card."
+    },
+    {
+      "name": "onDismiss",
+      "type": "() => void",
+      "required": false,
+      "description": "Banner only: shows a dismiss button and calls this after it closes."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CtaSectionProps": {
+      "members": [
+        {
+          "name": "variant",
+          "type": "\"centered\" | \"split\" | \"banner\"",
+          "optional": true,
+          "description": "`centered` is a closing section, `split` sits beside a product visual, `banner` is one dismissible line."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "primaryAction",
+          "type": "CtaAction",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "secondaryAction",
+          "type": "CtaAction | null",
+          "optional": true,
+          "description": "Not shown in the banner variant. Pass null to hide it."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "optional": true,
+          "description": "Small print under the actions in the centered variant, such as \"No credit card required\"."
+        },
+        {
+          "name": "faces",
+          "type": "string[]",
+          "optional": true,
+          "description": "Faces beside the note in the centered variant. Pass an empty array to hide them."
+        },
+        {
+          "name": "points",
+          "type": "string[]",
+          "optional": true,
+          "description": "Short benefit lines in the split variant."
+        },
+        {
+          "name": "visual",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Replaces the split variant's setup card."
+        },
+        {
+          "name": "onDismiss",
+          "type": "() => void",
+          "optional": true,
+          "description": "Banner only: shows a dismiss button and calls this after it closes."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

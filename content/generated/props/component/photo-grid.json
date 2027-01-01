@@ -1,0 +1,119 @@
+{
+  "typeName": "PhotoGridProps",
+  "props": [
+    {
+      "name": "photos",
+      "type": "GridPhoto[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "zoomLevels",
+      "type": "number[]",
+      "required": false,
+      "defaultValue": "defaults",
+      "description": ""
+    },
+    {
+      "name": "defaultColumns",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": ""
+    },
+    {
+      "name": "onColumnsChange",
+      "type": "(columns: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultFavorites",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onFavoriteChange",
+      "type": "(id: string, favorite: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onViewerChange",
+      "type": "(id: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "PhotoGridProps": {
+      "members": [
+        {
+          "name": "photos",
+          "type": "GridPhoto[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "zoomLevels",
+          "type": "number[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultColumns",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onColumnsChange",
+          "type": "(columns: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultFavorites",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFavoriteChange",
+          "type": "(id: string, favorite: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onViewerChange",
+          "type": "(id: string | null) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ]
+    }
+  }
+}

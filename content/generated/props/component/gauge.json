@@ -1,0 +1,99 @@
+{
+  "typeName": "GaugeProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "100",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "detail",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "tone",
+      "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+      "required": false,
+      "defaultValue": "\"accent\"",
+      "description": ""
+    },
+    {
+      "name": "thresholds",
+      "type": "GaugeThreshold[]",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "GaugeProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "detail",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"success\" | \"warning\" | \"danger\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "thresholds",
+          "type": "GaugeThreshold[]",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

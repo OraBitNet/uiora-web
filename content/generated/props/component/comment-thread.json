@@ -1,0 +1,275 @@
+{
+  "typeName": "CommentThreadProps",
+  "props": [
+    {
+      "name": "comments",
+      "type": "ThreadComment[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultComments",
+      "type": "ThreadComment[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onCommentsChange",
+      "type": "(comments: ThreadComment[], event: CommentThreadEvent) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "currentUser",
+      "type": "CommentAuthor",
+      "required": true,
+      "description": "The person writing. Their comments can be edited and deleted."
+    },
+    {
+      "name": "people",
+      "type": "CommentAuthor[]",
+      "required": false,
+      "description": "People who can be mentioned. Defaults to everyone in the thread."
+    },
+    {
+      "name": "resolved",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultResolved",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onResolvedChange",
+      "type": "(resolved: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "ReactNode",
+      "required": false,
+      "description": "What the thread is about, shown in its header, such as \"Hero headline\"."
+    },
+    {
+      "name": "reactions",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "DEFAULT_REACTIONS",
+      "description": "Emoji offered by the reaction picker."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Reply, or @mention someone\"",
+      "description": ""
+    },
+    {
+      "name": "maxDepth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2",
+      "description": "Replies deeper than this attach to the deepest allowed parent. Defaults to 2."
+    },
+    {
+      "name": "nowLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Just now\"",
+      "description": "Label for comments written now."
+    },
+    {
+      "name": "labels",
+      "type": "CommentThreadLabels",
+      "required": false,
+      "description": "Words for localization. Leave out any key to keep its English default."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CommentThreadProps": {
+      "members": [
+        {
+          "name": "comments",
+          "type": "ThreadComment[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultComments",
+          "type": "ThreadComment[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCommentsChange",
+          "type": "(comments: ThreadComment[], event: CommentThreadEvent) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "currentUser",
+          "type": "CommentAuthor",
+          "optional": false,
+          "description": "The person writing. Their comments can be edited and deleted."
+        },
+        {
+          "name": "people",
+          "type": "CommentAuthor[]",
+          "optional": true,
+          "description": "People who can be mentioned. Defaults to everyone in the thread."
+        },
+        {
+          "name": "resolved",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultResolved",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onResolvedChange",
+          "type": "(resolved: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "What the thread is about, shown in its header, such as \"Hero headline\"."
+        },
+        {
+          "name": "reactions",
+          "type": "string[]",
+          "optional": true,
+          "description": "Emoji offered by the reaction picker."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "optional": true,
+          "description": "Replies deeper than this attach to the deepest allowed parent. Defaults to 2."
+        },
+        {
+          "name": "nowLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Label for comments written now."
+        },
+        {
+          "name": "labels",
+          "type": "CommentThreadLabels",
+          "optional": true,
+          "description": "Words for localization. Leave out any key to keep its English default."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ComposerProps": {
+      "members": [
+        {
+          "name": "people",
+          "type": "CommentAuthor[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "initial",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "submitLabel",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "focusKey",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSubmit",
+          "type": "(body: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "leading",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "mentionsLabel",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

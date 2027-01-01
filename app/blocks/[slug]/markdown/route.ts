@@ -21,7 +21,7 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  return new Response(buildBlockMarkdown(item, "en"), {
+  return new Response(await buildBlockMarkdown(item, "en"), {
     headers: { "content-type": "text/markdown; charset=utf-8" },
   });
 }

@@ -1,0 +1,134 @@
+{
+  "typeName": "InkFluidProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content drawn above the ink, such as a hero heading and actions."
+    },
+    {
+      "name": "intensity",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.5",
+      "description": "How dark the ink gets, from 0 to 1."
+    },
+    {
+      "name": "tint",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.8",
+      "description": "How much fresh ink takes --accent, from 0 to 1."
+    },
+    {
+      "name": "force",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0.5",
+      "description": "How hard the pointer stirs, from 0 to 1."
+    },
+    {
+      "name": "ambient",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "A slow stir while nobody interacts, starting 1.2s after the last pointer move."
+    },
+    {
+      "name": "interactive",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Lets the pointer stir the ink."
+    },
+    {
+      "name": "quality",
+      "type": "\"low\" | \"medium\" | \"high\"",
+      "required": false,
+      "defaultValue": "\"medium\"",
+      "description": "Simulation density and canvas resolution."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "InkFluidProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Content drawn above the ink, such as a hero heading and actions."
+        },
+        {
+          "name": "intensity",
+          "type": "number",
+          "optional": true,
+          "description": "How dark the ink gets, from 0 to 1."
+        },
+        {
+          "name": "tint",
+          "type": "number",
+          "optional": true,
+          "description": "How much fresh ink takes --accent, from 0 to 1."
+        },
+        {
+          "name": "force",
+          "type": "number",
+          "optional": true,
+          "description": "How hard the pointer stirs, from 0 to 1."
+        },
+        {
+          "name": "ambient",
+          "type": "boolean",
+          "optional": true,
+          "description": "A slow stir while nobody interacts, starting 1.2s after the last pointer move."
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "optional": true,
+          "description": "Lets the pointer stir the ink."
+        },
+        {
+          "name": "quality",
+          "type": "\"low\" | \"medium\" | \"high\"",
+          "optional": true,
+          "description": "Simulation density and canvas resolution."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ]
+    }
+  }
+}

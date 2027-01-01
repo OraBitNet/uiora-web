@@ -1,0 +1,134 @@
+{
+  "typeName": "CalendarProps",
+  "props": [
+    {
+      "name": "value",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(date: Date) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "month",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onMonthChange",
+      "type": "(month: Date) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabledDates",
+      "type": "(date: Date) => boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "showToday",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Adds a Today button that slides back to the current month and selects today when it is available."
+    }
+  ],
+  "interfaces": {
+    "CalendarProps": {
+      "members": [
+        {
+          "name": "value",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "month",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onMonthChange",
+          "type": "(month: Date) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabledDates",
+          "type": "(date: Date) => boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showToday",
+          "type": "boolean",
+          "optional": true,
+          "description": "Adds a Today button that slides back to the current month and selects today when it is available."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

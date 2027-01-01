@@ -1,0 +1,166 @@
+{
+  "typeName": "WalletStackProps",
+  "props": [
+    {
+      "name": "cards",
+      "type": "WalletStackCard[]",
+      "required": true,
+      "description": "Cards in stack order, with the first card in front."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Wallet\"",
+      "description": "Heading above the stack and accessible name of the wallet."
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"USD\"",
+      "description": "ISO currency code used for balances and activity."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Locale used for number formatting."
+    },
+    {
+      "name": "onSelectedChange",
+      "type": "(card: WalletStackCard | null) => void",
+      "required": false,
+      "description": "Called with an opened card, or null when it returns to the stack."
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "WalletStackProps": {
+      "members": [
+        {
+          "name": "cards",
+          "type": "WalletStackCard[]",
+          "optional": false,
+          "description": "Cards in stack order, with the first card in front."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Heading above the stack and accessible name of the wallet."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "optional": true,
+          "description": "ISO currency code used for balances and activity."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Locale used for number formatting."
+        },
+        {
+          "name": "onSelectedChange",
+          "type": "(card: WalletStackCard | null) => void",
+          "optional": true,
+          "description": "Called with an opened card, or null when it returns to the stack."
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"children\">"
+      ]
+    },
+    "WalletCardProps": {
+      "members": [
+        {
+          "name": "card",
+          "type": "WalletStackCard",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "count",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "front",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tabbable",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "tilt",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "balanceText",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "selectedAbove",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "motionValues",
+          "type": "WalletMotionValues",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "() => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "slotRef",
+          "type": "(node: HTMLDivElement | null) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "buttonRef",
+          "type": "(node: HTMLButtonElement | null) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

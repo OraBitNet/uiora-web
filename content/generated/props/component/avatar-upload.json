@@ -1,0 +1,186 @@
+{
+  "typeName": "AvatarUploadProps",
+  "props": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Person's name, used for the initials fallback."
+    },
+    {
+      "name": "src",
+      "type": "string",
+      "required": false,
+      "description": "Current photo URL."
+    },
+    {
+      "name": "onUpload",
+      "type": "(image: Blob, context: AvatarUploadUploadContext) => Promise<string | void>",
+      "required": true,
+      "description": "Receives the cropped square image. Resolve with the stored URL, or with nothing to keep the local crop."
+    },
+    {
+      "name": "onRemove",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onError",
+      "type": "(error: AvatarUploadError) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "accept",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[\"image/png\", \"image/jpeg\", \"image/webp\"]",
+      "description": "Accepted MIME types."
+    },
+    {
+      "name": "maxSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "5 * 1024 * 1024",
+      "description": "Largest file in bytes, checked before the image is decoded."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "88",
+      "description": "Avatar diameter in px while not cropping."
+    },
+    {
+      "name": "outputSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "512",
+      "description": "Side of the square image passed to onUpload."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Avatar\"",
+      "description": "Heading beside the avatar and the group's accessible name."
+    },
+    {
+      "name": "hint",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Helper copy under the heading."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AvatarUploadProps": {
+      "members": [
+        {
+          "name": "name",
+          "type": "string",
+          "optional": false,
+          "description": "Person's name, used for the initials fallback."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "optional": true,
+          "description": "Current photo URL."
+        },
+        {
+          "name": "onUpload",
+          "type": "(image: Blob, context: AvatarUploadUploadContext) => Promise<string | void>",
+          "optional": false,
+          "description": "Receives the cropped square image. Resolve with the stored URL, or with nothing to keep the local crop."
+        },
+        {
+          "name": "onRemove",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onError",
+          "type": "(error: AvatarUploadError) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "accept",
+          "type": "string[]",
+          "optional": true,
+          "description": "Accepted MIME types."
+        },
+        {
+          "name": "maxSize",
+          "type": "number",
+          "optional": true,
+          "description": "Largest file in bytes, checked before the image is decoded."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Avatar diameter in px while not cropping."
+        },
+        {
+          "name": "outputSize",
+          "type": "number",
+          "optional": true,
+          "description": "Side of the square image passed to onUpload."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Heading beside the avatar and the group's accessible name."
+        },
+        {
+          "name": "hint",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Helper copy under the heading."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

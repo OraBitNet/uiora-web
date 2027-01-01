@@ -1,0 +1,108 @@
+{
+  "typeName": "ExpandableTextProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The text. Plain strings, paragraphs, and inline links all work; the whole text stays available to screen readers while clamped."
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": "How many lines show while collapsed."
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(expanded: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "moreLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Read more\"",
+      "description": "Toggle label while collapsed."
+    },
+    {
+      "name": "lessLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Show less\"",
+      "description": "Toggle label while open."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ExpandableTextProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The text. Plain strings, paragraphs, and inline links all work; the whole text stays available to screen readers while clamped."
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "optional": true,
+          "description": "How many lines show while collapsed."
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled open state."
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(expanded: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "moreLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Toggle label while collapsed."
+        },
+        {
+          "name": "lessLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Toggle label while open."
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"children\">"
+      ]
+    }
+  }
+}

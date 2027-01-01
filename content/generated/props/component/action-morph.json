@@ -1,0 +1,87 @@
+{
+  "typeName": "ActionMorphProps",
+  "props": [
+    {
+      "name": "actions",
+      "type": "ActionMorphAction[]",
+      "required": true,
+      "description": "The actions shown in the quick menu."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"New\"",
+      "description": "Accessible name of the floating button and title of the menu."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(submission: ActionMorphSubmission) => void | Promise<unknown>",
+      "required": false,
+      "description": "Runs when a form is submitted, or when a fieldless action is chosen."
+    },
+    {
+      "name": "corner",
+      "type": "\"end\" | \"start\"",
+      "required": false,
+      "defaultValue": "\"end\"",
+      "description": "Which bottom corner the surface grows from."
+    },
+    {
+      "name": "resetAfter",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1600",
+      "description": "How long the success check stays visible, in milliseconds."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ActionMorphProps": {
+      "members": [
+        {
+          "name": "actions",
+          "type": "ActionMorphAction[]",
+          "optional": false,
+          "description": "The actions shown in the quick menu."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the floating button and title of the menu."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(submission: ActionMorphSubmission) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Runs when a form is submitted, or when a fieldless action is chosen."
+        },
+        {
+          "name": "corner",
+          "type": "\"end\" | \"start\"",
+          "optional": true,
+          "description": "Which bottom corner the surface grows from."
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "optional": true,
+          "description": "How long the success check stays visible, in milliseconds."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

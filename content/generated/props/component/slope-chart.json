@@ -1,0 +1,183 @@
+{
+  "typeName": "SlopeChartProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "SlopeItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is measured, such as \"Conversion rate by channel\". Names the chart for assistive technology."
+    },
+    {
+      "name": "startLabel",
+      "type": "string",
+      "required": true,
+      "description": "Heading of the first column, such as \"Q1\"."
+    },
+    {
+      "name": "endLabel",
+      "type": "string",
+      "required": true,
+      "description": "Heading of the second column, such as \"Q2\"."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatChange",
+      "type": "(change: number, item: SlopeItem) => string",
+      "required": false,
+      "description": "Formats the change in the tooltip. Defaults to the difference in formatValue's terms."
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "description": "Plot height in pixels. Defaults to 44 pixels per item."
+    },
+    {
+      "name": "highlightKey",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": "The item drawn in the accent, such as the one the story is about."
+    },
+    {
+      "name": "activeKey",
+      "type": "string | null",
+      "required": false,
+      "description": "Controlled item in focus. The others fade while one is in focus."
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(key: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "ranks",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Rank movement beside each end value."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SlopeChartProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "SlopeItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is measured, such as \"Conversion rate by channel\". Names the chart for assistive technology."
+        },
+        {
+          "name": "startLabel",
+          "type": "string",
+          "optional": false,
+          "description": "Heading of the first column, such as \"Q1\"."
+        },
+        {
+          "name": "endLabel",
+          "type": "string",
+          "optional": false,
+          "description": "Heading of the second column, such as \"Q2\"."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "formatChange",
+          "type": "(change: number, item: SlopeItem) => string",
+          "optional": true,
+          "description": "Formats the change in the tooltip. Defaults to the difference in formatValue's terms."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": "Plot height in pixels. Defaults to 44 pixels per item."
+        },
+        {
+          "name": "highlightKey",
+          "type": "string | null",
+          "optional": true,
+          "description": "The item drawn in the accent, such as the one the story is about."
+        },
+        {
+          "name": "activeKey",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled item in focus. The others fade while one is in focus."
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(key: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ranks",
+          "type": "boolean",
+          "optional": true,
+          "description": "Rank movement beside each end value."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

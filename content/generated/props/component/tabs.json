@@ -1,0 +1,37 @@
+{
+  "typeName": "TabsProps",
+  "props": [
+    {
+      "name": "...props",
+      "type": "ComponentPropsWithoutRef",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TabsProps": {
+      "members": [],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof TabsPrimitive.Root>"
+      ]
+    },
+    "TabsListProps": {
+      "members": [],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof TabsPrimitive.List>"
+      ]
+    },
+    "TabsTriggerProps": {
+      "members": [],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger>"
+      ]
+    },
+    "TabsContentProps": {
+      "members": [],
+      "heritage": [
+        "ComponentPropsWithoutRef<typeof TabsPrimitive.Content>"
+      ]
+    }
+  }
+}

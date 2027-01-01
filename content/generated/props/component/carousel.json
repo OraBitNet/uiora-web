@@ -1,0 +1,136 @@
+{
+  "typeName": "CarouselProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the carousel for assistive technology, for example \"From the Harbour suites\"."
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": true,
+      "description": "One child per slide."
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "description": "Controlled active slide. Pair with `onIndexChange`."
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "slideSize",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"min(80cqw, 340px)\"",
+      "description": "Width of one slide as a CSS length. Use `cqw` for a share of the carousel width."
+    },
+    {
+      "name": "slideLabel",
+      "type": "(index: number, count: number) => string",
+      "required": false,
+      "defaultValue": "defaultSlideLabel",
+      "description": "Names each slide and its indicator. Defaults to \"2 of 5\"."
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "required": false,
+      "description": "Milliseconds per slide. Adds a play control that rotates through the slides; rotation pauses on hover, keyboard focus, and drag, and is unavailable with reduced motion."
+    },
+    {
+      "name": "autoplay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Starts rotating on mount. Off by default, so motion begins with the viewer."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CarouselProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Names the carousel for assistive technology, for example \"From the Harbour suites\"."
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "One child per slide."
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled active slide. Pair with `onIndexChange`."
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "slideSize",
+          "type": "string",
+          "optional": true,
+          "description": "Width of one slide as a CSS length. Use `cqw` for a share of the carousel width."
+        },
+        {
+          "name": "slideLabel",
+          "type": "(index: number, count: number) => string",
+          "optional": true,
+          "description": "Names each slide and its indicator. Defaults to \"2 of 5\"."
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds per slide. Adds a play control that rotates through the slides; rotation pauses on hover, keyboard focus, and drag, and is unavailable with reduced motion."
+        },
+        {
+          "name": "autoplay",
+          "type": "boolean",
+          "optional": true,
+          "description": "Starts rotating on mount. Off by default, so motion begins with the viewer."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

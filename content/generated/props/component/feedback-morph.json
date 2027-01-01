@@ -1,0 +1,153 @@
+{
+  "typeName": "FeedbackMorphProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Send feedback\"",
+      "description": "The pill's label."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"How is it going?\"",
+      "description": "Question at the top of the panel."
+    },
+    {
+      "name": "moods",
+      "type": "FeedbackMood[]",
+      "required": false,
+      "defaultValue": "defaultFeedbackMoods",
+      "description": "Mood faces; five read best, three or more work."
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Tell us what you think\"",
+      "description": "Prompt in the empty note before a mood is picked."
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "defaultValue": "500",
+      "description": "Character limit of the note."
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Thanks, we read every note\"",
+      "description": "Text in the success pill."
+    },
+    {
+      "name": "onSubmit",
+      "type": "(feedback: { mood: string | null; message: string }) => void | Promise<unknown>",
+      "required": false,
+      "description": "Receives the note. Return a promise to hold the sending state."
+    },
+    {
+      "name": "resetAfter",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3200",
+      "description": "Milliseconds the success pill stays before folding back into the button."
+    },
+    {
+      "name": "side",
+      "type": "\"bottom\" | \"top\"",
+      "required": false,
+      "defaultValue": "\"bottom\"",
+      "description": "Whether the panel grows down from the pill or up from it."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"center\"",
+      "description": "Horizontal anchor of the growing panel."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "FeedbackMorphProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "The pill's label."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Question at the top of the panel."
+        },
+        {
+          "name": "moods",
+          "type": "FeedbackMood[]",
+          "optional": true,
+          "description": "Mood faces; five read best, three or more work."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": "Prompt in the empty note before a mood is picked."
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "optional": true,
+          "description": "Character limit of the note."
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Text in the success pill."
+        },
+        {
+          "name": "onSubmit",
+          "type": "(feedback: { mood: string | null; message: string }) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Receives the note. Return a promise to hold the sending state."
+        },
+        {
+          "name": "resetAfter",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds the success pill stays before folding back into the button."
+        },
+        {
+          "name": "side",
+          "type": "\"bottom\" | \"top\"",
+          "optional": true,
+          "description": "Whether the panel grows down from the pill or up from it."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": "Horizontal anchor of the growing panel."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

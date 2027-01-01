@@ -1,0 +1,88 @@
+{
+  "typeName": "LoginCenteredProps",
+  "props": [
+    {
+      "name": "demoCode",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"482913\"",
+      "description": "The code the simulated email contains."
+    },
+    {
+      "name": "demoEmail",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"maya@northwind.studio\"",
+      "description": "The account a simulated passkey or single sign-on resolves to."
+    },
+    {
+      "name": "termsHref",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"#terms\"",
+      "description": ""
+    },
+    {
+      "name": "privacyHref",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"#privacy\"",
+      "description": ""
+    },
+    {
+      "name": "onSignIn",
+      "type": "(email: string, method: LoginMethod, mode: Mode) => void",
+      "required": false,
+      "description": "Called once the simulated sign in or sign up succeeds."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LoginCenteredProps": {
+      "members": [
+        {
+          "name": "demoCode",
+          "type": "string",
+          "optional": true,
+          "description": "The code the simulated email contains."
+        },
+        {
+          "name": "demoEmail",
+          "type": "string",
+          "optional": true,
+          "description": "The account a simulated passkey or single sign-on resolves to."
+        },
+        {
+          "name": "termsHref",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "privacyHref",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSignIn",
+          "type": "(email: string, method: LoginMethod, mode: Mode) => void",
+          "optional": true,
+          "description": "Called once the simulated sign in or sign up succeeds."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

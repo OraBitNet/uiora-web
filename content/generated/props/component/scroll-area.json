@@ -1,0 +1,193 @@
+{
+  "typeName": "ScrollAreaProps",
+  "props": [
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"vertical\" | \"horizontal\" | \"both\"",
+      "required": false,
+      "defaultValue": "\"vertical\"",
+      "description": "Axes that scroll. Defaults to vertical."
+    },
+    {
+      "name": "fade",
+      "type": "number",
+      "required": false,
+      "defaultValue": "28",
+      "description": "Length of the edge fade in px. 0 turns the fades off."
+    },
+    {
+      "name": "scrollbars",
+      "type": "\"auto\" | \"always\"",
+      "required": false,
+      "defaultValue": "\"auto\"",
+      "description": "\"auto\" shows scrollbars while scrolling or hovering; \"always\" keeps them visible when content overflows."
+    },
+    {
+      "name": "hideDelay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "900",
+      "description": "How long scrollbars linger after scrolling stops, in ms."
+    },
+    {
+      "name": "maxHeight",
+      "type": "CSSProperties[\"maxHeight\"]",
+      "required": false,
+      "description": "Maximum height of the viewport, for vertical areas that should grow with their content."
+    },
+    {
+      "name": "snap",
+      "type": "CSSProperties[\"scrollSnapType\"]",
+      "required": false,
+      "description": "Passed to the viewport's `scroll-snap-type`, for example \"x mandatory\". Children set their own `scroll-snap-align`."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "description": "Accessible name. The viewport becomes a labelled, focusable region that arrow and page keys scroll."
+    },
+    {
+      "name": "wheelToHorizontal",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Turns vertical wheel movement into horizontal scrolling for horizontal areas. Defaults to true."
+    },
+    {
+      "name": "viewportClassName",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "viewportStyle",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "viewportRef",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onScroll",
+      "type": "(event: UIEvent<HTMLDivElement>) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onEdgeChange",
+      "type": "(edges: ScrollAreaEdges) => void",
+      "required": false,
+      "description": "Called when content starts or stops extending past an edge."
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ScrollAreaProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "\"vertical\" | \"horizontal\" | \"both\"",
+          "optional": true,
+          "description": "Axes that scroll. Defaults to vertical."
+        },
+        {
+          "name": "fade",
+          "type": "number",
+          "optional": true,
+          "description": "Length of the edge fade in px. 0 turns the fades off."
+        },
+        {
+          "name": "scrollbars",
+          "type": "\"auto\" | \"always\"",
+          "optional": true,
+          "description": "\"auto\" shows scrollbars while scrolling or hovering; \"always\" keeps them visible when content overflows."
+        },
+        {
+          "name": "hideDelay",
+          "type": "number",
+          "optional": true,
+          "description": "How long scrollbars linger after scrolling stops, in ms."
+        },
+        {
+          "name": "maxHeight",
+          "type": "CSSProperties[\"maxHeight\"]",
+          "optional": true,
+          "description": "Maximum height of the viewport, for vertical areas that should grow with their content."
+        },
+        {
+          "name": "snap",
+          "type": "CSSProperties[\"scrollSnapType\"]",
+          "optional": true,
+          "description": "Passed to the viewport's `scroll-snap-type`, for example \"x mandatory\". Children set their own `scroll-snap-align`."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name. The viewport becomes a labelled, focusable region that arrow and page keys scroll."
+        },
+        {
+          "name": "wheelToHorizontal",
+          "type": "boolean",
+          "optional": true,
+          "description": "Turns vertical wheel movement into horizontal scrolling for horizontal areas. Defaults to true."
+        },
+        {
+          "name": "viewportClassName",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "viewportStyle",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "viewportRef",
+          "type": "Ref<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onScroll",
+          "type": "(event: UIEvent<HTMLDivElement>) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onEdgeChange",
+          "type": "(edges: ScrollAreaEdges) => void",
+          "optional": true,
+          "description": "Called when content starts or stops extending past an edge."
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onScroll\">"
+      ]
+    }
+  }
+}

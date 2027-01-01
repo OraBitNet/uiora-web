@@ -1,0 +1,582 @@
+{
+  "typeName": "DataGridProps",
+  "props": [
+    {
+      "name": "columns",
+      "type": "DataGridColumn[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the grid and its export."
+    },
+    {
+      "name": "rows",
+      "type": "DataGridRow[]",
+      "required": false,
+      "description": "Controlled rows. Leave out to let the grid own edits."
+    },
+    {
+      "name": "defaultRows",
+      "type": "DataGridRow[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onRowsChange",
+      "type": "(rows: DataGridRow[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "dataSource",
+      "type": "DataGridDataSource",
+      "required": false,
+      "description": "Server mode. Rows, sorting, filters, and search are requested in blocks."
+    },
+    {
+      "name": "sort",
+      "type": "DataGridSort[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSort",
+      "type": "DataGridSort[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onSortChange",
+      "type": "(sort: DataGridSort[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "filters",
+      "type": "DataGridFilters",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultFilters",
+      "type": "DataGridFilters",
+      "required": false,
+      "defaultValue": "{}",
+      "description": ""
+    },
+    {
+      "name": "onFiltersChange",
+      "type": "(filters: DataGridFilters) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "search",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSearch",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "onSearchChange",
+      "type": "(search: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "selectedIds",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultSelectedIds",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onSelectionChange",
+      "type": "(ids: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hiddenColumns",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultHiddenColumns",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onHiddenColumnsChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "pinnedColumns",
+      "type": "Record<string, DataGridPin>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultPinnedColumns",
+      "type": "Record<string, DataGridPin>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onPinnedColumnsChange",
+      "type": "(columns: Record<string, DataGridPin>) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "density",
+      "type": "DataGridDensity",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultDensity",
+      "type": "DataGridDensity",
+      "required": false,
+      "defaultValue": "\"comfortable\"",
+      "description": ""
+    },
+    {
+      "name": "onDensityChange",
+      "type": "(density: DataGridDensity) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "groupBy",
+      "type": "string | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultGroupBy",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onGroupByChange",
+      "type": "(key: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "rowNumbers",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "editable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "showToolbar",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "showFooter",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "maxHeight",
+      "type": "number",
+      "required": false,
+      "defaultValue": "520",
+      "description": ""
+    },
+    {
+      "name": "overscanRows",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6",
+      "description": ""
+    },
+    {
+      "name": "overscanColumns",
+      "type": "number",
+      "required": false,
+      "defaultValue": "240",
+      "description": ""
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No rows to show\"",
+      "description": ""
+    },
+    {
+      "name": "loadingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Loading rows\"",
+      "description": ""
+    },
+    {
+      "name": "error",
+      "type": "string | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "exportFileName",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDeleteRows",
+      "type": "(ids: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onExport",
+      "type": "(format: DataGridExportFormat, rows: DataGridRow[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "rowLabel",
+      "type": "(row: DataGridRow, index: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DataGridProps": {
+      "members": [
+        {
+          "name": "columns",
+          "type": "DataGridColumn[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Names the grid and its export."
+        },
+        {
+          "name": "rows",
+          "type": "DataGridRow[]",
+          "optional": true,
+          "description": "Controlled rows. Leave out to let the grid own edits."
+        },
+        {
+          "name": "defaultRows",
+          "type": "DataGridRow[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRowsChange",
+          "type": "(rows: DataGridRow[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "dataSource",
+          "type": "DataGridDataSource",
+          "optional": true,
+          "description": "Server mode. Rows, sorting, filters, and search are requested in blocks."
+        },
+        {
+          "name": "sort",
+          "type": "DataGridSort[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSort",
+          "type": "DataGridSort[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSortChange",
+          "type": "(sort: DataGridSort[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "filters",
+          "type": "DataGridFilters",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultFilters",
+          "type": "DataGridFilters",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFiltersChange",
+          "type": "(filters: DataGridFilters) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "search",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSearch",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSearchChange",
+          "type": "(search: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "selectedIds",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultSelectedIds",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelectionChange",
+          "type": "(ids: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hiddenColumns",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultHiddenColumns",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onHiddenColumnsChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pinnedColumns",
+          "type": "Record<string, DataGridPin>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultPinnedColumns",
+          "type": "Record<string, DataGridPin>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPinnedColumnsChange",
+          "type": "(columns: Record<string, DataGridPin>) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "density",
+          "type": "DataGridDensity",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultDensity",
+          "type": "DataGridDensity",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDensityChange",
+          "type": "(density: DataGridDensity) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "groupBy",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultGroupBy",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onGroupByChange",
+          "type": "(key: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "rowNumbers",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showToolbar",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "showFooter",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxHeight",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "overscanRows",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "overscanColumns",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loadingLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "error",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "exportFileName",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDeleteRows",
+          "type": "(ids: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onExport",
+          "type": "(format: DataGridExportFormat, rows: DataGridRow[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "rowLabel",
+          "type": "(row: DataGridRow, index: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "typeName": "LiquidTabBarProps",
+  "props": [
+    {
+      "name": "tabs",
+      "type": "LiquidTab[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "\"active\" | \"always\" | \"none\"",
+      "required": false,
+      "defaultValue": "\"active\"",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Sections\"",
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LiquidTabBarProps": {
+      "members": [
+        {
+          "name": "tabs",
+          "type": "LiquidTab[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "\"active\" | \"always\" | \"none\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\">"
+      ]
+    },
+    "TabFaceProps": {
+      "members": [
+        {
+          "name": "tab",
+          "type": "LiquidTab",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "filled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "NonNullable<LiquidTabBarProps[\"labels\"]>",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

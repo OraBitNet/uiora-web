@@ -1,0 +1,172 @@
+{
+  "typeName": "ShareSheetProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "link",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "people",
+      "type": "SharePerson[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "access",
+      "type": "ShareSheetAccess[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "channels",
+      "type": "ShareChannel[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "defaultAccess",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSend",
+      "type": "(submission: ShareSubmission) => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onChannel",
+      "type": "(channel: string) => void | Promise<unknown>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCopy",
+      "type": "(access: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Share\"",
+      "description": ""
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"center\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"end\"",
+      "description": ""
+    },
+    {
+      "name": "sheetOnPhones",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ShareSheetProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "link",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "people",
+          "type": "SharePerson[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "access",
+          "type": "ShareSheetAccess[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "channels",
+          "type": "ShareChannel[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultAccess",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSend",
+          "type": "(submission: ShareSubmission) => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChannel",
+          "type": "(channel: string) => void | Promise<unknown>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCopy",
+          "type": "(access: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"center\" | \"end\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "sheetOnPhones",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

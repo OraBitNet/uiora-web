@@ -1,0 +1,332 @@
+{
+  "typeName": "ShortcutRecorderProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "defaultValue": "\"Keyboard shortcuts\"",
+      "description": ""
+    },
+    {
+      "name": "hideLabel",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string | null, details: { replaced?: ShortcutBinding }) => void",
+      "required": false,
+      "description": "`replaced` is the binding the new shortcut was taken from after \"Use anyway\", so the caller can unbind it."
+    },
+    {
+      "name": "resetValue",
+      "type": "string | null",
+      "required": false,
+      "description": "What the reset button restores. Defaults to `defaultValue`."
+    },
+    {
+      "name": "bindings",
+      "type": "ShortcutBinding[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": "Shortcuts already in use. Recording one of them asks before taking it."
+    },
+    {
+      "name": "warnReserved",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Also warn about combinations the browser or system keeps, such as ⌘W and ⌘C. On by default."
+    },
+    {
+      "name": "requireModifier",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Require ⌘, Ctrl, or ⌥ (function keys are always allowed). On by default."
+    },
+    {
+      "name": "platform",
+      "type": "\"mac\" | \"other\"",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Record shortcut\"",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ShortcutKbdProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Draws the key pushed down and lit, such as while it is held."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLElement>"
+      ]
+    },
+    "KbdProps": {
+      "members": [
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "pressed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Draws the key pushed down and lit, such as while it is held."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "HTMLAttributes<HTMLElement>"
+      ]
+    },
+    "ShortcutKeysProps": {
+      "members": [
+        {
+          "name": "shortcut",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "platform",
+          "type": "\"mac\" | \"other\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pressed",
+          "type": "ReadonlySet<string>",
+          "optional": true,
+          "description": "Held key ids from `usePressedKeys`; matching caps light up."
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"md\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ShortcutRecorderProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "hideLabel",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string | null, details: { replaced?: ShortcutBinding }) => void",
+          "optional": true,
+          "description": "`replaced` is the binding the new shortcut was taken from after \"Use anyway\", so the caller can unbind it."
+        },
+        {
+          "name": "resetValue",
+          "type": "string | null",
+          "optional": true,
+          "description": "What the reset button restores. Defaults to `defaultValue`."
+        },
+        {
+          "name": "bindings",
+          "type": "ShortcutBinding[]",
+          "optional": true,
+          "description": "Shortcuts already in use. Recording one of them asks before taking it."
+        },
+        {
+          "name": "warnReserved",
+          "type": "boolean",
+          "optional": true,
+          "description": "Also warn about combinations the browser or system keeps, such as ⌘W and ⌘C. On by default."
+        },
+        {
+          "name": "requireModifier",
+          "type": "boolean",
+          "optional": true,
+          "description": "Require ⌘, Ctrl, or ⌥ (function keys are always allowed). On by default."
+        },
+        {
+          "name": "platform",
+          "type": "\"mac\" | \"other\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ShortcutListProps": {
+      "members": [
+        {
+          "name": "groups",
+          "type": "ShortcutListGroup[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the list."
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "highlightPressed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Light up caps as keys are held, and fade rows that do not use the held modifiers. On by default."
+        },
+        {
+          "name": "platform",
+          "type": "\"mac\" | \"other\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

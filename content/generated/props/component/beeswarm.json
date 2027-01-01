@@ -1,0 +1,233 @@
+{
+  "typeName": "BeeswarmProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "BeeswarmItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "metrics",
+      "type": "BeeswarmMetric[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "metric",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "categories",
+      "type": "BeeswarmCategory[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "groupBy",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "groupOrder",
+      "type": "Record<string, string[]>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the chart for assistive technology."
+    },
+    {
+      "name": "brush",
+      "type": "[number, number] | null",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultBrush",
+      "type": "[number, number] | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onBrushChange",
+      "type": "(range: [number, number] | null, selected: BeeswarmItem[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hiddenCategories",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultHiddenCategories",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "onHiddenCategoriesChange",
+      "type": "(hidden: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "summarize",
+      "type": "(items: BeeswarmItem[], brushed: boolean) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "340",
+      "description": ""
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Nothing to show\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "BeeswarmProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "BeeswarmItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "metrics",
+          "type": "BeeswarmMetric[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "metric",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "categories",
+          "type": "BeeswarmCategory[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "groupBy",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "groupOrder",
+          "type": "Record<string, string[]>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Names the chart for assistive technology."
+        },
+        {
+          "name": "brush",
+          "type": "[number, number] | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultBrush",
+          "type": "[number, number] | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onBrushChange",
+          "type": "(range: [number, number] | null, selected: BeeswarmItem[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hiddenCategories",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultHiddenCategories",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onHiddenCategoriesChange",
+          "type": "(hidden: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "summarize",
+          "type": "(items: BeeswarmItem[], brushed: boolean) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

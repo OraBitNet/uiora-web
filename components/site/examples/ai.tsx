@@ -87,5 +87,59 @@ export const aiExamples: Record<string, Example[]> = {
       code: demos.items["agent-plan"].AgentPlanRunning,
     },
   ],
+  "agent-routines": [
+    {
+      title: "周期代理与自然语言创建",
+      demo: "AgentRoutinesDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["agent-routines"].AgentRoutinesDemo,
+    },
+  ],
+  "agent-run": [
+    {
+      title: "编程代理与审批",
+      demo: "AgentRunDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["agent-run"].AgentRunDemo,
+    },
+  ],
+  "agent-status": [
+    {
+      title: "实时运行与审批回放",
+      demo: "AgentStatusDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["agent-status"].AgentStatusDemo,
+    },
+  ],
+  "agent-tasks": [
+    {
+      title: "后台任务队列",
+      demo: "AgentTasksDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["agent-tasks"].AgentTasksDemo,
+    },
+  ],
+  "agent-timeline": [
+    {
+      title: "多代理时序回放",
+      demo: "AgentTimelineDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["agent-timeline"].AgentTimelineDemo,
+    },
+  ],
+  "ai-answer": [
+    {
+      title: "带引用的流式回答",
+      demo: "AiAnswerDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["ai-answer"].AiAnswerDemo,
+    },
+  ],
 };
 

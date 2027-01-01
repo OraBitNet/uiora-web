@@ -1,0 +1,161 @@
+{
+  "typeName": "HoldToConfirmProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "The instruction and the action, for example “Hold to delete project”."
+    },
+    {
+      "name": "confirmedLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Done\"",
+      "description": "Shown once the hold completes, for example “Deleted”."
+    },
+    {
+      "name": "onConfirm",
+      "type": "() => void",
+      "required": true,
+      "description": "Called once when the hold completes."
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1200",
+      "description": "Hold length in milliseconds."
+    },
+    {
+      "name": "icon",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "<Trash2 strokeWidth={1.75} />",
+      "description": ""
+    },
+    {
+      "name": "tone",
+      "type": "\"accent\" | \"danger\" | \"neutral\"",
+      "required": false,
+      "defaultValue": "\"accent\"",
+      "description": "`accent` (default) fills with the selected accent; `danger` is for an irreversible action; `neutral` fills with the foreground."
+    },
+    {
+      "name": "confirmed",
+      "type": "boolean",
+      "required": false,
+      "description": "Controls the done state. Set it back to false to reset the button; leave it undefined to let the button keep its own state."
+    },
+    {
+      "name": "onHoldChange",
+      "type": "(holding: boolean) => void",
+      "required": false,
+      "description": "Reports when a hold starts and ends, for surrounding hints such as “Keep holding”."
+    },
+    {
+      "name": "...props",
+      "type": "ButtonHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "HoldToConfirmProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "The instruction and the action, for example “Hold to delete project”."
+        },
+        {
+          "name": "confirmedLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Shown once the hold completes, for example “Deleted”."
+        },
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "optional": false,
+          "description": "Called once when the hold completes."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "Hold length in milliseconds."
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"accent\" | \"danger\" | \"neutral\"",
+          "optional": true,
+          "description": "`accent` (default) fills with the selected accent; `danger` is for an irreversible action; `neutral` fills with the foreground."
+        },
+        {
+          "name": "confirmed",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controls the done state. Set it back to false to reset the button; leave it undefined to let the button keep its own state."
+        },
+        {
+          "name": "onHoldChange",
+          "type": "(holding: boolean) => void",
+          "optional": true,
+          "description": "Reports when a hold starts and ends, for surrounding hints such as “Keep holding”."
+        }
+      ],
+      "heritage": [
+        "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"onClick\" | \"onDrag\" | \"onDragEnd\" | \"onDragStart\" | \"onAnimationStart\" | \"onAnimationEnd\">"
+      ]
+    },
+    "FaceProps": {
+      "members": [
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "done",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "width",
+          "type": "MotionValue<number | \"auto\">",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "measure",
+          "type": "(node: HTMLSpanElement | null) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

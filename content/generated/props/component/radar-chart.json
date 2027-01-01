@@ -1,0 +1,186 @@
+{
+  "typeName": "RadarChartProps",
+  "props": [
+    {
+      "name": "axes",
+      "type": "RadarAxis[]",
+      "required": true,
+      "description": "Measures around the web, clockwise from the top. Three to eight axes are supported."
+    },
+    {
+      "name": "series",
+      "type": "RadarSeries[]",
+      "required": true,
+      "description": "Up to three profiles. Additional profiles remain readable in the hidden table but are not drawn."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is compared. Names the chart, summary, and data table."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "100",
+      "description": "Default top of every axis that does not set its own max."
+    },
+    {
+      "name": "rings",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4",
+      "description": "Number of concentric guides."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "DEFAULT_SIZE",
+      "description": "Largest web diameter in pixels. The chart shrinks to fit its container."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number, axis: RadarAxis) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "activeAxis",
+      "type": "string | null",
+      "required": false,
+      "description": "Controlled axis in focus."
+    },
+    {
+      "name": "defaultActiveAxis",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onActiveAxisChange",
+      "type": "(key: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Profile names with a line key."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "RadarChartProps": {
+      "members": [
+        {
+          "name": "axes",
+          "type": "RadarAxis[]",
+          "optional": false,
+          "description": "Measures around the web, clockwise from the top. Three to eight axes are supported."
+        },
+        {
+          "name": "series",
+          "type": "RadarSeries[]",
+          "optional": false,
+          "description": "Up to three profiles. Additional profiles remain readable in the hidden table but are not drawn."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is compared. Names the chart, summary, and data table."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Default top of every axis that does not set its own max."
+        },
+        {
+          "name": "rings",
+          "type": "number",
+          "optional": true,
+          "description": "Number of concentric guides."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Largest web diameter in pixels. The chart shrinks to fit its container."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number, axis: RadarAxis) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "activeAxis",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled axis in focus."
+        },
+        {
+          "name": "defaultActiveAxis",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActiveAxisChange",
+          "type": "(key: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "optional": true,
+          "description": "Profile names with a line key."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

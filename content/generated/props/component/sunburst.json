@@ -1,0 +1,160 @@
+{
+  "typeName": "SunburstProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "SunburstNode",
+      "required": true,
+      "description": "Root node. Branch totals are derived from children."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Names the chart, summary, and hidden table."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "depth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": "Number of rings visible around the center at once."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "340",
+      "description": "Largest diameter in pixels."
+    },
+    {
+      "name": "focus",
+      "type": "string",
+      "required": false,
+      "description": "Controlled focused node id."
+    },
+    {
+      "name": "defaultFocus",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onFocusChange",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data yet\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "SunburstProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "SunburstNode",
+          "optional": false,
+          "description": "Root node. Branch totals are derived from children."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Names the chart, summary, and hidden table."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "optional": true,
+          "description": "Number of rings visible around the center at once."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Largest diameter in pixels."
+        },
+        {
+          "name": "focus",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled focused node id."
+        },
+        {
+          "name": "defaultFocus",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFocusChange",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

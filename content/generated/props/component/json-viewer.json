@@ -1,0 +1,237 @@
+{
+  "typeName": "JsonViewerProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "unknown",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "rootName",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"root\"",
+      "description": "路径里根节点的名字，如 `root.users[0].name`，默认 \"root\"。"
+    },
+    {
+      "name": "defaultExpandDepth",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "未传 `defaultExpanded` 时首次渲染展开到第几层，默认 1，即只打开根节点。"
+    },
+    {
+      "name": "expanded",
+      "type": "string[]",
+      "required": false,
+      "description": "受控的展开分支路径。"
+    },
+    {
+      "name": "defaultExpanded",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onExpandedChange",
+      "type": "(paths: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "searchable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "是否显示搜索框，默认 true。"
+    },
+    {
+      "name": "query",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultQuery",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "onQueryChange",
+      "type": "(query: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "pageSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "50",
+      "description": "长数组或长对象每页显示的子项数量，默认 50。"
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "是否显示复制值与复制路径按钮，默认 true。"
+    },
+    {
+      "name": "onCopy",
+      "type": "(detail: JsonViewerCopyDetail) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(detail: { path: string; value: unknown; type: JsonValueType }) => void",
+      "required": false,
+      "description": "某一行成为当前行时触发。"
+    },
+    {
+      "name": "showPath",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "是否在树下方显示当前行的路径，默认 true。"
+    },
+    {
+      "name": "maxHeight",
+      "type": "number | string",
+      "required": false,
+      "defaultValue": "420",
+      "description": "树滚动区域的高度，默认 420px。"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"JSON\"",
+      "description": "树的可见名称。"
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "JsonViewerProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "unknown",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "rootName",
+          "type": "string",
+          "optional": true,
+          "description": "路径里根节点的名字，如 `root.users[0].name`，默认 \"root\"。"
+        },
+        {
+          "name": "defaultExpandDepth",
+          "type": "number",
+          "optional": true,
+          "description": "未传 `defaultExpanded` 时首次渲染展开到第几层，默认 1，即只打开根节点。"
+        },
+        {
+          "name": "expanded",
+          "type": "string[]",
+          "optional": true,
+          "description": "受控的展开分支路径。"
+        },
+        {
+          "name": "defaultExpanded",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onExpandedChange",
+          "type": "(paths: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "searchable",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否显示搜索框，默认 true。"
+        },
+        {
+          "name": "query",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onQueryChange",
+          "type": "(query: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "optional": true,
+          "description": "长数组或长对象每页显示的子项数量，默认 50。"
+        },
+        {
+          "name": "copyable",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否显示复制值与复制路径按钮，默认 true。"
+        },
+        {
+          "name": "onCopy",
+          "type": "(detail: JsonViewerCopyDetail) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(detail: { path: string; value: unknown; type: JsonValueType }) => void",
+          "optional": true,
+          "description": "某一行成为当前行时触发。"
+        },
+        {
+          "name": "showPath",
+          "type": "boolean",
+          "optional": true,
+          "description": "是否在树下方显示当前行的路径，默认 true。"
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "optional": true,
+          "description": "树滚动区域的高度，默认 420px。"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "树的可见名称。"
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "typeName": "CountdownProps",
+  "props": [
+    {
+      "name": "target",
+      "type": "Date | number | string",
+      "required": true,
+      "description": "The moment to count down to. A number is epoch milliseconds, a Date is used as is, and an ISO string with `Z` or an offset such as `2026-10-06T10:00:00-07:00` is exact. A string without an offset is wall time in `timeZone`, or UTC when no zone is given, so the result never depends on the visitor's own time zone."
+    },
+    {
+      "name": "timeZone",
+      "type": "string",
+      "required": false,
+      "description": "IANA zone for a target string without an offset, such as \"America/Los_Angeles\". Daylight saving is resolved for the target date."
+    },
+    {
+      "name": "units",
+      "type": "CountdownUnit[]",
+      "required": false,
+      "defaultValue": "DEFAULT_UNITS",
+      "description": "Units to show, largest first. The largest unit absorbs the rest, so hours can pass 24 when days are left out."
+    },
+    {
+      "name": "variant",
+      "type": "\"large\" | \"compact\"",
+      "required": false,
+      "defaultValue": "\"large\"",
+      "description": "Large digits with unit labels, or one compact line for banners and table cells."
+    },
+    {
+      "name": "completeLabel",
+      "type": "ReactNode",
+      "required": false,
+      "defaultValue": "\"Live now\"",
+      "description": "Shown once the target passes. The digits morph into it."
+    },
+    {
+      "name": "onComplete",
+      "type": "() => void",
+      "required": false,
+      "description": "Fires once, the moment the countdown reaches zero while mounted. It fires on time even when the tab is hidden."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Time remaining\"",
+      "description": "Accessible name, such as \"Keynote starts in\"."
+    },
+    {
+      "name": "clock",
+      "type": "() => number",
+      "required": false,
+      "defaultValue": "systemClock",
+      "description": "Clock source in epoch milliseconds. Pass a server-synced clock when the visitor's device time cannot be trusted."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLDivElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "CountdownProps": {
+      "members": [
+        {
+          "name": "target",
+          "type": "Date | number | string",
+          "optional": false,
+          "description": "The moment to count down to. A number is epoch milliseconds, a Date is used as is, and an ISO string with `Z` or an offset such as `2026-10-06T10:00:00-07:00` is exact. A string without an offset is wall time in `timeZone`, or UTC when no zone is given, so the result never depends on the visitor's own time zone."
+        },
+        {
+          "name": "timeZone",
+          "type": "string",
+          "optional": true,
+          "description": "IANA zone for a target string without an offset, such as \"America/Los_Angeles\". Daylight saving is resolved for the target date."
+        },
+        {
+          "name": "units",
+          "type": "CountdownUnit[]",
+          "optional": true,
+          "description": "Units to show, largest first. The largest unit absorbs the rest, so hours can pass 24 when days are left out."
+        },
+        {
+          "name": "variant",
+          "type": "\"large\" | \"compact\"",
+          "optional": true,
+          "description": "Large digits with unit labels, or one compact line for banners and table cells."
+        },
+        {
+          "name": "completeLabel",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Shown once the target passes. The digits morph into it."
+        },
+        {
+          "name": "onComplete",
+          "type": "() => void",
+          "optional": true,
+          "description": "Fires once, the moment the countdown reaches zero while mounted. It fires on time even when the tab is hidden."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name, such as \"Keynote starts in\"."
+        },
+        {
+          "name": "clock",
+          "type": "() => number",
+          "optional": true,
+          "description": "Clock source in epoch milliseconds. Pass a server-synced clock when the visitor's device time cannot be trusted."
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLDivElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "typeName": "SkeletonProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Loading content\"",
+      "description": ""
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "required": false,
+      "defaultValue": "3",
+      "description": ""
+    },
+    {
+      "name": "avatar",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "children",
+      "type": "ReactNode",
+      "required": false,
+      "description": "Content to reveal once loading finishes. With children, the placeholder crossfades into them."
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Keeps the placeholder visible while true. Only used together with children."
+    }
+  ],
+  "interfaces": {
+    "SkeletonProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "lines",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "avatar",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "children",
+          "type": "ReactNode",
+          "optional": true,
+          "description": "Content to reveal once loading finishes. With children, the placeholder crossfades into them."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": "Keeps the placeholder visible while true. Only used together with children."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

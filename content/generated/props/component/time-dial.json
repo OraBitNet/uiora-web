@@ -1,0 +1,183 @@
+{
+  "typeName": "TimeDialProps",
+  "props": [
+    {
+      "name": "cities",
+      "type": "TimeDialCity[]",
+      "required": true,
+      "description": "Two to five offices. Offset is minutes from UTC."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": "Controlled time as UTC minutes from midnight on the reference day."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Initial uncontrolled time."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": "Fires with the snapped destination when the dial is released or stepped."
+    },
+    {
+      "name": "homeId",
+      "type": "string",
+      "required": false,
+      "description": "Controlled id of the city the dial reads in."
+    },
+    {
+      "name": "defaultHomeId",
+      "type": "string",
+      "required": false,
+      "description": "Initial uncontrolled home city."
+    },
+    {
+      "name": "onHomeChange",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": "Fires when a city is chosen from the list."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "Number.NEGATIVE_INFINITY",
+      "description": "Earliest selectable UTC minute."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "Number.POSITIVE_INFINITY",
+      "description": "Latest selectable UTC minute."
+    },
+    {
+      "name": "weekday",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Weekday of the reference day in UTC, where Sunday is 0."
+    },
+    {
+      "name": "hourCycle",
+      "type": "12 | 24",
+      "required": false,
+      "defaultValue": "12",
+      "description": "Readout clock."
+    },
+    {
+      "name": "workingHours",
+      "type": "[number, number]",
+      "required": false,
+      "defaultValue": "[540, 1080]",
+      "description": "Local working hours in minutes from midnight."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Time\"",
+      "description": "Accessible name for the dial."
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TimeDialProps": {
+      "members": [
+        {
+          "name": "cities",
+          "type": "TimeDialCity[]",
+          "optional": false,
+          "description": "Two to five offices. Offset is minutes from UTC."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled time as UTC minutes from midnight on the reference day."
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": "Initial uncontrolled time."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "optional": true,
+          "description": "Fires with the snapped destination when the dial is released or stepped."
+        },
+        {
+          "name": "homeId",
+          "type": "string",
+          "optional": true,
+          "description": "Controlled id of the city the dial reads in."
+        },
+        {
+          "name": "defaultHomeId",
+          "type": "string",
+          "optional": true,
+          "description": "Initial uncontrolled home city."
+        },
+        {
+          "name": "onHomeChange",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": "Fires when a city is chosen from the list."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": "Earliest selectable UTC minute."
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": "Latest selectable UTC minute."
+        },
+        {
+          "name": "weekday",
+          "type": "number",
+          "optional": true,
+          "description": "Weekday of the reference day in UTC, where Sunday is 0."
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "optional": true,
+          "description": "Readout clock."
+        },
+        {
+          "name": "workingHours",
+          "type": "[number, number]",
+          "optional": true,
+          "description": "Local working hours in minutes from midnight."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the dial."
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLDivElement>, \"defaultValue\" | \"onChange\">"
+      ]
+    }
+  }
+}

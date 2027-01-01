@@ -1,0 +1,224 @@
+{
+  "typeName": "AnnouncementBarProps",
+  "props": [
+    {
+      "name": "messages",
+      "type": "Announcement[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "id",
+      "type": "string",
+      "required": false,
+      "description": "Remembers dismissal under this id. Change the id to show a new campaign to everyone again."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Whether the bar is shown. Leave it out to let the component manage it."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "index",
+      "type": "number",
+      "required": false,
+      "description": "Index of the visible message."
+    },
+    {
+      "name": "defaultIndex",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onIndexChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "interval",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6000",
+      "description": "Milliseconds each message stays before the next one. Defaults to 6000."
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Rotate automatically. Pauses on hover, focus, or a hidden tab, and is turned off when the visitor prefers reduced motion. Defaults to true."
+    },
+    {
+      "name": "controls",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Show previous, next, and pause controls when there are several messages. Defaults to false: only the close button shows."
+    },
+    {
+      "name": "dismissible",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "tone",
+      "type": "\"neutral\" | \"inverted\"",
+      "required": false,
+      "defaultValue": "\"neutral\"",
+      "description": ""
+    },
+    {
+      "name": "onAction",
+      "type": "(announcement: Announcement) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCountdownEnd",
+      "type": "(announcement: Announcement) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Announcements\"",
+      "description": "Accessible name of the region."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AnnouncementBarProps": {
+      "members": [
+        {
+          "name": "messages",
+          "type": "Announcement[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "optional": true,
+          "description": "Remembers dismissal under this id. Change the id to show a new campaign to everyone again."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Whether the bar is shown. Leave it out to let the component manage it."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "index",
+          "type": "number",
+          "optional": true,
+          "description": "Index of the visible message."
+        },
+        {
+          "name": "defaultIndex",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onIndexChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "interval",
+          "type": "number",
+          "optional": true,
+          "description": "Milliseconds each message stays before the next one. Defaults to 6000."
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": "Rotate automatically. Pauses on hover, focus, or a hidden tab, and is turned off when the visitor prefers reduced motion. Defaults to true."
+        },
+        {
+          "name": "controls",
+          "type": "boolean",
+          "optional": true,
+          "description": "Show previous, next, and pause controls when there are several messages. Defaults to false: only the close button shows."
+        },
+        {
+          "name": "dismissible",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tone",
+          "type": "\"neutral\" | \"inverted\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAction",
+          "type": "(announcement: Announcement) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCountdownEnd",
+          "type": "(announcement: Announcement) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the region."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "typeName": "RaceBarChartProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "RaceBarItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "frames",
+      "type": "RaceBarFrame[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What is ranked. Names the chart, summary, and data table."
+    },
+    {
+      "name": "groups",
+      "type": "RaceBarGroup[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "formatTick",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "bars",
+      "type": "number",
+      "required": false,
+      "defaultValue": "8",
+      "description": "Bars shown at once."
+    },
+    {
+      "name": "frame",
+      "type": "number",
+      "required": false,
+      "description": "Controlled frame index."
+    },
+    {
+      "name": "defaultFrame",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onFrameChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "playing",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled playback."
+    },
+    {
+      "name": "defaultPlaying",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onPlayingChange",
+      "type": "(playing: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Starts playing the first time the chart scrolls into view."
+    },
+    {
+      "name": "frameDuration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1400",
+      "description": ""
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "highlight",
+      "type": "string",
+      "required": false,
+      "description": "Item id whose label and value are emphasized."
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "RaceBarChartProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "RaceBarItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "frames",
+          "type": "RaceBarFrame[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What is ranked. Names the chart, summary, and data table."
+        },
+        {
+          "name": "groups",
+          "type": "RaceBarGroup[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "formatTick",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "bars",
+          "type": "number",
+          "optional": true,
+          "description": "Bars shown at once."
+        },
+        {
+          "name": "frame",
+          "type": "number",
+          "optional": true,
+          "description": "Controlled frame index."
+        },
+        {
+          "name": "defaultFrame",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFrameChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "playing",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled playback."
+        },
+        {
+          "name": "defaultPlaying",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPlayingChange",
+          "type": "(playing: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": "Starts playing the first time the chart scrolls into view."
+        },
+        {
+          "name": "frameDuration",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "highlight",
+          "type": "string",
+          "optional": true,
+          "description": "Item id whose label and value are emphasized."
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

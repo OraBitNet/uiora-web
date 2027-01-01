@@ -1,0 +1,191 @@
+{
+  "typeName": "AgentTasksProps",
+  "props": [
+    {
+      "name": "tasks",
+      "type": "AgentTask[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "repositories",
+      "type": "AgentRepository[]",
+      "required": false,
+      "defaultValue": "sampleRepositories",
+      "description": ""
+    },
+    {
+      "name": "models",
+      "type": "AgentModel[]",
+      "required": false,
+      "defaultValue": "sampleModels",
+      "description": ""
+    },
+    {
+      "name": "onStart",
+      "type": "( request: AgentTaskStartRequest, ) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCreatePullRequest",
+      "type": "( task: AgentTask, ) => AgentTaskPullRequest | Promise<AgentTaskPullRequest>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onCancel",
+      "type": "(task: AgentTask) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRetry",
+      "type": "(task: AgentTask) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onArchive",
+      "type": "(task: AgentTask) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onRestoreArchived",
+      "type": "(task: AgentTask) => void | Promise<void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultFilter",
+      "type": "\"all\" | \"running\" | \"review\" | \"merged\"",
+      "required": false,
+      "defaultValue": "\"all\"",
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentTasksProps": {
+      "members": [
+        {
+          "name": "tasks",
+          "type": "AgentTask[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "repositories",
+          "type": "AgentRepository[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "models",
+          "type": "AgentModel[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStart",
+          "type": "( request: AgentTaskStartRequest, ) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCreatePullRequest",
+          "type": "( task: AgentTask, ) => AgentTaskPullRequest | Promise<AgentTaskPullRequest>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onCancel",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRetry",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onArchive",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRestoreArchived",
+          "type": "(task: AgentTask) => void | Promise<void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultFilter",
+          "type": "\"all\" | \"running\" | \"review\" | \"merged\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"title\">"
+      ]
+    },
+    "ChoiceMenuProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "ChoiceOption[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

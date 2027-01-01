@@ -1,0 +1,149 @@
+{
+  "typeName": "TwoFactorSetupProps",
+  "props": [
+    {
+      "name": "issuer",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Northwind\"",
+      "description": "Product name written into the otpauth URI and shown in the authenticator entry."
+    },
+    {
+      "name": "account",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"maya@northwind.io\"",
+      "description": "Account label written into the otpauth URI, usually the email."
+    },
+    {
+      "name": "secret",
+      "type": "string",
+      "required": false,
+      "defaultValue": "defaultSecret",
+      "description": "Base32 TOTP secret from your server."
+    },
+    {
+      "name": "backupCodes",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "defaultCodes",
+      "description": "One-time recovery codes from your server."
+    },
+    {
+      "name": "verifyCode",
+      "type": "(code: string, signal: AbortSignal) => Promise<boolean>",
+      "required": false,
+      "description": "Checks the six digit code on your server."
+    },
+    {
+      "name": "onEnable",
+      "type": "(signal: AbortSignal) => Promise<void> | void",
+      "required": false,
+      "description": "Called from Turn on after the person confirms they saved the codes."
+    },
+    {
+      "name": "onCancel",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onDone",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onStepChange",
+      "type": "(step: TwoFactorStep) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "addedLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Added Oct 27, 2026\"",
+      "description": "Date label for the authenticator row on the enabled state."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TwoFactorSetupProps": {
+      "members": [
+        {
+          "name": "issuer",
+          "type": "string",
+          "optional": true,
+          "description": "Product name written into the otpauth URI and shown in the authenticator entry."
+        },
+        {
+          "name": "account",
+          "type": "string",
+          "optional": true,
+          "description": "Account label written into the otpauth URI, usually the email."
+        },
+        {
+          "name": "secret",
+          "type": "string",
+          "optional": true,
+          "description": "Base32 TOTP secret from your server."
+        },
+        {
+          "name": "backupCodes",
+          "type": "string[]",
+          "optional": true,
+          "description": "One-time recovery codes from your server."
+        },
+        {
+          "name": "verifyCode",
+          "type": "(code: string, signal: AbortSignal) => Promise<boolean>",
+          "optional": true,
+          "description": "Checks the six digit code on your server."
+        },
+        {
+          "name": "onEnable",
+          "type": "(signal: AbortSignal) => Promise<void> | void",
+          "optional": true,
+          "description": "Called from Turn on after the person confirms they saved the codes."
+        },
+        {
+          "name": "onCancel",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDone",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStepChange",
+          "type": "(step: TwoFactorStep) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "addedLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Date label for the authenticator row on the enabled state."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

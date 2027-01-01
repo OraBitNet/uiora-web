@@ -1,0 +1,49 @@
+{
+  "typeName": "ReorderableListProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "ReorderableItem[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "onReorder",
+      "type": "(items: ReorderableItem[]) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Reorder items\"",
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ReorderableListProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "ReorderableItem[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onReorder",
+          "type": "(items: ReorderableItem[]) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

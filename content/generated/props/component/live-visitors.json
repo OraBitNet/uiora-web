@@ -1,0 +1,197 @@
+{
+  "typeName": "LiveVisitorsProps",
+  "props": [
+    {
+      "name": "count",
+      "type": "number",
+      "required": false,
+      "description": "Leave undefined to play the built-in simulation. Once set, only supplied data is shown."
+    },
+    {
+      "name": "pages",
+      "type": "LivePage[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "visitors",
+      "type": "LiveVisitorPing[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "events",
+      "type": "LiveVisitorEvent[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "connection",
+      "type": "\"live\" | \"connecting\" | \"reconnecting\"",
+      "required": false,
+      "defaultValue": "\"live\"",
+      "description": ""
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultPaused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onPausedChange",
+      "type": "(paused: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hidePause",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "(count: number) => string",
+      "required": false,
+      "defaultValue": "defaultLabel",
+      "description": ""
+    },
+    {
+      "name": "maxPages",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4",
+      "description": ""
+    },
+    {
+      "name": "maxEvents",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Live visitors\"",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "LiveVisitorsProps": {
+      "members": [
+        {
+          "name": "count",
+          "type": "number",
+          "optional": true,
+          "description": "Leave undefined to play the built-in simulation. Once set, only supplied data is shown."
+        },
+        {
+          "name": "pages",
+          "type": "LivePage[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "visitors",
+          "type": "LiveVisitorPing[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "events",
+          "type": "LiveVisitorEvent[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "connection",
+          "type": "\"live\" | \"connecting\" | \"reconnecting\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultPaused",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPausedChange",
+          "type": "(paused: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hidePause",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "(count: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxPages",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxEvents",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+      ]
+    },
+    "useLiveVisitorsSimulationProps": {
+      "members": [
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

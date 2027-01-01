@@ -1,0 +1,276 @@
+{
+  "typeName": "DonutChartProps",
+  "props": [
+    {
+      "name": "data",
+      "type": "DonutChartDatum[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "What the whole is, such as \"Visits by source\". Names the chart for assistive technology."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": "Unit after values, such as \"visits\"."
+    },
+    {
+      "name": "formatValue",
+      "type": "(value: number) => string",
+      "required": false,
+      "defaultValue": "value => grouped.format(value)",
+      "description": ""
+    },
+    {
+      "name": "totalLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Total\"",
+      "description": "Center label at rest, above the total."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "208",
+      "description": "Diameter in pixels. The chart scales down to fit narrower containers."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "required": false,
+      "defaultValue": "24",
+      "description": "Ring thickness in pixels."
+    },
+    {
+      "name": "groupBelow",
+      "type": "number",
+      "required": false,
+      "defaultValue": ".04",
+      "description": "Segments below this share of the total join \"Other\"."
+    },
+    {
+      "name": "maxSegments",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6",
+      "description": "The most segments drawn, counting \"Other\". The smallest parts beyond it are grouped."
+    },
+    {
+      "name": "otherLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Other\"",
+      "description": ""
+    },
+    {
+      "name": "activeKey",
+      "type": "string | null",
+      "required": false,
+      "description": "Controlled selected segment key. Hover and focus preview other segments without changing it."
+    },
+    {
+      "name": "defaultActiveKey",
+      "type": "string | null",
+      "required": false,
+      "defaultValue": "null",
+      "description": ""
+    },
+    {
+      "name": "onActiveChange",
+      "type": "(key: string | null) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hiddenKeys",
+      "type": "string[]",
+      "required": false,
+      "description": "Controlled hidden segment keys. A hidden segment closes and the rest of the ring redistributes."
+    },
+    {
+      "name": "defaultHiddenKeys",
+      "type": "string[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onHiddenKeysChange",
+      "type": "(keys: string[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "legendAction",
+      "type": "\"toggle\" | \"select\"",
+      "required": false,
+      "defaultValue": "\"toggle\"",
+      "description": "What clicking a legend row does: show or hide its segment, or pin it as the selected segment."
+    },
+    {
+      "name": "legend",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "The synced legend beside or below the ring."
+    },
+    {
+      "name": "emptyLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"No data yet\"",
+      "description": ""
+    },
+    {
+      "name": "ref",
+      "type": "Ref<HTMLElement>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DonutChartProps": {
+      "members": [
+        {
+          "name": "data",
+          "type": "DonutChartDatum[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "What the whole is, such as \"Visits by source\". Names the chart for assistive technology."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit after values, such as \"visits\"."
+        },
+        {
+          "name": "formatValue",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "optional": true,
+          "description": "Center label at rest, above the total."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Diameter in pixels. The chart scales down to fit narrower containers."
+        },
+        {
+          "name": "thickness",
+          "type": "number",
+          "optional": true,
+          "description": "Ring thickness in pixels."
+        },
+        {
+          "name": "groupBelow",
+          "type": "number",
+          "optional": true,
+          "description": "Segments below this share of the total join \"Other\"."
+        },
+        {
+          "name": "maxSegments",
+          "type": "number",
+          "optional": true,
+          "description": "The most segments drawn, counting \"Other\". The smallest parts beyond it are grouped."
+        },
+        {
+          "name": "otherLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "activeKey",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled selected segment key. Hover and focus preview other segments without changing it."
+        },
+        {
+          "name": "defaultActiveKey",
+          "type": "string | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActiveChange",
+          "type": "(key: string | null) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hiddenKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": "Controlled hidden segment keys. A hidden segment closes and the rest of the ring redistributes."
+        },
+        {
+          "name": "defaultHiddenKeys",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onHiddenKeysChange",
+          "type": "(keys: string[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "legendAction",
+          "type": "\"toggle\" | \"select\"",
+          "optional": true,
+          "description": "What clicking a legend row does: show or hide its segment, or pin it as the selected segment."
+        },
+        {
+          "name": "legend",
+          "type": "boolean",
+          "optional": true,
+          "description": "The synced legend beside or below the ring."
+        },
+        {
+          "name": "emptyLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "ref",
+          "type": "Ref<HTMLElement>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

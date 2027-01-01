@@ -1,0 +1,61 @@
+{
+  "typeName": "PaginationProps",
+  "props": [
+    {
+      "name": "page",
+      "type": "number",
+      "required": true,
+      "description": "Current page, 1-based. Clamped to the range."
+    },
+    {
+      "name": "pageCount",
+      "type": "number",
+      "required": true,
+      "description": "Total pages. Zero renders an empty nav."
+    },
+    {
+      "name": "onPageChange",
+      "type": "(page: number) => void",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Pagination\"",
+      "description": "Accessible name of the nav landmark."
+    }
+  ],
+  "interfaces": {
+    "PaginationProps": {
+      "members": [
+        {
+          "name": "page",
+          "type": "number",
+          "optional": false,
+          "description": "Current page, 1-based. Clamped to the range."
+        },
+        {
+          "name": "pageCount",
+          "type": "number",
+          "optional": false,
+          "description": "Total pages. Zero renders an empty nav."
+        },
+        {
+          "name": "onPageChange",
+          "type": "(page: number) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the nav landmark."
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

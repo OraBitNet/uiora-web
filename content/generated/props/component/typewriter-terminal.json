@@ -1,0 +1,174 @@
+{
+  "typeName": "TypewriterTerminalProps",
+  "props": [
+    {
+      "name": "steps",
+      "type": "TypewriterTerminalStep[]",
+      "required": false,
+      "defaultValue": "DEFAULT_STEPS",
+      "description": "The scripted commands and their streamed output."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"zsh\"",
+      "description": "Window title in the title bar."
+    },
+    {
+      "name": "cwd",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"~\"",
+      "description": "Initial working directory shown in the prompt."
+    },
+    {
+      "name": "symbol",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"$\"",
+      "description": "Prompt symbol shown after the working directory."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Multiplies the elapsed session time while playing."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Externally holds playback where it is."
+    },
+    {
+      "name": "loop",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Replays after a short rest when playback reaches the end."
+    },
+    {
+      "name": "rows",
+      "type": "number",
+      "required": false,
+      "defaultValue": "11",
+      "description": "Number of terminal rows to keep visible."
+    },
+    {
+      "name": "copyable",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Shows a copy control for all commands."
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": "CSS color used for the caret, links, progress fill, and scrubber."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Terminal session\"",
+      "description": "Accessible name for the terminal figure."
+    },
+    {
+      "name": "caption",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional visible caption below the terminal."
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TypewriterTerminalProps": {
+      "members": [
+        {
+          "name": "steps",
+          "type": "TypewriterTerminalStep[]",
+          "optional": true,
+          "description": "The scripted commands and their streamed output."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Window title in the title bar."
+        },
+        {
+          "name": "cwd",
+          "type": "string",
+          "optional": true,
+          "description": "Initial working directory shown in the prompt."
+        },
+        {
+          "name": "symbol",
+          "type": "string",
+          "optional": true,
+          "description": "Prompt symbol shown after the working directory."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": "Multiplies the elapsed session time while playing."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": "Externally holds playback where it is."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "optional": true,
+          "description": "Replays after a short rest when playback reaches the end."
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "optional": true,
+          "description": "Number of terminal rows to keep visible."
+        },
+        {
+          "name": "copyable",
+          "type": "boolean",
+          "optional": true,
+          "description": "Shows a copy control for all commands."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "CSS color used for the caret, links, progress fill, and scrubber."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the terminal figure."
+        },
+        {
+          "name": "caption",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Optional visible caption below the terminal."
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+      ]
+    }
+  }
+}

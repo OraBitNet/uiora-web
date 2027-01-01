@@ -1,0 +1,208 @@
+{
+  "typeName": "RulerSliderProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": "Visible label; it also names the control."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onValueCommit",
+      "type": "(value: number) => void",
+      "required": false,
+      "description": "Runs once the tape comes to rest after a drag, a flick, a tap, or a key."
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "required": false,
+      "defaultValue": "100",
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": "The value of one small tick. The tape always rests on a tick."
+    },
+    {
+      "name": "largeStep",
+      "type": "number",
+      "required": false,
+      "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to one labelled tick."
+    },
+    {
+      "name": "majorEvery",
+      "type": "number",
+      "required": false,
+      "defaultValue": "10",
+      "description": "Small ticks between labelled ticks."
+    },
+    {
+      "name": "spacing",
+      "type": "number",
+      "required": false,
+      "defaultValue": "10",
+      "description": "Pixels between small ticks. Wider spacing gives finer control."
+    },
+    {
+      "name": "format",
+      "type": "(value: number) => string",
+      "required": false,
+      "description": "Formats the readout, the tick labels, and the spoken value."
+    },
+    {
+      "name": "unit",
+      "type": "string",
+      "required": false,
+      "description": "Unit shown after the readout and spoken with the value, such as \"cm\"."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": false,
+      "description": "Submits the value with a form."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "RulerSliderProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": "Visible label; it also names the control."
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultValue",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onValueCommit",
+          "type": "(value: number) => void",
+          "optional": true,
+          "description": "Runs once the tape comes to rest after a drag, a flick, a tap, or a key."
+        },
+        {
+          "name": "min",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": "The value of one small tick. The tape always rests on a tick."
+        },
+        {
+          "name": "largeStep",
+          "type": "number",
+          "optional": true,
+          "description": "PageUp, PageDown, and Shift with an arrow move this far. Defaults to one labelled tick."
+        },
+        {
+          "name": "majorEvery",
+          "type": "number",
+          "optional": true,
+          "description": "Small ticks between labelled ticks."
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "optional": true,
+          "description": "Pixels between small ticks. Wider spacing gives finer control."
+        },
+        {
+          "name": "format",
+          "type": "(value: number) => string",
+          "optional": true,
+          "description": "Formats the readout, the tick labels, and the spoken value."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "optional": true,
+          "description": "Unit shown after the readout and spoken with the value, such as \"cm\"."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "optional": true,
+          "description": "Submits the value with a form."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

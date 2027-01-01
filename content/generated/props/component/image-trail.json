@@ -1,0 +1,172 @@
+{
+  "typeName": "ImageTrailProps",
+  "props": [
+    {
+      "name": "images",
+      "type": "ImageTrailImage[]",
+      "required": true,
+      "description": "Photos shown in order along the trail. Pass small renditions."
+    },
+    {
+      "name": "children",
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Content laid over the trail, such as a headline. Links and buttons inside stay clickable."
+    },
+    {
+      "name": "spacing",
+      "type": "number",
+      "required": false,
+      "defaultValue": "90",
+      "description": "Pointer travel between photos, in px."
+    },
+    {
+      "name": "lifetime",
+      "type": "number",
+      "required": false,
+      "defaultValue": "700",
+      "description": "How long a photo stays before it fades, in ms."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "required": false,
+      "defaultValue": "168",
+      "description": "Photo width in px."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4 / 5",
+      "description": "Photo width divided by height."
+    },
+    {
+      "name": "maxTilt",
+      "type": "number",
+      "required": false,
+      "defaultValue": "10",
+      "description": "Largest lean in degrees at full pointer speed."
+    },
+    {
+      "name": "poolSize",
+      "type": "number",
+      "required": false,
+      "defaultValue": "14",
+      "description": "How many photos can be on screen at once."
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Plays one short S-curve sweep of photos the first time the area scrolls into view."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Stops new photos and gives touch scrolling back to the page."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ImageTrailProps": {
+      "members": [
+        {
+          "name": "images",
+          "type": "ImageTrailImage[]",
+          "optional": false,
+          "description": "Photos shown in order along the trail. Pass small renditions."
+        },
+        {
+          "name": "children",
+          "type": "React.ReactNode",
+          "optional": true,
+          "description": "Content laid over the trail, such as a headline. Links and buttons inside stay clickable."
+        },
+        {
+          "name": "spacing",
+          "type": "number",
+          "optional": true,
+          "description": "Pointer travel between photos, in px."
+        },
+        {
+          "name": "lifetime",
+          "type": "number",
+          "optional": true,
+          "description": "How long a photo stays before it fades, in ms."
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": "Photo width in px."
+        },
+        {
+          "name": "aspectRatio",
+          "type": "number",
+          "optional": true,
+          "description": "Photo width divided by height."
+        },
+        {
+          "name": "maxTilt",
+          "type": "number",
+          "optional": true,
+          "description": "Largest lean in degrees at full pointer speed."
+        },
+        {
+          "name": "poolSize",
+          "type": "number",
+          "optional": true,
+          "description": "How many photos can be on screen at once."
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "optional": true,
+          "description": "Plays one short S-curve sweep of photos the first time the area scrolls into view."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Stops new photos and gives touch scrolling back to the page."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "React.CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "React.HTMLAttributes<HTMLDivElement>"
+      ]
+    }
+  }
+}

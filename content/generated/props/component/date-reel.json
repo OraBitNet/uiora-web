@@ -1,0 +1,379 @@
+{
+  "typeName": "DateReelProps",
+  "props": [
+    {
+      "name": "mode",
+      "type": "\"datetime\" | \"date\" | \"time\"",
+      "required": false,
+      "defaultValue": "\"datetime\"",
+      "description": "Which reels to show. `datetime` pairs the calendar reels with the clock reels."
+    },
+    {
+      "name": "value",
+      "type": "Date",
+      "required": false,
+      "description": "Controlled value. External changes make every reel turn to the new moment."
+    },
+    {
+      "name": "defaultValue",
+      "type": "Date",
+      "required": false,
+      "description": "Starting value when uncontrolled. A fixed date keeps server and client markup in agreement."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: Date) => void",
+      "required": false,
+      "description": "Fires once when the reels rest on a new moment, never while they move."
+    },
+    {
+      "name": "today",
+      "type": "Date",
+      "required": false,
+      "description": "The day that receives the Today marker and anchors relative words. Defaults to the first value's day."
+    },
+    {
+      "name": "minDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "maxDate",
+      "type": "Date",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "minuteStep",
+      "type": "1 | 5 | 10 | 15 | 30",
+      "required": false,
+      "defaultValue": "5",
+      "description": ""
+    },
+    {
+      "name": "hourCycle",
+      "type": "12 | 24",
+      "required": false,
+      "defaultValue": "12",
+      "description": ""
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": ""
+    },
+    {
+      "name": "presets",
+      "type": "DateReelPreset[] | false",
+      "required": false,
+      "description": "Quick picks under the reels. `false` hides the row."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onConfirm",
+      "type": "(value: Date) => void | Promise<unknown>",
+      "required": false,
+      "description": "Adds a primary button. Return a promise to show pending, success, and failure in place."
+    },
+    {
+      "name": "labels",
+      "type": "Partial<DateReelLabels>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "intro",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": "Spins the reels into place the first time they scroll into view."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1",
+      "description": "Multiplies the speed of glides, snaps, and the intro."
+    },
+    {
+      "name": "paused",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Stops automatic motion; a drag still lands on the nearest entry immediately."
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": "Any CSS colour for the active reel and chosen quick pick. Defaults to the theme accent."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Date and time\"",
+      "description": "Accessible name of the picker group."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "DateReelProps": {
+      "members": [
+        {
+          "name": "mode",
+          "type": "\"datetime\" | \"date\" | \"time\"",
+          "optional": true,
+          "description": "Which reels to show. `datetime` pairs the calendar reels with the clock reels."
+        },
+        {
+          "name": "value",
+          "type": "Date",
+          "optional": true,
+          "description": "Controlled value. External changes make every reel turn to the new moment."
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date",
+          "optional": true,
+          "description": "Starting value when uncontrolled. A fixed date keeps server and client markup in agreement."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: Date) => void",
+          "optional": true,
+          "description": "Fires once when the reels rest on a new moment, never while they move."
+        },
+        {
+          "name": "today",
+          "type": "Date",
+          "optional": true,
+          "description": "The day that receives the Today marker and anchors relative words. Defaults to the first value's day."
+        },
+        {
+          "name": "minDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxDate",
+          "type": "Date",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "minuteStep",
+          "type": "1 | 5 | 10 | 15 | 30",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hourCycle",
+          "type": "12 | 24",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "presets",
+          "type": "DateReelPreset[] | false",
+          "optional": true,
+          "description": "Quick picks under the reels. `false` hides the row."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onConfirm",
+          "type": "(value: Date) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Adds a primary button. Return a promise to show pending, success, and failure in place."
+        },
+        {
+          "name": "labels",
+          "type": "Partial<DateReelLabels>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "intro",
+          "type": "boolean",
+          "optional": true,
+          "description": "Spins the reels into place the first time they scroll into view."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": "Multiplies the speed of glides, snaps, and the intro."
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": true,
+          "description": "Stops automatic motion; a drag still lands on the nearest entry immediately."
+        },
+        {
+          "name": "accent",
+          "type": "string",
+          "optional": true,
+          "description": "Any CSS colour for the active reel and chosen quick pick. Defaults to the theme accent."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the picker group."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    },
+    "ReelProps": {
+      "members": [
+        {
+          "name": "reelKey",
+          "type": "\"date\" | \"month\" | \"day\" | \"year\" | \"hour\" | \"minute\" | \"period\"",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "options",
+          "type": "ReelOption[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "targetIndex",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "cyclic",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "valueText",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "active",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "reduced",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "paused",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "startIntro",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "introDelay",
+          "type": "number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "suspended",
+          "type": "boolean",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onSettle",
+          "type": "(key: ReelKey, value: number) => number",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onFocusReel",
+          "type": "(key: ReelKey) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "onMoveFocus",
+          "type": "(key: ReelKey, direction: -1 | 1) => void",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "register",
+          "type": "(key: ReelKey, node: HTMLDivElement | null) => void",
+          "optional": false,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

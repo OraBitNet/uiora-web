@@ -1,0 +1,126 @@
+{
+  "typeName": "MetricTickerProps",
+  "props": [
+    {
+      "name": "metrics",
+      "type": "readonly TickerMetric[]",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "overflow",
+      "type": "\"marquee\" | \"scroll\"",
+      "required": false,
+      "defaultValue": "\"marquee\"",
+      "description": "Behavior when space runs out: a slow marquee, or a snap-scrolling horizontal list."
+    },
+    {
+      "name": "speed",
+      "type": "number",
+      "required": false,
+      "defaultValue": "32",
+      "description": "Marquee speed, in pixels per second."
+    },
+    {
+      "name": "flashDuration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "1600",
+      "description": "How long the change stays emphasized, in milliseconds."
+    },
+    {
+      "name": "historyLength",
+      "type": "number",
+      "required": false,
+      "defaultValue": "24",
+      "description": "Number of sparkline points kept internally when no history is passed."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Number formatting locale; fixed by default so the server and client match."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Live metrics\"",
+      "description": "Accessible region name for the whole ticker."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "style",
+      "type": "CSSProperties",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "MetricTickerProps": {
+      "members": [
+        {
+          "name": "metrics",
+          "type": "readonly TickerMetric[]",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "overflow",
+          "type": "\"marquee\" | \"scroll\"",
+          "optional": true,
+          "description": "Behavior when space runs out: a slow marquee, or a snap-scrolling horizontal list."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "optional": true,
+          "description": "Marquee speed, in pixels per second."
+        },
+        {
+          "name": "flashDuration",
+          "type": "number",
+          "optional": true,
+          "description": "How long the change stays emphasized, in milliseconds."
+        },
+        {
+          "name": "historyLength",
+          "type": "number",
+          "optional": true,
+          "description": "Number of sparkline points kept internally when no history is passed."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Number formatting locale; fixed by default so the server and client match."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible region name for the whole ticker."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "typeName": "AgentApprovalsProps",
+  "props": [
+    {
+      "name": "requests",
+      "type": "ApprovalRequest[]",
+      "required": false,
+      "description": "Pending requests in queue order. Leave unset to use the simulated sample queue."
+    },
+    {
+      "name": "rules",
+      "type": "ApprovalRule[]",
+      "required": false,
+      "description": "Standing rules that already skip the ask."
+    },
+    {
+      "name": "resolved",
+      "type": "ResolvedEntry[]",
+      "required": false,
+      "description": "Earlier decisions, newest first."
+    },
+    {
+      "name": "reviewer",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Emma Collins\"",
+      "description": "Person recorded on each decision."
+    },
+    {
+      "name": "workspace",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Northwind\"",
+      "description": "Workspace name for workspace-wide rules."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Approvals\"",
+      "description": "Card heading."
+    },
+    {
+      "name": "onDecision",
+      "type": "(decision: ApprovalDecision) => void | Promise<unknown>",
+      "required": false,
+      "description": "Called for every decision. Return a promise to keep the request in its sending state."
+    },
+    {
+      "name": "onRuleChange",
+      "type": "(change: { type: \"added\" | \"removed\"; rule: ApprovalRule; }) => void",
+      "required": false,
+      "description": "Called when a rule is added or removed."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AgentApprovalsProps": {
+      "members": [
+        {
+          "name": "requests",
+          "type": "ApprovalRequest[]",
+          "optional": true,
+          "description": "Pending requests in queue order. Leave unset to use the simulated sample queue."
+        },
+        {
+          "name": "rules",
+          "type": "ApprovalRule[]",
+          "optional": true,
+          "description": "Standing rules that already skip the ask."
+        },
+        {
+          "name": "resolved",
+          "type": "ResolvedEntry[]",
+          "optional": true,
+          "description": "Earlier decisions, newest first."
+        },
+        {
+          "name": "reviewer",
+          "type": "string",
+          "optional": true,
+          "description": "Person recorded on each decision."
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "optional": true,
+          "description": "Workspace name for workspace-wide rules."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": "Card heading."
+        },
+        {
+          "name": "onDecision",
+          "type": "(decision: ApprovalDecision) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Called for every decision. Return a promise to keep the request in its sending state."
+        },
+        {
+          "name": "onRuleChange",
+          "type": "(change: { type: \"added\" | \"removed\"; rule: ApprovalRule; }) => void",
+          "optional": true,
+          "description": "Called when a rule is added or removed."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+      ]
+    }
+  }
+}

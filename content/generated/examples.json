@@ -41,6 +41,24 @@
       "AgentPlanDemo": "<div className=\"agent-plan-demo\">\n  <AgentPlan />\n</div>",
       "AgentPlanRunning": "<div className=\"agent-plan-demo\">\n  <AgentPlan\n    status=\"running\"\n    steps={[\n      {\n        id: \"routes\",\n        title: \"Map public API routes\",\n        state: \"done\",\n        duration: 34,\n      },\n      {\n        id: \"limiter\",\n        title: \"Add a sliding window limiter\",\n        state: \"done\",\n        duration: 51,\n      },\n      {\n        id: \"redis\",\n        title: \"Store counts in Redis\",\n        state: \"active\",\n        substeps: [\"Read lib/redis.ts\", \"Ran 6 tests\"],\n      },\n      { id: \"retry\", title: \"Set retry headers on 429s\", state: \"pending\" },\n      { id: \"tests\", title: \"Test bursts and resets\", state: \"pending\" },\n      { id: \"docs\", title: \"Update the API reference\", state: \"pending\" },\n    ]}\n  />\n</div>"
     },
+    "agent-routines": {
+      "AgentRoutinesDemo": "<div className=\"agent-routines-demo\">\n  <AgentRoutines />\n</div>"
+    },
+    "agent-run": {
+      "AgentRunDemo": "<div className=\"agent-run-demo\">\n  <AgentRun />\n</div>"
+    },
+    "agent-status": {
+      "AgentStatusDemo": "<div className=\"agent-status-demo\">\n  <div className=\"agent-status-stage\">\n    <AgentStatus\n      status={simulation.status}\n      activity={activity}\n      steps={steps}\n      startedAt={simulation.startedAt}\n      agent={agent}\n      settleAfter={null}\n      expanded={expanded}\n      onExpandedChange={setExpanded}\n      onPause={pause}\n      onResume={resume}\n      onStop={stop}\n      onApprove={approve}\n      onDeny={deny}\n      onRetry={retry}\n      onOpenRun={() => undefined}\n    />\n  </div>\n\n  <div className=\"agent-status-controls\">\n    <fieldset\n      className=\"agent-status-segmented\"\n    >\n      <legend className=\"agent-status-sr-only\">Scenario</legend>\n      {([\"coding\", \"research\"] as const).map((id) => (\n        <button\n          key={id}\n          type=\"button\"\n          className=\"agent-status-segment-button\"\n          data-selected={scenarioId === id || undefined}\n          aria-pressed={scenarioId === id}\n          onClick={() => {\n            if (scenarioId !== id) resetSimulation(id);\n          }}\n        >\n          <span className=\"agent-status-segment-selection\" />\n          <span>{id === \"coding\" ? \"Coding\" : \"Research\"}</span>\n        </button>\n      ))}\n    </fieldset>\n\n    <button\n      type=\"button\"\n      className=\"agent-status-replay\"\n      onClick={() => resetSimulation()}\n    >\n      <RotateCcw size={16} strokeWidth={1.7} aria-hidden=\"true\" />\n      Replay\n    </button>\n  </div>\n</div>"
+    },
+    "agent-tasks": {
+      "AgentTasksDemo": "<div className=\"agent-tasks-demo\">\n  <AgentTasks />\n</div>"
+    },
+    "agent-timeline": {
+      "AgentTimelineDemo": "<div className=\"agent-timeline-demo\">\n  <AgentTimeline />\n</div>"
+    },
+    "ai-answer": {
+      "AiAnswerDemo": "<div className=\"ai-answer-demo\">\n  <AiAnswer title=\"Passkeys\" />\n</div>"
+    },
     "alert": {
       "SyncStatus": "<div className=\"s-msg-canvas\">\n  <div className=\"s-msg-alert-demo\">\n    <Alert\n      tone={synced ? \"success\" : \"warning\"}\n      title={synced ? \"All changes synced\" : \"Sync paused\"}\n    >\n      {synced\n        ? \"3 changes uploaded to the shared workspace just now.\"\n        : \"3 changes are saved on this device. Reconnect to upload them.\"}\n    </Alert>\n    <div>\n      <Button\n        variant=\"secondary\"\n        size=\"sm\"\n        onClick={() => setSynced(value => !value)}\n      >\n        {synced ? \"Pause sync\" : \"Reconnect\"}\n      </Button>\n    </div>\n  </div>\n</div>"
     },

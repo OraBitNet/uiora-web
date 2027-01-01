@@ -1,0 +1,100 @@
+{
+  "typeName": "StatsBandProps",
+  "props": [
+    {
+      "name": "stats",
+      "type": "Stat[]",
+      "required": false,
+      "defaultValue": "exampleStats",
+      "description": "Three or four stats read best."
+    },
+    {
+      "name": "layout",
+      "type": "\"plain\" | \"divided\"",
+      "required": false,
+      "defaultValue": "\"plain\"",
+      "description": "`plain` lets the stats float on whitespace; `divided` sets them in a hairline grid ruled above and below."
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "duration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "motionTokens.duration.considered",
+      "description": "Seconds each number takes to count up. Defaults to the considered motion preset."
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"en-US\"",
+      "description": "Number formatting locale. Fixed by default so server and client agree."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "StatsBandProps": {
+      "members": [
+        {
+          "name": "stats",
+          "type": "Stat[]",
+          "optional": true,
+          "description": "Three or four stats read best."
+        },
+        {
+          "name": "layout",
+          "type": "\"plain\" | \"divided\"",
+          "optional": true,
+          "description": "`plain` lets the stats float on whitespace; `divided` sets them in a hairline grid ruled above and below."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "optional": true,
+          "description": "Seconds each number takes to count up. Defaults to the considered motion preset."
+        },
+        {
+          "name": "locale",
+          "type": "string",
+          "optional": true,
+          "description": "Number formatting locale. Fixed by default so server and client agree."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

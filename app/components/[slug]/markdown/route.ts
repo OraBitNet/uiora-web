@@ -19,7 +19,7 @@ export async function GET(
     return new Response("Not found", { status: 404 });
   }
 
-  return new Response(buildPublicComponentMarkdown(item, "en"), {
+  return new Response(await buildPublicComponentMarkdown(item, "en"), {
     headers: { "content-type": "text/markdown; charset=utf-8" },
   });
 }

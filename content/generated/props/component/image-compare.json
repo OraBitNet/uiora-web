@@ -1,0 +1,137 @@
+{
+  "typeName": "ImageCompareProps",
+  "props": [
+    {
+      "name": "before",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The original, shown on the left (or top). Pass an image with its own alt text; it is sized to cover the frame."
+    },
+    {
+      "name": "after",
+      "type": "ReactNode",
+      "required": true,
+      "description": "The result, shown on the right (or bottom)."
+    },
+    {
+      "name": "position",
+      "type": "number",
+      "required": false,
+      "description": "Where the divider sits, in percent from the left (or top)."
+    },
+    {
+      "name": "defaultPosition",
+      "type": "number",
+      "required": false,
+      "defaultValue": "50",
+      "description": ""
+    },
+    {
+      "name": "onPositionChange",
+      "type": "(position: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "orientation",
+      "type": "\"horizontal\" | \"vertical\"",
+      "required": false,
+      "defaultValue": "\"horizontal\"",
+      "description": "Vertical stacks the images top and bottom. Changing it swings the divider a quarter turn instead of swapping layouts."
+    },
+    {
+      "name": "labels",
+      "type": "[string, string] | false",
+      "required": false,
+      "defaultValue": "[\"Before\", \"After\"]",
+      "description": "Captions over each side. They fade as the divider reaches them. Pass false to hide them."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Before and after\"",
+      "description": "Accessible name of the divider."
+    },
+    {
+      "name": "aspectRatio",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"3 / 2\"",
+      "description": "Frame proportions, as a CSS aspect-ratio."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ImageCompareProps": {
+      "members": [
+        {
+          "name": "before",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The original, shown on the left (or top). Pass an image with its own alt text; it is sized to cover the frame."
+        },
+        {
+          "name": "after",
+          "type": "ReactNode",
+          "optional": false,
+          "description": "The result, shown on the right (or bottom)."
+        },
+        {
+          "name": "position",
+          "type": "number",
+          "optional": true,
+          "description": "Where the divider sits, in percent from the left (or top)."
+        },
+        {
+          "name": "defaultPosition",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onPositionChange",
+          "type": "(position: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\"",
+          "optional": true,
+          "description": "Vertical stacks the images top and bottom. Changing it swings the divider a quarter turn instead of swapping layouts."
+        },
+        {
+          "name": "labels",
+          "type": "[string, string] | false",
+          "optional": true,
+          "description": "Captions over each side. They fade as the divider reaches them. Pass false to hide them."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name of the divider."
+        },
+        {
+          "name": "aspectRatio",
+          "type": "string",
+          "optional": true,
+          "description": "Frame proportions, as a CSS aspect-ratio."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

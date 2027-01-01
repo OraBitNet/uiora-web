@@ -1,0 +1,95 @@
+{
+  "typeName": "ActionButtonProps",
+  "props": [
+    {
+      "name": "label",
+      "type": "string",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "successLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Saved\"",
+      "description": ""
+    },
+    {
+      "name": "pendingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Saving\"",
+      "description": ""
+    },
+    {
+      "name": "onAction",
+      "type": "() => void | Promise<void>",
+      "required": true,
+      "description": ""
+    },
+    {
+      "name": "resetAfterMs",
+      "type": "number",
+      "required": false,
+      "defaultValue": "2400",
+      "description": ""
+    },
+    {
+      "name": "onActionError",
+      "type": "(error: unknown) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "ButtonHTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ActionButtonProps": {
+      "members": [
+        {
+          "name": "label",
+          "type": "string",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "successLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "pendingLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAction",
+          "type": "() => void | Promise<void>",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "resetAfterMs",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onActionError",
+          "type": "(error: unknown) => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<ButtonHTMLAttributes<HTMLButtonElement>, \"onClick\" | \"onDrag\" | \"onDragEnd\" | \"onDragStart\" | \"onAnimationStart\">"
+      ]
+    }
+  }
+}

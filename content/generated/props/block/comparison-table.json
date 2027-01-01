@@ -1,0 +1,187 @@
+{
+  "typeName": "ComparisonTableProps",
+  "props": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"How Relay compares\"",
+      "description": ""
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Compare features and monthly prices per seat.\"",
+      "description": ""
+    },
+    {
+      "name": "columns",
+      "type": "ComparisonColumn[]",
+      "required": false,
+      "defaultValue": "comparisonColumns",
+      "description": ""
+    },
+    {
+      "name": "sections",
+      "type": "ComparisonSection[]",
+      "required": false,
+      "defaultValue": "comparisonSections",
+      "description": ""
+    },
+    {
+      "name": "differencesOnly",
+      "type": "boolean",
+      "required": false,
+      "description": "Hide rows where every visible column has the same value (controlled)."
+    },
+    {
+      "name": "defaultDifferencesOnly",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onDifferencesOnlyChange",
+      "type": "(value: boolean) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "compareWith",
+      "type": "string",
+      "required": false,
+      "description": "Competitor shown beside yours in the stacked phone layout (controlled)."
+    },
+    {
+      "name": "onCompareWithChange",
+      "type": "(id: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "cta",
+      "type": "{ label: string; href?: string; onClick?: () => void; doneLabel?: string }",
+      "required": false,
+      "description": "Call to action in your column."
+    },
+    {
+      "name": "stickyTop",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": "Offset for the sticky header, such as the height of a fixed site header. Defaults to 0."
+    },
+    {
+      "name": "maxHeight",
+      "type": "number | string",
+      "required": false,
+      "description": "Caps the table height and scrolls it inside the block, with the header sticking to its top."
+    },
+    {
+      "name": "stackBelow",
+      "type": "number",
+      "required": false,
+      "defaultValue": "640",
+      "description": "Width below which the table stacks into a two column comparison. Defaults to 640."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "ComparisonTableProps": {
+      "members": [
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "columns",
+          "type": "ComparisonColumn[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "sections",
+          "type": "ComparisonSection[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "differencesOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": "Hide rows where every visible column has the same value (controlled)."
+        },
+        {
+          "name": "defaultDifferencesOnly",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onDifferencesOnlyChange",
+          "type": "(value: boolean) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "compareWith",
+          "type": "string",
+          "optional": true,
+          "description": "Competitor shown beside yours in the stacked phone layout (controlled)."
+        },
+        {
+          "name": "onCompareWithChange",
+          "type": "(id: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "cta",
+          "type": "{ label: string; href?: string; onClick?: () => void; doneLabel?: string }",
+          "optional": true,
+          "description": "Call to action in your column."
+        },
+        {
+          "name": "stickyTop",
+          "type": "number",
+          "optional": true,
+          "description": "Offset for the sticky header, such as the height of a fixed site header. Defaults to 0."
+        },
+        {
+          "name": "maxHeight",
+          "type": "number | string",
+          "optional": true,
+          "description": "Caps the table height and scrolls it inside the block, with the header sticking to its top."
+        },
+        {
+          "name": "stackBelow",
+          "type": "number",
+          "optional": true,
+          "description": "Width below which the table stacks into a two column comparison. Defaults to 640."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}

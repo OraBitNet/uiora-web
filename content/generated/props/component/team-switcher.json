@@ -1,0 +1,313 @@
+{
+  "typeName": "TeamSwitcherProps",
+  "props": [
+    {
+      "name": "workspaces",
+      "type": "Workspace[]",
+      "required": false,
+      "description": "Workspaces available to the current account. Defaults to six samples."
+    },
+    {
+      "name": "teams",
+      "type": "TeamSwitcherTeam[]",
+      "required": false,
+      "description": "Backwards-compatible alias for `workspaces`."
+    },
+    {
+      "name": "items",
+      "type": "TeamSwitcherTeam[]",
+      "required": false,
+      "description": "Backwards-compatible alias for `workspaces`."
+    },
+    {
+      "name": "value",
+      "type": "string | null",
+      "required": false,
+      "description": "Controlled active workspace id."
+    },
+    {
+      "name": "defaultValue",
+      "type": "string | null",
+      "required": false,
+      "description": "Initial active workspace id when uncontrolled."
+    },
+    {
+      "name": "onValueChange",
+      "type": "(value: string, workspace: Workspace) => void | Promise<unknown>",
+      "required": false,
+      "description": "Called after a workspace finishes loading."
+    },
+    {
+      "name": "onChange",
+      "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+      "required": false,
+      "description": "Backwards-compatible alias for `onValueChange`."
+    },
+    {
+      "name": "onSelect",
+      "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+      "required": false,
+      "description": "Backwards-compatible alias for `onValueChange`."
+    },
+    {
+      "name": "onSwitch",
+      "type": "(workspace: Workspace, signal: AbortSignal) => Promise<void>",
+      "required": false,
+      "description": "Loads the tenant session. The trigger shows a loading state until it settles."
+    },
+    {
+      "name": "onCreateWorkspace",
+      "type": "(name: string, signal: AbortSignal) => Promise<Workspace | void>",
+      "required": false,
+      "description": "Creates a workspace from the inline form. Return a workspace to select it."
+    },
+    {
+      "name": "onJoinWorkspace",
+      "type": "(invite: string, signal: AbortSignal) => Promise<Workspace | void>",
+      "required": false,
+      "description": "Accepts an invite from the inline form. Return a workspace to select it."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "required": false,
+      "description": "Controlled menu state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Starts with the menu open without moving focus."
+    },
+    {
+      "name": "onOpenChange",
+      "type": "(open: boolean) => void",
+      "required": false,
+      "description": "Called when the menu opens or closes."
+    },
+    {
+      "name": "globalShortcuts",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Listens for Cmd/Ctrl+1 to 9 outside the switcher."
+    },
+    {
+      "name": "simulatedDelay",
+      "type": "number",
+      "required": false,
+      "defaultValue": "650",
+      "description": "Duration of the built-in sample switch, in milliseconds."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": "Disables the trigger and all switching."
+    },
+    {
+      "name": "align",
+      "type": "\"start\" | \"end\"",
+      "required": false,
+      "defaultValue": "\"start\"",
+      "description": "Kept for compatibility; the Arc-aligned panel is always flush with the trigger."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Workspace switcher\"",
+      "description": "Accessible name for the trigger and menu."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Additional class on the root wrapper."
+    },
+    {
+      "name": "onCreate",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onManage",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "React",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "TeamSwitcherProps": {
+      "members": [
+        {
+          "name": "workspaces",
+          "type": "Workspace[]",
+          "optional": true,
+          "description": "Workspaces available to the current account. Defaults to six samples."
+        },
+        {
+          "name": "teams",
+          "type": "TeamSwitcherTeam[]",
+          "optional": true,
+          "description": "Backwards-compatible alias for `workspaces`."
+        },
+        {
+          "name": "items",
+          "type": "TeamSwitcherTeam[]",
+          "optional": true,
+          "description": "Backwards-compatible alias for `workspaces`."
+        },
+        {
+          "name": "value",
+          "type": "string | null",
+          "optional": true,
+          "description": "Controlled active workspace id."
+        },
+        {
+          "name": "defaultValue",
+          "type": "string | null",
+          "optional": true,
+          "description": "Initial active workspace id when uncontrolled."
+        },
+        {
+          "name": "onValueChange",
+          "type": "(value: string, workspace: Workspace) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Called after a workspace finishes loading."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Backwards-compatible alias for `onValueChange`."
+        },
+        {
+          "name": "onSelect",
+          "type": "(value: string, team: TeamSwitcherTeam) => void | Promise<unknown>",
+          "optional": true,
+          "description": "Backwards-compatible alias for `onValueChange`."
+        },
+        {
+          "name": "onSwitch",
+          "type": "(workspace: Workspace, signal: AbortSignal) => Promise<void>",
+          "optional": true,
+          "description": "Loads the tenant session. The trigger shows a loading state until it settles."
+        },
+        {
+          "name": "onCreateWorkspace",
+          "type": "(name: string, signal: AbortSignal) => Promise<Workspace | void>",
+          "optional": true,
+          "description": "Creates a workspace from the inline form. Return a workspace to select it."
+        },
+        {
+          "name": "onJoinWorkspace",
+          "type": "(invite: string, signal: AbortSignal) => Promise<Workspace | void>",
+          "optional": true,
+          "description": "Accepts an invite from the inline form. Return a workspace to select it."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "optional": true,
+          "description": "Controlled menu state."
+        },
+        {
+          "name": "defaultOpen",
+          "type": "boolean",
+          "optional": true,
+          "description": "Starts with the menu open without moving focus."
+        },
+        {
+          "name": "onOpenChange",
+          "type": "(open: boolean) => void",
+          "optional": true,
+          "description": "Called when the menu opens or closes."
+        },
+        {
+          "name": "globalShortcuts",
+          "type": "boolean",
+          "optional": true,
+          "description": "Listens for Cmd/Ctrl+1 to 9 outside the switcher."
+        },
+        {
+          "name": "simulatedDelay",
+          "type": "number",
+          "optional": true,
+          "description": "Duration of the built-in sample switch, in milliseconds."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "optional": true,
+          "description": "Disables the trigger and all switching."
+        },
+        {
+          "name": "align",
+          "type": "\"start\" | \"end\"",
+          "optional": true,
+          "description": "Kept for compatibility; the Arc-aligned panel is always flush with the trigger."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "optional": true,
+          "description": "Accessible name for the trigger and menu."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": "Additional class on the root wrapper."
+        },
+        {
+          "name": "onCreate",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onManage",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit< React.ButtonHTMLAttributes<HTMLButtonElement>, \"children\" | \"defaultValue\" | \"onChange\" | \"onSelect\" | \"value\" >"
+      ]
+    },
+    "WorkspaceTileProps": {
+      "members": [
+        {
+          "name": "workspace",
+          "type": "Workspace",
+          "optional": false,
+          "description": ""
+        },
+        {
+          "name": "size",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": []
+    }
+  }
+}
