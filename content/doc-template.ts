@@ -1,11 +1,11 @@
 /**
  * 文档页区块模板
  * ---------------------------------------------------------------------------
- * 四类 kind（component / ai / block / screen）共用同一套区块顺序，
- * 某一块是否有内容由数据决定：有内容才渲染，也才会进入右侧目录。
+ * 四类 kind（component / ai / block / screen）共用同一套区块顺序。
+ * component / ai 固定渲染全部标准区块，缺失内容由 docFallbacks 兜底；
+ * block / screen 仍按各自数据决定渲染哪些区块。
  */
 export interface DocBlockContext {
-  apiTitle?: string;
   hasWhenToUse: boolean;
   hasWhenNotToUse: boolean;
   hasUsage: boolean;
@@ -91,10 +91,28 @@ const BLOCKS: Array<DocBlock & { show: (context: DocBlockContext) => boolean }> 
 
 export const defaultApiTitle = BLOCKS.find((block) => block.id === "api")?.label ?? "API";
 
+export const docFallbacks = {
+  usage: "按安装后的组件 API 直接使用；完整示例见上方预览的 Code 标签。",
+  whenNotToUse:
+    "暂无额外的禁用场景。若需求不符合上方“何时使用”，请选择其中列出的替代组件。",
+  api: "该组件没有公开 Props。",
+  keyboard:
+    "暂无额外的组件级键盘说明；默认遵循原生 HTML 元素与父级应用的焦点行为。",
+  accessibility:
+    "暂无额外的可访问性说明；组件沿用原生语义、焦点顺序与 foundation.css 的焦点样式。",
+  motion:
+    "暂无额外的组件级动效说明；状态变化遵循全局动效 token 与减弱动效设置。",
+  responsive: "暂无额外的响应式说明；组件宽度默认跟随父容器。",
+  performance:
+    "暂无额外的性能说明；未声明后台任务、观察器或异步监听。",
+  notesForAi:
+    "按上方“何时使用”和 API 参考接入。不要为未声明的状态或行为自行发明 Props。",
+} as const;
+
 export function docBlocksFor(context: DocBlockContext): DocBlock[] {
   return BLOCKS.filter((block) => block.show(context)).map(({ id, label, description }) => ({
     id,
-    label: id === "api" ? context.apiTitle ?? label : label,
+    label,
     ...(description ? { description } : {}),
   }));
 }

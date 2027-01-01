@@ -24,6 +24,7 @@ import { mediaExamples } from "./examples/media";
 import { textEffectsExamples } from "./examples/text-effects";
 import { systemExamples } from "./examples/system";
 import { interactiveLibraryExamples } from "./examples/interactive-library";
+import { aiExamples } from "./examples/ai";
 import type { Example } from "./examples/types";
 
 const EXAMPLES: Record<string, Example[]> = {
@@ -47,6 +48,7 @@ const EXAMPLES: Record<string, Example[]> = {
   ...textEffectsExamples,
   ...systemExamples,
   ...interactiveLibraryExamples,
+  ...aiExamples,
 };
 
 const EXAMPLE_CODE = (generatedExamples as {

@@ -2,7 +2,6 @@ import type { ComponentDetail } from "./types";
 
 export const detailsM: Record<string, ComponentDetail> = {
   "spoiler-dust": {
-    apiTitle: "SpoilerDust 与 Spoiler 属性",
     whenNotToUse: [
       "整段长文需要收起高度时用 expandable-text；表单中的凭据使用 input type=password 并配显示按钮。",
     ],
@@ -21,7 +20,6 @@ export const detailsM: Record<string, ComponentDetail> = {
       "把整个会话、评论列表或正文包在一个 SpoilerDust 中。为每个 Spoiler 提供不剧透内容的短 label，照片传入 media 并自行设置宽高比和圆角；需要 Hide all 时受控管理 revealed。",
   },
   "photo-grid": {
-    apiTitle: "PhotoGrid 属性",
     whenNotToUse: ["自由比例瀑布流用 lightbox-gallery，短列表轮播用 carousel。"],
     keyboard: [
       { keys: "right", action: "方向键在网格内移动" },
@@ -38,7 +36,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "为每张照片分配稳定的 id，并传入原图宽高。",
   },
   "prize-wheel": {
-    apiTitle: "PrizeWheel 属性与抽奖回调",
     whenNotToUse: ["直接展示奖励时用 card。"],
     keyboard: [
       { keys: "space", action: "按住蓄力，松开转动" },
@@ -50,7 +47,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "真实活动用 pickWinner 提供已确定的中奖下标，onResult 在停稳后通知调用方。",
   },
   "product-gallery": {
-    apiTitle: "ProductGallery 属性与库存判断",
     whenNotToUse: ["独立幻灯片用 carousel。"],
     keyboard: [
       { keys: "left", action: "上一张或上一个可用选项" },
@@ -64,7 +60,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "每种颜色传入独立图片和库存。使用 onSizeChange 处理因售罄而清空的选择。",
   },
   "referral-card": {
-    apiTitle: "ReferralCard 属性与分享方法",
     whenNotToUse: ["文件分享用 share-sheet，团队访问设置用 share-access。"],
     keyboard: [
       { keys: "enter", action: "添加地址，输入为空时发送" },
@@ -77,7 +72,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "传入 referrals 与 onInvite 接入真实数据，回调应处理 signal 和失败重试。",
   },
   "sand-text": {
-    apiTitle: "SandText 属性",
     whenNotToUse: ["长段落用普通文本或 text-reveal。"],
     motion: "颗粒从底部填充字形，拨动后散落成堆，停下后补全。换词时旧字形坍塌。",
     responsive: "文字适应容器宽度，画布高 1.55em，手指横向移动可拨动颗粒。",
@@ -85,7 +79,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "使用短标题，通过外层字号控制字形大小。",
   },
   "share-sheet": {
-    apiTitle: "ShareSheet 属性与发送回调",
     whenNotToUse: ["长期管理权限用 share-access。"],
     keyboard: [
       { keys: "down", action: "切换权限选项" },
@@ -98,7 +91,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "onSend 接收 people 和 access，onChannel 按渠道独立处理异步请求。",
   },
   "sheet-stack": {
-    apiTitle: "SheetStack、Sheet 与 SheetTrigger",
     whenNotToUse: ["只需一层面板用 bottom-sheet。"],
     keyboard: [
       { keys: "enter", action: "打开或确认" },
@@ -111,7 +103,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "在同一个 SheetStack 声明各层，独立拖拽区域设置 data-sheet-no-drag。",
   },
   "skeleton-morph": {
-    apiTitle: "SkeletonMorph 与 MorphBlock",
     whenNotToUse: ["单一静态占位用 skeleton，已知进度用 progress。"],
     motion: "按阅读顺序测量并伸展占位块，内容从轻微模糊中过渡，外框随高度变化。减少动态效果时只淡入。",
     responsive: "支持百分比宽度和多行文本占位，加载后按内容自然排版。",
@@ -119,7 +110,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "设置与正文一致的 lineHeight，将每个可见单元包在 MorphBlock 中。",
   },
   "slide-to-confirm": {
-    apiTitle: "SlideToConfirm 属性与确认回调",
     whenNotToUse: ["普通操作用 button，原位长按确认用 hold-to-confirm。"],
     keyboard: [
       { keys: "right", action: "前进一成" },
@@ -135,7 +125,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "onConfirm 返回真实操作的 Promise，失败时抛出错误以恢复重试。",
   },
   "social-proof-toast": {
-    apiTitle: "SocialProofToast 属性与事件",
     whenNotToUse: ["应用内操作反馈用 toast 或 toast-stack。"],
     keyboard: [
       { keys: "tab", action: "进入堆栈并暂停" },
@@ -148,7 +137,6 @@ export const detailsM: Record<string, ComponentDetail> = {
     notesForAi: "传入来源可验证的活动数据。Date 和时间戳会转为相对时间，字符串直接显示。",
   },
   "trial-banner": {
-    apiTitle: "TrialBanner、TrialFeature 与 TrialSnooze",
     whenNotToUse: [
       "必须阻断功能的硬付费墙用 dialog 或 upgrade-prompt；普通产品公告用 announcement-bar。",
       "用量限制、积分余额或席位不足用 usage-meter，不要把用量表塞进试用提醒。",

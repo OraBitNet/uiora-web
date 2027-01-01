@@ -50,6 +50,138 @@
         }
       }
     },
+    "account-health": {
+      "typeName": "AccountHealthProps",
+      "props": [
+        {
+          "name": "account",
+          "type": "AccountHealthAccount",
+          "required": false,
+          "defaultValue": "sampleAccount",
+          "description": "The customer statement shown in the card header."
+        },
+        {
+          "name": "periods",
+          "type": "AccountHealthPeriod[]",
+          "required": false,
+          "defaultValue": "samplePeriods",
+          "description": "One entry per time range. Score trends are expected to share a length."
+        },
+        {
+          "name": "period",
+          "type": "string",
+          "required": false,
+          "description": "Controlled selected period id."
+        },
+        {
+          "name": "defaultPeriod",
+          "type": "string",
+          "required": false,
+          "description": "Initial period when uncontrolled."
+        },
+        {
+          "name": "onPeriodChange",
+          "type": "(period: string) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "summarize",
+          "type": "( input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<string>",
+          "required": false,
+          "description": "Return the complete summary text. The card streams and aborts it."
+        },
+        {
+          "name": "onAction",
+          "type": "( action: AccountHealthAction, input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<void> | void",
+          "required": false,
+          "description": "Run the recommended action. Reject to expose retry."
+        },
+        {
+          "name": "model",
+          "type": "{ name: string; mark?: ReactNode }",
+          "required": false,
+          "defaultValue": "{ name: \"Claude Sonnet 5.5\" }",
+          "description": ""
+        },
+        {
+          "name": "asOf",
+          "type": "Date | string",
+          "required": false,
+          "defaultValue": "SAMPLE_AS_OF",
+          "description": "Deterministic clock for the renewal countdown."
+        },
+        {
+          "name": "...props",
+          "type": "HTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "AccountHealthProps": {
+          "members": [
+            {
+              "name": "account",
+              "type": "AccountHealthAccount",
+              "optional": true,
+              "description": "The customer statement shown in the card header."
+            },
+            {
+              "name": "periods",
+              "type": "AccountHealthPeriod[]",
+              "optional": true,
+              "description": "One entry per time range. Score trends are expected to share a length."
+            },
+            {
+              "name": "period",
+              "type": "string",
+              "optional": true,
+              "description": "Controlled selected period id."
+            },
+            {
+              "name": "defaultPeriod",
+              "type": "string",
+              "optional": true,
+              "description": "Initial period when uncontrolled."
+            },
+            {
+              "name": "onPeriodChange",
+              "type": "(period: string) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "summarize",
+              "type": "( input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<string>",
+              "optional": true,
+              "description": "Return the complete summary text. The card streams and aborts it."
+            },
+            {
+              "name": "onAction",
+              "type": "( action: AccountHealthAction, input: { account: AccountHealthAccount; period: AccountHealthPeriod }, signal: AbortSignal, ) => Promise<void> | void",
+              "optional": true,
+              "description": "Run the recommended action. Reject to expose retry."
+            },
+            {
+              "name": "model",
+              "type": "{ name: string; mark?: ReactNode }",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "asOf",
+              "type": "Date | string",
+              "optional": true,
+              "description": "Deterministic clock for the renewal countdown."
+            }
+          ],
+          "heritage": [
+            "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+          ]
+        }
+      }
+    },
     "action-button": {
       "typeName": "ActionButtonProps",
       "props": [
@@ -624,6 +756,804 @@
               "name": "className",
               "type": "string",
               "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": []
+        }
+      }
+    },
+    "agent-approvals": {
+      "typeName": "AgentApprovalsProps",
+      "props": [
+        {
+          "name": "requests",
+          "type": "ApprovalRequest[]",
+          "required": false,
+          "description": "Pending requests in queue order. Leave unset to use the simulated sample queue."
+        },
+        {
+          "name": "rules",
+          "type": "ApprovalRule[]",
+          "required": false,
+          "description": "Standing rules that already skip the ask."
+        },
+        {
+          "name": "resolved",
+          "type": "ResolvedEntry[]",
+          "required": false,
+          "description": "Earlier decisions, newest first."
+        },
+        {
+          "name": "reviewer",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Emma Collins\"",
+          "description": "Person recorded on each decision."
+        },
+        {
+          "name": "workspace",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Northwind\"",
+          "description": "Workspace name for workspace-wide rules."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Approvals\"",
+          "description": "Card heading."
+        },
+        {
+          "name": "onDecision",
+          "type": "(decision: ApprovalDecision) => void | Promise<unknown>",
+          "required": false,
+          "description": "Called for every decision. Return a promise to keep the request in its sending state."
+        },
+        {
+          "name": "onRuleChange",
+          "type": "(change: { type: \"added\" | \"removed\"; rule: ApprovalRule; }) => void",
+          "required": false,
+          "description": "Called when a rule is added or removed."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "AgentApprovalsProps": {
+          "members": [
+            {
+              "name": "requests",
+              "type": "ApprovalRequest[]",
+              "optional": true,
+              "description": "Pending requests in queue order. Leave unset to use the simulated sample queue."
+            },
+            {
+              "name": "rules",
+              "type": "ApprovalRule[]",
+              "optional": true,
+              "description": "Standing rules that already skip the ask."
+            },
+            {
+              "name": "resolved",
+              "type": "ResolvedEntry[]",
+              "optional": true,
+              "description": "Earlier decisions, newest first."
+            },
+            {
+              "name": "reviewer",
+              "type": "string",
+              "optional": true,
+              "description": "Person recorded on each decision."
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "optional": true,
+              "description": "Workspace name for workspace-wide rules."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "optional": true,
+              "description": "Card heading."
+            },
+            {
+              "name": "onDecision",
+              "type": "(decision: ApprovalDecision) => void | Promise<unknown>",
+              "optional": true,
+              "description": "Called for every decision. Return a promise to keep the request in its sending state."
+            },
+            {
+              "name": "onRuleChange",
+              "type": "(change: { type: \"added\" | \"removed\"; rule: ApprovalRule; }) => void",
+              "optional": true,
+              "description": "Called when a rule is added or removed."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+          ]
+        }
+      }
+    },
+    "agent-console": {
+      "typeName": "AgentConsoleProps",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "The task the agent was given."
+        },
+        {
+          "name": "steps",
+          "type": "AgentConsoleStep[]",
+          "required": true,
+          "description": "Thoughts, tool calls, and the answer in display order."
+        },
+        {
+          "name": "status",
+          "type": "\"running\" | \"stopped\" | \"done\"",
+          "required": false,
+          "defaultValue": "\"running\"",
+          "description": ""
+        },
+        {
+          "name": "tokens",
+          "type": "number",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "cost",
+          "type": "number",
+          "required": false,
+          "description": "Cost in US dollars."
+        },
+        {
+          "name": "runId",
+          "type": "string | number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Change this when a new run begins."
+        },
+        {
+          "name": "onStop",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onResume",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onRestart",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "HTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "AgentConsoleProps": {
+          "members": [
+            {
+              "name": "title",
+              "type": "string",
+              "optional": false,
+              "description": "The task the agent was given."
+            },
+            {
+              "name": "steps",
+              "type": "AgentConsoleStep[]",
+              "optional": false,
+              "description": "Thoughts, tool calls, and the answer in display order."
+            },
+            {
+              "name": "status",
+              "type": "\"running\" | \"stopped\" | \"done\"",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "tokens",
+              "type": "number",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "cost",
+              "type": "number",
+              "optional": true,
+              "description": "Cost in US dollars."
+            },
+            {
+              "name": "runId",
+              "type": "string | number",
+              "optional": true,
+              "description": "Change this when a new run begins."
+            },
+            {
+              "name": "onStop",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onResume",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onRestart",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+          ]
+        }
+      }
+    },
+    "agent-cursor": {
+      "typeName": "AgentCursorProps",
+      "props": [
+        {
+          "name": "blocks",
+          "type": "DocBlock[]",
+          "required": false,
+          "description": "The document as title, heading and paragraph blocks. Compared by content."
+        },
+        {
+          "name": "meta",
+          "type": "string",
+          "required": false,
+          "description": "A muted line below the title, such as the owner and target date."
+        },
+        {
+          "name": "edits",
+          "type": "AgentEdit[]",
+          "required": false,
+          "description": "Edits played in order. Ignored when `run` is supplied."
+        },
+        {
+          "name": "run",
+          "type": "(signal: AbortSignal) => Promise<AgentEdit[]>",
+          "required": false,
+          "description": "Produces the edits for this run. The signal aborts on Stop or unmount."
+        },
+        {
+          "name": "agent",
+          "type": "AgentCursorAgent",
+          "required": false,
+          "defaultValue": "{ name: \"Claude\" }",
+          "description": "The agent identity, mark, and cursor color."
+        },
+        {
+          "name": "collaborator",
+          "type": "AgentCursorCollaborator | null",
+          "required": false,
+          "defaultValue": "{ name: \"Emma Collins\" }",
+          "description": "A second, human cursor. Set null to hide it."
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Starts once when the card first enters view."
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "description": "Replays the built-in sample after review. Off for supplied edits."
+        },
+        {
+          "name": "speed",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Playback speed multiplier."
+        },
+        {
+          "name": "onAccept",
+          "type": "(blocks: DocBlock[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onUndo",
+          "type": "(blocks: DocBlock[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPhaseChange",
+          "type": "(phase: AgentCursorPhase) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "simulated",
+          "type": "boolean",
+          "required": false,
+          "description": "Marks the built-in run as simulated in the live-region announcement."
+        },
+        {
+          "name": "...props",
+          "type": "HTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "AgentCursorProps": {
+          "members": [
+            {
+              "name": "blocks",
+              "type": "DocBlock[]",
+              "optional": true,
+              "description": "The document as title, heading and paragraph blocks. Compared by content."
+            },
+            {
+              "name": "meta",
+              "type": "string",
+              "optional": true,
+              "description": "A muted line below the title, such as the owner and target date."
+            },
+            {
+              "name": "edits",
+              "type": "AgentEdit[]",
+              "optional": true,
+              "description": "Edits played in order. Ignored when `run` is supplied."
+            },
+            {
+              "name": "run",
+              "type": "(signal: AbortSignal) => Promise<AgentEdit[]>",
+              "optional": true,
+              "description": "Produces the edits for this run. The signal aborts on Stop or unmount."
+            },
+            {
+              "name": "agent",
+              "type": "AgentCursorAgent",
+              "optional": true,
+              "description": "The agent identity, mark, and cursor color."
+            },
+            {
+              "name": "collaborator",
+              "type": "AgentCursorCollaborator | null",
+              "optional": true,
+              "description": "A second, human cursor. Set null to hide it."
+            },
+            {
+              "name": "autoPlay",
+              "type": "boolean",
+              "optional": true,
+              "description": "Starts once when the card first enters view."
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "optional": true,
+              "description": "Replays the built-in sample after review. Off for supplied edits."
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "optional": true,
+              "description": "Playback speed multiplier."
+            },
+            {
+              "name": "onAccept",
+              "type": "(blocks: DocBlock[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onUndo",
+              "type": "(blocks: DocBlock[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPhaseChange",
+              "type": "(phase: AgentCursorPhase) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "simulated",
+              "type": "boolean",
+              "optional": true,
+              "description": "Marks the built-in run as simulated in the live-region announcement."
+            }
+          ],
+          "heritage": [
+            "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\">"
+          ]
+        }
+      }
+    },
+    "agent-orchestrator": {
+      "typeName": "AgentOrchestratorProps",
+      "props": [
+        {
+          "name": "goal",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Compare our pricing page with four competitors and suggest changes\"",
+          "description": "What the lead agent is asked to do."
+        },
+        {
+          "name": "plan",
+          "type": "OrchestratorSubtask[]",
+          "required": false,
+          "description": "Subtasks passed to the run hook."
+        },
+        {
+          "name": "workers",
+          "type": "OrchestratorWorker[]",
+          "required": false,
+          "description": "Worker lanes in order."
+        },
+        {
+          "name": "lead",
+          "type": "{ name: string; mark?: React.ReactNode }",
+          "required": false,
+          "defaultValue": "{ name: \"Claude Opus 5.5\", mark: leadMark() }",
+          "description": "Lead agent shown above the flow and on the summary."
+        },
+        {
+          "name": "run",
+          "type": "( context: OrchestratorRunContext, ) => AsyncIterable<OrchestratorEvent>",
+          "required": false,
+          "defaultValue": "simulateOrchestration",
+          "description": "Async event source. Defaults to the built-in simulation."
+        },
+        {
+          "name": "concurrency",
+          "type": "number",
+          "required": false,
+          "description": "Controlled concurrency limit from 1 to 4."
+        },
+        {
+          "name": "defaultConcurrency",
+          "type": "number",
+          "required": false,
+          "description": "Starting limit when uncontrolled."
+        },
+        {
+          "name": "onConcurrencyChange",
+          "type": "(value: number) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "autoStart",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Starts the first run when the block scrolls into view."
+        },
+        {
+          "name": "onComplete",
+          "type": "(result: OrchestratorResult) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "React",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "AgentOrchestratorProps": {
+          "members": [
+            {
+              "name": "goal",
+              "type": "string",
+              "optional": true,
+              "description": "What the lead agent is asked to do."
+            },
+            {
+              "name": "plan",
+              "type": "OrchestratorSubtask[]",
+              "optional": true,
+              "description": "Subtasks passed to the run hook."
+            },
+            {
+              "name": "workers",
+              "type": "OrchestratorWorker[]",
+              "optional": true,
+              "description": "Worker lanes in order."
+            },
+            {
+              "name": "lead",
+              "type": "{ name: string; mark?: React.ReactNode }",
+              "optional": true,
+              "description": "Lead agent shown above the flow and on the summary."
+            },
+            {
+              "name": "run",
+              "type": "( context: OrchestratorRunContext, ) => AsyncIterable<OrchestratorEvent>",
+              "optional": true,
+              "description": "Async event source. Defaults to the built-in simulation."
+            },
+            {
+              "name": "concurrency",
+              "type": "number",
+              "optional": true,
+              "description": "Controlled concurrency limit from 1 to 4."
+            },
+            {
+              "name": "defaultConcurrency",
+              "type": "number",
+              "optional": true,
+              "description": "Starting limit when uncontrolled."
+            },
+            {
+              "name": "onConcurrencyChange",
+              "type": "(value: number) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "autoStart",
+              "type": "boolean",
+              "optional": true,
+              "description": "Starts the first run when the block scrolls into view."
+            },
+            {
+              "name": "onComplete",
+              "type": "(result: OrchestratorResult) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<React.HTMLAttributes<HTMLElement>, \"title\">"
+          ]
+        }
+      }
+    },
+    "agent-plan": {
+      "typeName": "AgentPlanProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "AgentPlanStep[]",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "status",
+          "type": "\"draft\" | \"running\" | \"paused\" | \"done\"",
+          "required": false,
+          "description": "Controlled status. Omit it to run the built-in simulation."
+        },
+        {
+          "name": "goal",
+          "type": "string",
+          "required": false,
+          "defaultValue": "\"Add rate limiting to the public API\"",
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "AgentPlanModel",
+          "required": false,
+          "defaultValue": "{ name: \"Claude Opus 5.5\" }",
+          "description": ""
+        },
+        {
+          "name": "summary",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onApprove",
+          "type": "(steps: AgentPlanStep[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(steps: AgentPlanStep[]) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onStepAction",
+          "type": "(action: AgentPlanStepAction) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onKeepPlanning",
+          "type": "() => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "onPauseChange",
+          "type": "(paused: boolean) => void",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "...props",
+          "type": "HTMLAttributes",
+          "required": false,
+          "description": ""
+        }
+      ],
+      "interfaces": {
+        "AgentPlanProps": {
+          "members": [
+            {
+              "name": "steps",
+              "type": "AgentPlanStep[]",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "status",
+              "type": "\"draft\" | \"running\" | \"paused\" | \"done\"",
+              "optional": true,
+              "description": "Controlled status. Omit it to run the built-in simulation."
+            },
+            {
+              "name": "goal",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "model",
+              "type": "AgentPlanModel",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "summary",
+              "type": "string",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onApprove",
+              "type": "(steps: AgentPlanStep[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onChange",
+              "type": "(steps: AgentPlanStep[]) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onStepAction",
+              "type": "(action: AgentPlanStepAction) => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onKeepPlanning",
+              "type": "() => void",
+              "optional": true,
+              "description": ""
+            },
+            {
+              "name": "onPauseChange",
+              "type": "(paused: boolean) => void",
+              "optional": true,
+              "description": ""
+            }
+          ],
+          "heritage": [
+            "Omit<HTMLAttributes<HTMLElement>, \"children\" | \"title\" | \"onChange\">"
+          ]
+        },
+        "DraftRowProps": {
+          "members": [
+            {
+              "name": "step",
+              "type": "AgentPlanStep",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "reduced",
+              "type": "boolean",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "registerTitle",
+              "type": "(id: string, node: HTMLTextAreaElement | null) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "registerGrip",
+              "type": "(id: string, node: HTMLButtonElement | null) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onCommitTitle",
+              "type": "(id: string, title: string) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onRemove",
+              "type": "(id: string, index: number) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onMove",
+              "type": "( id: string, direction: -1 | 1, caret?: number, source?: \"title\" | \"grip\", ) => void",
+              "optional": false,
+              "description": ""
+            },
+            {
+              "name": "onDragEnd",
+              "type": "(id: string) => void",
+              "optional": false,
               "description": ""
             }
           ],

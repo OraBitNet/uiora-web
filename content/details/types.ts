@@ -8,8 +8,6 @@ export interface KeyboardShortcut {
 }
 
 export interface ComponentDetail {
-  /** 多导出组件可在表头标明这张表涵盖的接口。 */
-  apiTitle?: string;
   /** 简短 JSX 用法；导入语句由文档页根据 registry 自动补全。 */
   usage?: string;
   /** 什么时候不该用这个组件，换用什么。 */

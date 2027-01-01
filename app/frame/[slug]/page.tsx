@@ -24,12 +24,14 @@ export default async function FramePage({ params, searchParams }: {
   const selected = typeof demo === "string" ? demo : examples?.[0]?.demo ?? "Default";
   const example = examples?.find((entry) => entry.demo === selected);
   const canvas = example?.canvas;
+  const autoHeight = item.preview?.strategy === "isolated";
   return (
     <main
       className={canvas ? "s-frame-page s-chart-canvas" : "s-frame-page"}
       data-kind={item.kind}
       data-preview-strategy={item.preview?.strategy ?? "inline"}
       data-fit-canvas={example?.shell && canvas ? item.preview?.strategy : undefined}
+      data-auto-height={autoHeight ? "" : undefined}
       data-bleed={slug === "ink-fluid" ? "" : undefined}
     >
       <PreviewHints preview={item.preview} />
