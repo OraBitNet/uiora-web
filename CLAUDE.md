@@ -34,6 +34,8 @@ npm run typecheck           # TypeScript 类型检查
 npm run lint                # Biome lint
 npm run check:content       # 校验文档覆盖、生成物与排序
 npm run check:consumer      # 校验消费端边界
+npm run check:i18n          # 校验语言、ICU 消息与内容指纹模型
+npm run report:i18n         # 输出文案覆盖与可选的内容健康度告警
 npm run check:search        # 检索评测，统计 Hit@3 和 MRR
 npm run check               # 类型、lint、文档、消费端与检索检查
 npm run build               # Next.js 生产构建
@@ -49,8 +51,7 @@ npm run check:standalone    # 用临时端口验证独立运行的文档与 AI �
 
 ```text
 app/
-  layout.tsx                  根布局：字体、主题脚本、页头页脚
-  page.tsx                    首页
+  [locale]/                   面向人的页面根布局与语言段
   globals.css                 全局入口：components/uiora/foundation.css + site.css
   site.css                    站点样式（s- 前缀，不进 registry）
   components/page.tsx         组件总览
@@ -72,10 +73,12 @@ components/uiora/             通过 shadcn CLI 安装的组件源码（消费�
 components/site/              站点专用组件，不对外分发
 content/generated/            站点清单、变更记录、按条目的 Props、签名与示例代码
 content/library.ts            四类中文名称、搜索类型匹配与详情路径
+content/i18n/                 稳定内容 ID、源文指纹、发布状态与责任清单
 content/item-docs/<kind>/<name>.ts  单个条目的中英文 Props、分组与 A11y 人工文案
 content/item-docs/index.ts    按 kind/name 延迟加载并合并源码 Props
 content/skill.ts              Skill 清单、包级哈希与安装包
 lib/config.ts                 站点、registry 公开地址与安装命令
+lib/i18n/                     语言注册表、ICU 消息、路径、页面与元数据工具
 lib/search/                   进程内的本地检索
 deploy/nginx/                 可选的 Nginx TLS、缓存与限流配置
 scripts/generate-registry.mjs 从发布产物生成元数据模块
@@ -112,6 +115,12 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 - 从 `content/generated/registry.ts` 读取 `KIND_ORDER` 和 `libraryItems`，按组件、区块、屏幕、AI 展示，每类按安装名升序排列。`componentItems` 仅含普通组件。AI 暂无条目时保留入口和空状态。数量从对应集合计算。
 - 注册元数据只用 `kind`。MCP 的 `list_components` 按 `kind` 精确筛选，旧 `category` 请求应返回迁移提示。主题词通过 `search_components` 的 `query` 检索。`get_component` 和 `get_install_command` 可查询完整 `registry`，包括基础文件与工具库。
 - 文案统一中文、语气克制、句子完整；不使用 emoji，不使用营销式夸张表达。
+- 面向人的页面统一位于 `app/[locale]/`，只接受 `zh-CN` 与 `en`。路径段稳定、不翻译；根地址与 `x-default` 指向英文，旧中文地址 301 到 `/zh-CN`。不要增加语言代理、Cookie 或自动语言检测。
+- 导航、控件、错误和无障碍文案放 `lib/i18n/messages.ts`。目标语言缺键逐键回退 `zh-CN`，覆盖率只报告；非法 ICU 仍是错误。正文允许回退并显示语言提示，不因此自动修改 SEO 发布状态。
+- `content/i18n/publication.ts` 决定页面是否可被目标语言索引；内容指纹变化不得自动加入或移除 sitemap、`hreflang` 与 `noindex`。未确认译文保持 noindex，正式发布后的页面不因日常回退撤销索引。
+- 正文翻译使用稳定单元 ID 与源文指纹；移动、改标题不换 ID，拆分和合并按 `content/i18n/README.md` 处理。翻译可调整结构与示例，但共享命令、Props 和路径只能引用生成数据。
+- 单元 ID 使用小写 `<scope>.<topic>`，全局不得碰撞；退役 ID 永久登记在 `content/i18n/unit-ids.ts`，不得复用。核心页回退比例超过 50% 且超过复核期限后由 `report:i18n` 告警，编辑决定补齐或人工撤下，告警不自动改变 SEO 状态。
+- `uiora` 的演示和发布数据不因网页语言强制增加翻译字段。演示作为固定示例夹具，页面说明其可能保留原文；完整区域化示例在网站单独维护。
 - 代码示例优先用 `CodeBlock` / `InstallCommand` 渲染，保证可复制；`examples.tsx` 中 `code` 字符串必须与 `node` 实际渲染的代码一致。
 - 站点标题与正文使用 `app/site.css` 内的 `--site-text-*` 展示阶；组件预览仍使用 `foundation.css` 的 `--text-*` 紧凑尺度。不要把展示阶写进 registry 副本。
 
@@ -119,6 +128,7 @@ scripts/check-standalone.mjs  验证公开页面、MCP 协议与 Skill 内容一
 
 - 默认安装依赖后可直接访问首页和文档。保留组件预览中的业务示例，站点自身只提供公开的文档与安装功能。
 - `/api/mcp` 是唯一 API。用官方 SDK v2 的 `createMcpHandler` 与 `legacy: "reject"` 提供 MCP 2026-07-28，工具输入通过 Zod 4 校验。这两项依赖仅用于站点服务端。
+- AI、MCP、Skill、`llms*.txt` 与 Markdown 接口保持唯一英文规范版本，不接收网站 `locale`。网站语言只影响人的界面、网页检索和页面元数据。
 - `search_components`、`list_components`、`get_component`、`get_install_command`、`get_changelog` 均只读。检索使用本地哈希向量和关键词重排。
 - `server/discover` 声明 `io.modelcontextprotocol/skills`。`skills/list` 和 `skills/get` 返回清单，`resources/read` 按 URI 返回文件。MCP 与静态安装包共用 `content/skill.ts`，逐文件摘要覆盖实际响应内容。两个迁移脚本须与相邻组件库逐字节一致。
 - 安装组件统一使用 `@uiora/<name>`。源码与索引链接使用 `https://registry.orabit.net/r/`，两个 Skill 安装包使用站点的完整 URL。`UIORA_REGISTRY_URL` 用于生成和预览回源。`NEXT_PUBLIC_SITE_URL` 在构建时写入页面与客户端配置，并在运行期参与 MCP host 校验。

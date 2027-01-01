@@ -32,12 +32,33 @@ assert(!rewrites.beforeFiles?.some(({ source }) => source === registryRewriteSou
 assert(!rewrites.afterFiles?.some(({ source }) => source === registryRewriteSource));
 const rewriteEntries = Object.values(rewrites).flat();
 for (const { source, destination } of [...redirects, ...rewriteEntries]) {
-  if (source === "/docs/migrate-from-shadcn" && destination === "/docs/ai#migration-skill") continue;
+  if (
+    source === "/docs/migrate-from-shadcn" &&
+    destination === "/zh-CN/docs/ai#migration-skill"
+  ) {
+    continue;
+  }
   if (source === registryRewrite.source) continue;
   assert.doesNotMatch(source, retired);
   assert.doesNotMatch(destination, retired);
   assert.doesNotMatch(source, /^\/(?:api|r)\//);
 }
+assert(
+  redirects.some(
+    ({ source, destination, statusCode }) =>
+      source === "/" && destination === "/en" && statusCode === 301,
+  ),
+  "根地址应一步跳转到英文规范页",
+);
+assert(
+  redirects.some(
+    ({ source, destination, statusCode }) =>
+      source === "/docs" &&
+      destination === "/zh-CN/docs" &&
+      statusCode === 301,
+  ),
+  "旧中文文档地址应跳到 /zh-CN",
+);
 assert.deepEqual((await readJson(".next/server/middleware-manifest.json")).middleware, {});
 assert(!existsSync(".next/standalone/app/page.tsx"), "standalone 意外打包了站点源码");
 if (isVercel) assert(!existsSync(".next/standalone"), "Vercel 目标不应生成 standalone");
@@ -56,12 +77,26 @@ async function staticContent(route) {
   return source;
 }
 
-for (const page of ["/components", "/blocks", "/screens", "/docs/theming", "/docs/motion", "/docs/accessibility", "/docs/introduction", "/feed.xml", "/changelog/markdown"]) {
+for (const page of [
+  "/zh-CN/components",
+  "/zh-CN/blocks",
+  "/zh-CN/screens",
+  "/zh-CN/docs/theming",
+  "/zh-CN/docs/motion",
+  "/zh-CN/docs/accessibility",
+  "/zh-CN/docs/introduction",
+  "/zh-CN/feed.xml",
+  "/changelog/markdown",
+]) {
   await staticContent(page);
 }
-const home = await staticContent("/");
+const home = await staticContent("/zh-CN");
 assert.match(home, /npx shadcn@latest add @uiora\/[a-z0-9-]+/);
-assert(home.includes('href="/docs/ai"') && home.includes('href="/docs"') && home.includes('href="/components"'));
+assert(
+  home.includes('href="/zh-CN/docs/ai"') &&
+    home.includes('href="/zh-CN/docs"') &&
+    home.includes('href="/zh-CN/components"'),
+);
 for (const [kind, label] of [
   ["component", "组件"],
   ["block", "区块"],
@@ -73,12 +108,42 @@ for (const [kind, label] of [
     `首页缺少 ${label} 数量 ${kindCounts[kind]}`,
   );
 }
-const changelog = await staticContent("/changelog");
-for (const [, link] of changelog.matchAll(/href="(\/(?:components|blocks|screens|changelog)\/[a-z0-9-]+)"/g)) {
+const homeEn = await staticContent("/en");
+assert(homeEn.includes('<html lang="en"'));
+assert(homeEn.includes('rel="canonical" href="'));
+assert(
+  homeEn.includes('href="/en/docs/ai"') &&
+    homeEn.includes('href="/en/components"'),
+);
+for (const label of ["Components", "Blocks", "Screens", "AI"]) {
+  assert(homeEn.includes(`<dt>${label}</dt>`), `英文首页缺少 ${label} 数量项`);
+}
+const componentsEn = await staticContent("/en/components");
+assert(
+  !/rel="canonical" href="http:\/\/localhost/.test(componentsEn),
+  "canonical 不应回退到 localhost",
+);
+assert(
+  /hreflang="zh-CN"/i.test(componentsEn) &&
+    /hreflang="en"/i.test(componentsEn) &&
+    /hreflang="x-default"/i.test(componentsEn),
+  "已发布英文目录缺少双向语言声明",
+);
+const fallbackDocs = await staticContent("/en/docs");
+assert(fallbackDocs.includes("noindex"), "未发布英文文档必须保持 noindex");
+assert(fallbackDocs.includes('lang="zh-CN"'), "英文回退正文缺少源语言标记");
+
+const sitemap = await staticContent("/sitemap.xml");
+assert(sitemap.includes("/en/components"), "sitemap 缺少已发布英文目录");
+assert(!sitemap.includes("/en/docs<"), "sitemap 不应包含未确认的英文文档");
+assert(sitemap.includes('hreflang="x-default"'), "sitemap 缺少 x-default");
+
+const changelog = await staticContent("/zh-CN/changelog");
+for (const [, link] of changelog.matchAll(/href="(\/zh-CN\/(?:components|blocks|screens|changelog)\/[a-z0-9-]+)"/g)) {
   assert(routes[link], `更新日志中的链接无效：${link}`);
 }
-assert((await staticContent("/docs")).includes(REGISTRY_TEMPLATE));
-const ai = await staticContent("/docs/ai");
+assert((await staticContent("/zh-CN/docs")).includes(REGISTRY_TEMPLATE));
+const ai = await staticContent("/zh-CN/docs/ai");
 for (const marker of [
   `claude mcp add --transport http uiora ${MCP_URL}`,
   `codex mcp add uiora --url ${MCP_URL}`,
@@ -123,15 +188,16 @@ assert.deepEqual(Array.from(full.matchAll(/^npx shadcn@latest add @uiora\/([a-z0
 assert.deepEqual(Array.from(small.matchAll(/^- ([a-z0-9-]+) \(/gm), (m) => m[1]), names);
 for (const item of libraryItems) {
   const route = itemDocPath(item);
-  const html = await staticContent(route);
+  const pageRoute = `/zh-CN${route}`;
+  const html = await staticContent(pageRoute);
   const markdown = await staticContent(`${route}/markdown`);
   const command = installCommandFor(item.name);
-  assert(html.includes(">复制页面<"), `${route} 缺少复制页面动作`);
-  assert(html.includes(">查看源码<"), `${route} 缺少查看源码动作`);
-  assert(html.includes(`href="${registryItemUrl(item.name)}"`), `${route} 源码地址错误`);
-  assert(html.includes(command) && markdown.includes(command), `${route} 安装命令错误`);
+  assert(html.includes(">复制页面<"), `${pageRoute} 缺少复制页面动作`);
+  assert(html.includes(">查看源码<"), `${pageRoute} 缺少查看源码动作`);
+  assert(html.includes(`href="${registryItemUrl(item.name)}"`), `${pageRoute} 源码地址错误`);
+  assert(html.includes(command) && markdown.includes(command), `${pageRoute} 安装命令错误`);
   assert(markdown.includes(`${siteUrl()}${route}`), `${route} Markdown 来源错误`);
-  for (const [, link] of html.matchAll(/href="(\/(?:components|blocks|screens)\/[a-z0-9-]+\/changelog)"/g)) {
+  for (const [, link] of html.matchAll(/href="(\/zh-CN\/(?:components|blocks|screens)\/[a-z0-9-]+\/changelog)"/g)) {
     assert(routes[link], `${route} 的历史链接无效：${link}`);
   }
 }

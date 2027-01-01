@@ -180,10 +180,53 @@ try {
   });
   assert(await Promise.race([listening, closed.then(() => false)]), "standalone 启动失败");
   clearTimeout(timeout);
-  for (const route of ["/", "/docs", "/components", "/blocks", "/screens", "/docs/ai", "/llms.txt"]) await get(route);
-  const home = await fetch(`${base}/`, { redirect: "manual", signal: AbortSignal.timeout(10_000) });
+  for (const route of [
+    "/en",
+    "/zh-CN",
+    "/en/docs",
+    "/zh-CN/docs",
+    "/en/components",
+    "/zh-CN/components",
+    "/en/blocks",
+    "/zh-CN/blocks",
+    "/en/screens",
+    "/zh-CN/screens",
+    "/zh-CN/docs/ai",
+    "/llms.txt",
+  ]) {
+    await get(route);
+  }
+
+  async function expectRedirect(route, destination) {
+    const response = await fetch(`${base}${route}`, {
+      redirect: "manual",
+      signal: AbortSignal.timeout(10_000),
+    });
+    assert.equal(response.status, 301, route);
+    assert.equal(response.headers.get("location"), destination, route);
+    await response.text();
+  }
+  await expectRedirect("/", "/en");
+  await expectRedirect("/?source=test", "/en?source=test");
+  await expectRedirect("/docs?mode=manual", "/zh-CN/docs?mode=manual");
+  await expectRedirect("/components/button", "/zh-CN/components/button");
+
+  const home = await fetch(`${base}/en`, {
+    redirect: "manual",
+    signal: AbortSignal.timeout(10_000),
+  });
   assert.equal(home.headers.get("x-content-type-options"), "nosniff");
-  await home.text();
+  const homeHtml = await home.text();
+  assert.match(homeHtml, /<html[^>]+lang="en"/);
+  const fallback = await get("/en/docs");
+  assert(fallback.includes("noindex"));
+  for (const route of [
+    "/en/components/missing-item",
+    "/zh-CN/components/missing-item",
+    "/xx",
+  ]) {
+    await get(route, 404);
+  }
   for (const route of [
     "/setup", "/login", "/account", "/account/billing", "/admin", "/saved", "/presets/test.json",
     "/api/setup/status", "/api/auth/session", "/api/account/team", "/api/admin/users", "/api/github-stars",

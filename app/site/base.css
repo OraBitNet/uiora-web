@@ -204,6 +204,38 @@ button {
   max-width: 100%;
 }
 
+.s-locale-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+}
+
+.s-locale-switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 28px;
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.s-locale-switcher a:hover {
+  color: var(--foreground);
+}
+
+.s-locale-switcher a[data-active] {
+  background-color: var(--surface-muted);
+  color: var(--foreground);
+}
+
 .s-icon-button {
   display: inline-flex;
   align-items: center;

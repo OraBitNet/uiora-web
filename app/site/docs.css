@@ -52,6 +52,27 @@
   white-space: nowrap;
 }
 
+.s-fallback-notice {
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-6);
+  padding: var(--space-4);
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  background-color: var(--warning-subtle);
+  color: var(--foreground);
+}
+
+.s-fallback-notice strong {
+  font-size: var(--text-sm);
+}
+
+.s-fallback-notice p {
+  max-width: 72ch;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
 /* 标题区元信息：分类、层级、授权各一枚徽标，间距本身就是分隔，不用字符圆点。 */
 .s-page-meta {
   display: flex;

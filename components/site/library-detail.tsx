@@ -7,6 +7,8 @@ import { ContractDetails } from "@/components/site/contract-details";
 import { DocSection, DocsShell } from "@/components/site/docs-shell";
 import type { TocItem } from "@/components/site/docs-shell";
 import { ItemHistory } from "@/components/site/changelog";
+import { FallbackNotice } from "@/components/site/fallback-notice";
+import { SourceLanguage } from "@/components/site/source-language";
 import { PageActions } from "@/components/site/page-actions";
 import { Preview } from "@/components/site/preview";
 import { PreviewHints } from "@/components/site/preview-hints";
@@ -17,7 +19,7 @@ import type { DocBlockContext } from "@/content/doc-template";
 import { getDetail } from "@/content/details";
 import generatedExamples from "@/content/generated/examples.json";
 import { loadItemDocs } from "@/content/item-docs";
-import { itemDocPath, KIND_LABELS } from "@/content/library";
+import { itemDocPath } from "@/content/library";
 import { libraryItems } from "@/content/generated/registry";
 import type { RegistryItem } from "@/content/generated/registry";
 import { buildBlockMarkdown, buildScreenMarkdown, importSnippetFor } from "@/content/markdown";
@@ -26,6 +28,13 @@ import { installCommandFor } from "@/lib/config";
 import { Badge } from "@/components/uiora/badge/badge";
 import { Breadcrumb } from "@/components/uiora/breadcrumb/breadcrumb";
 import { Kbd } from "@/components/uiora/kbd/kbd";
+import {
+  contentLocale,
+  localePath,
+  type Locale,
+} from "@/lib/i18n/config";
+import { pageMetadata } from "@/lib/i18n/metadata";
+import { translatorFor } from "@/lib/i18n/server";
 
 const EXAMPLE_CODE = (generatedExamples as { items: Record<string, Record<string, string>> }).items;
 
@@ -38,27 +47,32 @@ function pascalCase(name: string) {
     .join("");
 }
 
-export function libraryMetadata(item: RegistryItem | undefined): Metadata {
+export function libraryMetadata(
+  item: RegistryItem | undefined,
+  locale: Locale,
+): Metadata {
   if (!item) return {};
-  return {
+  const description =
+    locale === "zh-CN"
+      ? (item.descriptionZh ?? item.description)
+      : item.description;
+  return pageMetadata(locale, itemDocPath(item), {
     title: item.title,
-    description: item.descriptionZh ?? item.description,
-    alternates: { canonical: itemDocPath(item) },
-    openGraph: {
-      title: `${item.title} · uiora`,
-      description: item.descriptionZh ?? item.description,
-      url: itemDocPath(item),
-    },
-  };
+    description,
+  });
 }
 
 export async function LibraryDetail({
   item,
   kind,
+  locale,
 }: {
   item: RegistryItem;
   kind: LibraryKind;
+  locale: Locale;
 }) {
+  const t = translatorFor(locale);
+  const kindLabel = t(kind === "block" ? "sidebar.block" : "sidebar.screen");
   const basePath = kind === "block" ? "/blocks" : "/screens";
   const codes = EXAMPLE_CODE[item.name];
   const firstCode = codes ? (codes.Default ?? Object.values(codes)[0] ?? "") : "";
@@ -70,16 +84,21 @@ export async function LibraryDetail({
     .filter((entry) => entry.kind === kind && entry.name !== item.name)
     .slice(0, 6);
   const documentation = await loadItemDocs(item);
-  const rows = documentation.zh.props;
-  const notes = documentation.zh.a11y;
+  const docLocale = contentLocale(locale);
+  const resolved = documentation[docLocale];
+  const rows = resolved.props;
+  const notes = resolved.a11y;
   const detail = getDetail(item.name);
   const importSnippet = importSnippetFor(item);
-  const whenToUse = item.whenToUseZh ?? item.whenToUse;
+  const whenToUse =
+    locale === "zh-CN"
+      ? (item.whenToUseZh ?? item.whenToUse)
+      : item.whenToUse;
   const hasSampleData = (item.sampleData ?? []).length > 0;
   const markdown =
     kind === "block"
-      ? await buildBlockMarkdown(item, "zh", documentation.zh)
-      : await buildScreenMarkdown(item, "zh", documentation.zh);
+      ? await buildBlockMarkdown(item, docLocale, resolved)
+      : await buildScreenMarkdown(item, docLocale, resolved);
 
   const context: DocBlockContext = {
     hasWhenToUse: Boolean(whenToUse),
@@ -129,7 +148,10 @@ export async function LibraryDetail({
           <>
             <InstallCommand command={installCommandFor(item.name)} />
             <p className="s-small">
-              首次使用请先<Link href="/docs#registry">登记 @uiora 并安装 foundation</Link>。
+              首次使用请先
+              <Link href={localePath(locale, "/docs#registry")}>
+                登记 @uiora 并安装 foundation
+              </Link>
             </p>
             <div className="s-table-wrap">
               <table className="s-table">
@@ -157,7 +179,13 @@ export async function LibraryDetail({
           </>
         );
       case "usage":
-        return <ComponentUsage importSnippet={importSnippet} usage={blockExample?.usage ?? detail?.usage} />;
+        return (
+          <ComponentUsage
+            importSnippet={importSnippet}
+            usage={blockExample?.usage ?? detail?.usage}
+            locale={locale}
+          />
+        );
       case "api":
         return (
           <div className="s-table-wrap">
@@ -221,11 +249,12 @@ export async function LibraryDetail({
 
   return (
     <DocsShell toc={toc} markdownHref={`${itemDocPath(item)}/markdown`}>
+      <FallbackNotice locale={locale} />
       <div className="s-breadcrumb">
         <Breadcrumb
-          ariaLabel="面包屑"
+          ariaLabel={t("common.breadcrumb")}
           items={[
-            { label: KIND_LABELS[kind], href: basePath },
+            { label: kindLabel, href: localePath(locale, basePath) },
             { label: item.title },
           ]}
         />
@@ -234,14 +263,24 @@ export async function LibraryDetail({
       <div className="s-page-head s-page-head-split">
         <div className="s-page-head-main">
           <h1 className="s-h1">{item.title}</h1>
-          <p className="s-lede">{item.descriptionZh ?? item.description}</p>
+          <p className="s-lede">
+            {locale === "zh-CN"
+              ? (item.descriptionZh ?? item.description)
+              : item.description}
+          </p>
           <p className="s-page-meta">
-            <Badge size="sm" pill>{KIND_LABELS[kind]}</Badge>
+            <Badge size="sm" pill>{kindLabel}</Badge>
             <Badge
               size="sm"
               pill
               tone={statusMeta(item.status).tone}
-              title={statusMeta(item.status).description}
+              title={t(
+                item.status === "stable"
+                  ? "status.stableDescription"
+                  : item.status === "beta"
+                    ? "status.betaDescription"
+                    : "status.experimentalDescription",
+              )}
             >
               {statusMeta(item.status).label}
             </Badge>
@@ -250,19 +289,20 @@ export async function LibraryDetail({
             <InstallCommand command={installCommandFor(item.name)} />
           </div>
         </div>
-        <PageActions markdown={markdown} name={item.name} />
+        <PageActions markdown={markdown} name={item.name} locale={locale} />
       </div>
 
-      {blocks.map((block) => (
-        <DocSection
-          key={block.id}
-          id={block.id}
-          title={block.label}
-          description={block.description}
-        >
-          {blockBody(block.id)}
-        </DocSection>
-      ))}
+      <SourceLanguage locale={locale}>
+        {blocks.map((block) => (
+          <DocSection
+            key={block.id}
+            id={block.id}
+            title={block.label}
+            description={block.description}
+          >
+            {blockBody(block.id)}
+          </DocSection>
+        ))}
 
       {item.contract ? (
         <DocSection id="contract" title="接入契约">
@@ -288,7 +328,7 @@ export async function LibraryDetail({
 
       {changeCount > 0 ? (
         <DocSection id="history" title="更新历史">
-          <ItemHistory name={item.name} />
+          <ItemHistory name={item.name} locale={locale} />
         </DocSection>
       ) : null}
 
@@ -296,16 +336,23 @@ export async function LibraryDetail({
         <DocSection id="related" title="相关条目">
           <div className="s-related-grid">
             {related.map((entry) => (
-              <Link key={entry.name} href={`${basePath}/${entry.name}`} className="s-related-card">
+              <Link
+                key={entry.name}
+                href={localePath(locale, `${basePath}/${entry.name}`)}
+                className="s-related-card"
+              >
                 <span className="s-related-name">{entry.title}</span>
                 <span className="s-related-desc">
-                  {entry.descriptionZh ?? entry.description}
+                  {locale === "zh-CN"
+                    ? (entry.descriptionZh ?? entry.description)
+                    : entry.description}
                 </span>
               </Link>
             ))}
           </div>
         </DocSection>
       ) : null}
+      </SourceLanguage>
     </DocsShell>
   );
 }

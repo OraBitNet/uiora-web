@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "use-intl";
 import type { PreviewDefinition } from "@/lib/preview";
 
 export function IframePreview({
@@ -10,6 +11,7 @@ export function IframePreview({
   definition: PreviewDefinition;
   autoHeight?: boolean;
 }) {
+  const t = useTranslations("preview");
   const { slug, demo, title } = definition;
   const [frame, setFrame] = useState<HTMLIFrameElement | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -172,14 +174,23 @@ export function IframePreview({
       <iframe key={attempt} ref={setFrame} className="s-preview-iframe" title={title} src={src}
         loading="eager"
         sandbox="allow-scripts allow-same-origin allow-forms" />
-      {state === "loading" && <div className="s-preview-status" role="status">正在加载预览…</div>}
+      {state === "loading" && (
+        <div className="s-preview-status" role="status">
+          {t("loading")}
+        </div>
+      )}
       {(state === "error" || state === "unavailable") && (
         <div className="s-preview-status" role="alert">
-          预览页面加载失败
-          <button type="button" onClick={() => {
-            setState("loading");
-            setAttempt((value) => value + 1);
-          }}>重试</button>
+          {t("iframeFailed")}
+          <button
+            type="button"
+            onClick={() => {
+              setState("loading");
+              setAttempt((value) => value + 1);
+            }}
+          >
+            {t("retry")}
+          </button>
         </div>
       )}
     </div>

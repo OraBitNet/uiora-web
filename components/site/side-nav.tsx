@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "use-intl";
 import {
   useCallback,
   useEffect,
@@ -25,7 +26,13 @@ import { ScrollArea } from "@/components/uiora/scroll-area/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/uiora/tabs/tabs";
 import { Tooltip } from "@/components/uiora/tooltip/tooltip";
 import { KIND_ORDER, libraryItems, type RegistryKind } from "@/content/generated/registry";
-import { itemDocPath, KIND_LABELS } from "@/content/library";
+import { itemDocPath } from "@/content/library";
+import {
+  isLocale,
+  localePath,
+  stripLocale,
+  type Locale,
+} from "@/lib/i18n/config";
 import { CommandMenu } from "./command-menu";
 
 const SIDEBAR_STORAGE_KEY = "uiora-sidebar-collapsed";
@@ -35,7 +42,7 @@ const DESKTOP_QUERY = "(min-width: 901px)";
 
 type DocLink = {
   href: string;
-  label: string;
+  label: "introduction" | "install" | "theming" | "motion" | "accessibility" | "ai" | "changelog";
   owns: (pathname: string) => boolean;
 };
 
@@ -99,43 +106,46 @@ function useDesktop() {
 const DOC_LINKS: DocLink[] = [
   {
     href: "/docs/introduction",
-    label: "介绍",
+    label: "introduction",
     owns: (pathname) => pathname === "/docs/introduction",
   },
   {
     href: "/docs",
-    label: "安装",
+    label: "install",
     owns: (pathname) => pathname === "/docs",
   },
   {
     href: "/docs/theming",
-    label: "主题",
+    label: "theming",
     owns: (pathname) => pathname.startsWith("/docs/theming"),
   },
   {
     href: "/docs/motion",
-    label: "动效",
+    label: "motion",
     owns: (pathname) => pathname.startsWith("/docs/motion"),
   },
   {
     href: "/docs/accessibility",
-    label: "可访问性",
+    label: "accessibility",
     owns: (pathname) => pathname.startsWith("/docs/accessibility"),
   },
   {
     href: "/docs/ai",
-    label: "AI 与 MCP",
+    label: "ai",
     owns: (pathname) => pathname.startsWith("/docs/ai"),
   },
   {
     href: "/changelog",
-    label: "更新日志",
+    label: "changelog",
     owns: (pathname) => pathname === "/changelog",
   },
 ];
 
 export function SideNav() {
-  const pathname = usePathname() ?? "";
+  const activeLocale = useLocale();
+  const locale: Locale = isLocale(activeLocale) ? activeLocale : "en";
+  const t = useTranslations("sidebar");
+  const pathname = stripLocale(usePathname() ?? "/");
   const activeItem = libraryItems.find((item) => itemDocPath(item) === pathname);
   const activeDoc = DOC_LINKS.find((item) => item.owns(pathname));
   const currentKind = activeItem?.kind ?? routeKind(pathname);
@@ -150,6 +160,8 @@ export function SideNav() {
     screen: false,
     ai: false,
   });
+  const kindLabel = (value: RegistryKind) =>
+    t(value === "ai" ? "kindAi" : value);
   const bodyRef = useRef<HTMLDivElement>(null);
   const collapseButtonRef = useRef<HTMLButtonElement>(null);
   const expandButtonRef = useRef<HTMLButtonElement>(null);
@@ -247,7 +259,7 @@ export function SideNav() {
   }, [collapsed, currentKind, desktop, expanded, kind, pathname]);
 
   function renderLibrarySection(value: RegistryKind) {
-    const kindLabel = KIND_LABELS[value];
+    const label = kindLabel(value);
     const Icon = KIND_ICONS[value];
     const items = libraryItems.filter((item) => item.kind === value);
     const isCollapsed = collapsedSections[value];
@@ -277,7 +289,7 @@ export function SideNav() {
               strokeWidth={1.8}
             />
             <Icon aria-hidden="true" size={14} strokeWidth={1.8} />
-            <span>{kindLabel}</span>
+            <span>{label}</span>
             <span className="s-side-count">{items.length}</span>
           </button>
         </h2>
@@ -290,7 +302,7 @@ export function SideNav() {
             {items.map((item) => (
               <li key={item.name}>
                 <Link
-                  href={itemDocPath(item)}
+                  href={localePath(locale, itemDocPath(item))}
                   className="s-side-link"
                   data-active={activeItem?.name === item.name ? "" : undefined}
                   data-side-item={item.name}
@@ -302,7 +314,7 @@ export function SideNav() {
             ))}
           </ul>
         ) : isCollapsed ? null : (
-          <p className="s-side-empty">暂无{kindLabel}。</p>
+          <p className="s-side-empty">{t("noItems", { kind: label })}</p>
         )}
       </section>
     );
@@ -313,17 +325,17 @@ export function SideNav() {
       <aside
         className="s-side s-side-rail"
         data-collapsed=""
-        aria-label="站点导航"
+        aria-label={t("siteNavigation")}
       >
         <div className="s-side-rail-top">
-          <Tooltip content="展开侧栏" side="right">
+          <Tooltip content={t("expand")} side="right">
             <Button
               ref={expandButtonRef}
               type="button"
               className="s-side-rail-action"
               variant="ghost"
               size="sm"
-              aria-label="展开侧栏"
+              aria-label={t("expand")}
               aria-expanded={false}
               aria-controls="s-side-body"
               aria-keyshortcuts="["
@@ -332,7 +344,7 @@ export function SideNav() {
               <PanelLeftOpen aria-hidden="true" size={17} strokeWidth={1.8} />
             </Button>
           </Tooltip>
-          <Tooltip content="搜索组件" side="right">
+          <Tooltip content={t("siteNavigation")} side="right">
             <span className="s-side-rail-search">
               <CommandMenu
                 className="s-side-rail-action"
@@ -343,27 +355,27 @@ export function SideNav() {
           </Tooltip>
         </div>
 
-        <nav className="s-side-rail-nav" aria-label="站点目录">
-          <Tooltip content="文档" side="right">
+        <nav className="s-side-rail-nav" aria-label={t("siteNavigationCatalog")}>
+          <Tooltip content={t("docs")} side="right">
             <Link
-              href="/docs/introduction"
+              href={localePath(locale, "/docs/introduction")}
               className="s-side-rail-link"
               data-active={activeDoc ? "" : undefined}
               aria-current={activeDoc ? "page" : undefined}
-              aria-label="文档"
+              aria-label={t("docs")}
             >
               <BookOpen aria-hidden="true" size={17} strokeWidth={1.8} />
             </Link>
           </Tooltip>
 
           {KIND_ORDER.map((value) => {
-            const kindLabel = KIND_LABELS[value];
+            const labelKind = kindLabel(value);
             const Icon = KIND_ICONS[value];
             const active = currentKind === value;
             const label =
               active && activeItem
-                ? `${kindLabel} · ${activeItem.title}`
-                : kindLabel;
+                ? `${labelKind} · ${activeItem.title}`
+                : labelKind;
             return (
               <Tooltip key={value} content={label} side="right">
                 <button
@@ -391,7 +403,7 @@ export function SideNav() {
   }
 
   return (
-    <aside className="s-side" aria-label="站点导航">
+    <aside className="s-side" aria-label={t("siteNavigation")}>
       <Tabs
         className="s-side-tabs"
         value={kind}
@@ -405,14 +417,14 @@ export function SideNav() {
             <div className="s-side-search">
               <CommandMenu className="s-side-search-trigger" hotkey={false} />
             </div>
-            <Tooltip content="收起侧栏" side="right">
+            <Tooltip content={t("collapse")} side="right">
               <Button
                 ref={collapseButtonRef}
                 type="button"
                 className="s-side-collapse"
                 variant="ghost"
                 size="sm"
-                aria-label="收起侧栏"
+                aria-label={t("collapse")}
                 aria-expanded
                 aria-controls="s-side-body"
                 aria-keyshortcuts="["
@@ -424,16 +436,16 @@ export function SideNav() {
           </div>
 
           <div className="s-side-kind-tabs">
-            <TabsList aria-label="内容类型">
+            <TabsList aria-label={t("kindsLabel")}>
               {KIND_ORDER.map((value) => {
-                const kindLabel = KIND_LABELS[value];
+                const labelKind = kindLabel(value);
                 const Icon = KIND_ICONS[value];
                 return (
                   <TabsTrigger
                     key={value}
                     value={value}
-                    aria-label={kindLabel}
-                    title={kindLabel}
+                    aria-label={labelKind}
+                    title={labelKind}
                     onClick={() => {
                       if (!desktop) setExpanded(true);
                     }}
@@ -453,7 +465,7 @@ export function SideNav() {
           aria-controls="s-side-body"
           onClick={() => setExpanded((value) => !value)}
         >
-          <span>站点导航</span>
+          <span>{t("siteNavigation")}</span>
           <span className="s-side-count">{libraryItems.length}</span>
           <ChevronDown
             className="s-side-chevron"
@@ -474,13 +486,13 @@ export function SideNav() {
             viewportClassName="s-side-body"
             viewportRef={bodyRef}
             onScroll={(event) => scrollPositions.set(kind, event.currentTarget.scrollTop)}
-            label="站点导航目录"
+            label={t("siteNavigationCatalog")}
             fade={40}
           >
             <section className="s-side-section" aria-labelledby="s-side-docs-title">
               <h2 id="s-side-docs-title" className="s-side-section-title">
                 <BookOpen aria-hidden="true" size={14} strokeWidth={1.8} />
-                <span>文档</span>
+                <span>{t("docs")}</span>
               </h2>
               <ul className="s-side-doc-links">
                 {DOC_LINKS.map((item) => {
@@ -488,11 +500,11 @@ export function SideNav() {
                   return (
                     <li key={item.href}>
                       <Link
-                        href={item.href}
+                        href={localePath(locale, item.href)}
                         data-active={active ? "" : undefined}
                         aria-current={active ? "page" : undefined}
                       >
-                        {item.label}
+                        {t(item.label)}
                       </Link>
                     </li>
                   );

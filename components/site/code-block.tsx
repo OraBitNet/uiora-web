@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Check, Copy } from "lucide-react";
+import { useTranslations } from "use-intl";
 
 function useCopy(text: string) {
   const [copied, setCopied] = React.useState(false);
@@ -27,6 +28,7 @@ export function InstallCommand({
   /** 终端命令的语言标签，默认 bash。 */
   language?: string;
 }) {
+  const t = useTranslations("copy");
   const { copied, copy } = useCopy(command);
 
   return (
@@ -39,7 +41,7 @@ export function InstallCommand({
       <button
         type="button"
         className="s-code-copy s-install-copy"
-        aria-label={copied ? "已复制" : "复制"}
+        aria-label={copied ? t("copied") : t("copy")}
         onClick={copy}
       >
         {copied ? (
@@ -47,7 +49,9 @@ export function InstallCommand({
         ) : (
           <Copy aria-hidden="true" size={12} strokeWidth={1.75} />
         )}
-        <span className="s-code-copy-text">{copied ? "已复制" : "复制"}</span>
+        <span className="s-code-copy-text">
+          {copied ? t("copied") : t("copy")}
+        </span>
       </button>
     </div>
   );

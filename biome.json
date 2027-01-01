@@ -22,9 +22,11 @@
   "overrides": [
     {
       "includes": [
-        "app/layout.tsx",
-        "app/page.tsx",
-        "app/components/\\[slug\\]/page.tsx"
+        "app/\\[locale\\]/layout.tsx",
+        "app/\\[locale\\]/page.tsx",
+        "app/\\[locale\\]/components/\\[slug\\]/page.tsx",
+        "app/(preview)/layout.tsx",
+        "app/global-not-found.tsx"
       ],
       "linter": {
         "rules": {

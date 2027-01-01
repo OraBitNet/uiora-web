@@ -3,32 +3,15 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Search } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "use-intl";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Kbd } from "@/components/uiora/kbd/kbd";
 import { libraryItems } from "@/content/generated/registry";
-import { itemDocPath, KIND_LABELS, kindForQuery } from "@/content/library";
+import { itemDocPath } from "@/content/library";
 import type { RegistryPreview } from "@/content/generated/registry";
+import { isLocale, localePath } from "@/lib/i18n/config";
 import { prefetchPreview } from "./remote-preview";
-
-const options = libraryItems.map((item) => ({
-  name: item.name,
-  href: itemDocPath(item),
-  title: item.title,
-  kind: item.kind,
-  description: item.descriptionZh ?? item.description,
-  preview: item.preview,
-  search: [
-    item.name,
-    item.title,
-    item.kind,
-    KIND_LABELS[item.kind],
-    item.description,
-    item.descriptionZh,
-    item.whenToUse,
-    item.whenToUseZh,
-  ].filter(Boolean).join(" ").toLowerCase(),
-}));
 
 export function CommandMenu({
   className,
@@ -41,12 +24,48 @@ export function CommandMenu({
   /** Use the compact trigger shown by the collapsed sidebar rail. */
   iconOnly?: boolean;
 }) {
+  const activeLocale = useLocale();
+  const locale = isLocale(activeLocale) ? activeLocale : "en";
+  const t = useTranslations("search");
+  const sidebarT = useTranslations("sidebar");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const prefetchTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const router = useRouter();
+  const options = useMemo(
+    () =>
+      libraryItems.map((item) => {
+        const description =
+          locale === "zh-CN"
+            ? (item.descriptionZh ?? item.description)
+            : item.description;
+        const kindLabel = sidebarT(
+          item.kind === "ai" ? "kindAi" : item.kind,
+        );
+        return {
+          name: item.name,
+          href: itemDocPath(item),
+          title: item.title,
+          kind: item.kind,
+          description,
+          preview: item.preview,
+          search: [
+            item.name,
+            item.title,
+            item.kind,
+            kindLabel,
+            description,
+            locale === "zh-CN" ? item.whenToUseZh : item.whenToUse,
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase(),
+        };
+      }),
+    [locale, sidebarT],
+  );
 
   function schedulePrefetch(preview: RegistryPreview | undefined) {
     if (!preview) return;
@@ -94,10 +113,13 @@ export function CommandMenu({
   const matches = useMemo(() => {
     const keyword = query.trim().toLowerCase();
     if (!keyword) return options;
-    const kind = kindForQuery(keyword);
+    const kind = libraryItems.find((item) => {
+      const label = sidebarT(item.kind === "ai" ? "kindAi" : item.kind);
+      return keyword === item.kind || keyword === label.toLowerCase();
+    })?.kind;
     if (kind) return options.filter((option) => option.kind === kind);
     return options.filter((option) => option.search.includes(keyword));
-  }, [query]);
+  }, [options, query, sidebarT]);
 
   useEffect(() => {
     if (!open || matches.length === 0) return;
@@ -115,7 +137,7 @@ export function CommandMenu({
     if (!option) return;
     prefetchPreview(option.preview);
     close();
-    router.push(option.href);
+    router.push(localePath(locale, option.href));
   }
 
   function onInputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
@@ -162,11 +184,11 @@ export function CommandMenu({
           type="button"
           className={className ? `s-search-trigger ${className}` : "s-search-trigger"}
           aria-keyshortcuts="Meta+K Control+K"
-          aria-label={iconOnly ? "搜索组件" : undefined}
+          aria-label={iconOnly ? t("trigger") : undefined}
           data-icon-only={iconOnly ? "" : undefined}
         >
           <Search size={15} strokeWidth={1.75} aria-hidden="true" />
-          <span className="s-search-trigger-label">搜索组件</span>
+          <span className="s-search-trigger-label">{t("triggerShort")}</span>
           <span className="s-search-hint">
             <Kbd keys="mod+k" size="sm" />
           </span>
@@ -182,10 +204,10 @@ export function CommandMenu({
           }}
         >
           <DialogPrimitive.Title className="s-cmdk-title">
-            搜索组件
+            {t("title")}
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="s-cmdk-description">
-            按名称、类型或用途查找条目。
+            {t("description")}
           </DialogPrimitive.Description>
           <label className="s-cmdk-field">
             <Search size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -193,7 +215,7 @@ export function CommandMenu({
               ref={inputRef}
               type="search"
               className="s-cmdk-input"
-              placeholder="输入名称、类型或用途"
+              placeholder={t("placeholder")}
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -206,7 +228,7 @@ export function CommandMenu({
               aria-activedescendant={
                 matches.length > 0 ? `s-cmdk-option-${active}` : undefined
               }
-              aria-label="搜索组件"
+              aria-label={t("trigger")}
               autoComplete="off"
               spellCheck={false}
             />
@@ -215,7 +237,7 @@ export function CommandMenu({
             id="s-cmdk-list"
             className="s-cmdk-list"
             role="listbox"
-            aria-label="组件"
+            aria-label={t("listLabel")}
           >
             {matches.map((option, index) => (
               <button
@@ -250,14 +272,14 @@ export function CommandMenu({
           >
             {query.trim()
               ? matches.length > 0
-                ? `找到 ${matches.length} 个条目`
-                : "没有匹配的条目"
+                ? t("count", { count: matches.length })
+                : t("empty")
               : ""}
           </p>
           <div className="s-cmdk-hint" aria-hidden="true">
-            <span>↑↓ 选择</span>
-            <span>Enter 打开</span>
-            <span>Esc 关闭</span>
+            <span>{t("select")}</span>
+            <span>{t("open")}</span>
+            <span>{t("close")}</span>
           </div>
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

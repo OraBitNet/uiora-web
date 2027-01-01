@@ -21,10 +21,12 @@
     "lint": "biome lint .",
     "check:content": "npm run generate:registry -- --check && npm run generate:docs -- --check && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.mjs",
     "check:consumer": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-consumer.mjs",
+    "check:i18n": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-i18n.mjs",
+    "report:i18n": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/report-i18n.mjs",
     "check:search": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-search.mjs",
     "check:build-output": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-build-output.mjs",
     "check:standalone": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-standalone.mjs",
-    "check": "npm run typecheck && npm run lint && npm run check:content && npm run check:consumer && npm run check:search"
+    "check": "npm run typecheck && npm run lint && npm run check:content && npm run check:i18n && npm run check:consumer && npm run check:search"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
@@ -43,6 +45,7 @@
     "next": "^16.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "use-intl": "^4.16.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
