@@ -1,0 +1,183 @@
+{
+  "typeName": "AiComposerProps",
+  "props": [
+    {
+      "name": "onSend",
+      "type": "( message: ComposerMessage, options: { signal: AbortSignal }, ) => ComposerSendResult",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "greeting",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"How can I help?\"",
+      "description": ""
+    },
+    {
+      "name": "suggestions",
+      "type": "ComposerSuggestion[]",
+      "required": false,
+      "defaultValue": "sampleSuggestions",
+      "description": ""
+    },
+    {
+      "name": "models",
+      "type": "ComposerModel[]",
+      "required": false,
+      "defaultValue": "sampleModels",
+      "description": ""
+    },
+    {
+      "name": "defaultModel",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Ask anything, / for commands, @ to add context\"",
+      "description": ""
+    },
+    {
+      "name": "maxLength",
+      "type": "number",
+      "required": false,
+      "defaultValue": "4000",
+      "description": ""
+    },
+    {
+      "name": "commands",
+      "type": "ComposerCommand[]",
+      "required": false,
+      "defaultValue": "sampleCommands",
+      "description": ""
+    },
+    {
+      "name": "mentions",
+      "type": "ComposerMention[]",
+      "required": false,
+      "defaultValue": "sampleMentions",
+      "description": ""
+    },
+    {
+      "name": "upload",
+      "type": "( file: File, options: { signal: AbortSignal; onProgress: (progress: number) => void; }, ) => Promise<Partial<ComposerAttachment> | void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onAttachSource",
+      "type": "( kind: \"drive\" | \"github\" | \"screenshot\", options: { signal: AbortSignal }, ) => Promise<ComposerAttachment[]>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "transcribe",
+      "type": "(audio: Blob, options: { signal: AbortSignal }) => Promise<string>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<ComposerLabels>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AiComposerProps": {
+      "members": [
+        {
+          "name": "onSend",
+          "type": "( message: ComposerMessage, options: { signal: AbortSignal }, ) => ComposerSendResult",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "greeting",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "suggestions",
+          "type": "ComposerSuggestion[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "models",
+          "type": "ComposerModel[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultModel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "commands",
+          "type": "ComposerCommand[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "mentions",
+          "type": "ComposerMention[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "upload",
+          "type": "( file: File, options: { signal: AbortSignal; onProgress: (progress: number) => void; }, ) => Promise<Partial<ComposerAttachment> | void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAttachSource",
+          "type": "( kind: \"drive\" | \"github\" | \"screenshot\", options: { signal: AbortSignal }, ) => Promise<ComposerAttachment[]>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "transcribe",
+          "type": "(audio: Blob, options: { signal: AbortSignal }) => Promise<string>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ComposerLabels>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ]
+    }
+  }
+}

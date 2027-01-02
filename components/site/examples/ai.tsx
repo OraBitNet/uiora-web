@@ -141,5 +141,59 @@ export const aiExamples: Record<string, Example[]> = {
       code: demos.items["ai-answer"].AiAnswerDemo,
     },
   ],
+  "ai-chat": [
+    {
+      title: "完整会话与回答版本",
+      demo: "AiChatDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["ai-chat"].AiChatDemo,
+    },
+  ],
+  "ai-command": [
+    {
+      title: "搜索与 AI 提问命令面板",
+      demo: "AiCommandDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["ai-command"].AiCommandDemo,
+    },
+  ],
+  "ai-composer": [
+    {
+      title: "居中舞台与流式输入器",
+      demo: "AiComposerDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["ai-composer"].AiComposerDemo,
+    },
+  ],
+  "ai-feature-launch": [
+    {
+      title: "AI 功能发布导览",
+      demo: "AiFeatureLaunchDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["ai-feature-launch"].AiFeatureLaunchDemo,
+    },
+  ],
+  "ai-inline-edit": [
+    {
+      title: "选区改写与段落补全",
+      demo: "AiInlineEditDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["ai-inline-edit"].AiInlineEditDemo,
+    },
+  ],
+  "ai-insight-card": [
+    {
+      title: "能解释变化的指标卡",
+      demo: "AiInsightCardDemo",
+      canvas: true,
+      shell: true,
+      code: demos.items["ai-insight-card"].AiInsightCardDemo,
+    },
+  ],
 };
 

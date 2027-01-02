@@ -1,0 +1,232 @@
+{
+  "typeName": "AiCommandProps",
+  "props": [
+    {
+      "name": "items",
+      "type": "AiCommandItem[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSelect",
+      "type": "(item: AiCommandItem) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onAsk",
+      "type": "( question: string, context: AiCommandAskContext, ) => Promise<AiCommandAnswer | void>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onAction",
+      "type": "(action: AiCommandAction, result: string) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSourceSelect",
+      "type": "(source: AiCommandSource) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "suggestedQuestions",
+      "type": "string[]",
+      "required": false,
+      "defaultValue": "sampleQuestions",
+      "description": ""
+    },
+    {
+      "name": "model",
+      "type": "{ name: string; mark?: ReactNode }",
+      "required": false,
+      "defaultValue": "{ name: \"Claude Sonnet 5.5\" }",
+      "description": ""
+    },
+    {
+      "name": "defaultMode",
+      "type": "\"search\" | \"ask\"",
+      "required": false,
+      "defaultValue": "\"search\"",
+      "description": ""
+    },
+    {
+      "name": "defaultQuery",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"\"",
+      "description": ""
+    },
+    {
+      "name": "onModeChange",
+      "type": "(mode: AiCommandMode) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onClose",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "{ search?: string; ask?: string }",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "thinkingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Searching your workspace\"",
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "hotkey",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "height",
+      "type": "number",
+      "required": false,
+      "defaultValue": "392",
+      "description": ""
+    },
+    {
+      "name": "elevated",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AiCommandProps": {
+      "members": [
+        {
+          "name": "items",
+          "type": "AiCommandItem[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: AiCommandItem) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAsk",
+          "type": "( question: string, context: AiCommandAskContext, ) => Promise<AiCommandAnswer | void>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onAction",
+          "type": "(action: AiCommandAction, result: string) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSourceSelect",
+          "type": "(source: AiCommandSource) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "suggestedQuestions",
+          "type": "string[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "{ name: string; mark?: ReactNode }",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultMode",
+          "type": "\"search\" | \"ask\"",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onModeChange",
+          "type": "(mode: AiCommandMode) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "{ search?: string; ask?: string }",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "thinkingLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "hotkey",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "elevated",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onSelect\">"
+      ]
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "typeName": "AiFeatureLaunchProps",
+  "props": [
+    {
+      "name": "steps",
+      "type": "LaunchStep[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "step",
+      "type": "number",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultStep",
+      "type": "number",
+      "required": false,
+      "defaultValue": "0",
+      "description": ""
+    },
+    {
+      "name": "onStepChange",
+      "type": "(index: number) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "stepDuration",
+      "type": "number",
+      "required": false,
+      "defaultValue": "6400",
+      "description": ""
+    },
+    {
+      "name": "workspaceName",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Northstar\"",
+      "description": ""
+    },
+    {
+      "name": "memberCount",
+      "type": "number",
+      "required": false,
+      "defaultValue": "48",
+      "description": ""
+    },
+    {
+      "name": "canManage",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "true",
+      "description": ""
+    },
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "defaultEnabled",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "false",
+      "description": ""
+    },
+    {
+      "name": "onEnabledChange",
+      "type": "( enabled: boolean, signal: AbortSignal, ) => Promise<void> | void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onTry",
+      "type": "(signal: AbortSignal) => Promise<void> | void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onLearnMore",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "modelName",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"UIora analysis\"",
+      "description": ""
+    },
+    {
+      "name": "modelMark",
+      "type": "ReactNode",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "enableLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Enable for my workspace\"",
+      "description": ""
+    },
+    {
+      "name": "tryLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Try it now\"",
+      "description": ""
+    },
+    {
+      "name": "learnMoreLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Learn more\"",
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<FeatureLaunchLabels>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AiFeatureLaunchProps": {
+      "members": [
+        {
+          "name": "steps",
+          "type": "LaunchStep[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultStep",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onStepChange",
+          "type": "(index: number) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "stepDuration",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "workspaceName",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "memberCount",
+          "type": "number",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "canManage",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultEnabled",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onEnabledChange",
+          "type": "( enabled: boolean, signal: AbortSignal, ) => Promise<void> | void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onTry",
+          "type": "(signal: AbortSignal) => Promise<void> | void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onLearnMore",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "modelName",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "modelMark",
+          "type": "ReactNode",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "enableLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "tryLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "learnMoreLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "Partial<FeatureLaunchLabels>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLElement>, \"onChange\">"
+      ]
+    }
+  }
+}

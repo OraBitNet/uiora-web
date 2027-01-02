@@ -252,6 +252,12 @@ export const itemDocsLoaders = {
   "ai/agent-tasks": () => import("@/content/item-docs/ai/agent-tasks"),
   "ai/agent-timeline": () => import("@/content/item-docs/ai/agent-timeline"),
   "ai/ai-answer": () => import("@/content/item-docs/ai/ai-answer"),
+  "ai/ai-chat": () => import("@/content/item-docs/ai/ai-chat"),
+  "ai/ai-command": () => import("@/content/item-docs/ai/ai-command"),
+  "ai/ai-composer": () => import("@/content/item-docs/ai/ai-composer"),
+  "ai/ai-feature-launch": () => import("@/content/item-docs/ai/ai-feature-launch"),
+  "ai/ai-inline-edit": () => import("@/content/item-docs/ai/ai-inline-edit"),
+  "ai/ai-insight-card": () => import("@/content/item-docs/ai/ai-insight-card"),
 } as const;
 
 export const generatedPropsLoaders = {
@@ -503,4 +509,10 @@ export const generatedPropsLoaders = {
   "ai/agent-tasks": () => import("./props/ai/agent-tasks.json"),
   "ai/agent-timeline": () => import("./props/ai/agent-timeline.json"),
   "ai/ai-answer": () => import("./props/ai/ai-answer.json"),
+  "ai/ai-chat": () => import("./props/ai/ai-chat.json"),
+  "ai/ai-command": () => import("./props/ai/ai-command.json"),
+  "ai/ai-composer": () => import("./props/ai/ai-composer.json"),
+  "ai/ai-feature-launch": () => import("./props/ai/ai-feature-launch.json"),
+  "ai/ai-inline-edit": () => import("./props/ai/ai-inline-edit.json"),
+  "ai/ai-insight-card": () => import("./props/ai/ai-insight-card.json"),
 } as const;

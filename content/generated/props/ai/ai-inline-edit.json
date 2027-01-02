@@ -1,0 +1,107 @@
+{
+  "typeName": "AiInlineEditProps",
+  "props": [
+    {
+      "name": "defaultDocument",
+      "type": "EditorDocument",
+      "required": false,
+      "defaultValue": "sampleDocument",
+      "description": ""
+    },
+    {
+      "name": "onRequestEdit",
+      "type": "( request: EditRequest, signal: AbortSignal, ) => AsyncIterable<string> | Promise<string>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onSuggest",
+      "type": "( request: CompletionRequest, signal: AbortSignal, ) => Promise<string | null>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "actions",
+      "type": "QuickAction[]",
+      "required": false,
+      "defaultValue": "defaultActions",
+      "description": ""
+    },
+    {
+      "name": "onChange",
+      "type": "(document: EditorDocument) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "author",
+      "type": "{ name: string; avatar?: ReactNode }",
+      "required": false,
+      "defaultValue": "{ name: \"Chloe Nguyen\" }",
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<InlineEditLabels>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AiInlineEditProps": {
+      "members": [
+        {
+          "name": "defaultDocument",
+          "type": "EditorDocument",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onRequestEdit",
+          "type": "( request: EditRequest, signal: AbortSignal, ) => AsyncIterable<string> | Promise<string>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onSuggest",
+          "type": "( request: CompletionRequest, signal: AbortSignal, ) => Promise<string | null>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "actions",
+          "type": "QuickAction[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onChange",
+          "type": "(document: EditorDocument) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "author",
+          "type": "{ name: string; avatar?: ReactNode }",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "Partial<InlineEditLabels>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ]
+    }
+  }
+}

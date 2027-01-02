@@ -1,0 +1,35 @@
+import type { ItemDocs } from "../types";
+
+export default {
+  props: [
+    { name: "steps", description: "导览步骤，包含标题、说明、最多三项收益和时间驱动的预览。" },
+    { name: "step", description: "受控的当前步骤索引。" },
+    { name: "defaultStep", description: "非受控模式下的起始步骤。" },
+    { name: "onStepChange", description: "通过圆点、方向键或自动播放切换步骤时调用。" },
+    { name: "autoPlay", description: "按预览循环自动进入下一步；任何交互都会永久停止，悬停时暂停。" },
+    { name: "stepDuration", description: "每次预览循环和当前圆点填充的时长，单位为毫秒。" },
+    { name: "workspaceName", description: "保存结果和说明中使用的工作区名称。" },
+    { name: "memberCount", description: "设置适用的成员数量。" },
+    { name: "canManage", description: "为 false 时禁用工作区开关并说明只有管理员可以修改。" },
+    { name: "enabled", description: "受控的工作区启用状态。" },
+    { name: "defaultEnabled", description: "非受控模式下的初始启用状态。" },
+    { name: "onEnabledChange", description: "保存开关的新值，接收可中止信号；失败会回滚，保存中再次切换会取消并恢复。" },
+    { name: "onTry", description: "点击主要试用操作时调用，接收可中止信号并显示等待状态。" },
+    { name: "onLearnMore", description: "点击次要了解更多操作时调用。" },
+    { name: "modelName", description: "页脚显示的模型名称。" },
+    { name: "modelMark", description: "页脚模型名称前的装饰标识。" },
+    { name: "enableLabel", description: "工作区开关的可见名称。" },
+    { name: "tryLabel", description: "主要操作文字。" },
+    { name: "learnMoreLabel", description: "次要操作文字。" },
+    { name: "labels", description: "覆盖管理员说明、示例结果和其他系统文案。" },
+    { name: "className", description: "根节点附加样式类名。", type: "string" },
+  ],
+  a11y: [
+    "卡片是以当前步骤标题命名的 section，只有当前步骤进入可访问树；圆点标出当前步骤并使用 roving tabindex。",
+    "方向键、Home 和 End 在圆点间移动，Enter 或 Space 选择；预览舞台对辅助技术隐藏，同样的信息由标题、说明和收益文字完整表达。",
+    "工作区开关使用 switch 语义，由可见名称和说明文字描述；保存、取消、成功与失败通过 polite 活区播报。",
+    "成功和错误说明同时配图标与文字；没有管理员权限时开关禁用且说明原因，试用操作仍然可用。",
+    "自动播放暂停于卡片外或悬停期间，任何交互后不再恢复；减少动效时使用后置帧且不自动切换。",
+    "所有操作文字由调用方提供，长内容保持在固定舞台与卡片宽度内，不会仅用颜色表达状态。",
+  ],
+} satisfies ItemDocs;

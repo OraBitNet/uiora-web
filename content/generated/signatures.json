@@ -1010,6 +1010,446 @@
         }
       ]
     },
+    "ai-chat": {
+      "typeName": "AiChatProps",
+      "props": [
+        {
+          "name": "respond",
+          "type": "ChatRespond",
+          "required": false
+        },
+        {
+          "name": "models",
+          "type": "ChatModel[]",
+          "required": false
+        },
+        {
+          "name": "defaultModel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "initialMessages",
+          "type": "ChatMessage[]",
+          "required": false
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "history",
+          "type": "ChatHistoryItem[]",
+          "required": false
+        },
+        {
+          "name": "suggestions",
+          "type": "ChatSuggestion[]",
+          "required": false
+        },
+        {
+          "name": "greeting",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onFeedback",
+          "type": "( message: ChatMessage, value: \"up\" | \"down\" | null, ) => void",
+          "required": false
+        },
+        {
+          "name": "onModelChange",
+          "type": "(model: ChatModel) => void",
+          "required": false
+        },
+        {
+          "name": "onNewChat",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "onMessagesChange",
+          "type": "(messages: ChatMessage[]) => void",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChatLabels>",
+          "required": false
+        }
+      ]
+    },
+    "ai-command": {
+      "typeName": "AiCommandProps",
+      "props": [
+        {
+          "name": "items",
+          "type": "AiCommandItem[]",
+          "required": false
+        },
+        {
+          "name": "onSelect",
+          "type": "(item: AiCommandItem) => void",
+          "required": false
+        },
+        {
+          "name": "onAsk",
+          "type": "( question: string, context: AiCommandAskContext, ) => Promise<AiCommandAnswer | void>",
+          "required": false
+        },
+        {
+          "name": "onAction",
+          "type": "(action: AiCommandAction, result: string) => void",
+          "required": false
+        },
+        {
+          "name": "onSourceSelect",
+          "type": "(source: AiCommandSource) => void",
+          "required": false
+        },
+        {
+          "name": "suggestedQuestions",
+          "type": "string[]",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "{ name: string; mark?: ReactNode }",
+          "required": false
+        },
+        {
+          "name": "defaultMode",
+          "type": "\"search\" | \"ask\"",
+          "required": false
+        },
+        {
+          "name": "defaultQuery",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "onModeChange",
+          "type": "(mode: AiCommandMode) => void",
+          "required": false
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "{ search?: string; ask?: string }",
+          "required": false
+        },
+        {
+          "name": "thinkingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "hotkey",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "elevated",
+          "type": "boolean",
+          "required": false
+        }
+      ]
+    },
+    "ai-composer": {
+      "typeName": "AiComposerProps",
+      "props": [
+        {
+          "name": "onSend",
+          "type": "( message: ComposerMessage, options: { signal: AbortSignal }, ) => ComposerSendResult",
+          "required": false
+        },
+        {
+          "name": "greeting",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "suggestions",
+          "type": "ComposerSuggestion[]",
+          "required": false
+        },
+        {
+          "name": "models",
+          "type": "ComposerModel[]",
+          "required": false
+        },
+        {
+          "name": "defaultModel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "maxLength",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "commands",
+          "type": "ComposerCommand[]",
+          "required": false
+        },
+        {
+          "name": "mentions",
+          "type": "ComposerMention[]",
+          "required": false
+        },
+        {
+          "name": "upload",
+          "type": "( file: File, options: { signal: AbortSignal; onProgress: (progress: number) => void; }, ) => Promise<Partial<ComposerAttachment> | void>",
+          "required": false
+        },
+        {
+          "name": "onAttachSource",
+          "type": "( kind: \"drive\" | \"github\" | \"screenshot\", options: { signal: AbortSignal }, ) => Promise<ComposerAttachment[]>",
+          "required": false
+        },
+        {
+          "name": "transcribe",
+          "type": "(audio: Blob, options: { signal: AbortSignal }) => Promise<string>",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ComposerLabels>",
+          "required": false
+        }
+      ]
+    },
+    "ai-feature-launch": {
+      "typeName": "AiFeatureLaunchProps",
+      "props": [
+        {
+          "name": "steps",
+          "type": "LaunchStep[]",
+          "required": false
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "defaultStep",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "onStepChange",
+          "type": "(index: number) => void",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "stepDuration",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "workspaceName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "memberCount",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "canManage",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "defaultEnabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "onEnabledChange",
+          "type": "( enabled: boolean, signal: AbortSignal, ) => Promise<void> | void",
+          "required": false
+        },
+        {
+          "name": "onTry",
+          "type": "(signal: AbortSignal) => Promise<void> | void",
+          "required": false
+        },
+        {
+          "name": "onLearnMore",
+          "type": "() => void",
+          "required": false
+        },
+        {
+          "name": "modelName",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "modelMark",
+          "type": "ReactNode",
+          "required": false
+        },
+        {
+          "name": "enableLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "tryLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "learnMoreLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<FeatureLaunchLabels>",
+          "required": false
+        }
+      ]
+    },
+    "ai-inline-edit": {
+      "typeName": "AiInlineEditProps",
+      "props": [
+        {
+          "name": "defaultDocument",
+          "type": "EditorDocument",
+          "required": false
+        },
+        {
+          "name": "onRequestEdit",
+          "type": "( request: EditRequest, signal: AbortSignal, ) => AsyncIterable<string> | Promise<string>",
+          "required": false
+        },
+        {
+          "name": "onSuggest",
+          "type": "( request: CompletionRequest, signal: AbortSignal, ) => Promise<string | null>",
+          "required": false
+        },
+        {
+          "name": "actions",
+          "type": "QuickAction[]",
+          "required": false
+        },
+        {
+          "name": "onChange",
+          "type": "(document: EditorDocument) => void",
+          "required": false
+        },
+        {
+          "name": "author",
+          "type": "{ name: string; avatar?: ReactNode }",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<InlineEditLabels>",
+          "required": false
+        }
+      ]
+    },
+    "ai-insight-card": {
+      "typeName": "AiInsightCardProps",
+      "props": [
+        {
+          "name": "metric",
+          "type": "InsightMetric",
+          "required": false
+        },
+        {
+          "name": "insight",
+          "type": "Insight",
+          "required": false
+        },
+        {
+          "name": "followUps",
+          "type": "InsightFollowUp[]",
+          "required": false
+        },
+        {
+          "name": "explain",
+          "type": "(request: { metric: InsightMetric; followUp?: InsightFollowUp; signal: AbortSignal; }) => Promise<Insight>",
+          "required": false
+        },
+        {
+          "name": "onExplain",
+          "type": "(followUp?: InsightFollowUp) => void",
+          "required": false
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "thinkingLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "source",
+          "type": "{ label: string; icon?: ReactNode } | null",
+          "required": false
+        },
+        {
+          "name": "model",
+          "type": "{ label: string; icon?: ReactNode } | null",
+          "required": false
+        },
+        {
+          "name": "labels",
+          "type": "Partial<InsightCardLabels>",
+          "required": false
+        }
+      ]
+    },
     "alert": {
       "typeName": "AlertProps",
       "props": [

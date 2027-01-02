@@ -1,4 +1,3 @@
-/** Motion presets shared by the gallery and registry consumers. */
 export const motionTokens = {
   /** Interface motion stays under 300ms; exits are quicker than entries. */
   duration: { instant: 0.08, fast: 0.14, exit: 0.12, standard: 0.18, considered: 0.28 },

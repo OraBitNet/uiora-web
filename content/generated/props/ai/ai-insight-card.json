@@ -1,0 +1,147 @@
+{
+  "typeName": "AiInsightCardProps",
+  "props": [
+    {
+      "name": "metric",
+      "type": "InsightMetric",
+      "required": false,
+      "defaultValue": "sampleMetric",
+      "description": ""
+    },
+    {
+      "name": "insight",
+      "type": "Insight",
+      "required": false,
+      "defaultValue": "sampleInsight",
+      "description": ""
+    },
+    {
+      "name": "followUps",
+      "type": "InsightFollowUp[]",
+      "required": false,
+      "defaultValue": "sampleFollowUps",
+      "description": ""
+    },
+    {
+      "name": "explain",
+      "type": "(request: { metric: InsightMetric; followUp?: InsightFollowUp; signal: AbortSignal; }) => Promise<Insight>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onExplain",
+      "type": "(followUp?: InsightFollowUp) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "!explain",
+      "description": ""
+    },
+    {
+      "name": "thinkingLabel",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Reading invoices and renewals\"",
+      "description": ""
+    },
+    {
+      "name": "source",
+      "type": "{ label: string; icon?: ReactNode } | null",
+      "required": false,
+      "defaultValue": "defaultSource",
+      "description": ""
+    },
+    {
+      "name": "model",
+      "type": "{ label: string; icon?: ReactNode } | null",
+      "required": false,
+      "defaultValue": "defaultModel",
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<InsightCardLabels>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AiInsightCardProps": {
+      "members": [
+        {
+          "name": "metric",
+          "type": "InsightMetric",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "insight",
+          "type": "Insight",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "followUps",
+          "type": "InsightFollowUp[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "explain",
+          "type": "(request: { metric: InsightMetric; followUp?: InsightFollowUp; signal: AbortSignal; }) => Promise<Insight>",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onExplain",
+          "type": "(followUp?: InsightFollowUp) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "thinkingLabel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "source",
+          "type": "{ label: string; icon?: ReactNode } | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "model",
+          "type": "{ label: string; icon?: ReactNode } | null",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "Partial<InsightCardLabels>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLElement>, \"onChange\">"
+      ]
+    }
+  }
+}
