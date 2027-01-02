@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { siteUrl } from "@/lib/config";
 import { THEME_SCRIPT } from "@/lib/theme-script";
@@ -32,7 +33,10 @@ export default function PreviewLayout({ children }: { children: React.ReactNode 
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
