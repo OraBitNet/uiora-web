@@ -59,6 +59,24 @@
     "ai-answer": {
       "AiAnswerDemo": "<div className=\"ai-answer-demo\">\n  <AiAnswer title=\"Passkeys\" />\n</div>"
     },
+    "ai-chat": {
+      "AiChatDemo": "<AiChat\n  greeting=\"What are we working on?\"\n  placeholder=\"Ask anything\"\n  style={chatStyle}\n  autoPlay\n/>"
+    },
+    "ai-command": {
+      "AiCommandDemo": "<AiCommand\n  autoPlay\n  height={300}\n/>"
+    },
+    "ai-composer": {
+      "AiComposerDemo": "<AiComposer\n  greeting=\"How can I help?\"\n  placeholder=\"Ask anything, / commands, @ context\"\n  onSend={reply}\n/>"
+    },
+    "ai-feature-launch": {
+      "AiFeatureLaunchDemo": "<AiFeatureLaunch\n  autoPlay\n  stepDuration={6400}\n  workspaceName=\"Northstar\"\n  onEnabledChange={saveSetting}\n/>"
+    },
+    "ai-inline-edit": {
+      "AiInlineEditDemo": "<AiInlineEdit\n  defaultDocument={{\n    title: \"Workspace launch plan\",\n    paragraphs: [\n      \"We are currently planning to ship workspace search next week.\",\n      \"Teams have been asking for faster access to recent files, and the current search can miss work saved outside a project.\",\n      \"The rollout happens in three stages. Internal teams and 20 pilot customers get access on Monday. Every workspace follows on the 9th.\",\n      \"Next week we will\",\n    ],\n  }}\n  onRequestEdit={async function* () {\n    for (const chunk of [\n      \"We \",\n      \"will \",\n      \"ship workspace \",\n      \"search next week.\",\n    ]) {\n      await new Promise((resolve) => setTimeout(resolve, 80));\n      yield chunk;\n    }\n  }}\n  onSuggest={async () =>\n    \"share a short walkthrough and collect questions from the pilot group.\"\n  }\n/>"
+    },
+    "ai-insight-card": {
+      "AiInsightCardDemo": "<AiInsightCard metric={metric} autoPlay />"
+    },
     "alert": {
       "SyncStatus": "<div className=\"s-msg-canvas\">\n  <div className=\"s-msg-alert-demo\">\n    <Alert\n      tone={synced ? \"success\" : \"warning\"}\n      title={synced ? \"All changes synced\" : \"Sync paused\"}\n    >\n      {synced\n        ? \"3 changes uploaded to the shared workspace just now.\"\n        : \"3 changes are saved on this device. Reconnect to upload them.\"}\n    </Alert>\n    <div>\n      <Button\n        variant=\"secondary\"\n        size=\"sm\"\n        onClick={() => setSynced(value => !value)}\n      >\n        {synced ? \"Pause sync\" : \"Reconnect\"}\n      </Button>\n    </div>\n  </div>\n</div>"
     },

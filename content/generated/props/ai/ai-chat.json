@@ -1,0 +1,206 @@
+{
+  "typeName": "AiChatProps",
+  "props": [
+    {
+      "name": "respond",
+      "type": "ChatRespond",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "models",
+      "type": "ChatModel[]",
+      "required": false,
+      "defaultValue": "defaultModels",
+      "description": ""
+    },
+    {
+      "name": "defaultModel",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "initialMessages",
+      "type": "ChatMessage[]",
+      "required": false,
+      "defaultValue": "[]",
+      "description": ""
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "history",
+      "type": "ChatHistoryItem[]",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "suggestions",
+      "type": "ChatSuggestion[]",
+      "required": false,
+      "defaultValue": "defaultSuggestions",
+      "description": ""
+    },
+    {
+      "name": "greeting",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"What are we working on?\"",
+      "description": ""
+    },
+    {
+      "name": "placeholder",
+      "type": "string",
+      "required": false,
+      "defaultValue": "\"Ask anything\"",
+      "description": ""
+    },
+    {
+      "name": "autoPlay",
+      "type": "boolean",
+      "required": false,
+      "defaultValue": "!respond && initialMessages.length === 0",
+      "description": ""
+    },
+    {
+      "name": "onFeedback",
+      "type": "( message: ChatMessage, value: \"up\" | \"down\" | null, ) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onModelChange",
+      "type": "(model: ChatModel) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onNewChat",
+      "type": "() => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "onMessagesChange",
+      "type": "(messages: ChatMessage[]) => void",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "labels",
+      "type": "Partial<ChatLabels>",
+      "required": false,
+      "description": ""
+    },
+    {
+      "name": "...props",
+      "type": "HTMLAttributes",
+      "required": false,
+      "description": ""
+    }
+  ],
+  "interfaces": {
+    "AiChatProps": {
+      "members": [
+        {
+          "name": "respond",
+          "type": "ChatRespond",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "models",
+          "type": "ChatModel[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "defaultModel",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "initialMessages",
+          "type": "ChatMessage[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "history",
+          "type": "ChatHistoryItem[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "suggestions",
+          "type": "ChatSuggestion[]",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "greeting",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "autoPlay",
+          "type": "boolean",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onFeedback",
+          "type": "( message: ChatMessage, value: \"up\" | \"down\" | null, ) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onModelChange",
+          "type": "(model: ChatModel) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onNewChat",
+          "type": "() => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "onMessagesChange",
+          "type": "(messages: ChatMessage[]) => void",
+          "optional": true,
+          "description": ""
+        },
+        {
+          "name": "labels",
+          "type": "Partial<ChatLabels>",
+          "optional": true,
+          "description": ""
+        }
+      ],
+      "heritage": [
+        "Omit<HTMLAttributes<HTMLDivElement>, \"onChange\">"
+      ]
+    }
+  }
+}

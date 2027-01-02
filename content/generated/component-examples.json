@@ -169,6 +169,54 @@
         "code": "\"use client\";\n\nimport { AiAnswer } from \"@/components/uiora/ai/ai-answer/ai-answer\";\n\nfunction AiAnswerDemo() {\n  return (\n    <div className=\"ai-answer-demo\">\n      <AiAnswer title=\"Passkeys\" />\n    </div>\n  );\n}\n\nexport default function AiAnswerExample() {\n  return (\n    <>\n      <AiAnswerDemo />\n      <style>{`\n.ai-answer-demo {\n  box-sizing: border-box;\n  width: 100%;\n  height: 820px;\n  padding: 0;\n  background: transparent;\n}\n\n.ai-answer-demo > div[role=\"region\"] {\n  height: 100%;\n}\n`}</style>\n    </>\n  );\n}"
       }
     },
+    "ai-chat": {
+      "AiChatDemo": {
+        "filename": "components/examples/ai-chat/ai-chat-demo.tsx",
+        "summary": "AI Chat 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport type { CSSProperties } from \"react\";\nimport { AiChat } from \"@/components/uiora/ai/ai-chat/ai-chat\";\n\nconst chatStyle = {\n  \"--chat-height\": \"820px\",\n} as CSSProperties;\n\nexport default function AiChatExample() {\n  return (\n    <AiChat\n      greeting=\"What are we working on?\"\n      placeholder=\"Ask anything\"\n      style={chatStyle}\n      autoPlay\n    />\n  );\n}"
+      }
+    },
+    "ai-command": {
+      "AiCommandDemo": {
+        "filename": "components/examples/ai-command/ai-command-demo.tsx",
+        "summary": "AI Command 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport { AiCommand } from \"@/components/uiora/ai/ai-command/ai-command\";\n\nexport default function AiCommandExample() {\n  return (\n    <AiCommand\n      autoPlay\n      height={300}\n    />\n  );\n}"
+      }
+    },
+    "ai-composer": {
+      "AiComposerDemo": {
+        "filename": "components/examples/ai-composer/ai-composer-demo.tsx",
+        "summary": "AI Composer 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport {\n  AiComposer,\n  type ComposerMessage,\n} from \"@/components/uiora/ai/ai-composer/ai-composer\";\n\nconst checklistReply = [\n  \"Tighten the launch checklist around three decisions: \",\n  \"the owner of each open risk, the evidence needed to close it, \",\n  \"and the rollback trigger. Anything that does not change one of those decisions can wait until after launch.\",\n];\n\nconst draftReply = [\n  \"Hi team, here is the launch plan in one view. \",\n  \"Owners and dates are set, with the remaining risks called out separately. \",\n  \"Please review the open items before the next checkpoint and flag anything that could change the launch decision.\",\n];\n\nconst checkoutReply = [\n  \"Start with the checkout retry path. \",\n  \"Reuse the original idempotency key on every retry \",\n  \"so a timeout cannot create a second charge. \",\n  \"Then add a focused test for the timeout and retry sequence, \",\n  \"and confirm the first response is replayed instead of charging twice.\",\n];\n\nasync function* reply(message: ComposerMessage) {\n  const prompt = message.text.toLocaleLowerCase();\n  const chunks =\n    prompt.includes(\"draft\") || prompt.includes(\"reply\")\n      ? draftReply\n      : prompt.includes(\"launch\") || prompt.includes(\"checklist\")\n        ? checklistReply\n        : checkoutReply;\n  for (const chunk of chunks) {\n    await new Promise<void>((resolve) => setTimeout(resolve, 260));\n    yield chunk;\n  }\n}\n\nexport default function AiComposerExample() {\n  return (\n    <AiComposer\n      greeting=\"How can I help?\"\n      placeholder=\"Ask anything, / commands, @ context\"\n      onSend={reply}\n    />\n  );\n}"
+      }
+    },
+    "ai-feature-launch": {
+      "AiFeatureLaunchDemo": {
+        "filename": "components/examples/ai-feature-launch/ai-feature-launch-demo.tsx",
+        "summary": "AI Feature Launch 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport { AiFeatureLaunch } from \"@/components/uiora/ai/ai-feature-launch/ai-feature-launch\";\n\nasync function saveSetting() {\n  await Promise.resolve();\n}\n\nexport default function AiFeatureLaunchExample() {\n  return (\n    <AiFeatureLaunch\n      autoPlay\n      stepDuration={6400}\n      workspaceName=\"Northstar\"\n      onEnabledChange={saveSetting}\n    />\n  );\n}"
+      }
+    },
+    "ai-inline-edit": {
+      "AiInlineEditDemo": {
+        "filename": "components/examples/ai-inline-edit/ai-inline-edit-demo.tsx",
+        "summary": "AI Inline Edit 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport { AiInlineEdit } from \"@/components/uiora/ai/ai-inline-edit/ai-inline-edit\";\n\nexport default function AiInlineEditExample() {\n  return (\n    <AiInlineEdit\n      defaultDocument={{\n        title: \"Workspace launch plan\",\n        paragraphs: [\n          \"We are currently planning to ship workspace search next week.\",\n          \"Teams have been asking for faster access to recent files, and the current search can miss work saved outside a project.\",\n          \"The rollout happens in three stages. Internal teams and 20 pilot customers get access on Monday. Every workspace follows on the 9th.\",\n          \"Next week we will\",\n        ],\n      }}\n      onRequestEdit={async function* () {\n        for (const chunk of [\n          \"We \",\n          \"will \",\n          \"ship workspace \",\n          \"search next week.\",\n        ]) {\n          await new Promise((resolve) => setTimeout(resolve, 80));\n          yield chunk;\n        }\n      }}\n      onSuggest={async () =>\n        \"share a short walkthrough and collect questions from the pilot group.\"\n      }\n    />\n  );\n}"
+      }
+    },
+    "ai-insight-card": {
+      "AiInsightCardDemo": {
+        "filename": "components/examples/ai-insight-card/ai-insight-card-demo.tsx",
+        "summary": "AI Insight Card 完整代码",
+        "note": "完整可运行代码，包含演示数据与交互状态；导入路径按 shadcn 默认安装位置生成。",
+        "code": "\"use client\";\n\nimport {\n  AiInsightCard,\n  type InsightMetric,\n} from \"@/components/uiora/ai/ai-insight-card/ai-insight-card\";\n\nconst metric: InsightMetric = {\n  label: \"Net revenue\",\n  period: \"Oct 20 to 26\",\n  value: 482100,\n  previous: 515000,\n  comparisonLabel: \"vs last week\",\n  series: [469, 448, 433, 458, 468, 451, 468, 424, 440],\n  previousSeries: [462, 472, 476, 474, 468, 459, 447, 428, 428],\n  points: [\n    \"Mon, Oct 20\",\n    \"Tue, Oct 21\",\n    \"Wed, Oct 22\",\n    \"Thu, Oct 23\",\n    \"Thu, 8 PM\",\n    \"Fri, Oct 24\",\n    \"Sat, Oct 25\",\n    \"Sun, 8 AM\",\n    \"Sun, Oct 26\",\n  ],\n  legend: { current: \"This week\", previous: \"Last week\" },\n  format: (value) => `$${(value / 1000).toFixed(1)}k`,\n};\n\nexport default function AiInsightCardExample() {\n  return <AiInsightCard metric={metric} autoPlay />;\n}"
+      }
+    },
     "alert": {
       "SyncStatus": {
         "filename": "components/examples/alert/sync-status.tsx",

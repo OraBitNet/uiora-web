@@ -239,6 +239,10 @@
   --canvas-height: 450px;
 }
 
+.s-preview-section[data-component="ai-composer"] {
+  --canvas-height: 680px;
+}
+
 .s-view-bar {
   position: sticky;
   top: var(--site-header-height);
